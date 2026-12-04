@@ -13,7 +13,7 @@ object AppDependencies {
     "org.apache.commons"    % "commons-text"                            % "1.15.0",
     "org.typelevel"        %% "cats-core"                               % "2.13.0",
     "uk.gov.hmrc"          %% "play-frontend-hmrc-play-30"              % "13.18.0",
-    "uk.gov.hmrc"          %% "crypto-json-play-30"                     % "9.0.0",
+    "uk.gov.hmrc"          %% "crypto-json-play-30"                     % "8.4.0",
     "javax.xml.bind"        % "jaxb-api"                                % "2.3.1",
     caffeine
   )
