@@ -5,13 +5,13 @@ import uk.gov.hmrc.versioning.SbtGitVersioning.autoImport.majorVersion
 
 lazy val appName: String = "manage-transit-movements-unloading-frontend"
 
-ThisBuild / majorVersion := 0
-ThisBuild / scalaVersion := "3.5.0"
+ThisBuild / majorVersion      := 0
+ThisBuild / scalaVersion      := "3.5.0"
 ThisBuild / scalafmtOnCompile := true
 
 lazy val microservice = (project in file("."))
   .enablePlugins(PlayScala, SbtDistributablesPlugin, ScalaxbPlugin)
-  .disablePlugins(JUnitXmlReportPlugin) //Required to prevent https://github.com/scalatest/scalatest/issues/1427
+  .disablePlugins(JUnitXmlReportPlugin) // Required to prevent https://github.com/scalatest/scalatest/issues/1427
   .settings(
     name := appName,
     RoutesKeys.routesImport ++= Seq("models._", "models.OptionBinder._"),
@@ -40,24 +40,24 @@ lazy val microservice = (project in file("."))
       ".*generated.*"
     ).mkString(";"),
     ScoverageKeys.coverageMinimumStmtTotal := 90,
-    ScoverageKeys.coverageFailOnMinimum := true,
-    ScoverageKeys.coverageHighlighting  := true,
+    ScoverageKeys.coverageFailOnMinimum    := true,
+    ScoverageKeys.coverageHighlighting     := true,
     scalacOptions ++= Seq(
       "-feature",
       "-Wconf:src=routes/.*:s",
       "-Wconf:src=src_managed/.*:s",
       "-Wconf:src=html/.*&msg=unused import:s",
       "-Wconf:msg=Flag .* set repeatedly:s"
-),
+    ),
     libraryDependencies ++= AppDependencies(),
-    retrieveManaged := true,
-    Assets / pipelineStages    := Seq(digest),
+    retrieveManaged           := true,
+    Assets / pipelineStages   := Seq(digest),
     ThisBuild / useSuperShell := false
   )
   .settings(
-    Compile / scalaxb / scalaxbXsdSource := new File("./conf/xsd"),
+    Compile / scalaxb / scalaxbXsdSource       := new File("./conf/xsd"),
     Compile / scalaxb / scalaxbDispatchVersion := "1.1.3",
-    Compile / scalaxb / scalaxbPackageName := "generated"
+    Compile / scalaxb / scalaxbPackageName     := "generated"
   )
 
 lazy val it = project
