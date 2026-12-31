@@ -31,40 +31,45 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AddSealYesNoController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigator: TransportEquipmentNavigator,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: AddSealYesNoView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigator: TransportEquipmentNavigator,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: AddSealYesNoView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
   private val form = formProvider("transportEquipment.index.addSealYesNo")
 
-  def onPageLoad(arrivalId: ArrivalId, transportEquipmentIndex: Index, mode: Mode): Action[AnyContent] = actions.requireData(arrivalId) {
-    implicit request =>
+  def onPageLoad(arrivalId: ArrivalId, transportEquipmentIndex: Index, mode: Mode): Action[AnyContent] =
+    actions.requireData(arrivalId) { implicit request =>
       val preparedForm = request.userAnswers.get(AddSealYesNoPage(transportEquipmentIndex)) match {
         case None        => form
         case Some(value) => form.fill(value)
       }
 
       Ok(view(preparedForm, request.userAnswers.mrn, arrivalId, transportEquipmentIndex, mode))
-  }
+    }
 
-  def onSubmit(arrivalId: ArrivalId, transportEquipmentIndex: Index, mode: Mode): Action[AnyContent] = actions.requireData(arrivalId).async {
-    implicit request =>
+  def onSubmit(arrivalId: ArrivalId, transportEquipmentIndex: Index, mode: Mode): Action[AnyContent] =
+    actions.requireData(arrivalId).async { implicit request =>
       form
         .bindFromRequest()
         .fold(
-          formWithErrors => Future.successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, transportEquipmentIndex, mode))),
+          formWithErrors =>
+            Future.successful(
+              BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, transportEquipmentIndex, mode))
+            ),
           value =>
             for {
-              updatedAnswers <- Future.fromTry(request.userAnswers.set(AddSealYesNoPage(transportEquipmentIndex), value))
-              _              <- sessionRepository.set(updatedAnswers)
+              updatedAnswers <- Future
+                .fromTry(request.userAnswers.set(AddSealYesNoPage(transportEquipmentIndex), value))
+              _ <- sessionRepository.set(updatedAnswers)
             } yield Redirect(navigator.nextPage(AddSealYesNoPage(transportEquipmentIndex), mode, updatedAnswers))
         )
-  }
+    }
+
 }

@@ -34,4 +34,5 @@ case class AddNationalityYesNoPage(transportMeansIndex: Index) extends QuestionP
       case Some(false) => userAnswers.remove(CountryPage(transportMeansIndex))
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

@@ -20,7 +20,8 @@ import models.Index
 import pages.sections.Section
 import play.api.libs.json.{JsObject, JsPath}
 
-case class DocumentSection(houseConsignmentIndex: Index, itemIndex: Index, documentIndex: Index) extends Section[JsObject] {
+case class DocumentSection(houseConsignmentIndex: Index, itemIndex: Index, documentIndex: Index)
+    extends Section[JsObject] {
 
   override def path: JsPath = DocumentsSection(houseConsignmentIndex, itemIndex).path \ documentIndex.position
 }

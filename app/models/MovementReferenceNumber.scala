@@ -28,7 +28,5 @@ object MovementReferenceNumber {
   implicit lazy val reads: Reads[MovementReferenceNumber] =
     __.read[String].map(MovementReferenceNumber(_))
 
-  implicit lazy val writes: Writes[MovementReferenceNumber] = Writes {
-    mrn => JsString(mrn.toString)
-  }
+  implicit lazy val writes: Writes[MovementReferenceNumber] = Writes(mrn => JsString(mrn.toString))
 }

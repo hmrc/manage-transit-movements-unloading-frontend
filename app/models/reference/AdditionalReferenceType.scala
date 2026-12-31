@@ -18,7 +18,7 @@ package models.reference
 
 import cats.Order
 import play.api.libs.functional.syntax.*
-import play.api.libs.json.{__, Format, Json, Reads}
+import play.api.libs.json.{Format, Json, Reads, __}
 
 case class AdditionalReferenceType(documentType: String, description: String) extends Selectable {
 
@@ -30,10 +30,7 @@ case class AdditionalReferenceType(documentType: String, description: String) ex
 object AdditionalReferenceType {
 
   val reads: Reads[AdditionalReferenceType] =
-    (
-      (__ \ "key").read[String] and
-        (__ \ "value").read[String]
-    )(AdditionalReferenceType.apply)
+    (__ \ "key").read[String].and((__ \ "value").read[String])(AdditionalReferenceType.apply)
 
   implicit val format: Format[AdditionalReferenceType] = Json.format[AdditionalReferenceType]
 

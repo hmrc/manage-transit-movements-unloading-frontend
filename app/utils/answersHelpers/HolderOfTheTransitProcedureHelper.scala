@@ -24,7 +24,7 @@ import play.api.i18n.Messages
 import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryListRow
 
 class HolderOfTheTransitProcedureHelper(
-  userAnswers: UserAnswers
+    userAnswers: UserAnswers
 )(implicit messages: Messages)
     extends AnswersHelper(userAnswers) {
 
@@ -57,4 +57,5 @@ class HolderOfTheTransitProcedureHelper(
     formatAnswer = formatAsCountry,
     prefix = "unloadingFindings.rowHeadings.holderOfTheTransitProcedure.country"
   )
+
 }

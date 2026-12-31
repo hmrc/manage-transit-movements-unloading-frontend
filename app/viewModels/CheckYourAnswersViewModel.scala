@@ -27,10 +27,10 @@ import viewModels.sections.Section.StaticSection
 import javax.inject.Inject
 
 case class CheckYourAnswersViewModel(
-  procedureSection: Section,
-  sections: Seq[Section],
-  showDiscrepanciesLink: Boolean,
-  procedure: Procedure
+    procedureSection: Section,
+    sections: Seq[Section],
+    showDiscrepanciesLink: Boolean,
+    procedure: Procedure
 )
 
 object CheckYourAnswersViewModel {
@@ -97,5 +97,7 @@ object CheckYourAnswersViewModel {
         procedure
       )
     }
+
   }
+
 }

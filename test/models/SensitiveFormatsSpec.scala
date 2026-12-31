@@ -137,7 +137,7 @@ class SensitiveFormatsSpec extends SpecBase with AppWithDefaultMockFixtures {
 
           running(app) {
             val sensitiveFormats = app.injector.instanceOf[SensitiveFormats]
-            val result           = JsString(decryptedValue.toXML.toString()).as[CC043CType](sensitiveFormats.cc043cReads)
+            val result = JsString(decryptedValue.toXML.toString()).as[CC043CType](sensitiveFormats.cc043cReads)
             result mustEqual decryptedValue
           }
         }
@@ -163,7 +163,7 @@ class SensitiveFormatsSpec extends SpecBase with AppWithDefaultMockFixtures {
 
           running(app) {
             val sensitiveFormats = app.injector.instanceOf[SensitiveFormats]
-            val result           = JsString(decryptedValue.toXML.toString()).as[CC043CType](sensitiveFormats.cc043cReads)
+            val result = JsString(decryptedValue.toXML.toString()).as[CC043CType](sensitiveFormats.cc043cReads)
             result mustEqual decryptedValue
           }
         }
@@ -180,7 +180,7 @@ class SensitiveFormatsSpec extends SpecBase with AppWithDefaultMockFixtures {
           running(app) {
             val sensitiveFormats = app.injector.instanceOf[SensitiveFormats]
             val result           = Json.toJson(decryptedValue)(sensitiveFormats.cc043cWrites)
-            result.as[JsString].value must not startWith "<CC043C>"
+            (result.as[JsString].value must not).startWith("<CC043C>")
           }
         }
       }
@@ -200,4 +200,5 @@ class SensitiveFormatsSpec extends SpecBase with AppWithDefaultMockFixtures {
       }
     }
   }
+
 }

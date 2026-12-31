@@ -26,15 +26,21 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class IncidentLocationTransformer @Inject() (
-  referenceDataService: ReferenceDataService
+    referenceDataService: ReferenceDataService
 )(implicit ec: ExecutionContext)
     extends PageTransformer {
 
-  def transform(location: LocationType, incidentIndex: Index)(implicit hc: HeaderCarrier): UserAnswers => Future[UserAnswers] =
+  def transform(location: LocationType, incidentIndex: Index)(
+      implicit hc: HeaderCarrier
+  ): UserAnswers => Future[UserAnswers] =
     location match {
       case LocationType(qualifierOfIdentification, unLocode, country, _, _) =>
-        set(QualifierOfIdentificationPage(incidentIndex), qualifierOfIdentification, referenceDataService.getQualifierOfIdentificationIncident) andThen
-          set(UNLocodePage(incidentIndex), unLocode) andThen
-          set(CountryPage(incidentIndex), country, referenceDataService.getCountry)
+        set(
+          QualifierOfIdentificationPage(incidentIndex),
+          qualifierOfIdentification,
+          referenceDataService.getQualifierOfIdentificationIncident
+        ).andThen(set(UNLocodePage(incidentIndex), unLocode))
+          .andThen(set(CountryPage(incidentIndex), country, referenceDataService.getCountry))
     }
+
 }

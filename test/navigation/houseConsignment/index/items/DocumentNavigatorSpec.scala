@@ -24,7 +24,12 @@ import models.reference.DocumentType
 import navigation.houseConsignment.index.items.DocumentNavigator.DocumentNavigatorProvider
 import org.scalacheck.Arbitrary.arbitrary
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
-import pages.houseConsignment.index.items.document.{AddAdditionalInformationYesNoPage, AdditionalInformationPage, DocumentReferenceNumberPage, TypePage}
+import pages.houseConsignment.index.items.document.{
+  AddAdditionalInformationYesNoPage,
+  AdditionalInformationPage,
+  DocumentReferenceNumberPage,
+  TypePage
+}
 
 class DocumentNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with Generators {
 
@@ -41,19 +46,33 @@ class DocumentNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with 
 
       "must go from AdditionalInformationPage to UnloadingFindingsController" in {
 
-        val userAnswers = emptyUserAnswers.setValue(AdditionalInformationPage(houseConsignmentIndex, itemIndex, documentIndex), "Additional Information")
+        val userAnswers = emptyUserAnswers.setValue(
+          AdditionalInformationPage(houseConsignmentIndex, itemIndex, documentIndex),
+          "Additional Information"
+        )
 
         navigator
-          .nextPage(AdditionalInformationPage(houseConsignmentIndex, itemIndex, documentIndex), documentMode, userAnswers)
+          .nextPage(
+            AdditionalInformationPage(houseConsignmentIndex, itemIndex, documentIndex),
+            documentMode,
+            userAnswers
+          )
           .mustEqual(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, hcIndex))
       }
 
       "must go from DocumentReferenceNumberPage to UnloadingFindingsController" in {
 
-        val userAnswers = emptyUserAnswers.setValue(DocumentReferenceNumberPage(houseConsignmentIndex, itemIndex, documentIndex), "12345")
+        val userAnswers = emptyUserAnswers.setValue(
+          DocumentReferenceNumberPage(houseConsignmentIndex, itemIndex, documentIndex),
+          "12345"
+        )
 
         navigator
-          .nextPage(DocumentReferenceNumberPage(houseConsignmentIndex, itemIndex, documentIndex), documentMode, userAnswers)
+          .nextPage(
+            DocumentReferenceNumberPage(houseConsignmentIndex, itemIndex, documentIndex),
+            documentMode,
+            userAnswers
+          )
           .mustEqual(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, hcIndex))
       }
 
@@ -83,10 +102,17 @@ class DocumentNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with 
 
       "must go from AddAdditionalInformationPage to AddAnotherDocumentPage" in {
 
-        val userAnswers = emptyUserAnswers.setValue(AdditionalInformationPage(houseConsignmentIndex, itemIndex, documentIndex), "Additional Information")
+        val userAnswers = emptyUserAnswers.setValue(
+          AdditionalInformationPage(houseConsignmentIndex, itemIndex, documentIndex),
+          "Additional Information"
+        )
 
         navigator
-          .nextPage(AdditionalInformationPage(houseConsignmentIndex, itemIndex, documentIndex), documentMode, userAnswers)
+          .nextPage(
+            AdditionalInformationPage(houseConsignmentIndex, itemIndex, documentIndex),
+            documentMode,
+            userAnswers
+          )
           .mustEqual(
             controllers.houseConsignment.index.items.document.routes.AddAnotherDocumentController
               .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
@@ -95,22 +121,44 @@ class DocumentNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with 
 
       "must go from AddAdditionalInformationYesNoPage to AddAdditionalInformationPage when yes" in {
 
-        val userAnswers = emptyUserAnswers.setValue(AddAdditionalInformationYesNoPage(houseConsignmentIndex, itemIndex, documentIndex), true)
+        val userAnswers = emptyUserAnswers.setValue(
+          AddAdditionalInformationYesNoPage(houseConsignmentIndex, itemIndex, documentIndex),
+          true
+        )
 
         navigator
-          .nextPage(AddAdditionalInformationYesNoPage(houseConsignmentIndex, itemIndex, documentIndex), documentMode, userAnswers)
+          .nextPage(
+            AddAdditionalInformationYesNoPage(houseConsignmentIndex, itemIndex, documentIndex),
+            documentMode,
+            userAnswers
+          )
           .mustEqual(
             controllers.houseConsignment.index.items.document.routes.AdditionalInformationController
-              .onPageLoad(arrivalId, houseConsignmentMode, itemMode, documentMode, houseConsignmentIndex, itemIndex, documentIndex)
+              .onPageLoad(
+                arrivalId,
+                houseConsignmentMode,
+                itemMode,
+                documentMode,
+                houseConsignmentIndex,
+                itemIndex,
+                documentIndex
+              )
           )
       }
 
       "must go from AddAdditionalInformationYesNoPage to AddAnotherDocumentPage when no" in {
 
-        val userAnswers = emptyUserAnswers.setValue(AddAdditionalInformationYesNoPage(houseConsignmentIndex, itemIndex, documentIndex), false)
+        val userAnswers = emptyUserAnswers.setValue(
+          AddAdditionalInformationYesNoPage(houseConsignmentIndex, itemIndex, documentIndex),
+          false
+        )
 
         navigator
-          .nextPage(AddAdditionalInformationYesNoPage(houseConsignmentIndex, itemIndex, documentIndex), documentMode, userAnswers)
+          .nextPage(
+            AddAdditionalInformationYesNoPage(houseConsignmentIndex, itemIndex, documentIndex),
+            documentMode,
+            userAnswers
+          )
           .mustEqual(
             controllers.houseConsignment.index.items.document.routes.AddAnotherDocumentController
               .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
@@ -128,7 +176,15 @@ class DocumentNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with 
           .nextPage(TypePage(houseConsignmentIndex, itemIndex, documentIndex), documentMode, userAnswers)
           .mustEqual(
             controllers.houseConsignment.index.items.document.routes.DocumentReferenceNumberController
-              .onPageLoad(arrivalId, houseConsignmentMode, itemMode, documentMode, houseConsignmentIndex, itemIndex, documentIndex)
+              .onPageLoad(
+                arrivalId,
+                houseConsignmentMode,
+                itemMode,
+                documentMode,
+                houseConsignmentIndex,
+                itemIndex,
+                documentIndex
+              )
           )
       }
 
@@ -142,10 +198,19 @@ class DocumentNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with 
           .nextPage(TypePage(houseConsignmentIndex, itemIndex, documentIndex), documentMode, userAnswers)
           .mustEqual(
             controllers.houseConsignment.index.items.document.routes.DocumentReferenceNumberController
-              .onPageLoad(arrivalId, houseConsignmentMode, itemMode, documentMode, houseConsignmentIndex, itemIndex, documentIndex)
+              .onPageLoad(
+                arrivalId,
+                houseConsignmentMode,
+                itemMode,
+                documentMode,
+                houseConsignmentIndex,
+                itemIndex,
+                documentIndex
+              )
           )
 
       }
     }
   }
+
 }

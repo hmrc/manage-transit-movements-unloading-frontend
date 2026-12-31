@@ -44,7 +44,8 @@ class AddIdentificationYesNoControllerSpec extends SpecBase with AppWithDefaultM
     super
       .guiceApplicationBuilder()
       .overrides(
-        bind(classOf[DepartureTransportMeansNavigator]).toInstance(FakeConsignmentNavigators.fakeDepartureTransportMeansNavigator)
+        bind(classOf[DepartureTransportMeansNavigator])
+          .toInstance(FakeConsignmentNavigators.fakeDepartureTransportMeansNavigator)
       )
 
   lazy val addIdentificationYesNoRoute: String =
@@ -86,7 +87,7 @@ class AddIdentificationYesNoControllerSpec extends SpecBase with AppWithDefaultM
     }
 
     "must redirect to the next page when valid data is submitted" in {
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       setExistingUserAnswers(emptyUserAnswers)
 
@@ -143,4 +144,5 @@ class AddIdentificationYesNoControllerSpec extends SpecBase with AppWithDefaultM
     }
 
   }
+
 }

@@ -28,7 +28,7 @@ import views.html.transportEquipment.index.GoodsReferenceView
 
 class GoodsReferenceViewSpec extends InputSelectViewBehaviours[GoodsReference] {
 
-  implicit override val arbitraryT: Arbitrary[GoodsReference] = arbitraryGoodsReference
+  override implicit val arbitraryT: Arbitrary[GoodsReference] = arbitraryGoodsReference
 
   override lazy val values: Seq[GoodsReference] = Seq(GoodsReference(123, "Description 1"))
 
@@ -54,13 +54,13 @@ class GoodsReferenceViewSpec extends InputSelectViewBehaviours[GoodsReference] {
 
   override val prefix: String = "transport.equipment.selectItems"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithSelect()
+  behave.like(pageWithSelect())
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

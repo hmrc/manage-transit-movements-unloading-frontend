@@ -31,4 +31,5 @@ case class CustomsUnionAndStatisticsCodePage(houseConsignmentIndex: Index, itemI
 
   override def valueInIE043(ie043: Option[CommodityType09], sequenceNumber: Option[BigInt]): Option[String] =
     ie043.flatMap(_.cusCode)
+
 }

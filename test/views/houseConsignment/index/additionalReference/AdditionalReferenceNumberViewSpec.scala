@@ -33,23 +33,26 @@ class AdditionalReferenceNumberViewSpec extends InputTextViewBehaviours[String] 
   override def applyView(form: Form[String]): HtmlFormat.Appendable =
     injector
       .instanceOf[AdditionalReferenceNumberView]
-      .apply(form, arrivalId, mrn, NormalMode, NormalMode, houseConsignmentIndex, additionalReferenceIndex)(fakeRequest, messages)
+      .apply(form, arrivalId, mrn, NormalMode, NormalMode, houseConsignmentIndex, additionalReferenceIndex)(
+        fakeRequest,
+        messages
+      )
 
   override val prefix: String =
     "houseConsignment.index.additionalReference.additionalReferenceNumber"
 
-  implicit override val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
+  override implicit val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithHint("This can be up to 70 characters long.")
+  behave.like(pageWithHint("This can be up to 70 characters long."))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 
 }

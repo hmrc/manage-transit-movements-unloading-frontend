@@ -22,7 +22,8 @@ import pages.DiscrepancyQuestionPage
 import pages.sections.SealSection
 import play.api.libs.json.JsPath
 
-case class SealIdentificationNumberPage(equipmentIndex: Index, sealIndex: Index) extends DiscrepancyQuestionPage[String, Seq[SealType01], String] {
+case class SealIdentificationNumberPage(equipmentIndex: Index, sealIndex: Index)
+    extends DiscrepancyQuestionPage[String, Seq[SealType01], String] {
 
   override def path: JsPath = SealSection(equipmentIndex, sealIndex).path \ toString
 
@@ -30,8 +31,7 @@ case class SealIdentificationNumberPage(equipmentIndex: Index, sealIndex: Index)
 
   override def valueInIE043(transportEquipment: Seq[SealType01], sequenceNumber: Option[BigInt]): Option[String] =
     transportEquipment
-      .find {
-        x => sequenceNumber.contains(x.sequenceNumber)
-      }
+      .find(x => sequenceNumber.contains(x.sequenceNumber))
       .map(_.identifier)
+
 }

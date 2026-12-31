@@ -29,4 +29,5 @@ class InlandModeOfTransportPageSpec extends PageBehaviours {
 
     beRemovable[InlandMode](InlandModeOfTransportPage)
   }
+
 }

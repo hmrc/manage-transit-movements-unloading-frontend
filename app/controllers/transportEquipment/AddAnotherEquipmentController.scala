@@ -34,13 +34,13 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AddAnotherEquipmentController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: AddAnotherFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: AddAnotherEquipmentView,
-  viewModelProvider: AddAnotherEquipmentViewModelProvider
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: AddAnotherFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: AddAnotherEquipmentView,
+    viewModelProvider: AddAnotherEquipmentViewModelProvider
 )(implicit ec: ExecutionContext, config: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
@@ -58,13 +58,14 @@ class AddAnotherEquipmentController @Inject() (
       Ok(view(preparedForm, request.userAnswers.mrn, arrivalId, viewModel))
   }
 
-  def onSubmit(arrivalId: ArrivalId, mode: Mode): Action[AnyContent] = actions.requireData(arrivalId).async {
-    implicit request =>
+  def onSubmit(arrivalId: ArrivalId, mode: Mode): Action[AnyContent] =
+    actions.requireData(arrivalId).async { implicit request =>
       val viewModel = viewModelProvider(request.userAnswers, arrivalId, mode)
       form(viewModel)
         .bindFromRequest()
         .fold(
-          formWithErrors => Future.successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, viewModel))),
+          formWithErrors =>
+            Future.successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, viewModel))),
           value =>
             for {
               updatedAnswers <- Future.fromTry(request.userAnswers.set(AddAnotherEquipmentPage, value))
@@ -72,12 +73,13 @@ class AddAnotherEquipmentController @Inject() (
             } yield
               if (value) {
                 Redirect(
-                  controllers.transportEquipment.index.routes.AddContainerIdentificationNumberYesNoController.onPageLoad(arrivalId, mode, viewModel.nextIndex)
+                  controllers.transportEquipment.index.routes.AddContainerIdentificationNumberYesNoController
+                    .onPageLoad(arrivalId, mode, viewModel.nextIndex)
                 )
               } else {
                 Redirect(controllers.routes.UnloadingFindingsController.onPageLoad(arrivalId))
               }
         )
-  }
+    }
 
 }

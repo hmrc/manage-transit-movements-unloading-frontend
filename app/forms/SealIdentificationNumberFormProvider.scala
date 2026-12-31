@@ -31,10 +31,14 @@ class SealIdentificationNumberFormProvider @Inject() extends Mappings {
       "value" -> adaptedText(requiredError)(_.removeSpaces())
         .verifying(
           forms.StopOnFirstFail[String](
-            regexp(alphaNumericWithSpacesRegex, "transportEquipment.index.seal.identificationNumber.error.invalidCharacters"),
+            regexp(
+              alphaNumericWithSpacesRegex,
+              "transportEquipment.index.seal.identificationNumber.error.invalidCharacters"
+            ),
             maxLength(maxSealIdentificationLength, "transportEquipment.index.seal.identificationNumber.error.length"),
             valid
           )
         )
     )
+
 }

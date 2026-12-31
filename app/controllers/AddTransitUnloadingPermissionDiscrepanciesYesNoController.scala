@@ -34,14 +34,14 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AddTransitUnloadingPermissionDiscrepanciesYesNoController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigator: Navigation,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: AddTransitUnloadingPermissionDiscrepanciesYesNoView,
-  userAnswersService: UserAnswersService
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigator: Navigation,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: AddTransitUnloadingPermissionDiscrepanciesYesNoView,
+    userAnswersService: UserAnswersService
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -58,15 +58,19 @@ class AddTransitUnloadingPermissionDiscrepanciesYesNoController @Inject() (
       Ok(view(preparedForm, request.userAnswers.mrn, arrivalId, mode))
   }
 
-  def onSubmit(arrivalId: ArrivalId, mode: Mode): Action[AnyContent] = actions.requireData(arrivalId).async {
-    implicit request =>
+  def onSubmit(arrivalId: ArrivalId, mode: Mode): Action[AnyContent] =
+    actions.requireData(arrivalId).async { implicit request =>
       form
         .bindFromRequest()
         .fold(
-          formWithErrors => Future.successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, mode))),
+          formWithErrors =>
+            Future.successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, mode))),
           value => {
             val userAnswersF: Future[UserAnswers] =
-              if (request.userAnswers.hasAnswerChanged(AddTransitUnloadingPermissionDiscrepanciesYesNoPage, value) && !value) {
+              if (
+                request.userAnswers
+                  .hasAnswerChanged(AddTransitUnloadingPermissionDiscrepanciesYesNoPage, value) && !value
+              ) {
                 Procedure(request.userAnswers) match {
                   case CannotUseRevisedDueToDiscrepancies =>
                     userAnswersService.retainAndTransform(
@@ -83,11 +87,15 @@ class AddTransitUnloadingPermissionDiscrepanciesYesNoController @Inject() (
               }
 
             for {
-              userAnswers    <- userAnswersF
-              updatedAnswers <- Future.fromTry(userAnswers.set(AddTransitUnloadingPermissionDiscrepanciesYesNoPage, value))
-              _              <- sessionRepository.set(updatedAnswers)
-            } yield Redirect(navigator.nextPage(AddTransitUnloadingPermissionDiscrepanciesYesNoPage, mode, updatedAnswers))
+              userAnswers <- userAnswersF
+              updatedAnswers <- Future
+                .fromTry(userAnswers.set(AddTransitUnloadingPermissionDiscrepanciesYesNoPage, value))
+              _ <- sessionRepository.set(updatedAnswers)
+            } yield Redirect(
+              navigator.nextPage(AddTransitUnloadingPermissionDiscrepanciesYesNoPage, mode, updatedAnswers)
+            )
           }
         )
-  }
+    }
+
 }

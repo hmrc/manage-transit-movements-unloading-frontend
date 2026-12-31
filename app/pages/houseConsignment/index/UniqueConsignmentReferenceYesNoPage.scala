@@ -33,4 +33,5 @@ case class UniqueConsignmentReferenceYesNoPage(houseConsignmentIndex: Index) ext
     case Some(false) => userAnswers.remove(UniqueConsignmentReferencePage(houseConsignmentIndex))
     case _           => super.cleanup(value, userAnswers)
   }
+
 }

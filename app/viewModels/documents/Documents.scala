@@ -24,8 +24,8 @@ import play.api.i18n.Messages
 object Documents {
 
   def maxLimitLabelForType(
-    documents: ConsignmentLevelDocuments,
-    prefix: String
+      documents: ConsignmentLevelDocuments,
+      prefix: String
   )(implicit config: FrontendAppConfig, messages: Messages): Option[String] =
     if (documents.supporting >= config.maxSupportingDocumentsConsignment) {
       Some(messages(s"$prefix.maxLimitForType.label", Support.display.toLowerCase, Transport.display.toLowerCase))
@@ -36,8 +36,8 @@ object Documents {
     }
 
   def maxLimitLabelForType(
-    documents: HouseConsignmentLevelDocuments,
-    prefix: String
+      documents: HouseConsignmentLevelDocuments,
+      prefix: String
   )(implicit config: FrontendAppConfig, messages: Messages): Option[String] =
     if (documents.supporting >= config.maxSupportingDocumentsHouseConsignment) {
       Some(messages(s"$prefix.maxLimitForType.label", Support.display.toLowerCase, Transport.display.toLowerCase))
@@ -48,28 +48,58 @@ object Documents {
     }
 
   def maxLimitLabelForType(
-    documents: HouseConsignmentLevelDocuments,
-    itemIndex: Index,
-    houseConsignmentIndex: Index,
-    prefix: String
+      documents: HouseConsignmentLevelDocuments,
+      itemIndex: Index,
+      houseConsignmentIndex: Index,
+      prefix: String
   )(implicit config: FrontendAppConfig, messages: Messages): Option[String] =
     if (documents.supporting >= config.maxSupportingDocumentsHouseConsignment) {
-      Some(messages(s"$prefix.maxLimitForType.label", Support.display.toLowerCase, Transport.display.toLowerCase, houseConsignmentIndex, itemIndex))
+      Some(
+        messages(
+          s"$prefix.maxLimitForType.label",
+          Support.display.toLowerCase,
+          Transport.display.toLowerCase,
+          houseConsignmentIndex,
+          itemIndex
+        )
+      )
     } else if (documents.transport >= config.maxTransportDocumentsHouseConsignment) {
-      Some(messages(s"$prefix.maxLimitForType.label", Transport.display.toLowerCase, Support.display.toLowerCase, houseConsignmentIndex, itemIndex))
+      Some(
+        messages(
+          s"$prefix.maxLimitForType.label",
+          Transport.display.toLowerCase,
+          Support.display.toLowerCase,
+          houseConsignmentIndex,
+          itemIndex
+        )
+      )
     } else {
       None
     }
 
   def maxLimitLabelForType(
-    documents: HouseConsignmentLevelDocuments,
-    houseConsignmentIndex: Index,
-    prefix: String
+      documents: HouseConsignmentLevelDocuments,
+      houseConsignmentIndex: Index,
+      prefix: String
   )(implicit config: FrontendAppConfig, messages: Messages): Option[String] =
     if (documents.supporting >= config.maxSupportingDocumentsHouseConsignment) {
-      Some(messages(s"$prefix.maxLimitForType.label", Support.display.toLowerCase, Transport.display.toLowerCase, houseConsignmentIndex))
+      Some(
+        messages(
+          s"$prefix.maxLimitForType.label",
+          Support.display.toLowerCase,
+          Transport.display.toLowerCase,
+          houseConsignmentIndex
+        )
+      )
     } else if (documents.transport >= config.maxTransportDocumentsHouseConsignment) {
-      Some(messages(s"$prefix.maxLimitForType.label", Transport.display.toLowerCase, Support.display.toLowerCase, houseConsignmentIndex))
+      Some(
+        messages(
+          s"$prefix.maxLimitForType.label",
+          Transport.display.toLowerCase,
+          Support.display.toLowerCase,
+          houseConsignmentIndex
+        )
+      )
     } else {
       None
     }

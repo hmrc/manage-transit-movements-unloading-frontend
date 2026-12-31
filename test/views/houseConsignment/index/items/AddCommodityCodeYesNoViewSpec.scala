@@ -31,19 +31,24 @@ class AddCommodityCodeYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "houseConsignment.item.addCommodityCodeYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This is an internationally recognised reference number used to identify the specific product in transit.")
+  behave.like(
+    pageWithContent(
+      "p",
+      "This is an internationally recognised reference number used to identify the specific product in transit."
+    )
+  )
 
-  behave like pageWithHint("Adding a commodity code is optional.")
+  behave.like(pageWithHint("Adding a commodity code is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

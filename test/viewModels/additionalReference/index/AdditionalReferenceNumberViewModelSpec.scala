@@ -41,4 +41,5 @@ class AdditionalReferenceNumberViewModelSpec extends SpecBase with AppWithDefaul
       result.heading mustEqual "What is the new additional reference number?"
     }
   }
+
 }

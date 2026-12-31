@@ -26,12 +26,18 @@ class DocumentsSpec extends SpecBase with AppWithDefaultMockFixtures {
 
     "must return message if max limit reached" - {
       "when transport" in {
-        val result = Documents.maxLimitLabelForType(HouseConsignmentLevelDocuments(0, frontendAppConfig.maxTransportDocumentsHouseConsignment), "prefix")
+        val result = Documents.maxLimitLabelForType(
+          HouseConsignmentLevelDocuments(0, frontendAppConfig.maxTransportDocumentsHouseConsignment),
+          "prefix"
+        )
         result.isDefined mustEqual true
       }
 
       "when supporting" in {
-        val result = Documents.maxLimitLabelForType(HouseConsignmentLevelDocuments(frontendAppConfig.maxSupportingDocumentsHouseConsignment, 0), "prefix")
+        val result = Documents.maxLimitLabelForType(
+          HouseConsignmentLevelDocuments(frontendAppConfig.maxSupportingDocumentsHouseConsignment, 0),
+          "prefix"
+        )
         result.isDefined mustEqual true
       }
     }
@@ -41,4 +47,5 @@ class DocumentsSpec extends SpecBase with AppWithDefaultMockFixtures {
       result.isDefined mustEqual false
     }
   }
+
 }

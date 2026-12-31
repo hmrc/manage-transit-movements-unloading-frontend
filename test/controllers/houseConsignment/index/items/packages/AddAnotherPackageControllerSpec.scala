@@ -37,12 +37,22 @@ import viewModels.houseConsignment.index.items.packages.AddAnotherPackageViewMod
 import viewModels.houseConsignment.index.items.packages.AddAnotherPackageViewModel.AddAnotherPackageViewModelProvider
 import views.html.houseConsignment.index.items.packages.AddAnotherPackageView
 
-class AddAnotherPackageControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar with Generators {
+class AddAnotherPackageControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with MockitoSugar
+    with Generators {
 
   private val formProvider = new AddAnotherFormProvider()
 
   private def form(viewModel: AddAnotherPackageViewModel) =
-    formProvider(viewModel.prefix, viewModel.allowMore, viewModel.count, itemIndex.display, houseConsignmentIndex.display)
+    formProvider(
+      viewModel.prefix,
+      viewModel.allowMore,
+      viewModel.count,
+      itemIndex.display,
+      houseConsignmentIndex.display
+    )
 
   private val houseConsignmentMode = NormalMode
   private val itemMode             = NormalMode
@@ -197,8 +207,18 @@ class AddAnotherPackageControllerSpec extends SpecBase with AppWithDefaultMockFi
 
           status(result) mustEqual SEE_OTHER
 
-          redirectLocation(result).value mustEqual controllers.houseConsignment.index.items.packages.routes.PackageTypeController
-            .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, notMaxedOutViewModel.nextIndex, houseConsignmentMode, itemMode, NormalMode)
+          redirectLocation(
+            result
+          ).value mustEqual controllers.houseConsignment.index.items.packages.routes.PackageTypeController
+            .onPageLoad(
+              arrivalId,
+              houseConsignmentIndex,
+              itemIndex,
+              notMaxedOutViewModel.nextIndex,
+              houseConsignmentMode,
+              itemMode,
+              NormalMode
+            )
             .url
 
           val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
@@ -222,7 +242,9 @@ class AddAnotherPackageControllerSpec extends SpecBase with AppWithDefaultMockFi
 
             status(result) mustEqual SEE_OTHER
 
-            redirectLocation(result).value mustEqual controllers.houseConsignment.index.items.routes.AddAnotherItemController
+            redirectLocation(
+              result
+            ).value mustEqual controllers.houseConsignment.index.items.routes.AddAnotherItemController
               .onPageLoad(arrivalId, houseConsignmentIndex, houseConsignmentMode)
               .url
 
@@ -279,7 +301,9 @@ class AddAnotherPackageControllerSpec extends SpecBase with AppWithDefaultMockFi
 
         status(result) mustEqual SEE_OTHER
 
-        redirectLocation(result).value mustEqual controllers.houseConsignment.index.items.routes.AddAnotherItemController
+        redirectLocation(
+          result
+        ).value mustEqual controllers.houseConsignment.index.items.routes.AddAnotherItemController
           .onPageLoad(arrivalId, houseConsignmentIndex, houseConsignmentMode)
           .url
 
@@ -315,7 +339,11 @@ class AddAnotherPackageControllerSpec extends SpecBase with AppWithDefaultMockFi
         status(result) mustEqual BAD_REQUEST
 
         contentAsString(result) mustEqual
-          view(boundForm, mrn, arrivalId, houseConsignmentIndex, itemIndex, notMaxedOutViewModel)(request, messages, frontendAppConfig).toString
+          view(boundForm, mrn, arrivalId, houseConsignmentIndex, itemIndex, notMaxedOutViewModel)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
     }
 
@@ -344,4 +372,5 @@ class AddAnotherPackageControllerSpec extends SpecBase with AppWithDefaultMockFi
       redirectLocation(result).value mustEqual routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

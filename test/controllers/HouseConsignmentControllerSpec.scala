@@ -29,11 +29,16 @@ import viewModels.HouseConsignmentViewModel
 import viewModels.HouseConsignmentViewModel.HouseConsignmentViewModelProvider
 import views.html.HouseConsignmentView
 
-class HouseConsignmentControllerSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class HouseConsignmentControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val mockHouseConsignmentViewModelProvider = mock[HouseConsignmentViewModelProvider]
 
-  lazy val houseConsignmentRoute: String = controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, index).url
+  lazy val houseConsignmentRoute: String =
+    controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, index).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -100,4 +105,5 @@ class HouseConsignmentControllerSpec extends SpecBase with AppWithDefaultMockFix
       redirectLocation(result).value mustEqual routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

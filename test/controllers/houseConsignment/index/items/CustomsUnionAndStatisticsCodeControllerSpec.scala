@@ -63,7 +63,8 @@ class CustomsUnionAndStatisticsCodeControllerSpec extends SpecBase with AppWithD
     super
       .guiceApplicationBuilder()
       .overrides(
-        bind[HouseConsignmentItemNavigatorProvider].toProvider(classOf[FakeHouseConsignmentItemNavigatorProviderProvider]),
+        bind[HouseConsignmentItemNavigatorProvider]
+          .toProvider(classOf[FakeHouseConsignmentItemNavigatorProviderProvider]),
         bind[ReferenceDataService].toInstance(mockReferenceDataService),
         bind(classOf[CustomsUnionAndStatisticsCodeViewModelProvider]).toInstance(mockViewModelProvider)
       )
@@ -100,7 +101,8 @@ class CustomsUnionAndStatisticsCodeControllerSpec extends SpecBase with AppWithD
 
     "must populate the view correctly on a GET when the question has previously been answered" in {
 
-      val userAnswers = emptyUserAnswers.setValue(CustomsUnionAndStatisticsCodePage(houseConsignmentIndex, itemIndex), validAnswer)
+      val userAnswers =
+        emptyUserAnswers.setValue(CustomsUnionAndStatisticsCodePage(houseConsignmentIndex, itemIndex), validAnswer)
       setExistingUserAnswers(userAnswers)
 
       val request = FakeRequest(GET, customsUnionAndStatisticsCodeRoute)
@@ -122,7 +124,7 @@ class CustomsUnionAndStatisticsCodeControllerSpec extends SpecBase with AppWithD
 
       setExistingUserAnswers(emptyUserAnswers)
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, customsUnionAndStatisticsCodeRoute)
         .withFormUrlEncodedBody(("value", validAnswer))
@@ -163,8 +165,10 @@ class CustomsUnionAndStatisticsCodeControllerSpec extends SpecBase with AppWithD
 
       val unknownAnswer = "1234567-8"
 
-      val request    = FakeRequest(POST, customsUnionAndStatisticsCodeRoute).withFormUrlEncodedBody(("value", unknownAnswer))
-      val filledForm = form.bind(Map("value" -> unknownAnswer)).withError(FormError("value", s"$prefix.error.not.exists"))
+      val request =
+        FakeRequest(POST, customsUnionAndStatisticsCodeRoute).withFormUrlEncodedBody(("value", unknownAnswer))
+      val filledForm =
+        form.bind(Map("value" -> unknownAnswer)).withError(FormError("value", s"$prefix.error.not.exists"))
 
       val result = route(app, request).value
 
@@ -203,4 +207,5 @@ class CustomsUnionAndStatisticsCodeControllerSpec extends SpecBase with AppWithD
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

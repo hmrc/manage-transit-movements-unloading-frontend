@@ -25,8 +25,8 @@ import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryListRow
 import utils.answersHelpers.AnswersHelper
 
 class DepartureTransportMeansAnswersHelper(
-  userAnswers: UserAnswers,
-  transportMeansIndex: Index
+    userAnswers: UserAnswers,
+    transportMeansIndex: Index
 )(implicit messages: Messages)
     extends AnswersHelper(userAnswers) {
 
@@ -35,7 +35,10 @@ class DepartureTransportMeansAnswersHelper(
     formatAnswer = formatAsText,
     prefix = "checkYourAnswers.departureMeansOfTransport.identification",
     id = Some(s"change-transport-means-identification-${transportMeansIndex.display}"),
-    call = Some(controllers.departureMeansOfTransport.routes.IdentificationController.onPageLoad(arrivalId, transportMeansIndex, CheckMode)),
+    call = Some(
+      controllers.departureMeansOfTransport.routes.IdentificationController
+        .onPageLoad(arrivalId, transportMeansIndex, CheckMode)
+    ),
     args = transportMeansIndex.display
   )
 
@@ -44,7 +47,10 @@ class DepartureTransportMeansAnswersHelper(
     formatAnswer = formatAsText,
     prefix = "checkYourAnswers.departureMeansOfTransport.identificationNumber",
     id = Some(s"change-transport-means-identification-number-${transportMeansIndex.display}"),
-    call = Some(controllers.departureMeansOfTransport.routes.IdentificationNumberController.onPageLoad(arrivalId, transportMeansIndex, CheckMode)),
+    call = Some(
+      controllers.departureMeansOfTransport.routes.IdentificationNumberController
+        .onPageLoad(arrivalId, transportMeansIndex, CheckMode)
+    ),
     args = transportMeansIndex.display
   )
 
@@ -53,7 +59,11 @@ class DepartureTransportMeansAnswersHelper(
     formatAnswer = x => Text(x.description),
     prefix = "checkYourAnswers.departureMeansOfTransport.country",
     id = Some("change-registered-country"),
-    call = Some(controllers.departureMeansOfTransport.routes.CountryController.onPageLoad(arrivalId, transportMeansIndex, CheckMode)),
+    call = Some(
+      controllers.departureMeansOfTransport.routes.CountryController
+        .onPageLoad(arrivalId, transportMeansIndex, CheckMode)
+    ),
     args = transportMeansIndex.display
   )
+
 }

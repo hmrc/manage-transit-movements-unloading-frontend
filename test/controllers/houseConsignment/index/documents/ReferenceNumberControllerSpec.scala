@@ -43,14 +43,15 @@ class ReferenceNumberControllerSpec extends SpecBase with AppWithDefaultMockFixt
   private val houseConsignmentMode = NormalMode
   private val documentMode         = NormalMode
 
-  private val form                  = formProvider("houseConsignment.index.documents.referenceNumber", viewModel.requiredError)
+  private val form = formProvider("houseConsignment.index.documents.referenceNumber", viewModel.requiredError)
   private val mockViewModelProvider = mock[ReferenceNumberViewModelProvider]
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
       .guiceApplicationBuilder()
       .overrides(
-        bind[HouseConsignmentDocumentNavigatorProvider].toInstance(FakeHouseConsignmentNavigators.fakeDocumentNavigatorProvider),
+        bind[HouseConsignmentDocumentNavigatorProvider]
+          .toInstance(FakeHouseConsignmentNavigators.fakeDocumentNavigatorProvider),
         bind[ReferenceNumberViewModelProvider].toInstance(mockViewModelProvider)
       )
 
@@ -63,7 +64,9 @@ class ReferenceNumberControllerSpec extends SpecBase with AppWithDefaultMockFixt
   }
 
   private lazy val referenceNumberRoute =
-    routes.ReferenceNumberController.onPageLoad(arrivalId, houseConsignmentMode, documentMode, hcIndex, documentIndex).url
+    routes.ReferenceNumberController
+      .onPageLoad(arrivalId, houseConsignmentMode, documentMode, hcIndex, documentIndex)
+      .url
 
   "ReferenceNumberController" - {
 
@@ -80,7 +83,10 @@ class ReferenceNumberControllerSpec extends SpecBase with AppWithDefaultMockFixt
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, mrn, arrivalId, houseConsignmentMode, documentMode, viewModel, houseConsignmentIndex, documentIndex)(request, messages).toString
+        view(form, mrn, arrivalId, houseConsignmentMode, documentMode, viewModel, houseConsignmentIndex, documentIndex)(
+          request,
+          messages
+        ).toString
     }
 
     "must populate the view correctly on a GET when the question has previously been answered" in {
@@ -99,14 +105,17 @@ class ReferenceNumberControllerSpec extends SpecBase with AppWithDefaultMockFixt
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(filledForm, mrn, arrivalId, houseConsignmentMode, documentMode, viewModel, hcIndex, documentIndex)(request, messages).toString
+        view(filledForm, mrn, arrivalId, houseConsignmentMode, documentMode, viewModel, hcIndex, documentIndex)(
+          request,
+          messages
+        ).toString
     }
 
     "must redirect to the next page when valid data is submitted" in {
 
       setExistingUserAnswers(emptyUserAnswers)
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, referenceNumberRoute)
         .withFormUrlEncodedBody(("value", "testString"))
@@ -134,7 +143,10 @@ class ReferenceNumberControllerSpec extends SpecBase with AppWithDefaultMockFixt
       val view = injector.instanceOf[ReferenceNumberView]
 
       contentAsString(result) mustEqual
-        view(filledForm, mrn, arrivalId, houseConsignmentMode, documentMode, viewModel, hcIndex, documentIndex)(request, messages).toString
+        view(filledForm, mrn, arrivalId, houseConsignmentMode, documentMode, viewModel, hcIndex, documentIndex)(
+          request,
+          messages
+        ).toString
     }
 
     "must redirect to Session Expired for a GET if no existing data is found" in {
@@ -164,4 +176,5 @@ class ReferenceNumberControllerSpec extends SpecBase with AppWithDefaultMockFixt
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

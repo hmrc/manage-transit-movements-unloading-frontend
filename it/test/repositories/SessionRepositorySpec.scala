@@ -32,7 +32,7 @@ class SessionRepositorySpec extends ItSpecBase with DefaultPlayMongoRepositorySu
   private val config: FrontendAppConfig        = app.injector.instanceOf[FrontendAppConfig]
   private val dateTimeService: DateTimeService = app.injector.instanceOf[DateTimeService]
 
-  implicit private val sensitiveFormats: SensitiveFormats = app.injector.instanceOf[SensitiveFormats]
+  private implicit val sensitiveFormats: SensitiveFormats = app.injector.instanceOf[SensitiveFormats]
 
   override protected val repository: SessionRepository = new SessionRepository(mongoComponent, config, dateTimeService)
 

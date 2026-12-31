@@ -31,16 +31,16 @@ class DangerousGoodsTransformerSpec extends SpecBase with ScalaCheckPropertyChec
 
   private val transformer = new DangerousGoodsTransformer()
 
-  "must transform data" in {
-    forAll(arbitrary[Seq[DangerousGoodsType01]]) {
-      dangerousGoods =>
-        val result = transformer.transform(dangerousGoods, hcIndex, itemIndex).apply(emptyUserAnswers).futureValue
+  "must transform data" in
+    forAll(arbitrary[Seq[DangerousGoodsType01]]) { dangerousGoods =>
+      val result = transformer.transform(dangerousGoods, hcIndex, itemIndex).apply(emptyUserAnswers).futureValue
 
-        dangerousGoods.zipWithIndex.map {
-          case (dangerousGoods, i) =>
-            result.getSequenceNumber(DangerousGoodsSection(hcIndex, itemIndex, Index(i))) mustEqual dangerousGoods.sequenceNumber
-            result.getValue(DangerousGoodsPage(hcIndex, itemIndex, Index(i))) mustEqual dangerousGoods.UNNumber
-        }
+      dangerousGoods.zipWithIndex.map { case (dangerousGoods, i) =>
+        result.getSequenceNumber(
+          DangerousGoodsSection(hcIndex, itemIndex, Index(i))
+        ) mustEqual dangerousGoods.sequenceNumber
+        result.getValue(DangerousGoodsPage(hcIndex, itemIndex, Index(i))) mustEqual dangerousGoods.UNNumber
+      }
     }
-  }
+
 }

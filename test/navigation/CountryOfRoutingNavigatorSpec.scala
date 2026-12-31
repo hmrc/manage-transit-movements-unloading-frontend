@@ -57,4 +57,5 @@ class CountryOfRoutingNavigatorSpec extends SpecBase with ScalaCheckPropertyChec
       }
     }
   }
+
 }

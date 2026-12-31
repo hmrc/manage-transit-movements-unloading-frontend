@@ -176,7 +176,10 @@ class HouseConsignmentNavigatorSpec extends SpecBase with ScalaCheckPropertyChec
 
         navigator
           .nextPage(page, mode, userAnswers)
-          .mustEqual(controllers.houseConsignment.index.routes.UniqueConsignmentReferenceYesNoController.onPageLoad(arrivalId, houseConsignmentIndex))
+          .mustEqual(
+            controllers.houseConsignment.index.routes.UniqueConsignmentReferenceYesNoController
+              .onPageLoad(arrivalId, houseConsignmentIndex)
+          )
       }
 
       "must go from add house consignment UCR yes/no page" - {
@@ -214,7 +217,10 @@ class HouseConsignmentNavigatorSpec extends SpecBase with ScalaCheckPropertyChec
           .setValue(page, "ucr123")
         navigator
           .nextPage(page, mode, userAnswers)
-          .mustEqual(controllers.houseConsignment.index.routes.AddDepartureTransportMeansYesNoController.onPageLoad(arrivalId, houseConsignmentIndex, mode))
+          .mustEqual(
+            controllers.houseConsignment.index.routes.AddDepartureTransportMeansYesNoController
+              .onPageLoad(arrivalId, houseConsignmentIndex, mode)
+          )
       }
 
       "must go from add departure means of transport yes/no page" - {
@@ -346,4 +352,5 @@ class HouseConsignmentNavigatorSpec extends SpecBase with ScalaCheckPropertyChec
       }
     }
   }
+
 }

@@ -31,13 +31,13 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AddPackageShippingMarkYesNoController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: PackagesNavigatorProvider,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: AddPackageShippingMarkYesNoView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: PackagesNavigatorProvider,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: AddPackageShippingMarkYesNoView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -45,64 +45,84 @@ class AddPackageShippingMarkYesNoController @Inject() (
   private val form = formProvider("houseConsignment.index.items.packages.addPackageShippingMarkYesNo")
 
   def onPageLoad(
-    arrivalId: ArrivalId,
-    houseConsignmentIndex: Index,
-    itemIndex: Index,
-    packageIndex: Index,
-    houseConsignmentMode: Mode,
-    itemMode: Mode,
-    packageMode: Mode
+      arrivalId: ArrivalId,
+      houseConsignmentIndex: Index,
+      itemIndex: Index,
+      packageIndex: Index,
+      houseConsignmentMode: Mode,
+      itemMode: Mode,
+      packageMode: Mode
   ): Action[AnyContent] =
-    actions.requireData(arrivalId) {
-      implicit request =>
-        val preparedForm = request.userAnswers.get(AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex)) match {
+    actions.requireData(arrivalId) { implicit request =>
+      val preparedForm =
+        request.userAnswers.get(AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex)) match {
           case None        => form
           case Some(value) => form.fill(value)
         }
 
-        Ok(view(preparedForm, request.userAnswers.mrn, arrivalId, houseConsignmentIndex, itemIndex, packageIndex, houseConsignmentMode, itemMode, packageMode))
+      Ok(
+        view(
+          preparedForm,
+          request.userAnswers.mrn,
+          arrivalId,
+          houseConsignmentIndex,
+          itemIndex,
+          packageIndex,
+          houseConsignmentMode,
+          itemMode,
+          packageMode
+        )
+      )
     }
 
   def onSubmit(
-    arrivalId: ArrivalId,
-    houseConsignmentIndex: Index,
-    itemIndex: Index,
-    packageIndex: Index,
-    houseConsignmentMode: Mode,
-    itemMode: Mode,
-    packageMode: Mode
+      arrivalId: ArrivalId,
+      houseConsignmentIndex: Index,
+      itemIndex: Index,
+      packageIndex: Index,
+      houseConsignmentMode: Mode,
+      itemMode: Mode,
+      packageMode: Mode
   ): Action[AnyContent] =
-    actions.requireData(arrivalId).async {
-      implicit request =>
-        form
-          .bindFromRequest()
-          .fold(
-            formWithErrors =>
-              Future.successful(
-                BadRequest(
-                  view(formWithErrors,
-                       request.userAnswers.mrn,
-                       arrivalId,
-                       houseConsignmentIndex,
-                       itemIndex,
-                       packageIndex,
-                       houseConsignmentMode,
-                       itemMode,
-                       packageMode
-                  )
+    actions.requireData(arrivalId).async { implicit request =>
+      form
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future.successful(
+              BadRequest(
+                view(
+                  formWithErrors,
+                  request.userAnswers.mrn,
+                  arrivalId,
+                  houseConsignmentIndex,
+                  itemIndex,
+                  packageIndex,
+                  houseConsignmentMode,
+                  itemMode,
+                  packageMode
                 )
-              ),
-            value =>
-              for {
-                updatedAnswers <- Future
-                  .fromTry(request.userAnswers.set(AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), value))
-                _ <- sessionRepository.set(updatedAnswers)
-              } yield {
-                val navigator = navigatorProvider.apply(houseConsignmentMode, itemMode)
-                Redirect(
-                  navigator.nextPage(AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), packageMode, updatedAnswers)
+              )
+            ),
+          value =>
+            for {
+              updatedAnswers <- Future
+                .fromTry(
+                  request.userAnswers
+                    .set(AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), value)
                 )
-              }
-          )
+              _ <- sessionRepository.set(updatedAnswers)
+            } yield {
+              val navigator = navigatorProvider.apply(houseConsignmentMode, itemMode)
+              Redirect(
+                navigator.nextPage(
+                  AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex),
+                  packageMode,
+                  updatedAnswers
+                )
+              )
+            }
+        )
     }
+
 }

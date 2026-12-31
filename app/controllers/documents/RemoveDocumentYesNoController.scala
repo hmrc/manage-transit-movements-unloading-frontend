@@ -32,51 +32,53 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class RemoveDocumentYesNoController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: RemoveDocumentYesNoView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: RemoveDocumentYesNoView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
   private val form: Form[Boolean] = formProvider("document.removeDocumentYesNo")
 
-  private def addAnother(arrivalId: ArrivalId, mode: Mode): Call = controllers.documents.routes.AddAnotherDocumentController.onPageLoad(arrivalId, mode)
+  private def addAnother(arrivalId: ArrivalId, mode: Mode): Call =
+    controllers.documents.routes.AddAnotherDocumentController.onPageLoad(arrivalId, mode)
 
   private def formatInsetText(userAnswers: UserAnswers, documentIndex: Index): Option[String] =
     Document(userAnswers, documentIndex).map(_.forDisplay)
 
   def onPageLoad(arrivalId: ArrivalId, mode: Mode, documentIndex: Index): Action[AnyContent] = actions
-    .requireIndex(arrivalId, DocumentSection(documentIndex), addAnother(arrivalId, mode)) {
-      implicit request =>
-        val insetText = formatInsetText(request.userAnswers, documentIndex)
-        Ok(view(form, request.userAnswers.mrn, arrivalId, documentIndex, mode, insetText))
+    .requireIndex(arrivalId, DocumentSection(documentIndex), addAnother(arrivalId, mode)) { implicit request =>
+      val insetText = formatInsetText(request.userAnswers, documentIndex)
+      Ok(view(form, request.userAnswers.mrn, arrivalId, documentIndex, mode, insetText))
     }
 
   def onSubmit(arrivalId: ArrivalId, mode: Mode, documentIndex: Index): Action[AnyContent] = actions
     .requireIndex(arrivalId, DocumentSection(documentIndex), addAnother(arrivalId, mode))
-    .async {
-      implicit request =>
-        val insetText = formatInsetText(request.userAnswers, documentIndex)
-        form
-          .bindFromRequest()
-          .fold(
-            formWithErrors =>
-              Future
-                .successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, documentIndex, mode, insetText))),
-            value =>
-              for {
-                updatedAnswers <-
-                  if (value) {
-                    Future.fromTry(request.userAnswers.removeDocument(DocumentSection(documentIndex)))
-                  } else {
-                    Future.successful(request.userAnswers)
-                  }
-                _ <- sessionRepository.set(updatedAnswers)
-              } yield Redirect(addAnother(arrivalId, mode))
-          )
+    .async { implicit request =>
+      val insetText = formatInsetText(request.userAnswers, documentIndex)
+      form
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future
+              .successful(
+                BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, documentIndex, mode, insetText))
+              ),
+          value =>
+            for {
+              updatedAnswers <-
+                if (value) {
+                  Future.fromTry(request.userAnswers.removeDocument(DocumentSection(documentIndex)))
+                } else {
+                  Future.successful(request.userAnswers)
+                }
+              _ <- sessionRepository.set(updatedAnswers)
+            } yield Redirect(addAnother(arrivalId, mode))
+        )
     }
+
 }

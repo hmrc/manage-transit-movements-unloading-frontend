@@ -63,20 +63,20 @@ class NumberOfPackagesViewSpec extends InputTextViewBehaviours[BigInt] {
       .instanceOf[NumberOfPackagesView]
       .apply(form, arrivalId, mrn, hcIndex, itemIndex, index, mode, mode, mode, viewModel)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[BigInt] = Arbitrary(positiveBigInts)
+  override implicit val arbitraryT: Arbitrary[BigInt] = Arbitrary(positiveBigInts)
 
-  behave like pageWithTitle(text = viewModel.title)
+  behave.like(pageWithTitle(text = viewModel.title))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithHeading(text = viewModel.heading)
+  behave.like(pageWithHeading(text = viewModel.heading))
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithoutHint()
+  behave.like(pageWithoutHint())
 
-  behave like pageWithInputText(Some(InputSize.Width10), Some("numeric"), Some("[0-9]*"))
+  behave.like(pageWithInputText(Some(InputSize.Width10), Some("numeric"), Some("[0-9]*")))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 
 }

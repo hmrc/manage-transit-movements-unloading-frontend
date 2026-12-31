@@ -34,61 +34,109 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AddAnotherPackageController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: AddAnotherFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: AddAnotherPackageView,
-  viewModelProvider: AddAnotherPackageViewModelProvider
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: AddAnotherFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: AddAnotherPackageView,
+    viewModelProvider: AddAnotherPackageViewModelProvider
 )(implicit ec: ExecutionContext, config: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
 
-  private def form(viewModel: AddAnotherPackageViewModel, houseConsignmentIndex: Index, itemIndex: Index): Form[Boolean] =
-    formProvider(viewModel.prefix, viewModel.allowMore, viewModel.count, itemIndex.display, houseConsignmentIndex.display)
+  private def form(
+      viewModel: AddAnotherPackageViewModel,
+      houseConsignmentIndex: Index,
+      itemIndex: Index
+  ): Form[Boolean] =
+    formProvider(
+      viewModel.prefix,
+      viewModel.allowMore,
+      viewModel.count,
+      itemIndex.display,
+      houseConsignmentIndex.display
+    )
 
-  def onPageLoad(arrivalId: ArrivalId, houseConsignmentIndex: Index, itemIndex: Index, houseConsignmentMode: Mode, itemMode: Mode): Action[AnyContent] =
-    actions.requireData(arrivalId) {
-      implicit request =>
-        val viewModel = viewModelProvider(request.userAnswers, arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
-        val preparedForm = request.userAnswers.get(AddAnotherPackagePage(houseConsignmentIndex, itemIndex)) match {
-          case None        => form(viewModel, houseConsignmentIndex, itemIndex)
-          case Some(value) => form(viewModel, houseConsignmentIndex, itemIndex).fill(value)
-        }
-        Ok(view(preparedForm, request.userAnswers.mrn, arrivalId, houseConsignmentIndex, itemIndex, viewModel))
+  def onPageLoad(
+      arrivalId: ArrivalId,
+      houseConsignmentIndex: Index,
+      itemIndex: Index,
+      houseConsignmentMode: Mode,
+      itemMode: Mode
+  ): Action[AnyContent] =
+    actions.requireData(arrivalId) { implicit request =>
+      val viewModel = viewModelProvider(
+        request.userAnswers,
+        arrivalId,
+        houseConsignmentIndex,
+        itemIndex,
+        houseConsignmentMode,
+        itemMode
+      )
+      val preparedForm = request.userAnswers.get(AddAnotherPackagePage(houseConsignmentIndex, itemIndex)) match {
+        case None        => form(viewModel, houseConsignmentIndex, itemIndex)
+        case Some(value) => form(viewModel, houseConsignmentIndex, itemIndex).fill(value)
+      }
+      Ok(view(preparedForm, request.userAnswers.mrn, arrivalId, houseConsignmentIndex, itemIndex, viewModel))
     }
 
-  def onSubmit(arrivalId: ArrivalId, houseConsignmentIndex: Index, itemIndex: Index, houseConsignmentMode: Mode, itemMode: Mode): Action[AnyContent] =
-    actions.requireData(arrivalId).async {
-      implicit request =>
-        val viewModel = viewModelProvider(request.userAnswers, arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
-        form(viewModel, houseConsignmentIndex, itemIndex)
-          .bindFromRequest()
-          .fold(
-            formWithErrors =>
-              Future.successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, houseConsignmentIndex, itemIndex, viewModel))),
-            value =>
-              for {
-                updatedAnswers <- Future.fromTry(request.userAnswers.set(AddAnotherPackagePage(houseConsignmentIndex, itemIndex), value))
-                _              <- sessionRepository.set(updatedAnswers)
-              } yield
-                if (value) {
-                  Redirect(
-                    routes.PackageTypeController
-                      .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, viewModel.nextIndex, houseConsignmentMode, itemMode, NormalMode)
-                  )
-                } else {
-                  itemMode match {
-                    case CheckMode =>
-                      Redirect(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, houseConsignmentIndex))
-                    case NormalMode =>
-                      Redirect(
-                        controllers.houseConsignment.index.items.routes.AddAnotherItemController
-                          .onPageLoad(arrivalId, houseConsignmentIndex, houseConsignmentMode)
-                      )
-                  }
+  def onSubmit(
+      arrivalId: ArrivalId,
+      houseConsignmentIndex: Index,
+      itemIndex: Index,
+      houseConsignmentMode: Mode,
+      itemMode: Mode
+  ): Action[AnyContent] =
+    actions.requireData(arrivalId).async { implicit request =>
+      val viewModel = viewModelProvider(
+        request.userAnswers,
+        arrivalId,
+        houseConsignmentIndex,
+        itemIndex,
+        houseConsignmentMode,
+        itemMode
+      )
+      form(viewModel, houseConsignmentIndex, itemIndex)
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future.successful(
+              BadRequest(
+                view(formWithErrors, request.userAnswers.mrn, arrivalId, houseConsignmentIndex, itemIndex, viewModel)
+              )
+            ),
+          value =>
+            for {
+              updatedAnswers <- Future
+                .fromTry(request.userAnswers.set(AddAnotherPackagePage(houseConsignmentIndex, itemIndex), value))
+              _ <- sessionRepository.set(updatedAnswers)
+            } yield
+              if (value) {
+                Redirect(
+                  routes.PackageTypeController
+                    .onPageLoad(
+                      arrivalId,
+                      houseConsignmentIndex,
+                      itemIndex,
+                      viewModel.nextIndex,
+                      houseConsignmentMode,
+                      itemMode,
+                      NormalMode
+                    )
+                )
+              } else {
+                itemMode match {
+                  case CheckMode =>
+                    Redirect(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, houseConsignmentIndex))
+                  case NormalMode =>
+                    Redirect(
+                      controllers.houseConsignment.index.items.routes.AddAnotherItemController
+                        .onPageLoad(arrivalId, houseConsignmentIndex, houseConsignmentMode)
+                    )
                 }
-          )
+              }
+        )
     }
+
 }

@@ -27,15 +27,15 @@ import scala.concurrent.{ExecutionContext, Future}
 
 // HolderOfTheTransitProcedure is read only data. Fetch country only to be able to display with description on cross-check page
 class HolderOfTheTransitProcedureTransformer @Inject() (
-  referenceDataService: ReferenceDataService
+    referenceDataService: ReferenceDataService
 )(implicit ec: ExecutionContext)
     extends PageTransformer {
 
   def transform(
-    holderOfTheTransitProcedure: Option[HolderOfTheTransitProcedureType06]
+      holderOfTheTransitProcedure: Option[HolderOfTheTransitProcedureType06]
   )(implicit hc: HeaderCarrier): UserAnswers => Future[UserAnswers] =
-    holderOfTheTransitProcedure.mapWithSets {
-      value =>
-        set(CountryPage, value.Address.country, referenceDataService.getCountry)
+    holderOfTheTransitProcedure.mapWithSets { value =>
+      set(CountryPage, value.Address.country, referenceDataService.getCountry)
     }
+
 }

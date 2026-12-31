@@ -16,7 +16,7 @@
 
 package models
 
-import play.api.libs.json.{__, Reads}
+import play.api.libs.json.{Reads, __}
 
 trait ArrivalMessageType {
   val value: String
@@ -56,4 +56,5 @@ object ArrivalMessageType {
     case RejectionFromOfficeOfDestination.value => RejectionFromOfficeOfDestination
     case value                                  => Other(value)
   }
+
 }

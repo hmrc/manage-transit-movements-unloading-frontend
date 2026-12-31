@@ -26,7 +26,8 @@ trait FormSpec extends SpecBase {
       .bind(data)
       .fold(
         formWithErrors => {
-          for (error <- expectedErrors) formWithErrors.errors must contain(FormError(error.key, error.message, error.args))
+          for (error <- expectedErrors)
+            formWithErrors.errors must contain(FormError(error.key, error.message, error.args))
           formWithErrors.errors.size mustEqual expectedErrors.size
         },
         _ => fail("Expected a validation error when binding the form, but it was bound successfully.")

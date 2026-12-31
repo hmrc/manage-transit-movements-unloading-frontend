@@ -25,8 +25,8 @@ import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryListRow
 import utils.answersHelpers.AnswersHelper
 
 class CountryOfRoutingAnswersHelper(
-  userAnswers: UserAnswers,
-  countryIndex: Index
+    userAnswers: UserAnswers,
+    countryIndex: Index
 )(implicit messages: Messages)
     extends AnswersHelper(userAnswers) {
 
@@ -38,4 +38,5 @@ class CountryOfRoutingAnswersHelper(
     call = Some(routes.CountryController.onPageLoad(userAnswers.id, countryIndex, CheckMode)),
     args = countryIndex.display
   )
+
 }

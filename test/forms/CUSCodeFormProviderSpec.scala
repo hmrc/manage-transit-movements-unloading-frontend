@@ -35,30 +35,39 @@ class CUSCodeFormProviderSpec extends StringFieldBehaviours {
 
     val fieldName = "value"
 
-    behave like fieldThatBindsValidData(
-      form,
-      fieldName,
-      stringsWithMaxLength(exactCUSCodeLength)
+    behave.like(
+      fieldThatBindsValidData(
+        form,
+        fieldName,
+        stringsWithMaxLength(exactCUSCodeLength)
+      )
     )
 
-    behave like fieldWithExactLength(
-      form,
-      fieldName,
-      exactLength = exactCUSCodeLength,
-      lengthError = FormError(fieldName, lengthKey, Seq(exactCUSCodeLength))
+    behave.like(
+      fieldWithExactLength(
+        form,
+        fieldName,
+        exactLength = exactCUSCodeLength,
+        lengthError = FormError(fieldName, lengthKey, Seq(exactCUSCodeLength))
+      )
     )
 
-    behave like mandatoryField(
-      form,
-      fieldName,
-      requiredError = FormError(fieldName, requiredKey)
+    behave.like(
+      mandatoryField(
+        form,
+        fieldName,
+        requiredError = FormError(fieldName, requiredKey)
+      )
     )
 
-    behave like fieldWithInvalidCharacters(
-      form,
-      fieldName,
-      error = FormError(fieldName, invalidKey, Seq(alphaNumericWithHyphenRegex.regex)),
-      exactCUSCodeLength
+    behave.like(
+      fieldWithInvalidCharacters(
+        form,
+        fieldName,
+        error = FormError(fieldName, invalidKey, Seq(alphaNumericWithHyphenRegex.regex)),
+        exactCUSCodeLength
+      )
     )
   }
+
 }

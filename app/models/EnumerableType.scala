@@ -23,8 +23,7 @@ trait EnumerableType[T] extends Enumerable.Implicits {
   implicit def enumerable: Enumerable[T] =
     Enumerable(
       values
-        .map(
-          v => v.toString -> v
-        )*
+        .map(v => v.toString -> v)*
     )
+
 }

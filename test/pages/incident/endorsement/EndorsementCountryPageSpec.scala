@@ -29,4 +29,5 @@ class EndorsementCountryPageSpec extends PageBehaviours {
 
     beRemovable[Country](EndorsementCountryPage(index))
   }
+
 }

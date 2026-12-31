@@ -35,11 +35,16 @@ import scala.concurrent.Future
 class RemoveGrossWeightYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with Generators {
 
   private val formProvider = new YesNoFormProvider()
-  private val form         = formProvider("houseConsignment.removeGrossWeightYesNo", houseConsignmentIndex.display, itemIndex.display)
-  private val mode         = NormalMode
+
+  private val form =
+    formProvider("houseConsignment.removeGrossWeightYesNo", houseConsignmentIndex.display, itemIndex.display)
+
+  private val mode = NormalMode
 
   private lazy val removeGrossWeightRoute =
-    controllers.houseConsignment.index.items.routes.RemoveGrossWeightYesNoController.onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, mode).url
+    controllers.houseConsignment.index.items.routes.RemoveGrossWeightYesNoController
+      .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, mode)
+      .url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -47,36 +52,36 @@ class RemoveGrossWeightYesNoControllerSpec extends SpecBase with AppWithDefaultM
 
   "RemoveGrossWeightYesNoController " - {
 
-    "must return OK and the correct view for a GET" in {
+    "must return OK and the correct view for a GET" in
+      forAll(arbitrary[Int]) { grossWeight =>
+        val userAnswers = emptyUserAnswers
+          .setValue(GrossWeightPage(houseConsignmentIndex, itemIndex), BigDecimal(grossWeight))
 
-      forAll(arbitrary[Int]) {
-        grossWeight =>
-          val userAnswers = emptyUserAnswers
-            .setValue(GrossWeightPage(houseConsignmentIndex, itemIndex), BigDecimal(grossWeight))
+        setExistingUserAnswers(userAnswers)
 
-          setExistingUserAnswers(userAnswers)
+        val request = FakeRequest(GET, removeGrossWeightRoute)
 
-          val request = FakeRequest(GET, removeGrossWeightRoute)
+        val result = route(app, request).value
 
-          val result = route(app, request).value
+        val view = injector.instanceOf[RemoveGrossWeightYesNoView]
 
-          val view = injector.instanceOf[RemoveGrossWeightYesNoView]
+        status(result) mustEqual OK
 
-          status(result) mustEqual OK
-
-          contentAsString(result) mustEqual
-            view(form, mrn, arrivalId, houseConsignmentIndex, itemIndex, mode, Some(grossWeight.toString))(request, messages).toString
+        contentAsString(result) mustEqual
+          view(form, mrn, arrivalId, houseConsignmentIndex, itemIndex, mode, Some(grossWeight.toString))(
+            request,
+            messages
+          ).toString
       }
-    }
 
     "when yes submitted" - {
       "must redirect to house consignment summary and remove gross weight at specified index" in {
         val int: Int                = arbitrary[Int].sample.value
         val grossWeight: BigDecimal = BigDecimal(int)
-        val userAnswers             = emptyUserAnswers.setValue(GrossWeightPage(houseConsignmentIndex, itemIndex), grossWeight)
+        val userAnswers = emptyUserAnswers.setValue(GrossWeightPage(houseConsignmentIndex, itemIndex), grossWeight)
 
         setExistingUserAnswers(userAnswers)
-        when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+        when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
         val request = FakeRequest(POST, removeGrossWeightRoute)
           .withFormUrlEncodedBody(("value", "true"))
@@ -85,7 +90,9 @@ class RemoveGrossWeightYesNoControllerSpec extends SpecBase with AppWithDefaultM
 
         status(result) mustEqual SEE_OTHER
 
-        redirectLocation(result).value mustEqual controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, houseConsignmentIndex).url
+        redirectLocation(result).value mustEqual controllers.routes.HouseConsignmentController
+          .onPageLoad(arrivalId, houseConsignmentIndex)
+          .url
 
         val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
         verify(mockSessionRepository).set(userAnswersCaptor.capture())
@@ -96,10 +103,10 @@ class RemoveGrossWeightYesNoControllerSpec extends SpecBase with AppWithDefaultM
     "when no submitted" - {
       "must redirect to house consignment summary and not remove departureTransportMeans at specified index" in {
 
-        when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+        when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
         val int: Int                = arbitrary[Int].sample.value
         val grossWeight: BigDecimal = BigDecimal(int)
-        val userAnswers             = emptyUserAnswers.setValue(GrossWeightPage(houseConsignmentIndex, itemIndex), grossWeight)
+        val userAnswers = emptyUserAnswers.setValue(GrossWeightPage(houseConsignmentIndex, itemIndex), grossWeight)
         setExistingUserAnswers(userAnswers)
 
         val request = FakeRequest(POST, removeGrossWeightRoute)
@@ -109,7 +116,9 @@ class RemoveGrossWeightYesNoControllerSpec extends SpecBase with AppWithDefaultM
 
         status(result) mustEqual SEE_OTHER
 
-        redirectLocation(result).value mustEqual controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, houseConsignmentIndex).url
+        redirectLocation(result).value mustEqual controllers.routes.HouseConsignmentController
+          .onPageLoad(arrivalId, houseConsignmentIndex)
+          .url
 
         val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
         verify(mockSessionRepository).set(userAnswersCaptor.capture())
@@ -117,30 +126,30 @@ class RemoveGrossWeightYesNoControllerSpec extends SpecBase with AppWithDefaultM
       }
     }
 
-    "must return a Bad Request and errors when invalid data is submitted" in {
+    "must return a Bad Request and errors when invalid data is submitted" in
+      forAll(arbitrary[Int]) { grossWeight =>
+        val userAnswers = emptyUserAnswers
+          .setValue(GrossWeightPage(houseConsignmentIndex, itemIndex), BigDecimal(grossWeight))
 
-      forAll(arbitrary[Int]) {
-        grossWeight =>
-          val userAnswers = emptyUserAnswers
-            .setValue(GrossWeightPage(houseConsignmentIndex, itemIndex), BigDecimal(grossWeight))
+        setExistingUserAnswers(userAnswers)
 
-          setExistingUserAnswers(userAnswers)
+        val invalidAnswer = ""
 
-          val invalidAnswer = ""
+        val request    = FakeRequest(POST, removeGrossWeightRoute).withFormUrlEncodedBody(("value", ""))
+        val filledForm = form.bind(Map("value" -> invalidAnswer))
 
-          val request    = FakeRequest(POST, removeGrossWeightRoute).withFormUrlEncodedBody(("value", ""))
-          val filledForm = form.bind(Map("value" -> invalidAnswer))
+        val result = route(app, request).value
 
-          val result = route(app, request).value
+        status(result) mustEqual BAD_REQUEST
 
-          status(result) mustEqual BAD_REQUEST
+        val view = injector.instanceOf[RemoveGrossWeightYesNoView]
 
-          val view = injector.instanceOf[RemoveGrossWeightYesNoView]
-
-          contentAsString(result) mustEqual
-            view(filledForm, mrn, arrivalId, houseConsignmentIndex, itemIndex, mode, Some(grossWeight.toString))(request, messages).toString
+        contentAsString(result) mustEqual
+          view(filledForm, mrn, arrivalId, houseConsignmentIndex, itemIndex, mode, Some(grossWeight.toString))(
+            request,
+            messages
+          ).toString
       }
-    }
 
     "must redirect to Session Expired for a GET if no existing data is found" in {
 
@@ -169,4 +178,5 @@ class RemoveGrossWeightYesNoControllerSpec extends SpecBase with AppWithDefaultM
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

@@ -40,4 +40,5 @@ class ArrivalIdSpec extends AnyFreeSpec with Matchers with EitherValues {
       bindValue mustEqual "AB123"
     }
   }
+
 }

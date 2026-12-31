@@ -61,7 +61,8 @@ class CommodityCodeControllerSpec extends SpecBase with AppWithDefaultMockFixtur
     super
       .guiceApplicationBuilder()
       .overrides(
-        bind[HouseConsignmentItemNavigatorProvider].toProvider(classOf[FakeHouseConsignmentItemNavigatorProviderProvider]),
+        bind[HouseConsignmentItemNavigatorProvider]
+          .toProvider(classOf[FakeHouseConsignmentItemNavigatorProviderProvider]),
         bind(classOf[CommodityCodeViewModelProvider]).toInstance(mockViewModelProvider),
         bind(classOf[ReferenceDataService]).toInstance(mockReferenceDataService)
       )
@@ -110,7 +111,7 @@ class CommodityCodeControllerSpec extends SpecBase with AppWithDefaultMockFixtur
 
     "must redirect to the next page when valid data is submitted" in {
       when(mockReferenceDataService.doesHSCodeExist(any())(any())).thenReturn(Future.successful(true))
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       setExistingUserAnswers(emptyUserAnswers)
 
@@ -186,4 +187,5 @@ class CommodityCodeControllerSpec extends SpecBase with AppWithDefaultMockFixtur
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

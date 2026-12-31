@@ -22,7 +22,11 @@ import play.api.i18n.Messages
 import play.api.libs.functional.syntax._
 import play.api.libs.json.Reads
 
-case class TransportMeans(index: Index, identificationType: Option[TransportMeansIdentification], identificationNumber: Option[String]) {
+case class TransportMeans(
+    index: Index,
+    identificationType: Option[TransportMeansIdentification],
+    identificationNumber: Option[String]
+) {
 
   def forRemoveDisplay: Option[String] = (identificationType, identificationNumber) match {
     case (Some(a), Some(b)) => Some(s"$a - $b")
@@ -40,29 +44,37 @@ case class TransportMeans(index: Index, identificationType: Option[TransportMean
       case (None, None)       => prefix
     }
   }
+
 }
 
 object TransportMeans {
 
   def apply(userAnswers: UserAnswers, transportMeansIndex: Index): Option[TransportMeans] = {
     import pages.departureMeansOfTransport._
-    implicit val reads: Reads[TransportMeans] = (
-      TransportMeansIdentificationPage(transportMeansIndex).path.readNullable[TransportMeansIdentification] and
-        VehicleIdentificationNumberPage(transportMeansIndex).path.readNullable[String]
-    ).apply {
-      (identifier, identificationNumber) => TransportMeans(transportMeansIndex, identifier, identificationNumber)
-    }
+    implicit val reads: Reads[TransportMeans] =
+      TransportMeansIdentificationPage(transportMeansIndex).path
+        .readNullable[TransportMeansIdentification]
+        .and(VehicleIdentificationNumberPage(transportMeansIndex).path.readNullable[String])
+        .apply { (identifier, identificationNumber) =>
+          TransportMeans(transportMeansIndex, identifier, identificationNumber)
+        }
     userAnswers.data.asOpt[TransportMeans]
   }
 
-  def apply(userAnswers: UserAnswers, houseConsignmentIndex: Index, transportMeansIndex: Index): Option[TransportMeans] = {
+  def apply(
+      userAnswers: UserAnswers,
+      houseConsignmentIndex: Index,
+      transportMeansIndex: Index
+  ): Option[TransportMeans] = {
     import pages.houseConsignment.index.departureMeansOfTransport._
-    implicit val reads: Reads[TransportMeans] = (
-      TransportMeansIdentificationPage(houseConsignmentIndex, transportMeansIndex).path.readNullable[TransportMeansIdentification] and
-        VehicleIdentificationNumberPage(houseConsignmentIndex, transportMeansIndex).path.readNullable[String]
-    ).apply {
-      (identifier, identificationNumber) => TransportMeans(transportMeansIndex, identifier, identificationNumber)
-    }
+    implicit val reads: Reads[TransportMeans] =
+      TransportMeansIdentificationPage(houseConsignmentIndex, transportMeansIndex).path
+        .readNullable[TransportMeansIdentification]
+        .and(VehicleIdentificationNumberPage(houseConsignmentIndex, transportMeansIndex).path.readNullable[String])
+        .apply { (identifier, identificationNumber) =>
+          TransportMeans(transportMeansIndex, identifier, identificationNumber)
+        }
     userAnswers.data.asOpt[TransportMeans]
   }
+
 }

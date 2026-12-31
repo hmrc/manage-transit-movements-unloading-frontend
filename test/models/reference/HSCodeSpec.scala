@@ -29,62 +29,49 @@ class HSCodeSpec extends SpecBase with ScalaCheckPropertyChecks with Generators 
 
   "HSCode" - {
 
-    "must serialise" in {
-      forAll(Gen.alphaNumStr) {
-        code =>
-          val value = HSCode(code)
-          Json.toJson(value) mustEqual Json.parse(s"""
-              |{
-              |  "code": "$code"
-              |}
-              |""".stripMargin)
+    "must serialise" in
+      forAll(Gen.alphaNumStr) { code =>
+        val value = HSCode(code)
+        Json.toJson(value) mustEqual Json.parse(s"""
+                                                   |{
+                                                   |  "code": "$code"
+                                                   |}
+                                                   |""".stripMargin)
       }
-    }
 
     "must deserialise" - {
-      "when reading from mongo" in {
-        forAll(Gen.alphaNumStr) {
-          code =>
-            val value = HSCode(code)
-            Json
-              .parse(s"""
-                   |{
-                   |  "code": "$code"
-                   |}
-                   |""".stripMargin)
-              .as[HSCode] mustEqual value
+      "when reading from mongo" in
+        forAll(Gen.alphaNumStr) { code =>
+          val value = HSCode(code)
+          Json
+            .parse(s"""
+                      |{
+                      |  "code": "$code"
+                      |}
+                      |""".stripMargin)
+            .as[HSCode] mustEqual value
         }
-      }
 
-      "when reading from reference data" in {
-
-        forAll(Gen.alphaNumStr) {
-          code =>
-            val value = HSCode(code)
-            Json
-              .parse(s"""
-                         |{
-                         |  "key": "$code"
-                         |}
-                         |""".stripMargin)
-              .as[HSCode](HSCode.reads) mustEqual value
+      "when reading from reference data" in
+        forAll(Gen.alphaNumStr) { code =>
+          val value = HSCode(code)
+          Json
+            .parse(s"""
+                      |{
+                      |  "key": "$code"
+                      |}
+                      |""".stripMargin)
+            .as[HSCode](HSCode.reads) mustEqual value
         }
-      }
     }
 
-    "must convert to select item" in {
-      forAll(arbitrary[HSCode], arbitrary[Boolean]) {
-        (value, selected) =>
-          value.toSelectItem(selected) mustEqual SelectItem(Some(value.code), value.code, selected)
+    "must convert to select item" in
+      forAll(arbitrary[HSCode], arbitrary[Boolean]) { (value, selected) =>
+        value.toSelectItem(selected) mustEqual SelectItem(Some(value.code), value.code, selected)
       }
-    }
 
-    "must format as string" in {
-      forAll(arbitrary[HSCode]) {
-        value =>
-          value.toString mustEqual value.code
-      }
-    }
+    "must format as string" in
+      forAll(arbitrary[HSCode])(value => value.toString mustEqual value.code)
 
     "must order" in {
       val value1 = HSCode("590500")

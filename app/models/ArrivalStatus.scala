@@ -25,9 +25,9 @@ sealed trait ArrivalStatus
 object ArrivalStatus extends Enumerable.Implicits {
 
   case object UnloadingRemarksSubmittedNegativeAcknowledgement extends ArrivalStatus
-  case object UnloadingPermission extends ArrivalStatus
-  case object UnloadingRemarksRejected extends ArrivalStatus
-  case object OtherStatus extends ArrivalStatus
+  case object UnloadingPermission                              extends ArrivalStatus
+  case object UnloadingRemarksRejected                         extends ArrivalStatus
+  case object OtherStatus                                      extends ArrivalStatus
 
   val values: Seq[ArrivalStatus] = Seq(
     UnloadingPermission,
@@ -38,9 +38,7 @@ object ArrivalStatus extends Enumerable.Implicits {
   implicit val enumerable: Enumerable[ArrivalStatus] =
     Enumerable(
       values
-        .map(
-          v => v.toString -> v
-        )*
+        .map(v => v.toString -> v)*
     )
 
   implicit val reads: Reads[ArrivalStatus] =
@@ -48,10 +46,7 @@ object ArrivalStatus extends Enumerable.Implicits {
       case JsString(str) =>
         enumerable
           .withName(str)
-          .map {
-            s =>
-              JsSuccess(s)
-          }
+          .map(s => JsSuccess(s))
           .getOrElse(JsSuccess(OtherStatus))
       case _ =>
         JsError("error.invalid")

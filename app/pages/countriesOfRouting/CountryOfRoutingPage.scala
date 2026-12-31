@@ -23,16 +23,19 @@ import pages.DiscrepancyQuestionPage
 import pages.sections.CountryOfRoutingSection
 import play.api.libs.json.JsPath
 
-case class CountryOfRoutingPage(countryIndex: Index) extends DiscrepancyQuestionPage[Country, Seq[CountryOfRoutingOfConsignmentType02], String] {
+case class CountryOfRoutingPage(countryIndex: Index)
+    extends DiscrepancyQuestionPage[Country, Seq[CountryOfRoutingOfConsignmentType02], String] {
 
   override def path: JsPath = CountryOfRoutingSection(countryIndex).path \ toString
 
   override def toString: String = "country"
 
-  override def valueInIE043(ie043: Seq[CountryOfRoutingOfConsignmentType02], sequenceNumber: Option[BigInt]): Option[String] =
+  override def valueInIE043(
+      ie043: Seq[CountryOfRoutingOfConsignmentType02],
+      sequenceNumber: Option[BigInt]
+  ): Option[String] =
     ie043
-      .find {
-        x => sequenceNumber.contains(x.sequenceNumber)
-      }
+      .find(x => sequenceNumber.contains(x.sequenceNumber))
       .map(_.country)
+
 }

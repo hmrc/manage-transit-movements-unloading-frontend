@@ -33,16 +33,20 @@ class NewContainerIdentificationNumberFormProviderSpec extends StringFieldBehavi
 
   ".value" - {
 
-    behave like fieldThatBindsValidData(
-      form,
-      fieldName,
-      stringsWithMaxLength(maxLength)
+    behave.like(
+      fieldThatBindsValidData(
+        form,
+        fieldName,
+        stringsWithMaxLength(maxLength)
+      )
     )
 
-    behave like mandatoryField(
-      form,
-      fieldName,
-      requiredError = FormError(fieldName, requiredKey)
+    behave.like(
+      mandatoryField(
+        form,
+        fieldName,
+        requiredError = FormError(fieldName, requiredKey)
+      )
     )
   }
 
@@ -52,10 +56,10 @@ class NewContainerIdentificationNumberFormProviderSpec extends StringFieldBehavi
     val validRegex: String     = UnloadingRemarksRequest.alphaNumericRegex
     val expectedError          = FormError(fieldName, invalidKey, Seq(validRegex))
 
-    forAll(generator) {
-      invalidString =>
-        val result: Field = form.bind(Map(fieldName -> invalidString)).apply(fieldName)
-        result.errors must contain(expectedError)
+    forAll(generator) { invalidString =>
+      val result: Field = form.bind(Map(fieldName -> invalidString)).apply(fieldName)
+      result.errors must contain(expectedError)
     }
   }
+
 }

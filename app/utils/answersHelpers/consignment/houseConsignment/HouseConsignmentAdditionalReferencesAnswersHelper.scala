@@ -19,15 +19,18 @@ package utils.answersHelpers.consignment.houseConsignment
 import controllers.houseConsignment.index.additionalReference.routes
 import models.reference.AdditionalReferenceType
 import models.{CheckMode, Index, UserAnswers}
-import pages.houseConsignment.index.additionalReference.{HouseConsignmentAdditionalReferenceNumberPage, HouseConsignmentAdditionalReferenceTypePage}
+import pages.houseConsignment.index.additionalReference.{
+  HouseConsignmentAdditionalReferenceNumberPage,
+  HouseConsignmentAdditionalReferenceTypePage
+}
 import play.api.i18n.Messages
 import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryListRow
 import utils.answersHelpers.AnswersHelper
 
 class HouseConsignmentAdditionalReferencesAnswersHelper(
-  userAnswers: UserAnswers,
-  houseConsignmentIndex: Index,
-  additionalReferenceIndex: Index
+    userAnswers: UserAnswers,
+    houseConsignmentIndex: Index,
+    additionalReferenceIndex: Index
 )(implicit messages: Messages)
     extends AnswersHelper(userAnswers) {
 
@@ -36,7 +39,10 @@ class HouseConsignmentAdditionalReferencesAnswersHelper(
     formatAnswer = formatAsText,
     prefix = "unloadingFindings.houseConsignment.additionalReference.type",
     id = Some(s"change-additional-reference-type-${additionalReferenceIndex.display}"),
-    call = Some(routes.AdditionalReferenceTypeController.onPageLoad(arrivalId, CheckMode, CheckMode, houseConsignmentIndex, additionalReferenceIndex)),
+    call = Some(
+      routes.AdditionalReferenceTypeController
+        .onPageLoad(arrivalId, CheckMode, CheckMode, houseConsignmentIndex, additionalReferenceIndex)
+    ),
     args = Seq(additionalReferenceIndex.display)*
   )
 
@@ -45,7 +51,11 @@ class HouseConsignmentAdditionalReferencesAnswersHelper(
     formatAnswer = formatAsText,
     prefix = "unloadingFindings.houseConsignment.additionalReference.number",
     id = Some(s"change-additional-reference-number-${additionalReferenceIndex.display}"),
-    call = Some(routes.AdditionalReferenceNumberController.onPageLoad(arrivalId, CheckMode, CheckMode, houseConsignmentIndex, additionalReferenceIndex)),
+    call = Some(
+      routes.AdditionalReferenceNumberController
+        .onPageLoad(arrivalId, CheckMode, CheckMode, houseConsignmentIndex, additionalReferenceIndex)
+    ),
     args = Seq(additionalReferenceIndex.display)*
   )
+
 }

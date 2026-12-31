@@ -34,14 +34,14 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class DocumentReferenceNumberController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  navigatorProvider: DocumentNavigatorProvider,
-  formProvider: DocumentReferenceNumberFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: DocumentReferenceNumberView,
-  viewModelProvider: ItemsDocumentReferenceNumberViewModelProvider
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    navigatorProvider: DocumentNavigatorProvider,
+    formProvider: DocumentReferenceNumberFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: DocumentReferenceNumberView,
+    viewModelProvider: ItemsDocumentReferenceNumberViewModelProvider
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -50,80 +50,89 @@ class DocumentReferenceNumberController @Inject() (
     formProvider("houseConsignment.index.items.document.referenceNumber", viewModel.requiredError)
 
   def onPageLoad(
-    arrivalId: ArrivalId,
-    houseConsignmentMode: Mode,
-    itemMode: Mode,
-    documentMode: Mode,
-    houseConsignmentIndex: Index,
-    itemIndex: Index,
-    documentIndex: Index
+      arrivalId: ArrivalId,
+      houseConsignmentMode: Mode,
+      itemMode: Mode,
+      documentMode: Mode,
+      houseConsignmentIndex: Index,
+      itemIndex: Index,
+      documentIndex: Index
   ): Action[AnyContent] =
-    actions.requireData(arrivalId) {
-      implicit request =>
-        val viewModel = viewModelProvider.apply(documentMode, houseConsignmentIndex, itemIndex)
-        val preparedForm = request.userAnswers.get(DocumentReferenceNumberPage(houseConsignmentIndex, itemIndex, documentIndex)) match {
+    actions.requireData(arrivalId) { implicit request =>
+      val viewModel = viewModelProvider.apply(documentMode, houseConsignmentIndex, itemIndex)
+      val preparedForm =
+        request.userAnswers.get(DocumentReferenceNumberPage(houseConsignmentIndex, itemIndex, documentIndex)) match {
           case None        => form(viewModel)
           case Some(value) => form(viewModel).fill(value)
         }
 
-        Ok(
-          view(
-            preparedForm,
-            request.userAnswers.mrn,
-            arrivalId,
-            houseConsignmentMode,
-            itemMode,
-            documentMode,
-            viewModel,
-            houseConsignmentIndex,
-            itemIndex,
-            documentIndex
-          )
+      Ok(
+        view(
+          preparedForm,
+          request.userAnswers.mrn,
+          arrivalId,
+          houseConsignmentMode,
+          itemMode,
+          documentMode,
+          viewModel,
+          houseConsignmentIndex,
+          itemIndex,
+          documentIndex
         )
+      )
     }
 
   def onSubmit(
-    arrivalId: ArrivalId,
-    houseConsignmentMode: Mode,
-    itemMode: Mode,
-    documentMode: Mode,
-    houseConsignmentIndex: Index,
-    itemIndex: Index,
-    documentIndex: Index
+      arrivalId: ArrivalId,
+      houseConsignmentMode: Mode,
+      itemMode: Mode,
+      documentMode: Mode,
+      houseConsignmentIndex: Index,
+      itemIndex: Index,
+      documentIndex: Index
   ): Action[AnyContent] =
     actions
       .requireData(arrivalId)
-      .async {
-        implicit request =>
-          val viewModel = viewModelProvider.apply(documentMode, houseConsignmentIndex, itemIndex)
-          form(viewModel)
-            .bindFromRequest()
-            .fold(
-              formWithErrors =>
-                Future.successful(
-                  BadRequest(
-                    view(
-                      formWithErrors,
-                      request.userAnswers.mrn,
-                      arrivalId,
-                      houseConsignmentMode,
-                      itemMode,
-                      documentMode,
-                      viewModel,
-                      houseConsignmentIndex,
-                      itemIndex,
-                      documentIndex
-                    )
+      .async { implicit request =>
+        val viewModel = viewModelProvider.apply(documentMode, houseConsignmentIndex, itemIndex)
+        form(viewModel)
+          .bindFromRequest()
+          .fold(
+            formWithErrors =>
+              Future.successful(
+                BadRequest(
+                  view(
+                    formWithErrors,
+                    request.userAnswers.mrn,
+                    arrivalId,
+                    houseConsignmentMode,
+                    itemMode,
+                    documentMode,
+                    viewModel,
+                    houseConsignmentIndex,
+                    itemIndex,
+                    documentIndex
                   )
-                ),
-              value =>
-                for {
-                  updatedAnswers <- Future.fromTry(request.userAnswers.set(DocumentReferenceNumberPage(houseConsignmentIndex, itemIndex, documentIndex), value))
-                  _              <- sessionRepository.set(updatedAnswers)
-                } yield {
-                  val navigator = navigatorProvider.apply(houseConsignmentMode, itemMode)
-                  Redirect(navigator.nextPage(DocumentReferenceNumberPage(houseConsignmentIndex, itemIndex, documentIndex), documentMode, request.userAnswers))
-                }
-            )
+                )
+              ),
+            value =>
+              for {
+                updatedAnswers <- Future.fromTry(
+                  request.userAnswers
+                    .set(DocumentReferenceNumberPage(houseConsignmentIndex, itemIndex, documentIndex), value)
+                )
+                _ <- sessionRepository.set(updatedAnswers)
+              } yield {
+                val navigator = navigatorProvider.apply(houseConsignmentMode, itemMode)
+                Redirect(
+                  navigator.nextPage(
+                    DocumentReferenceNumberPage(houseConsignmentIndex, itemIndex, documentIndex),
+                    documentMode,
+                    request.userAnswers
+                  )
+                )
+              }
+          )
       }
+
 }

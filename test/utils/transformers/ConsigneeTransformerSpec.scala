@@ -53,7 +53,7 @@ class ConsigneeTransformerSpec extends SpecBase with BeforeAndAfterEach with Sca
     val country = Country("GB", "United Kingdom")
 
     "at consignment level" - {
-      "when consignee defined" in {
+      "when consignee defined" in
         forAll(arbitrary[ConsigneeType05], arbitrary[AddressType14], arbitrary[Country]) {
           (consignor, address, country) =>
             beforeEach()
@@ -67,7 +67,6 @@ class ConsigneeTransformerSpec extends SpecBase with BeforeAndAfterEach with Sca
 
             result.getValue(pages.consignee.CountryPage) mustEqual country
         }
-      }
 
       "when consignee undefined" in {
         val result = transformer.transform(None).apply(emptyUserAnswers).futureValue
@@ -83,17 +82,14 @@ class ConsigneeTransformerSpec extends SpecBase with BeforeAndAfterEach with Sca
         when(mockReferenceDataService.getCountry(any())(any()))
           .thenReturn(Future.successful(country))
 
-        forAll(arbitrary[ConsigneeType05]) {
-          consignee =>
-            val result = transformer.transform(Some(consignee), hcIndex).apply(emptyUserAnswers).futureValue
+        forAll(arbitrary[ConsigneeType05]) { consignee =>
+          val result = transformer.transform(Some(consignee), hcIndex).apply(emptyUserAnswers).futureValue
 
-            result.get(ConsigneeIdentifierPage(hcIndex)) mustEqual consignee.identificationNumber
-            result.get(ConsigneeNamePage(hcIndex)) mustEqual consignee.name
-            result
-              .get(ConsigneeCountryPage(hcIndex))
-              .map(
-                countryResult => countryResult.description mustEqual country.description
-              )
+          result.get(ConsigneeIdentifierPage(hcIndex)) mustEqual consignee.identificationNumber
+          result.get(ConsigneeNamePage(hcIndex)) mustEqual consignee.name
+          result
+            .get(ConsigneeCountryPage(hcIndex))
+            .map(countryResult => countryResult.description mustEqual country.description)
         }
       }
 
@@ -112,17 +108,14 @@ class ConsigneeTransformerSpec extends SpecBase with BeforeAndAfterEach with Sca
         when(mockReferenceDataService.getCountry(any())(any()))
           .thenReturn(Future.successful(country))
 
-        forAll(arbitrary[ConsigneeType01]) {
-          consignee =>
-            val result = transformer.transform(Some(consignee), hcIndex, itemIndex).apply(emptyUserAnswers).futureValue
+        forAll(arbitrary[ConsigneeType01]) { consignee =>
+          val result = transformer.transform(Some(consignee), hcIndex, itemIndex).apply(emptyUserAnswers).futureValue
 
-            result.get(ItemConsigneeIdentifierPage(hcIndex, itemIndex)) mustEqual consignee.identificationNumber
-            result.get(ItemConsigneeNamePage(hcIndex, itemIndex)) mustEqual consignee.name
-            result
-              .get(ItemConsigneeCountryPage(hcIndex, itemIndex))
-              .map(
-                countryResult => countryResult.description mustEqual country.description
-              )
+          result.get(ItemConsigneeIdentifierPage(hcIndex, itemIndex)) mustEqual consignee.identificationNumber
+          result.get(ItemConsigneeNamePage(hcIndex, itemIndex)) mustEqual consignee.name
+          result
+            .get(ItemConsigneeCountryPage(hcIndex, itemIndex))
+            .map(countryResult => countryResult.description mustEqual country.description)
         }
       }
 
@@ -135,4 +128,5 @@ class ConsigneeTransformerSpec extends SpecBase with BeforeAndAfterEach with Sca
       }
     }
   }
+
 }

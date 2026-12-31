@@ -22,7 +22,8 @@ import pages.sections.houseConsignment.index.documents.DocumentSection
 import pages.{DiscrepancyQuestionPage, QuestionPage}
 import play.api.libs.json.JsPath
 
-case class DocumentReferenceNumberPage(houseConsignmentIndex: Index, documentIndex: Index) extends QuestionPage[String] {
+case class DocumentReferenceNumberPage(houseConsignmentIndex: Index, documentIndex: Index)
+    extends QuestionPage[String] {
 
   override def path: JsPath = DocumentSection(houseConsignmentIndex, documentIndex).path \ toString
 
@@ -44,10 +45,9 @@ case class SupportingDocumentReferenceNumberPage(houseConsignmentIndex: Index, d
 
   override def valueInIE043(ie043: Seq[SupportingDocumentType02], sequenceNumber: Option[BigInt]): Option[String] =
     ie043
-      .find {
-        x => sequenceNumber.contains(x.sequenceNumber)
-      }
+      .find(x => sequenceNumber.contains(x.sequenceNumber))
       .map(_.referenceNumber)
+
 }
 
 case class TransportDocumentReferenceNumberPage(houseConsignmentIndex: Index, documentIndex: Index)
@@ -55,8 +55,7 @@ case class TransportDocumentReferenceNumberPage(houseConsignmentIndex: Index, do
 
   override def valueInIE043(ie043: Seq[TransportDocumentType01], sequenceNumber: Option[BigInt]): Option[String] =
     ie043
-      .find {
-        x => sequenceNumber.contains(x.sequenceNumber)
-      }
+      .find(x => sequenceNumber.contains(x.sequenceNumber))
       .map(_.referenceNumber)
+
 }

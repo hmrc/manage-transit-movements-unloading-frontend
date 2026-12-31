@@ -69,91 +69,81 @@ class ConsignmentTransformerSpec extends SpecBase with ScalaCheckPropertyChecks 
   )
 
   "must transform data" - {
-    "when consignment defined" in {
-      forAll(arbitrary[ConsignmentType05]) {
-        consignment =>
-          when(mockConsignorTransformer.transform(any())(any()))
-            .thenReturn {
-              ua => Future.successful(ua.setValue(ConsignorSection, Json.obj("foo" -> "bar")))
-            }
+    "when consignment defined" in
+      forAll(arbitrary[ConsignmentType05]) { consignment =>
+        when(mockConsignorTransformer.transform(any())(any()))
+          .thenReturn(ua => Future.successful(ua.setValue(ConsignorSection, Json.obj("foo" -> "bar"))))
 
-          when(mockConsigneeTransformer.transform(any())(any()))
-            .thenReturn {
-              ua => Future.successful(ua.setValue(ConsigneeSection, Json.obj("foo" -> "bar")))
-            }
+        when(mockConsigneeTransformer.transform(any())(any()))
+          .thenReturn(ua => Future.successful(ua.setValue(ConsigneeSection, Json.obj("foo" -> "bar"))))
 
-          when(mockTransportEquipmentTransformer.transform(any()))
-            .thenReturn {
-              ua => Future.successful(ua.setValue(TransportEquipmentListSection, JsArray(Seq(Json.obj("foo" -> "bar")))))
-            }
+        when(mockTransportEquipmentTransformer.transform(any()))
+          .thenReturn { ua =>
+            Future.successful(ua.setValue(TransportEquipmentListSection, JsArray(Seq(Json.obj("foo" -> "bar")))))
+          }
 
-          when(mockDepartureTransportMeansTransformer.transform(any())(any()))
-            .thenReturn {
-              ua => Future.successful(ua.setValue(TransportMeansListSection, JsArray(Seq(Json.obj("foo" -> "bar")))))
-            }
+        when(mockDepartureTransportMeansTransformer.transform(any())(any()))
+          .thenReturn { ua =>
+            Future.successful(ua.setValue(TransportMeansListSection, JsArray(Seq(Json.obj("foo" -> "bar")))))
+          }
 
-          when(mockCountriesOfRoutingTransformer.transform(any())(any()))
-            .thenReturn {
-              ua => Future.successful(ua.setValue(CountriesOfRoutingSection, JsArray(Seq(Json.obj("foo" -> "bar")))))
-            }
+        when(mockCountriesOfRoutingTransformer.transform(any())(any()))
+          .thenReturn { ua =>
+            Future.successful(ua.setValue(CountriesOfRoutingSection, JsArray(Seq(Json.obj("foo" -> "bar")))))
+          }
 
-          when(mockDocumentsTransformer.transform(any(), any(), any())(any()))
-            .thenReturn {
-              ua => Future.successful(ua.setValue(DocumentsSection, JsArray(Seq(Json.obj("foo" -> "bar")))))
-            }
+        when(mockDocumentsTransformer.transform(any(), any(), any())(any()))
+          .thenReturn(ua => Future.successful(ua.setValue(DocumentsSection, JsArray(Seq(Json.obj("foo" -> "bar"))))))
 
-          when(mockHouseConsignmentsTransformer.transform(any())(any()))
-            .thenReturn {
-              ua => Future.successful(ua.setValue(HouseConsignmentsSection, JsArray(Seq(Json.obj("foo" -> "bar")))))
-            }
-          when(mockAdditionalReferencesTransformer.transform(any())(any()))
-            .thenReturn {
-              ua => Future.successful(ua.setValue(AdditionalReferencesSection, JsArray(Seq(Json.obj("foo" -> "bar")))))
-            }
+        when(mockHouseConsignmentsTransformer.transform(any())(any()))
+          .thenReturn { ua =>
+            Future.successful(ua.setValue(HouseConsignmentsSection, JsArray(Seq(Json.obj("foo" -> "bar")))))
+          }
+        when(mockAdditionalReferencesTransformer.transform(any())(any()))
+          .thenReturn { ua =>
+            Future.successful(ua.setValue(AdditionalReferencesSection, JsArray(Seq(Json.obj("foo" -> "bar")))))
+          }
 
-          when(mockAdditionalInformationTransformer.transform(any())(any()))
-            .thenReturn {
-              ua => Future.successful(ua.setValue(AdditionalInformationListSection, JsArray(Seq(Json.obj("foo" -> "bar")))))
-            }
+        when(mockAdditionalInformationTransformer.transform(any())(any()))
+          .thenReturn { ua =>
+            Future.successful(ua.setValue(AdditionalInformationListSection, JsArray(Seq(Json.obj("foo" -> "bar")))))
+          }
 
-          when(mockIncidentsTransformer.transform(any())(any()))
-            .thenReturn {
-              ua => Future.successful(ua.setValue(IncidentsSection, JsArray(Seq(Json.obj("foo" -> "bar")))))
-            }
+        when(mockIncidentsTransformer.transform(any())(any()))
+          .thenReturn(ua => Future.successful(ua.setValue(IncidentsSection, JsArray(Seq(Json.obj("foo" -> "bar"))))))
 
-          val country = Country("GB", "country")
-          when(mockReferenceDataService.getCountry(any())(any()))
-            .thenReturn(Future.successful(country))
+        val country = Country("GB", "country")
+        when(mockReferenceDataService.getCountry(any())(any()))
+          .thenReturn(Future.successful(country))
 
-          val inlandMode = InlandMode("1", "mode")
-          when(mockReferenceDataService.getTransportModeCode(any())(any()))
-            .thenReturn(Future.successful(inlandMode))
+        val inlandMode = InlandMode("1", "mode")
+        when(mockReferenceDataService.getTransportModeCode(any())(any()))
+          .thenReturn(Future.successful(inlandMode))
 
-          val updatedConsignment = consignment.copy(
-            countryOfDestination = Some("country - GB"),
-            inlandModeOfTransport = Some("mode"),
-            grossMass = Some(2),
-            referenceNumberUCR = Some("ucr")
-          )
+        val updatedConsignment = consignment.copy(
+          countryOfDestination = Some("country - GB"),
+          inlandModeOfTransport = Some("mode"),
+          grossMass = Some(2),
+          referenceNumberUCR = Some("ucr")
+        )
 
-          val result = transformer.transform(Some(updatedConsignment))(hc).apply(emptyUserAnswers).futureValue
+        val result = transformer.transform(Some(updatedConsignment))(hc).apply(emptyUserAnswers).futureValue
 
-          result.getValue(ConsignorSection) mustEqual Json.obj("foo" -> "bar")
-          result.getValue(ConsigneeSection) mustEqual Json.obj("foo" -> "bar")
-          result.getValue(TransportEquipmentListSection) mustEqual JsArray(Seq(Json.obj("foo" -> "bar")))
-          result.getValue(TransportMeansListSection) mustEqual JsArray(Seq(Json.obj("foo" -> "bar")))
-          result.getValue(CountriesOfRoutingSection) mustEqual JsArray(Seq(Json.obj("foo" -> "bar")))
-          result.getValue(DocumentsSection) mustEqual JsArray(Seq(Json.obj("foo" -> "bar")))
-          result.getValue(HouseConsignmentsSection) mustEqual JsArray(Seq(Json.obj("foo" -> "bar")))
-          result.getValue(AdditionalReferencesSection) mustEqual JsArray(Seq(Json.obj("foo" -> "bar")))
-          result.getValue(AdditionalInformationListSection) mustEqual JsArray(Seq(Json.obj("foo" -> "bar")))
-          result.get(GrossWeightPage) mustEqual updatedConsignment.grossMass
-          result.get(UniqueConsignmentReferencePage) mustEqual updatedConsignment.referenceNumberUCR
-          result.getValue(IncidentsSection) mustEqual JsArray(Seq(Json.obj("foo" -> "bar")))
-          result.getValue(CountryOfDestinationPage) mustEqual country
-          result.getValue(InlandModeOfTransportPage) mustEqual inlandMode
+        result.getValue(ConsignorSection) mustEqual Json.obj("foo" -> "bar")
+        result.getValue(ConsigneeSection) mustEqual Json.obj("foo" -> "bar")
+        result.getValue(TransportEquipmentListSection) mustEqual JsArray(Seq(Json.obj("foo" -> "bar")))
+        result.getValue(TransportMeansListSection) mustEqual JsArray(Seq(Json.obj("foo" -> "bar")))
+        result.getValue(CountriesOfRoutingSection) mustEqual JsArray(Seq(Json.obj("foo" -> "bar")))
+        result.getValue(DocumentsSection) mustEqual JsArray(Seq(Json.obj("foo" -> "bar")))
+        result.getValue(HouseConsignmentsSection) mustEqual JsArray(Seq(Json.obj("foo" -> "bar")))
+        result.getValue(AdditionalReferencesSection) mustEqual JsArray(Seq(Json.obj("foo" -> "bar")))
+        result.getValue(AdditionalInformationListSection) mustEqual JsArray(Seq(Json.obj("foo" -> "bar")))
+        result.get(GrossWeightPage) mustEqual updatedConsignment.grossMass
+        result.get(UniqueConsignmentReferencePage) mustEqual updatedConsignment.referenceNumberUCR
+        result.getValue(IncidentsSection) mustEqual JsArray(Seq(Json.obj("foo" -> "bar")))
+        result.getValue(CountryOfDestinationPage) mustEqual country
+        result.getValue(InlandModeOfTransportPage) mustEqual inlandMode
       }
-    }
 
     "when consignment undefined" in {
       val result = transformer.transform(None)(hc).apply(emptyUserAnswers).futureValue
@@ -173,4 +163,5 @@ class ConsignmentTransformerSpec extends SpecBase with ScalaCheckPropertyChecks 
       result.get(InlandModeOfTransportPage) must not be defined
     }
   }
+
 }

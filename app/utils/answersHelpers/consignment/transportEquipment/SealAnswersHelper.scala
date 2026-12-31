@@ -24,9 +24,9 @@ import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryListRow
 import utils.answersHelpers.AnswersHelper
 
 class SealAnswersHelper(
-  userAnswers: UserAnswers,
-  equipmentIndex: Index,
-  sealIndex: Index
+    userAnswers: UserAnswers,
+    equipmentIndex: Index,
+    sealIndex: Index
 )(implicit messages: Messages)
     extends AnswersHelper(userAnswers) {
 
@@ -35,7 +35,10 @@ class SealAnswersHelper(
     formatAnswer = formatAsText,
     prefix = "unloadingFindings.rowHeadings.sealIdentifier",
     id = Some(s"change-seal-details-${equipmentIndex.display}-${sealIndex.display}"),
-    call = Some(routes.SealIdentificationNumberController.onPageLoad(arrivalId, CheckMode, CheckMode, equipmentIndex, sealIndex)),
+    call = Some(
+      routes.SealIdentificationNumberController.onPageLoad(arrivalId, CheckMode, CheckMode, equipmentIndex, sealIndex)
+    ),
     args = Seq(sealIndex.display, equipmentIndex.display)*
   )
+
 }

@@ -27,40 +27,43 @@ case class Document(`type`: DocumentType, referenceNumber: Option[String]) {
     case Some(rn) => s"${`type`.toString} - $rn"
     case None     => `type`.toString
   }
+
 }
 
 object Document {
 
-  def apply(userAnswers: UserAnswers, houseConsignmentIndex: Index, itemIndex: Index, documentIndex: Index): Option[Document] = {
+  def apply(
+      userAnswers: UserAnswers,
+      houseConsignmentIndex: Index,
+      itemIndex: Index,
+      documentIndex: Index
+  ): Option[Document] = {
     import pages.houseConsignment.index.items.document._
-    implicit val reads: Reads[Document] = (
-      TypePage(houseConsignmentIndex, itemIndex, documentIndex).path.read[DocumentType] and
-        DocumentReferenceNumberPage(houseConsignmentIndex, itemIndex, documentIndex).path.readNullable[String]
-    ).apply {
-      (documentType, referenceNumber) => Document(documentType, referenceNumber)
-    }
+    implicit val reads: Reads[Document] =
+      TypePage(houseConsignmentIndex, itemIndex, documentIndex).path
+        .read[DocumentType]
+        .and(DocumentReferenceNumberPage(houseConsignmentIndex, itemIndex, documentIndex).path.readNullable[String])
+        .apply((documentType, referenceNumber) => Document(documentType, referenceNumber))
     userAnswers.data.asOpt[Document]
   }
 
   def apply(userAnswers: UserAnswers, houseConsignmentIndex: Index, documentIndex: Index): Option[Document] = {
     import pages.houseConsignment.index.documents._
-    implicit val reads: Reads[Document] = (
-      TypePage(houseConsignmentIndex, documentIndex).path.read[DocumentType] and
-        DocumentReferenceNumberPage(houseConsignmentIndex, documentIndex).path.readNullable[String]
-    ).apply {
-      (documentType, referenceNumber) => Document(documentType, referenceNumber)
-    }
+    implicit val reads: Reads[Document] =
+      TypePage(houseConsignmentIndex, documentIndex).path
+        .read[DocumentType]
+        .and(DocumentReferenceNumberPage(houseConsignmentIndex, documentIndex).path.readNullable[String])
+        .apply((documentType, referenceNumber) => Document(documentType, referenceNumber))
     userAnswers.data.asOpt[Document]
   }
 
   def apply(userAnswers: UserAnswers, documentIndex: Index): Option[Document] = {
     import pages.documents._
-    implicit val reads: Reads[Document] = (
-      TypePage(documentIndex).path.read[DocumentType] and
-        DocumentReferenceNumberPage(documentIndex).path.readNullable[String]
-    ).apply {
-      (documentType, referenceNumber) => Document(documentType, referenceNumber)
-    }
+    implicit val reads: Reads[Document] =
+      TypePage(documentIndex).path
+        .read[DocumentType]
+        .and(DocumentReferenceNumberPage(documentIndex).path.readNullable[String])
+        .apply((documentType, referenceNumber) => Document(documentType, referenceNumber))
     userAnswers.data.asOpt[Document]
   }
 

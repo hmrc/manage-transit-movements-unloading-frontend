@@ -24,60 +24,58 @@ import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import pages.additionalReference.AdditionalReferenceTypePage
 import viewModels.additionalReference.index.AddAnotherAdditionalReferenceViewModel.AddAnotherAdditionalReferenceViewModelProvider
 
-class AddAnotherAdditionalReferenceTypeViewModelSpec extends SpecBase with ScalaCheckPropertyChecks with AppWithDefaultMockFixtures with Generators {
+class AddAnotherAdditionalReferenceTypeViewModelSpec
+    extends SpecBase
+    with ScalaCheckPropertyChecks
+    with AppWithDefaultMockFixtures
+    with Generators {
 
   "must get list items" - {
 
-    "when there is no additional references" in {
-      forAll(arbitrary[Mode]) {
-        mode =>
-          val result = new AddAnotherAdditionalReferenceViewModelProvider().apply(emptyUserAnswers, arrivalId, mode)
+    "when there is no additional references" in
+      forAll(arbitrary[Mode]) { mode =>
+        val result = new AddAnotherAdditionalReferenceViewModelProvider().apply(emptyUserAnswers, arrivalId, mode)
 
-          result.listItems mustEqual Nil
+        result.listItems mustEqual Nil
 
-          result.title mustEqual s"You have added 0 additional references"
-          result.heading mustEqual s"You have added 0 additional references"
-          result.legend mustEqual s"Do you want to add a additional reference?"
-          result.maxLimitLabel mustEqual
-            s"You cannot add any more additional references. To add another, you need to remove one first."
+        result.title mustEqual s"You have added 0 additional references"
+        result.heading mustEqual s"You have added 0 additional references"
+        result.legend mustEqual s"Do you want to add a additional reference?"
+        result.maxLimitLabel mustEqual
+          s"You cannot add any more additional references. To add another, you need to remove one first."
       }
-    }
 
-    "when there is one additional reference" in {
-      forAll(arbitrary[Mode], arbitraryAdditionalReference.arbitrary.sample.value) {
-        (mode, identificationReference) =>
-          val userAnswers = emptyUserAnswers
-            .setValue(AdditionalReferenceTypePage(additionalReferenceIndex), identificationReference)
+    "when there is one additional reference" in
+      forAll(arbitrary[Mode], arbitraryAdditionalReference.arbitrary.sample.value) { (mode, identificationReference) =>
+        val userAnswers = emptyUserAnswers
+          .setValue(AdditionalReferenceTypePage(additionalReferenceIndex), identificationReference)
 
-          val result = new AddAnotherAdditionalReferenceViewModelProvider().apply(userAnswers, arrivalId, mode)
+        val result = new AddAnotherAdditionalReferenceViewModelProvider().apply(userAnswers, arrivalId, mode)
 
-          result.listItems.length mustEqual 1
-          result.title mustEqual s"You have added 1 additional reference"
-          result.heading mustEqual s"You have added 1 additional reference"
-          result.legend mustEqual s"Do you want to add another additional reference?"
-          result.maxLimitLabel mustEqual
-            s"You cannot add any more additional references. To add another, you need to remove one first."
+        result.listItems.length mustEqual 1
+        result.title mustEqual s"You have added 1 additional reference"
+        result.heading mustEqual s"You have added 1 additional reference"
+        result.legend mustEqual s"Do you want to add another additional reference?"
+        result.maxLimitLabel mustEqual
+          s"You cannot add any more additional references. To add another, you need to remove one first."
       }
-    }
 
-    "when there are multiple additional references" in {
+    "when there are multiple additional references" in
+      forAll(arbitrary[Mode], arbitraryAdditionalReference.arbitrary.sample.value) { (mode, identificationReference) =>
+        val userAnswers = emptyUserAnswers
+          .setValue(AdditionalReferenceTypePage(Index(0)), identificationReference)
+          .setValue(AdditionalReferenceTypePage(Index(1)), identificationReference)
+          .setValue(AdditionalReferenceTypePage(Index(2)), identificationReference)
+          .setValue(AdditionalReferenceTypePage(Index(3)), identificationReference)
 
-      forAll(arbitrary[Mode], arbitraryAdditionalReference.arbitrary.sample.value) {
-        (mode, identificationReference) =>
-          val userAnswers = emptyUserAnswers
-            .setValue(AdditionalReferenceTypePage(Index(0)), identificationReference)
-            .setValue(AdditionalReferenceTypePage(Index(1)), identificationReference)
-            .setValue(AdditionalReferenceTypePage(Index(2)), identificationReference)
-            .setValue(AdditionalReferenceTypePage(Index(3)), identificationReference)
-
-          val result = new AddAnotherAdditionalReferenceViewModelProvider().apply(userAnswers, arrivalId, mode)
-          result.listItems.length mustEqual 4
-          result.title mustEqual s"You have added 4 additional references"
-          result.heading mustEqual s"You have added 4 additional references"
-          result.legend mustEqual s"Do you want to add another additional reference?"
-          result.maxLimitLabel mustEqual
-            s"You cannot add any more additional references. To add another, you need to remove one first."
+        val result = new AddAnotherAdditionalReferenceViewModelProvider().apply(userAnswers, arrivalId, mode)
+        result.listItems.length mustEqual 4
+        result.title mustEqual s"You have added 4 additional references"
+        result.heading mustEqual s"You have added 4 additional references"
+        result.legend mustEqual s"Do you want to add another additional reference?"
+        result.maxLimitLabel mustEqual
+          s"You cannot add any more additional references. To add another, you need to remove one first."
       }
-    }
   }
+
 }

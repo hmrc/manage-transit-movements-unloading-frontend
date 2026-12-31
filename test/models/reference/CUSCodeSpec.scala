@@ -29,62 +29,49 @@ class CUSCodeSpec extends SpecBase with ScalaCheckPropertyChecks with Generators
 
   "CUSCode" - {
 
-    "must serialise" in {
-      forAll(Gen.alphaNumStr) {
-        code =>
-          val value = CUSCode(code)
-          Json.toJson(value) mustEqual Json.parse(s"""
-              |{
-              |  "code": "$code"
-              |}
-              |""".stripMargin)
+    "must serialise" in
+      forAll(Gen.alphaNumStr) { code =>
+        val value = CUSCode(code)
+        Json.toJson(value) mustEqual Json.parse(s"""
+                                                   |{
+                                                   |  "code": "$code"
+                                                   |}
+                                                   |""".stripMargin)
       }
-    }
 
     "must deserialise" - {
-      "when reading from mongo" in {
-        forAll(Gen.alphaNumStr) {
-          code =>
-            val value = CUSCode(code)
-            Json
-              .parse(s"""
-                   |{
-                   |  "code": "$code"
-                   |}
-                   |""".stripMargin)
-              .as[CUSCode] mustEqual value
-        }
-      }
-    }
-
-    "when reading from reference data" - {
-
-      forAll(Gen.alphaNumStr) {
-        code =>
+      "when reading from mongo" in
+        forAll(Gen.alphaNumStr) { code =>
           val value = CUSCode(code)
           Json
             .parse(s"""
-                         |{
-                         |  "key": "$code"
-                         |}
-                         |""".stripMargin)
-            .as[CUSCode](CUSCode.reads) mustEqual value
-      }
+                      |{
+                      |  "code": "$code"
+                      |}
+                      |""".stripMargin)
+            .as[CUSCode] mustEqual value
+        }
     }
 
-    "must convert to select item" in {
-      forAll(arbitrary[CUSCode], arbitrary[Boolean]) {
-        (value, selected) =>
-          value.toSelectItem(selected) mustEqual SelectItem(Some(value.code), value.code, selected)
+    "when reading from reference data" -
+      forAll(Gen.alphaNumStr) { code =>
+        val value = CUSCode(code)
+        Json
+          .parse(s"""
+                    |{
+                    |  "key": "$code"
+                    |}
+                    |""".stripMargin)
+          .as[CUSCode](CUSCode.reads) mustEqual value
       }
-    }
 
-    "must format as string" in {
-      forAll(arbitrary[CUSCode]) {
-        value =>
-          value.toString mustEqual value.code
+    "must convert to select item" in
+      forAll(arbitrary[CUSCode], arbitrary[Boolean]) { (value, selected) =>
+        value.toSelectItem(selected) mustEqual SelectItem(Some(value.code), value.code, selected)
       }
-    }
+
+    "must format as string" in
+      forAll(arbitrary[CUSCode])(value => value.toString mustEqual value.code)
 
     "must order" in {
       val value1 = CUSCode("0041353-6")

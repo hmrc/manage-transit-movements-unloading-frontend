@@ -25,11 +25,12 @@ import play.api.mvc.Call
 @Singleton
 class ConsignmentNavigator extends Navigator {
 
-  override def normalRoutes: PartialFunction[Page, UserAnswers => Option[Call]] = {
-    case _ => ua => Some(routes.UnloadingFindingsController.onPageLoad(ua.id))
+  override def normalRoutes: PartialFunction[Page, UserAnswers => Option[Call]] = { case _ =>
+    ua => Some(routes.UnloadingFindingsController.onPageLoad(ua.id))
   }
 
-  override def checkRoutes: PartialFunction[Page, UserAnswers => Option[Call]] = {
-    case _ => ua => Some(routes.UnloadingFindingsController.onPageLoad(ua.id))
+  override def checkRoutes: PartialFunction[Page, UserAnswers => Option[Call]] = { case _ =>
+    ua => Some(routes.UnloadingFindingsController.onPageLoad(ua.id))
   }
+
 }

@@ -49,7 +49,8 @@ class IdentificationNumberControllerSpec extends SpecBase with AppWithDefaultMoc
     super
       .guiceApplicationBuilder()
       .overrides(
-        bind(classOf[DepartureTransportMeansNavigator]).toInstance(FakeConsignmentNavigators.fakeDepartureTransportMeansNavigator),
+        bind(classOf[DepartureTransportMeansNavigator])
+          .toInstance(FakeConsignmentNavigators.fakeDepartureTransportMeansNavigator),
         bind[IdentificationNumberViewModelProvider].toInstance(mockViewModelProvider)
       )
 
@@ -101,7 +102,7 @@ class IdentificationNumberControllerSpec extends SpecBase with AppWithDefaultMoc
 
     "must redirect to the next page when valid data is submitted" in {
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       setExistingUserAnswers(emptyUserAnswers)
 
@@ -158,4 +159,5 @@ class IdentificationNumberControllerSpec extends SpecBase with AppWithDefaultMoc
     }
 
   }
+
 }

@@ -30,7 +30,7 @@ class GoodsTooLargeForContainerYesNoPageSpec extends PageBehaviours {
     beRemovable[Boolean](GoodsTooLargeForContainerYesNoPage)
 
     "cleanup" - {
-      "must cleanup when no selected" in {
+      "must cleanup when no selected" in
         forAll(arbitrary[Boolean], arbitrary[Boolean], nonEmptyString) {
           (anyDiscrepancies, sealsReplaced, otherThingsToReport) =>
             val userAnswers = emptyUserAnswers
@@ -44,9 +44,8 @@ class GoodsTooLargeForContainerYesNoPageSpec extends PageBehaviours {
             result.get(SealsReplacedByCustomsAuthorityYesNoPage) mustBe defined
             result.get(OtherThingsToReportPage) mustBe defined
         }
-      }
 
-      "must cleanup when yes selected" in {
+      "must cleanup when yes selected" in
         forAll(arbitrary[Boolean], arbitrary[Boolean], nonEmptyString) {
           (anyDiscrepancies, sealsReplaced, otherThingsToReport) =>
             val userAnswers = emptyUserAnswers
@@ -60,7 +59,7 @@ class GoodsTooLargeForContainerYesNoPageSpec extends PageBehaviours {
             result.get(SealsReplacedByCustomsAuthorityYesNoPage) must not be defined
             result.get(OtherThingsToReportPage) must not be defined
         }
-      }
     }
   }
+
 }

@@ -33,4 +33,5 @@ case object AddTransitUnloadingPermissionDiscrepanciesYesNoPage extends Question
       case Some(false) => userAnswers.remove(UnloadingCommentsPage)
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

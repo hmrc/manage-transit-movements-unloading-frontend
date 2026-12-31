@@ -18,7 +18,7 @@ package models.reference
 
 import cats.Order
 import play.api.libs.functional.syntax.*
-import play.api.libs.json.{__, Format, Json, Reads}
+import play.api.libs.json.{Format, Json, Reads, __}
 
 case class AdditionalInformationCode(code: String, description: String) extends Selectable {
 
@@ -30,14 +30,12 @@ case class AdditionalInformationCode(code: String, description: String) extends 
 object AdditionalInformationCode {
 
   val reads: Reads[AdditionalInformationCode] =
-    (
-      (__ \ "key").read[String] and
-        (__ \ "value").read[String]
-    )(AdditionalInformationCode.apply)
+    (__ \ "key").read[String].and((__ \ "value").read[String])(AdditionalInformationCode.apply)
 
   implicit val format: Format[AdditionalInformationCode] = Json.format[AdditionalInformationCode]
 
-  implicit val order: Order[AdditionalInformationCode] = (x: AdditionalInformationCode, y: AdditionalInformationCode) => (x, y).compareBy(_.code)
+  implicit val order: Order[AdditionalInformationCode] = (x: AdditionalInformationCode, y: AdditionalInformationCode) =>
+    (x, y).compareBy(_.code)
 
   def queryParams(code: String): Seq[(String, String)] = Seq("keys" -> code)
 }

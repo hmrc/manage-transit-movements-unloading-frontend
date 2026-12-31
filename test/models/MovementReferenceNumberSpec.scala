@@ -24,24 +24,23 @@ import org.scalatest.{EitherValues, OptionValues}
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import play.api.libs.json.{JsString, Json}
 
-class MovementReferenceNumberSpec extends AnyFreeSpec with Matchers with ScalaCheckPropertyChecks with Generators with EitherValues with OptionValues {
+class MovementReferenceNumberSpec
+    extends AnyFreeSpec
+    with Matchers
+    with ScalaCheckPropertyChecks
+    with Generators
+    with EitherValues
+    with OptionValues {
 
   "a Movement Reference Number" - {
 
-    "must deserialise" in {
-
-      forAll(arbitrary[MovementReferenceNumber]) {
-        mrn =>
-          JsString(mrn.toString).as[MovementReferenceNumber] mustEqual mrn
+    "must deserialise" in
+      forAll(arbitrary[MovementReferenceNumber]) { mrn =>
+        JsString(mrn.toString).as[MovementReferenceNumber] mustEqual mrn
       }
-    }
 
-    "must serialise" in {
-
-      forAll(arbitrary[MovementReferenceNumber]) {
-        mrn =>
-          Json.toJson(mrn) mustEqual JsString(mrn.toString)
-      }
-    }
+    "must serialise" in
+      forAll(arbitrary[MovementReferenceNumber])(mrn => Json.toJson(mrn) mustEqual JsString(mrn.toString))
   }
+
 }

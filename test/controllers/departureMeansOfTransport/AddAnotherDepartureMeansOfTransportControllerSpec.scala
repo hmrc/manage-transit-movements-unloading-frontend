@@ -38,7 +38,11 @@ import viewModels.departureTransportMeans.AddAnotherDepartureMeansOfTransportVie
 import viewModels.departureTransportMeans.AddAnotherDepartureMeansOfTransportViewModel.AddAnotherDepartureMeansOfTransportViewModelProvider
 import views.html.departureMeansOfTransport.AddAnotherDepartureMeansOfTransportView
 
-class AddAnotherDepartureMeansOfTransportControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar with Generators {
+class AddAnotherDepartureMeansOfTransportControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with MockitoSugar
+    with Generators {
 
   private val formProvider = new AddAnotherFormProvider()
 
@@ -62,8 +66,11 @@ class AddAnotherDepartureMeansOfTransportControllerSpec extends SpecBase with Ap
     reset(mockViewModelProvider)
   }
 
-  private val listItem          = arbitrary[ListItem].sample.value
-  private val listItems         = Seq.fill(Gen.choose(1, frontendAppConfig.maxDepartureMeansOfTransport - 1).sample.value)(listItem)
+  private val listItem = arbitrary[ListItem].sample.value
+
+  private val listItems =
+    Seq.fill(Gen.choose(1, frontendAppConfig.maxDepartureMeansOfTransport - 1).sample.value)(listItem)
+
   private val maxedOutListItems = Seq.fill(frontendAppConfig.maxDepartureMeansOfTransport)(listItem)
 
   private val viewModel = arbitrary[AddAnotherDepartureMeansOfTransportViewModel].sample.value
@@ -88,7 +95,11 @@ class AddAnotherDepartureMeansOfTransportControllerSpec extends SpecBase with Ap
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(notMaxedOutViewModel), mrn, arrivalId, notMaxedOutViewModel)(request, messages, frontendAppConfig).toString
+          view(form(notMaxedOutViewModel), mrn, arrivalId, notMaxedOutViewModel)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
 
       "when max limit reached" in {
@@ -106,7 +117,11 @@ class AddAnotherDepartureMeansOfTransportControllerSpec extends SpecBase with Ap
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(maxedOutViewModel), mrn, arrivalId, maxedOutViewModel)(request, messages, frontendAppConfig).toString
+          view(form(maxedOutViewModel), mrn, arrivalId, maxedOutViewModel)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
     }
 
@@ -191,7 +206,9 @@ class AddAnotherDepartureMeansOfTransportControllerSpec extends SpecBase with Ap
 
           status(result) mustEqual SEE_OTHER
 
-          redirectLocation(result).value mustEqual controllers.routes.UnloadingFindingsController.onPageLoad(arrivalId).url
+          redirectLocation(result).value mustEqual controllers.routes.UnloadingFindingsController
+            .onPageLoad(arrivalId)
+            .url
 
           val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
           verify(mockSessionRepository).set(userAnswersCaptor.capture())
@@ -214,7 +231,9 @@ class AddAnotherDepartureMeansOfTransportControllerSpec extends SpecBase with Ap
 
         status(result) mustEqual SEE_OTHER
 
-        redirectLocation(result).value mustEqual controllers.routes.UnloadingFindingsController.onPageLoad(arrivalId).url
+        redirectLocation(result).value mustEqual controllers.routes.UnloadingFindingsController
+          .onPageLoad(arrivalId)
+          .url
 
         val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
         verify(mockSessionRepository).set(userAnswersCaptor.capture())
@@ -270,4 +289,5 @@ class AddAnotherDepartureMeansOfTransportControllerSpec extends SpecBase with Ap
       redirectLocation(result).value mustEqual routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

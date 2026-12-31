@@ -28,25 +28,30 @@ import javax.inject.Inject
 import scala.concurrent.ExecutionContext
 
 class CannotSendUnloadingRemarksController @Inject() (
-  override val messagesApi: MessagesApi,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  referenceDataService: ReferenceDataService,
-  view: CannotSendUnloadingRemarksView
+    override val messagesApi: MessagesApi,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    referenceDataService: ReferenceDataService,
+    view: CannotSendUnloadingRemarksView
 )(implicit executionContext: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
   def onPageLoad(arrivalId: ArrivalId): Action[AnyContent] = actions
     .requireDataOnly(arrivalId)
-    .async {
-      implicit request =>
-        val customsOfficeId = request.userAnswers.ie043Data.CustomsOfficeOfDestinationActual.referenceNumber
-        referenceDataService
-          .getCustomsOffice(customsOfficeId)
-          .map {
-            customsOffice =>
-              Ok(view(request.userAnswers.mrn, arrivalId, CannotSendUnloadingRemarksViewModel(customsOffice, customsOfficeId)))
-          }
+    .async { implicit request =>
+      val customsOfficeId = request.userAnswers.ie043Data.CustomsOfficeOfDestinationActual.referenceNumber
+      referenceDataService
+        .getCustomsOffice(customsOfficeId)
+        .map { customsOffice =>
+          Ok(
+            view(
+              request.userAnswers.mrn,
+              arrivalId,
+              CannotSendUnloadingRemarksViewModel(customsOffice, customsOfficeId)
+            )
+          )
+        }
     }
+
 }

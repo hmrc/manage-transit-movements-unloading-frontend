@@ -28,40 +28,48 @@ import scala.util.{Success, Try}
 
 class GoodsReferenceService @Inject() {
 
-  def getGoodsReferences(userAnswers: UserAnswers, equipmentIndex: Index, goodsReferenceIndex: Option[Index]): Seq[GoodsReference] = {
-    import pages.sections.transport.equipment.{ItemSection as GoodsReferenceSection, ItemsSection as GoodsReferencesSection}
+  def getGoodsReferences(
+      userAnswers: UserAnswers,
+      equipmentIndex: Index,
+      goodsReferenceIndex: Option[Index]
+  ): Seq[GoodsReference] = {
+    import pages.sections.transport.equipment.{
+      ItemSection as GoodsReferenceSection,
+      ItemsSection as GoodsReferencesSection
+    }
 
     val unavailableDeclarationGoodsItemNumbers = {
       val numberOfGoodsReferences = userAnswers.get(GoodsReferencesSection(equipmentIndex)).length
-      (0 until numberOfGoodsReferences).map(Index(_)).foldLeft(Seq.empty[BigInt]) {
-        case (acc, index) =>
-          if (goodsReferenceIndex.contains(index)) {
-            acc
-          } else {
-            userAnswers.get[Boolean](GoodsReferenceSection(equipmentIndex, index).path \ Removed) match {
-              case Some(true) => acc
-              case _ =>
-                userAnswers.get(ItemPage(equipmentIndex, index)) match {
-                  case Some(value) => acc :+ value
-                  case None        => acc
-                }
-            }
+      (0 until numberOfGoodsReferences).map(Index(_)).foldLeft(Seq.empty[BigInt]) { case (acc, index) =>
+        if (goodsReferenceIndex.contains(index)) {
+          acc
+        } else {
+          userAnswers.get[Boolean](GoodsReferenceSection(equipmentIndex, index).path \ Removed) match {
+            case Some(true) => acc
+            case _ =>
+              userAnswers.get(ItemPage(equipmentIndex, index)) match {
+                case Some(value) => acc :+ value
+                case None        => acc
+              }
           }
+        }
       }
     }
 
-    getGoodsReferences(userAnswers).filterNot {
-      goodsReference =>
-        unavailableDeclarationGoodsItemNumbers.contains(goodsReference.declarationGoodsItemNumber)
+    getGoodsReferences(userAnswers).filterNot { goodsReference =>
+      unavailableDeclarationGoodsItemNumbers.contains(goodsReference.declarationGoodsItemNumber)
     }
   }
 
-  def getGoodsReference(userAnswers: UserAnswers, equipmentIndex: Index, goodsReferenceIndex: Index): Option[GoodsReference] =
-    userAnswers.get(ItemPage(equipmentIndex, goodsReferenceIndex)).flatMap {
-      declarationGoodsItemNumber =>
-        getGoodsReferences(userAnswers).find {
-          _.declarationGoodsItemNumber == declarationGoodsItemNumber
-        }
+  def getGoodsReference(
+      userAnswers: UserAnswers,
+      equipmentIndex: Index,
+      goodsReferenceIndex: Index
+  ): Option[GoodsReference] =
+    userAnswers.get(ItemPage(equipmentIndex, goodsReferenceIndex)).flatMap { declarationGoodsItemNumber =>
+      getGoodsReferences(userAnswers).find {
+        _.declarationGoodsItemNumber == declarationGoodsItemNumber
+      }
     }
 
   private def getGoodsReferences(userAnswers: UserAnswers): Seq[GoodsReference] = {
@@ -74,7 +82,11 @@ class GoodsReferenceService @Inject() {
     } yield GoodsReference(declarationGoodsItemNumber, description)
   }
 
-  def setNextDeclarationGoodsItemNumber(userAnswers: UserAnswers, houseConsignmentIndex: Index, itemIndex: Index): Try[UserAnswers] =
+  def setNextDeclarationGoodsItemNumber(
+      userAnswers: UserAnswers,
+      houseConsignmentIndex: Index,
+      itemIndex: Index
+  ): Try[UserAnswers] =
     userAnswers.get(DeclarationGoodsItemNumberPage(houseConsignmentIndex, itemIndex)) match {
       case Some(_) =>
         Success(userAnswers)
@@ -88,6 +100,10 @@ class GoodsReferenceService @Inject() {
 
           declarationGoodsItemNumbers.maxOption.getOrElse(BigInt(0)) + 1
         }
-        userAnswers.set(DeclarationGoodsItemNumberPage(houseConsignmentIndex, itemIndex), nextDeclarationGoodsItemNumber)
+        userAnswers.set(
+          DeclarationGoodsItemNumberPage(houseConsignmentIndex, itemIndex),
+          nextDeclarationGoodsItemNumber
+        )
     }
+
 }

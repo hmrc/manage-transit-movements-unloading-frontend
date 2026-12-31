@@ -23,7 +23,11 @@ import org.scalacheck.Arbitrary.arbitrary
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import viewModels.houseConsignment.index.items.DescriptionViewModel.DescriptionViewModelProvider
 
-class DescriptionViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class DescriptionViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val houseConsignmentMode = arbitrary[Mode].sample.value
 
@@ -47,4 +51,5 @@ class DescriptionViewModelSpec extends SpecBase with AppWithDefaultMockFixtures 
       result.requiredError mustEqual "Enter the new description of item 2 in house consignment 1"
     }
   }
+
 }

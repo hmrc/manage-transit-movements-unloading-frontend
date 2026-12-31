@@ -30,25 +30,34 @@ class AddNumberOfPackagesYesNoViewSpec extends YesNoViewBehaviours {
   override def applyView(form: Form[Boolean]): HtmlFormat.Appendable =
     injector
       .instanceOf[AddNumberOfPackagesYesNoView]
-      .apply(form, mrn, arrivalId, houseConsignmentIndex, itemIndex, packageIndex, packageType.toString, NormalMode, NormalMode, NormalMode)(fakeRequest,
-                                                                                                                                             messages
-      )
+      .apply(
+        form,
+        mrn,
+        arrivalId,
+        houseConsignmentIndex,
+        itemIndex,
+        packageIndex,
+        packageType.toString,
+        NormalMode,
+        NormalMode,
+        NormalMode
+      )(fakeRequest, messages)
 
   override val prefix: String = "houseConsignment.index.items.packages.addNumberOfPackagesYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithInsetText(packageType.toString)
+  behave.like(pageWithInsetText(packageType.toString))
 
-  behave like pageWithHint("Adding the quantity is optional.")
+  behave.like(pageWithHint("Adding the quantity is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

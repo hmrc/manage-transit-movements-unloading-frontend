@@ -51,29 +51,45 @@ class AddAnotherSealViewSpec extends ListWithActionsViewBehaviours {
   override def applyMaxedOutView: HtmlFormat.Appendable =
     injector
       .instanceOf[AddAnotherSealView]
-      .apply(formProvider(maxedOutViewModel), mrn, arrivalId, maxedOutViewModel)(fakeRequest, messages, frontendAppConfig)
+      .apply(formProvider(maxedOutViewModel), mrn, arrivalId, maxedOutViewModel)(
+        fakeRequest,
+        messages,
+        frontendAppConfig
+      )
 
   override val prefix: String = "transportEquipment.index.addAnotherSeal"
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithMoreItemsAllowed(notMaxedOutViewModel.count, equipmentIndex.display)(notMaxedOutViewModel.count, equipmentIndex.display)
+  behave.like(
+    pageWithMoreItemsAllowed(notMaxedOutViewModel.count, equipmentIndex.display)(
+      notMaxedOutViewModel.count,
+      equipmentIndex.display
+    )
+  )
 
-  behave like pageWithItemsMaxedOut(maxedOutViewModel.count, equipmentIndex.display)(equipmentIndex.display)
+  behave.like(pageWithItemsMaxedOut(maxedOutViewModel.count, equipmentIndex.display)(equipmentIndex.display))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 
   "page with no items" - {
 
     val doc = parseView(applyNoSealView)
 
-    behave like pageWithTitle(doc, s"$prefix.empty", noSealViewModel.count, equipmentIndex.display)
+    behave.like(pageWithTitle(doc, s"$prefix.empty", noSealViewModel.count, equipmentIndex.display))
 
-    behave like pageWithHeading(doc, s"$prefix.empty", noSealViewModel.count, equipmentIndex.display)
+    behave.like(pageWithHeading(doc, s"$prefix.empty", noSealViewModel.count, equipmentIndex.display))
 
-    behave like pageWithRadioItems(document = doc, legendIsHeading = false, args = Seq(noSealViewModel.count, equipmentIndex.display))
+    behave.like(
+      pageWithRadioItems(
+        document = doc,
+        legendIsHeading = false,
+        args = Seq(noSealViewModel.count, equipmentIndex.display)
+      )
+    )
 
   }
+
 }

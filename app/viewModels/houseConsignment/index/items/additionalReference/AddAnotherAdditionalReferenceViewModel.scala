@@ -26,11 +26,11 @@ import play.api.mvc.Call
 import viewModels.{AddAnotherViewModel, ListItem}
 
 case class AddAnotherAdditionalReferenceViewModel(
-  listItems: Seq[ListItem],
-  onSubmitCall: Call,
-  nextIndex: Index,
-  houseConsignmentIndex: Index,
-  itemIndex: Index
+    listItems: Seq[ListItem],
+    onSubmitCall: Call,
+    nextIndex: Index,
+    houseConsignmentIndex: Index,
+    itemIndex: Index
 ) extends AddAnotherViewModel {
   override val prefix: String = "houseConsignment.index.items.additionalReference.addAnotherAdditionalReference"
 
@@ -56,39 +56,48 @@ object AddAnotherAdditionalReferenceViewModel {
   class AddAnotherAdditionalReferenceViewModelProvider {
 
     def apply(
-      userAnswers: UserAnswers,
-      arrivalId: ArrivalId,
-      houseConsignmentMode: Mode,
-      itemMode: Mode,
-      houseConsignmentIndex: Index,
-      itemIndex: Index
+        userAnswers: UserAnswers,
+        arrivalId: ArrivalId,
+        houseConsignmentMode: Mode,
+        itemMode: Mode,
+        houseConsignmentIndex: Index,
+        itemIndex: Index
     ): AddAnotherAdditionalReferenceViewModel = {
 
       val array = userAnswers.get(AdditionalReferencesSection(houseConsignmentIndex, itemIndex))
 
-      val listItems = array.flatMapWithIndex {
-        case (_, additionalReferenceIndex) =>
-          AdditionalReference(userAnswers, houseConsignmentIndex, itemIndex, additionalReferenceIndex).map {
-            additionalReference =>
-              ListItem(
-                name = additionalReference.forAddAnotherDisplay,
-                changeUrl = None,
-                removeUrl = Some(
-                  routes.RemoveAdditionalReferenceYesNoController
-                    .onPageLoad(arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex, additionalReferenceIndex)
-                    .url
-                )
+      val listItems = array.flatMapWithIndex { case (_, additionalReferenceIndex) =>
+        AdditionalReference(userAnswers, houseConsignmentIndex, itemIndex, additionalReferenceIndex).map {
+          additionalReference =>
+            ListItem(
+              name = additionalReference.forAddAnotherDisplay,
+              changeUrl = None,
+              removeUrl = Some(
+                routes.RemoveAdditionalReferenceYesNoController
+                  .onPageLoad(
+                    arrivalId,
+                    houseConsignmentMode,
+                    itemMode,
+                    houseConsignmentIndex,
+                    itemIndex,
+                    additionalReferenceIndex
+                  )
+                  .url
               )
-          }
+            )
+        }
       }
 
       new AddAnotherAdditionalReferenceViewModel(
         listItems,
-        onSubmitCall = routes.AddAnotherAdditionalReferenceController.onSubmit(arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex),
+        onSubmitCall = routes.AddAnotherAdditionalReferenceController
+          .onSubmit(arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex),
         nextIndex = array.nextIndex,
         houseConsignmentIndex,
         itemIndex
       )
     }
+
   }
+
 }

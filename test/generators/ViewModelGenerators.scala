@@ -27,7 +27,12 @@ import uk.gov.hmrc.govukfrontend.views.html.components.implicits.*
 import uk.gov.hmrc.govukfrontend.views.viewmodels.content.*
 import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.*
 import viewModels.additionalReference.index.{AddAnotherAdditionalReferenceViewModel, AdditionalReferenceTypeViewModel}
-import viewModels.documents.{AddAnotherDocumentViewModel, AdditionalInformationViewModel, DocumentReferenceNumberViewModel, TypeViewModel}
+import viewModels.documents.{
+  AddAnotherDocumentViewModel,
+  AdditionalInformationViewModel,
+  DocumentReferenceNumberViewModel,
+  TypeViewModel
+}
 import viewModels.houseConsignment.AddAnotherHouseConsignmentViewModel
 import viewModels.houseConsignment.index.additionalReference.AdditionalReferenceTypeViewModel as HCAdditionalReferenceTypeViewModel
 import viewModels.houseConsignment.index.departureTransportMeans.{
@@ -56,7 +61,6 @@ import viewModels.houseConsignment.index.items.packages.{
   PackageTypeViewModel
 }
 import viewModels.houseConsignment.index.items.{
-  document as hcItemViewModel,
   AddAnotherItemViewModel,
   CombinedNomenclatureCodeViewModel,
   CommodityCodeViewModel,
@@ -64,12 +68,17 @@ import viewModels.houseConsignment.index.items.{
   DescriptionViewModel,
   GrossWeightViewModel,
   NetWeightViewModel,
-  UniqueConsignmentReferenceViewModel as ItemUniqueConsignmentReferenceViewModel
+  UniqueConsignmentReferenceViewModel as ItemUniqueConsignmentReferenceViewModel,
+  document as hcItemViewModel
 }
 import viewModels.sections.Section.{AccordionSection, StaticSection}
 import viewModels.transportEquipment.AddAnotherEquipmentViewModel
 import viewModels.transportEquipment.index.seals.SealIdentificationNumberViewModel
-import viewModels.transportEquipment.index.{AddAnotherSealViewModel, ApplyAnotherItemViewModel, ContainerIdentificationNumberViewModel}
+import viewModels.transportEquipment.index.{
+  AddAnotherSealViewModel,
+  ApplyAnotherItemViewModel,
+  ContainerIdentificationNumberViewModel
+}
 import viewModels.*
 
 trait ViewModelGenerators {
@@ -198,9 +207,7 @@ trait ViewModelGenerators {
     for {
       radioItems   <- listWithMaxLength[RadioItem]()
       checkedIndex <- Gen.choose(0, radioItems.length - 1)
-    } yield radioItems.zipWithIndex.map {
-      case (radioItem, index) => radioItem.copy(checked = index == checkedIndex)
-    }
+    } yield radioItems.zipWithIndex.map { case (radioItem, index) => radioItem.copy(checked = index == checkedIndex) }
   }
 
   implicit lazy val arbitraryLabel: Arbitrary[Label] = Arbitrary {
@@ -252,13 +259,14 @@ trait ViewModelGenerators {
     } yield PackageShippingMarksViewModel(heading, title, requiredError)
   }
 
-  implicit lazy val arbitrarySealIdentificationNumberViewModel: Arbitrary[SealIdentificationNumberViewModel] = Arbitrary {
-    for {
-      heading       <- nonEmptyString
-      title         <- nonEmptyString
-      requiredError <- nonEmptyString
-    } yield SealIdentificationNumberViewModel(heading, title, requiredError)
-  }
+  implicit lazy val arbitrarySealIdentificationNumberViewModel: Arbitrary[SealIdentificationNumberViewModel] =
+    Arbitrary {
+      for {
+        heading       <- nonEmptyString
+        title         <- nonEmptyString
+        requiredError <- nonEmptyString
+      } yield SealIdentificationNumberViewModel(heading, title, requiredError)
+    }
 
   implicit lazy val addAnotherHouseConsignmentItemViewModelViewModel: Arbitrary[AddAnotherItemViewModel] = Arbitrary {
     for {
@@ -268,7 +276,8 @@ trait ViewModelGenerators {
     } yield AddAnotherItemViewModel(listItems, onSubmitCall, Index(0), nextIndex)
   }
 
-  implicit lazy val arbitraryDepartureTransportMeansCountryViewModel: Arbitrary[departureTransportMeans.CountryViewModel] = Arbitrary {
+  implicit lazy val arbitraryDepartureTransportMeansCountryViewModel
+      : Arbitrary[departureTransportMeans.CountryViewModel] = Arbitrary {
     for {
       heading       <- nonEmptyString
       title         <- nonEmptyString
@@ -276,13 +285,14 @@ trait ViewModelGenerators {
     } yield departureTransportMeans.CountryViewModel(heading, title, requiredError)
   }
 
-  implicit lazy val arbitraryCountriesOfRoutingCountryViewModel: Arbitrary[countriesOfRouting.CountryViewModel] = Arbitrary {
-    for {
-      heading       <- nonEmptyString
-      title         <- nonEmptyString
-      requiredError <- nonEmptyString
-    } yield countriesOfRouting.CountryViewModel(heading, title, requiredError)
-  }
+  implicit lazy val arbitraryCountriesOfRoutingCountryViewModel: Arbitrary[countriesOfRouting.CountryViewModel] =
+    Arbitrary {
+      for {
+        heading       <- nonEmptyString
+        title         <- nonEmptyString
+        requiredError <- nonEmptyString
+      } yield countriesOfRouting.CountryViewModel(heading, title, requiredError)
+    }
 
   implicit lazy val arbitraryHouseConsignmentCountryViewModel: Arbitrary[HouseConsignmentCountryViewModel] = Arbitrary {
     for {
@@ -292,15 +302,17 @@ trait ViewModelGenerators {
     } yield HouseConsignmentCountryViewModel(heading, title, requiredError)
   }
 
-  implicit lazy val arbitraryIdentificationViewModel: Arbitrary[departureTransportMeans.IdentificationViewModel] = Arbitrary {
-    for {
-      heading       <- nonEmptyString
-      title         <- nonEmptyString
-      requiredError <- nonEmptyString
-    } yield departureTransportMeans.IdentificationViewModel(heading, title, requiredError)
-  }
+  implicit lazy val arbitraryIdentificationViewModel: Arbitrary[departureTransportMeans.IdentificationViewModel] =
+    Arbitrary {
+      for {
+        heading       <- nonEmptyString
+        title         <- nonEmptyString
+        requiredError <- nonEmptyString
+      } yield departureTransportMeans.IdentificationViewModel(heading, title, requiredError)
+    }
 
-  implicit lazy val arbitraryIdentificationNumberViewModel: Arbitrary[departureTransportMeans.IdentificationNumberViewModel] = Arbitrary {
+  implicit lazy val arbitraryIdentificationNumberViewModel
+      : Arbitrary[departureTransportMeans.IdentificationNumberViewModel] = Arbitrary {
     for {
       heading       <- nonEmptyString
       title         <- nonEmptyString
@@ -332,7 +344,8 @@ trait ViewModelGenerators {
     } yield ApplyAnotherItemViewModel(listItems, onSubmitCall, Index(0), isNumberItemsZero = false, nextIndex)
   }
 
-  implicit lazy val arbitraryAddAnotherDepartureMeansOfTransportViewModel: Arbitrary[departureTransportMeans.AddAnotherDepartureMeansOfTransportViewModel] =
+  implicit lazy val arbitraryAddAnotherDepartureMeansOfTransportViewModel
+      : Arbitrary[departureTransportMeans.AddAnotherDepartureMeansOfTransportViewModel] =
     Arbitrary {
       for {
         listItems    <- arbitrary[Seq[ListItem]]
@@ -341,7 +354,8 @@ trait ViewModelGenerators {
       } yield departureTransportMeans.AddAnotherDepartureMeansOfTransportViewModel(listItems, onSubmitCall, nextIndex)
     }
 
-  implicit lazy val arbitraryAddAnotherCountryOfRoutingViewModel: Arbitrary[countriesOfRouting.AddAnotherCountryViewModel] =
+  implicit lazy val arbitraryAddAnotherCountryOfRoutingViewModel
+      : Arbitrary[countriesOfRouting.AddAnotherCountryViewModel] =
     Arbitrary {
       for {
         listItems    <- arbitrary[Seq[ListItem]]
@@ -350,13 +364,19 @@ trait ViewModelGenerators {
       } yield countriesOfRouting.AddAnotherCountryViewModel(listItems, onSubmitCall, nextIndex)
     }
 
-  implicit lazy val arbitraryAddAnotherDepartureMeansOfTransportHCViewModel
-    : Arbitrary[viewModels.houseConsignment.index.departureTransportMeans.AddAnotherDepartureMeansOfTransportViewModel] = Arbitrary {
+  implicit lazy val arbitraryAddAnotherDepartureMeansOfTransportHCViewModel: Arbitrary[
+    viewModels.houseConsignment.index.departureTransportMeans.AddAnotherDepartureMeansOfTransportViewModel
+  ] = Arbitrary {
     for {
       listItems    <- arbitrary[Seq[ListItem]]
       onSubmitCall <- arbitrary[Call]
       nextIndex    <- arbitrary[Index]
-    } yield viewModels.houseConsignment.index.departureTransportMeans.AddAnotherDepartureMeansOfTransportViewModel(listItems, onSubmitCall, nextIndex, Index(0))
+    } yield viewModels.houseConsignment.index.departureTransportMeans.AddAnotherDepartureMeansOfTransportViewModel(
+      listItems,
+      onSubmitCall,
+      nextIndex,
+      Index(0)
+    )
   }
 
   implicit lazy val addAnotherEquipmentViewModel: Arbitrary[AddAnotherEquipmentViewModel] = Arbitrary {
@@ -377,7 +397,8 @@ trait ViewModelGenerators {
     } yield AddAnotherDocumentViewModel(listItems, onSubmitCall, nextIndex, documents, allowMore)
   }
 
-  implicit lazy val houseConsignmentAddAnotherDocumentViewModel: Arbitrary[AddAnotherHouseConsignmentDocumentViewModel] = Arbitrary {
+  implicit lazy val houseConsignmentAddAnotherDocumentViewModel
+      : Arbitrary[AddAnotherHouseConsignmentDocumentViewModel] = Arbitrary {
     for {
       listItems    <- arbitrary[Seq[ListItem]]
       onSubmitCall <- arbitrary[Call]
@@ -387,24 +408,32 @@ trait ViewModelGenerators {
     } yield AddAnotherHouseConsignmentDocumentViewModel(listItems, onSubmitCall, nextIndex, documents, allowMore)
   }
 
-  implicit lazy val houseConsignmentDocumentAddAnotherDocumentViewModel: Arbitrary[DocumentsAddAnotherHouseConsignmentDocumentViewModel] = Arbitrary {
+  implicit lazy val houseConsignmentDocumentAddAnotherDocumentViewModel
+      : Arbitrary[DocumentsAddAnotherHouseConsignmentDocumentViewModel] = Arbitrary {
     for {
       listItems    <- arbitrary[Seq[ListItem]]
       onSubmitCall <- arbitrary[Call]
       nextIndex    <- arbitrary[Index]
       documents    <- arbitrary[HouseConsignmentLevelDocuments](arbitraryHouseConsignmentLevelDocuments)
       allowMore    <- arbitrary[Boolean]
-    } yield DocumentsAddAnotherHouseConsignmentDocumentViewModel(listItems, onSubmitCall, nextIndex, documents, allowMore)
+    } yield DocumentsAddAnotherHouseConsignmentDocumentViewModel(
+      listItems,
+      onSubmitCall,
+      nextIndex,
+      documents,
+      allowMore
+    )
   }
 
-  implicit lazy val arbitraryContainerIdentificationNumberViewModel: Arbitrary[ContainerIdentificationNumberViewModel] = Arbitrary {
-    for {
-      heading       <- nonEmptyString
-      title         <- nonEmptyString
-      requiredError <- nonEmptyString
-      paragraph     <- nonEmptyString
-    } yield ContainerIdentificationNumberViewModel(heading, title, requiredError, Some(paragraph))
-  }
+  implicit lazy val arbitraryContainerIdentificationNumberViewModel: Arbitrary[ContainerIdentificationNumberViewModel] =
+    Arbitrary {
+      for {
+        heading       <- nonEmptyString
+        title         <- nonEmptyString
+        requiredError <- nonEmptyString
+        paragraph     <- nonEmptyString
+      } yield ContainerIdentificationNumberViewModel(heading, title, requiredError, Some(paragraph))
+    }
 
   implicit lazy val arbitraryDocumentReferenceNumberViewModel: Arbitrary[DocumentReferenceNumberViewModel] = Arbitrary {
     for {
@@ -437,9 +466,10 @@ trait ViewModelGenerators {
     } yield ConsignmentLevelDocuments(support, transport)
   }
 
-  implicit lazy val arbitraryConsignmentLevelDocumentsMaxedOutTransport: Arbitrary[ConsignmentLevelDocuments] = Arbitrary {
-    ConsignmentLevelDocuments(0, maxTransportDoc)
-  }
+  implicit lazy val arbitraryConsignmentLevelDocumentsMaxedOutTransport: Arbitrary[ConsignmentLevelDocuments] =
+    Arbitrary {
+      ConsignmentLevelDocuments(0, maxTransportDoc)
+    }
 
   implicit lazy val arbitraryConsignmentLevelDocumentsMaxedOutSupport: Arbitrary[ConsignmentLevelDocuments] = Arbitrary {
     ConsignmentLevelDocuments(maxSupportDoc, 0)
@@ -461,13 +491,15 @@ trait ViewModelGenerators {
     } yield HouseConsignmentLevelDocuments(support, transport)
   }
 
-  implicit lazy val arbitraryHouseConsignmentLevelDocumentsMaxedOutTransport: Arbitrary[HouseConsignmentLevelDocuments] = Arbitrary {
+  implicit lazy val arbitraryHouseConsignmentLevelDocumentsMaxedOutTransport
+      : Arbitrary[HouseConsignmentLevelDocuments] = Arbitrary {
     HouseConsignmentLevelDocuments(0, maxTransportDocHC)
   }
 
-  implicit lazy val arbitraryHouseConsignmentLevelDocumentsMaxedOutSupport: Arbitrary[HouseConsignmentLevelDocuments] = Arbitrary {
-    HouseConsignmentLevelDocuments(maxSupportDocHC, 0)
-  }
+  implicit lazy val arbitraryHouseConsignmentLevelDocumentsMaxedOutSupport: Arbitrary[HouseConsignmentLevelDocuments] =
+    Arbitrary {
+      HouseConsignmentLevelDocuments(maxSupportDocHC, 0)
+    }
 
   implicit lazy val arbitraryHouseConsignmentItemTypeViewModel: Arbitrary[hcItemViewModel.TypeViewModel] = Arbitrary {
     for {
@@ -487,61 +519,65 @@ trait ViewModelGenerators {
     } yield hcViewModel.TypeViewModel(heading, title, requiredError, documents)
   }
 
-  implicit lazy val arbitraryItemsDocumentReferenceNumberViewModel: Arbitrary[ItemsDocumentReferenceNumberViewModel] = Arbitrary {
-    for {
-      heading       <- nonEmptyString
-      title         <- nonEmptyString
-      requiredError <- nonEmptyString
-    } yield ItemsDocumentReferenceNumberViewModel(heading, title, requiredError)
-  }
+  implicit lazy val arbitraryItemsDocumentReferenceNumberViewModel: Arbitrary[ItemsDocumentReferenceNumberViewModel] =
+    Arbitrary {
+      for {
+        heading       <- nonEmptyString
+        title         <- nonEmptyString
+        requiredError <- nonEmptyString
+      } yield ItemsDocumentReferenceNumberViewModel(heading, title, requiredError)
+    }
 
-  implicit lazy val arbitraryItemsAdditionalInformationViewModel: Arbitrary[ItemsAdditionalInformationViewModel] = Arbitrary {
-    for {
-      heading       <- nonEmptyString
-      title         <- nonEmptyString
-      requiredError <- nonEmptyString
-    } yield ItemsAdditionalInformationViewModel(heading, title, requiredError)
-  }
+  implicit lazy val arbitraryItemsAdditionalInformationViewModel: Arbitrary[ItemsAdditionalInformationViewModel] =
+    Arbitrary {
+      for {
+        heading       <- nonEmptyString
+        title         <- nonEmptyString
+        requiredError <- nonEmptyString
+      } yield ItemsAdditionalInformationViewModel(heading, title, requiredError)
+    }
 
-  implicit lazy val arbitraryItemsAdditionalReferenceViewModel: Arbitrary[AdditionalReferenceTypeItemViewModel] = Arbitrary {
-    for {
-      heading       <- nonEmptyString
-      title         <- nonEmptyString
-      requiredError <- nonEmptyString
-      arrivalId     <- nonEmptyString
-    } yield AdditionalReferenceTypeItemViewModel(
-      heading,
-      title,
-      requiredError,
-      ArrivalId(arrivalId),
-      NormalMode,
-      NormalMode,
-      NormalMode,
-      Index(0),
-      Index(0),
-      Index(0)
-    )
-  }
+  implicit lazy val arbitraryItemsAdditionalReferenceViewModel: Arbitrary[AdditionalReferenceTypeItemViewModel] =
+    Arbitrary {
+      for {
+        heading       <- nonEmptyString
+        title         <- nonEmptyString
+        requiredError <- nonEmptyString
+        arrivalId     <- nonEmptyString
+      } yield AdditionalReferenceTypeItemViewModel(
+        heading,
+        title,
+        requiredError,
+        ArrivalId(arrivalId),
+        NormalMode,
+        NormalMode,
+        NormalMode,
+        Index(0),
+        Index(0),
+        Index(0)
+      )
+    }
 
-  implicit lazy val arbitraryItemsAdditionalReferenceNumberViewModel: Arbitrary[AdditionalReferenceNumberViewModel] = Arbitrary {
-    for {
-      heading       <- nonEmptyString
-      title         <- nonEmptyString
-      requiredError <- nonEmptyString
-      arrivalId     <- nonEmptyString
-    } yield AdditionalReferenceNumberViewModel(
-      heading,
-      title,
-      requiredError,
-      ArrivalId(arrivalId),
-      NormalMode,
-      NormalMode,
-      NormalMode,
-      Index(0),
-      Index(0),
-      Index(0)
-    )
-  }
+  implicit lazy val arbitraryItemsAdditionalReferenceNumberViewModel: Arbitrary[AdditionalReferenceNumberViewModel] =
+    Arbitrary {
+      for {
+        heading       <- nonEmptyString
+        title         <- nonEmptyString
+        requiredError <- nonEmptyString
+        arrivalId     <- nonEmptyString
+      } yield AdditionalReferenceNumberViewModel(
+        heading,
+        title,
+        requiredError,
+        ArrivalId(arrivalId),
+        NormalMode,
+        NormalMode,
+        NormalMode,
+        Index(0),
+        Index(0),
+        Index(0)
+      )
+    }
 
   implicit lazy val arbitraryAdditionalReferenceViewModel: Arbitrary[AdditionalReferenceTypeViewModel] = Arbitrary {
     for {
@@ -552,7 +588,8 @@ trait ViewModelGenerators {
     } yield AdditionalReferenceTypeViewModel(heading, title, requiredError, ArrivalId(arrivalId), NormalMode, Index(0))
   }
 
-  implicit lazy val arbitraryAdditionalReferenceNumberViewModel: Arbitrary[viewModels.additionalReference.index.AdditionalReferenceNumberViewModel] =
+  implicit lazy val arbitraryAdditionalReferenceNumberViewModel
+      : Arbitrary[viewModels.additionalReference.index.AdditionalReferenceNumberViewModel] =
     Arbitrary {
       for {
         heading       <- nonEmptyString
@@ -568,36 +605,45 @@ trait ViewModelGenerators {
     } yield AddAnotherSealViewModel(listItems, onSubmitCall, Index(0), Index(0))
   }
 
-  implicit lazy val addAnotherAdditionalReferenceViewModelViewModel: Arbitrary[AddAnotherAdditionalReferenceViewModel] = Arbitrary {
-    for {
-      listItems    <- arbitrary[Seq[ListItem]]
-      onSubmitCall <- arbitrary[Call]
-      nextIndex    <- arbitrary[Index]
-    } yield AddAnotherAdditionalReferenceViewModel(listItems, onSubmitCall, nextIndex)
-  }
+  implicit lazy val addAnotherAdditionalReferenceViewModelViewModel: Arbitrary[AddAnotherAdditionalReferenceViewModel] =
+    Arbitrary {
+      for {
+        listItems    <- arbitrary[Seq[ListItem]]
+        onSubmitCall <- arbitrary[Call]
+        nextIndex    <- arbitrary[Index]
+      } yield AddAnotherAdditionalReferenceViewModel(listItems, onSubmitCall, nextIndex)
+    }
 
   implicit lazy val addAnotherAdditionalReferenceViewModelViewModelHouseConsignmentItemLevel
-    : Arbitrary[viewModels.houseConsignment.index.items.additionalReference.AddAnotherAdditionalReferenceViewModel] = Arbitrary {
-    for {
-      listItems    <- arbitrary[Seq[ListItem]]
-      onSubmitCall <- arbitrary[Call]
-      nextIndex    <- arbitrary[Index]
-    } yield viewModels.houseConsignment.index.items.additionalReference.AddAnotherAdditionalReferenceViewModel(listItems,
-                                                                                                               onSubmitCall,
-                                                                                                               nextIndex,
-                                                                                                               Index(0),
-                                                                                                               Index(0)
-    )
-  }
+      : Arbitrary[viewModels.houseConsignment.index.items.additionalReference.AddAnotherAdditionalReferenceViewModel] =
+    Arbitrary {
+      for {
+        listItems    <- arbitrary[Seq[ListItem]]
+        onSubmitCall <- arbitrary[Call]
+        nextIndex    <- arbitrary[Index]
+      } yield viewModels.houseConsignment.index.items.additionalReference.AddAnotherAdditionalReferenceViewModel(
+        listItems,
+        onSubmitCall,
+        nextIndex,
+        Index(0),
+        Index(0)
+      )
+    }
 
   implicit lazy val addAnotherAdditionalReferenceViewModelViewModelHouseConsignmentLevel
-    : Arbitrary[viewModels.houseConsignment.index.additionalReference.AddAnotherAdditionalReferenceViewModel] = Arbitrary {
-    for {
-      listItems    <- arbitrary[Seq[ListItem]]
-      onSubmitCall <- arbitrary[Call]
-      nextIndex    <- arbitrary[Index]
-    } yield viewModels.houseConsignment.index.additionalReference.AddAnotherAdditionalReferenceViewModel(listItems, onSubmitCall, nextIndex, Index(0))
-  }
+      : Arbitrary[viewModels.houseConsignment.index.additionalReference.AddAnotherAdditionalReferenceViewModel] =
+    Arbitrary {
+      for {
+        listItems    <- arbitrary[Seq[ListItem]]
+        onSubmitCall <- arbitrary[Call]
+        nextIndex    <- arbitrary[Index]
+      } yield viewModels.houseConsignment.index.additionalReference.AddAnotherAdditionalReferenceViewModel(
+        listItems,
+        onSubmitCall,
+        nextIndex,
+        Index(0)
+      )
+    }
 
   implicit lazy val arbitraryAddAnotherPackageViewModel: Arbitrary[AddAnotherPackageViewModel] = Arbitrary {
     for {
@@ -613,20 +659,35 @@ trait ViewModelGenerators {
       title         <- nonEmptyString
       requiredError <- nonEmptyString
       arrivalId     <- nonEmptyString
-    } yield HCAdditionalReferenceTypeViewModel(heading, title, requiredError, ArrivalId(arrivalId), NormalMode, NormalMode, Index(0), Index(0))
+    } yield HCAdditionalReferenceTypeViewModel(
+      heading,
+      title,
+      requiredError,
+      ArrivalId(arrivalId),
+      NormalMode,
+      NormalMode,
+      Index(0),
+      Index(0)
+    )
   }
 
   implicit lazy val arbitraryHouseConsignmentIdentificationViewModel
-    : Arbitrary[viewModels.houseConsignment.index.departureTransportMeans.IdentificationViewModel] = Arbitrary {
+      : Arbitrary[viewModels.houseConsignment.index.departureTransportMeans.IdentificationViewModel] = Arbitrary {
     for {
       heading       <- nonEmptyString
       title         <- nonEmptyString
       requiredError <- nonEmptyString
       paragraph     <- nonEmptyString
-    } yield viewModels.houseConsignment.index.departureTransportMeans.IdentificationViewModel(heading, title, requiredError, Some(paragraph))
+    } yield viewModels.houseConsignment.index.departureTransportMeans.IdentificationViewModel(
+      heading,
+      title,
+      requiredError,
+      Some(paragraph)
+    )
   }
 
-  implicit lazy val arbitraryHCDocumentsAdditionalInformationViewModel: Arbitrary[viewModels.houseConsignment.index.documents.AdditionalInformationViewModel] =
+  implicit lazy val arbitraryHCDocumentsAdditionalInformationViewModel
+      : Arbitrary[viewModels.houseConsignment.index.documents.AdditionalInformationViewModel] =
     Arbitrary {
       for {
         heading       <- nonEmptyString
@@ -635,13 +696,14 @@ trait ViewModelGenerators {
       } yield viewModels.houseConsignment.index.documents.AdditionalInformationViewModel(heading, title, requiredError)
     }
 
-  implicit lazy val arbitraryAddAnotherHouseConsignmentViewModel: Arbitrary[AddAnotherHouseConsignmentViewModel] = Arbitrary {
-    for {
-      listItems    <- arbitrary[Seq[ListItem]]
-      onSubmitCall <- arbitrary[Call]
-      nextIndex    <- arbitrary[Index]
-    } yield AddAnotherHouseConsignmentViewModel(listItems, onSubmitCall, nextIndex)
-  }
+  implicit lazy val arbitraryAddAnotherHouseConsignmentViewModel: Arbitrary[AddAnotherHouseConsignmentViewModel] =
+    Arbitrary {
+      for {
+        listItems    <- arbitrary[Seq[ListItem]]
+        onSubmitCall <- arbitrary[Call]
+        nextIndex    <- arbitrary[Index]
+      } yield AddAnotherHouseConsignmentViewModel(listItems, onSubmitCall, nextIndex)
+    }
 
   implicit lazy val arbitraryItemDescriptionViewModel: Arbitrary[DescriptionViewModel] = Arbitrary {
     for {
@@ -670,22 +732,42 @@ trait ViewModelGenerators {
     } yield NetWeightViewModel(heading, title, requiredError, arrivalId, NormalMode, NormalMode, Index(0), Index(0))
   }
 
-  implicit lazy val arbitraryItemCustomsUnionAndStatisticsCodeViewModel: Arbitrary[CustomsUnionAndStatisticsCodeViewModel] = Arbitrary {
+  implicit lazy val arbitraryItemCustomsUnionAndStatisticsCodeViewModel
+      : Arbitrary[CustomsUnionAndStatisticsCodeViewModel] = Arbitrary {
     for {
       heading       <- nonEmptyString
       title         <- nonEmptyString
       requiredError <- nonEmptyString
       arrivalId     <- arbitrary[ArrivalId]
-    } yield CustomsUnionAndStatisticsCodeViewModel(heading, title, requiredError, arrivalId, NormalMode, NormalMode, Index(0), Index(0))
+    } yield CustomsUnionAndStatisticsCodeViewModel(
+      heading,
+      title,
+      requiredError,
+      arrivalId,
+      NormalMode,
+      NormalMode,
+      Index(0),
+      Index(0)
+    )
   }
 
-  implicit lazy val arbitraryItemUniqueConsignmentReferenceViewModel: Arbitrary[ItemUniqueConsignmentReferenceViewModel] = Arbitrary {
+  implicit lazy val arbitraryItemUniqueConsignmentReferenceViewModel
+      : Arbitrary[ItemUniqueConsignmentReferenceViewModel] = Arbitrary {
     for {
       heading       <- nonEmptyString
       title         <- nonEmptyString
       requiredError <- nonEmptyString
       arrivalId     <- arbitrary[ArrivalId]
-    } yield ItemUniqueConsignmentReferenceViewModel(heading, title, requiredError, arrivalId, NormalMode, NormalMode, Index(0), Index(0))
+    } yield ItemUniqueConsignmentReferenceViewModel(
+      heading,
+      title,
+      requiredError,
+      arrivalId,
+      NormalMode,
+      NormalMode,
+      Index(0),
+      Index(0)
+    )
   }
 
   implicit lazy val arbitraryItemCommodityCodeViewModel: Arbitrary[CommodityCodeViewModel] = Arbitrary {
@@ -695,33 +777,55 @@ trait ViewModelGenerators {
       requiredError <- nonEmptyString
       arrivalId     <- arbitrary[ArrivalId]
       invalidError  <- nonEmptyString
-    } yield CommodityCodeViewModel(heading, title, requiredError, arrivalId, NormalMode, NormalMode, Index(0), Index(0), invalidError)
+    } yield CommodityCodeViewModel(
+      heading,
+      title,
+      requiredError,
+      arrivalId,
+      NormalMode,
+      NormalMode,
+      Index(0),
+      Index(0),
+      invalidError
+    )
   }
 
-  implicit lazy val arbitraryConsignmentUniqueReferenceNumberViewModel: Arbitrary[UniqueConsignmentReferenceViewModel] = Arbitrary {
-    for {
-      heading       <- nonEmptyString
-      title         <- nonEmptyString
-      requiredError <- nonEmptyString
-    } yield UniqueConsignmentReferenceViewModel(heading, title, requiredError)
-  }
+  implicit lazy val arbitraryConsignmentUniqueReferenceNumberViewModel: Arbitrary[UniqueConsignmentReferenceViewModel] =
+    Arbitrary {
+      for {
+        heading       <- nonEmptyString
+        title         <- nonEmptyString
+        requiredError <- nonEmptyString
+      } yield UniqueConsignmentReferenceViewModel(heading, title, requiredError)
+    }
 
-  implicit lazy val arbitraryHouseConsignmentUniqueReferenceNumberViewModel: Arbitrary[HouseConsignmentUCRViewModel] = Arbitrary {
-    for {
-      heading       <- nonEmptyString
-      title         <- nonEmptyString
-      requiredError <- nonEmptyString
-    } yield HouseConsignmentUCRViewModel(heading, title, requiredError, Index(0))
-  }
+  implicit lazy val arbitraryHouseConsignmentUniqueReferenceNumberViewModel: Arbitrary[HouseConsignmentUCRViewModel] =
+    Arbitrary {
+      for {
+        heading       <- nonEmptyString
+        title         <- nonEmptyString
+        requiredError <- nonEmptyString
+      } yield HouseConsignmentUCRViewModel(heading, title, requiredError, Index(0))
+    }
 
-  implicit lazy val arbitraryItemCombinedNomenclatureCodeViewModel: Arbitrary[CombinedNomenclatureCodeViewModel] = Arbitrary {
-    for {
-      heading       <- nonEmptyString
-      title         <- nonEmptyString
-      requiredError <- nonEmptyString
-      arrivalId     <- arbitrary[ArrivalId]
-    } yield CombinedNomenclatureCodeViewModel(heading, title, requiredError, arrivalId, NormalMode, NormalMode, Index(0), Index(0))
-  }
+  implicit lazy val arbitraryItemCombinedNomenclatureCodeViewModel: Arbitrary[CombinedNomenclatureCodeViewModel] =
+    Arbitrary {
+      for {
+        heading       <- nonEmptyString
+        title         <- nonEmptyString
+        requiredError <- nonEmptyString
+        arrivalId     <- arbitrary[ArrivalId]
+      } yield CombinedNomenclatureCodeViewModel(
+        heading,
+        title,
+        requiredError,
+        arrivalId,
+        NormalMode,
+        NormalMode,
+        Index(0),
+        Index(0)
+      )
+    }
 
   implicit lazy val arbitraryOtherThingsToReportViewModel: Arbitrary[OtherThingsToReportViewModel] = Arbitrary {
     for {
@@ -732,18 +836,27 @@ trait ViewModelGenerators {
       maxLengthError <- nonEmptyString
       invalidError   <- nonEmptyString
       onSubmitCall   <- arbitrary[Call]
-    } yield OtherThingsToReportViewModel(title, heading, additionalHtml, requiredError, maxLengthError, invalidError, onSubmitCall)
+    } yield OtherThingsToReportViewModel(
+      title,
+      heading,
+      additionalHtml,
+      requiredError,
+      maxLengthError,
+      invalidError,
+      onSubmitCall
+    )
   }
 
-  implicit lazy val arbitraryOtherThingsToReportAdditionalHtml: Arbitrary[OtherThingsToReportViewModel.AdditionalHtml] = Arbitrary {
-    for {
-      paragraph1 <- nonEmptyString
-      paragraph2 <- nonEmptyString
-      linkText   <- nonEmptyString
-      linkHref   <- arbitrary[Call]
-      paragraph3 <- nonEmptyString
-    } yield OtherThingsToReportViewModel.AdditionalHtml(paragraph1, paragraph2, linkText, linkHref, paragraph3)
-  }
+  implicit lazy val arbitraryOtherThingsToReportAdditionalHtml: Arbitrary[OtherThingsToReportViewModel.AdditionalHtml] =
+    Arbitrary {
+      for {
+        paragraph1 <- nonEmptyString
+        paragraph2 <- nonEmptyString
+        linkText   <- nonEmptyString
+        linkHref   <- arbitrary[Call]
+        paragraph3 <- nonEmptyString
+      } yield OtherThingsToReportViewModel.AdditionalHtml(paragraph1, paragraph2, linkText, linkHref, paragraph3)
+    }
 
   implicit lazy val arbitraryCheckYourAnswersViewModel: Arbitrary[CheckYourAnswersViewModel] = Arbitrary {
     for {
@@ -753,4 +866,5 @@ trait ViewModelGenerators {
       procedure             <- arbitrary[Procedure]
     } yield CheckYourAnswersViewModel(procedureSection, sections, showDiscrepanciesLink, procedure)
   }
+
 }

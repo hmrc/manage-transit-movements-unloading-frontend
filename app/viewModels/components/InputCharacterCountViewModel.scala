@@ -23,23 +23,24 @@ sealed trait InputCharacterCountViewModel
 object InputCharacterCountViewModel {
 
   def apply(
-    heading: String,
-    caption: Option[String],
-    additionalHtml: Option[Html]
+      heading: String,
+      caption: Option[String],
+      additionalHtml: Option[Html]
   ): InputCharacterCountViewModel = additionalHtml match {
     case Some(value) => InputCharacterCountWithAdditionalHtml(heading, caption, value)
     case None        => OrdinaryInputCharacterCount(heading, caption)
   }
 
   case class OrdinaryInputCharacterCount(
-    heading: String,
-    caption: Option[String] = None
+      heading: String,
+      caption: Option[String] = None
   ) extends InputCharacterCountViewModel
 
   case class InputCharacterCountWithAdditionalHtml(
-    heading: String,
-    caption: Option[String] = None,
-    additionalHtml: Html
+      heading: String,
+      caption: Option[String] = None,
+      additionalHtml: Html
   ) extends InputCharacterCountViewModel
       with AdditionalHtmlViewModel
+
 }

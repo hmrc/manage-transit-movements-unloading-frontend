@@ -19,7 +19,11 @@ package navigation
 import models.{Mode, UserAnswers}
 import navigation.houseConsignment.index.departureMeansOfTransport.DepartureTransportMeansNavigator
 import navigation.houseConsignment.index.items.HouseConsignmentItemNavigator.HouseConsignmentItemNavigatorProvider
-import navigation.houseConsignment.index.items.{DocumentNavigator as ItemDocumentNavigator, HouseConsignmentItemNavigator, PackagesNavigator}
+import navigation.houseConsignment.index.items.{
+  DocumentNavigator as ItemDocumentNavigator,
+  HouseConsignmentItemNavigator,
+  PackagesNavigator
+}
 import navigation.houseConsignment.index.{HouseConsignmentDocumentNavigator, HouseConsignmentNavigator}
 import pages.*
 import play.api.mvc.Call
@@ -31,15 +35,14 @@ class FakeNavigator(desiredRoute: Call) extends Navigator {
   override def nextPage(page: Page, mode: Mode, userAnswers: UserAnswers): Call =
     desiredRoute
 
-  override protected def normalRoutes: PartialFunction[Page, UserAnswers => Option[Call]] = {
-    case _ =>
-      _ => Some(desiredRoute)
+  override protected def normalRoutes: PartialFunction[Page, UserAnswers => Option[Call]] = { case _ =>
+    _ => Some(desiredRoute)
   }
 
-  override protected def checkRoutes: PartialFunction[Page, UserAnswers => Option[Call]] = {
-    case _ =>
-      _ => Some(desiredRoute)
+  override protected def checkRoutes: PartialFunction[Page, UserAnswers => Option[Call]] = { case _ =>
+    _ => Some(desiredRoute)
   }
+
 }
 
 class FakeDocumentNavigator(desiredRoute: Call) extends DocumentNavigator {
@@ -54,7 +57,8 @@ class FakeConsignmentNavigator(desiredRoute: Call) extends ConsignmentNavigator 
   override def nextPage(page: Page, mode: Mode, userAnswers: UserAnswers): Call = desiredRoute
 }
 
-class FakeItemDocumentNavigator(desiredRoute: Call, houseConsignmentMode: Mode, itemMode: Mode) extends ItemDocumentNavigator(houseConsignmentMode, itemMode) {
+class FakeItemDocumentNavigator(desiredRoute: Call, houseConsignmentMode: Mode, itemMode: Mode)
+    extends ItemDocumentNavigator(houseConsignmentMode, itemMode) {
   override def nextPage(page: Page, mode: Mode, userAnswers: UserAnswers): Call = desiredRoute
 }
 
@@ -66,7 +70,8 @@ class FakeSealNavigator(desiredRoute: Call, equipmentMode: Mode) extends SealNav
   override def nextPage(page: Page, mode: Mode, userAnswers: UserAnswers): Call = desiredRoute
 }
 
-class FakeGoodsReferenceNavigator(desiredRoute: Call, equipmentMode: Mode) extends GoodsReferenceNavigator(equipmentMode) {
+class FakeGoodsReferenceNavigator(desiredRoute: Call, equipmentMode: Mode)
+    extends GoodsReferenceNavigator(equipmentMode) {
   override def nextPage(page: Page, mode: Mode, userAnswers: UserAnswers): Call = desiredRoute
 }
 
@@ -79,24 +84,28 @@ class FakeDepartureTransportMeansNavigator(desiredRoute: Call) extends navigatio
 }
 
 class FakeHouseConsignmentItemNavigatorProviderProvider @Inject() (
-  @Named("onwardRoute") desiredRoute: Call
+    @Named("onwardRoute") desiredRoute: Call
 ) extends Provider[HouseConsignmentItemNavigatorProvider] {
 
   override def get(): HouseConsignmentItemNavigatorProvider =
     new FakeHouseConsignmentItemNavigatorProvider(desiredRoute)
+
 }
 
 class FakeHouseConsignmentItemNavigatorProvider(desiredRoute: Call) extends HouseConsignmentItemNavigatorProvider {
 
   override def apply(houseConsignmentMode: Mode): HouseConsignmentItemNavigator =
     new FakeHouseConsignmentItemNavigator(desiredRoute, houseConsignmentMode)
+
 }
 
-class FakeHouseConsignmentItemNavigator(desiredRoute: Call, houseConsignmentMode: Mode) extends HouseConsignmentItemNavigator(houseConsignmentMode) {
+class FakeHouseConsignmentItemNavigator(desiredRoute: Call, houseConsignmentMode: Mode)
+    extends HouseConsignmentItemNavigator(houseConsignmentMode) {
   override def nextPage(page: Page, mode: Mode, userAnswers: UserAnswers): Call = desiredRoute
 }
 
-class FakeHouseConsignmentDocumentNavigator(desiredRoute: Call, houseConsignmentMode: Mode) extends HouseConsignmentDocumentNavigator(houseConsignmentMode) {
+class FakeHouseConsignmentDocumentNavigator(desiredRoute: Call, houseConsignmentMode: Mode)
+    extends HouseConsignmentDocumentNavigator(houseConsignmentMode) {
   override def nextPage(page: Page, mode: Mode, userAnswers: UserAnswers): Call = desiredRoute
 }
 
@@ -114,16 +123,18 @@ class FakeConsignmentItemAdditionalReferenceNavigator(desiredRoute: Call, houseC
   override def nextPage(page: Page, mode: Mode, userAnswers: UserAnswers): Call = desiredRoute
 }
 
-class FakePackagesNavigator(desiredRoute: Call, houseConsignmentMode: Mode, itemMode: Mode) extends PackagesNavigator(houseConsignmentMode, itemMode) {
+class FakePackagesNavigator(desiredRoute: Call, houseConsignmentMode: Mode, itemMode: Mode)
+    extends PackagesNavigator(houseConsignmentMode, itemMode) {
   override def nextPage(page: Page, mode: Mode, userAnswers: UserAnswers): Call = desiredRoute
 }
 
 class FakeHouseConsignmentNavigatorProvider @Inject() (
-  @Named("onwardRoute") desiredRoute: Call
+    @Named("onwardRoute") desiredRoute: Call
 ) extends Provider[HouseConsignmentNavigator] {
 
   override def get(): HouseConsignmentNavigator =
     new FakeHouseConsignmentNavigator(desiredRoute)
+
 }
 
 class FakeHouseConsignmentNavigator(desiredRoute: Call) extends HouseConsignmentNavigator {

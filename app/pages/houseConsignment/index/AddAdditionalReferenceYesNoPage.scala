@@ -34,4 +34,5 @@ case class AddAdditionalReferenceYesNoPage(houseConsignmentIndex: Index) extends
     case Some(false) => userAnswers.remove(AdditionalReferenceListSection(houseConsignmentIndex))
     case _           => super.cleanup(value, userAnswers)
   }
+
 }

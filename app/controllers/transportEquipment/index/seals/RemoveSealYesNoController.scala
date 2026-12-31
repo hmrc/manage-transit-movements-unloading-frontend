@@ -33,13 +33,13 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class RemoveSealYesNoController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  getMandatoryPage: SpecificDataRequiredActionProvider,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: RemoveSealYesNoView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    getMandatoryPage: SpecificDataRequiredActionProvider,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: RemoveSealYesNoView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -50,27 +50,58 @@ class RemoveSealYesNoController @Inject() (
     formProvider("transportEquipment.index.seal.removeSealYesNo", equipmentIndex.display, request.arg)
 
   private def addAnother(arrivalId: ArrivalId, equipmentMode: Mode, equipmentIndex: Index): Call =
-    controllers.transportEquipment.index.routes.AddAnotherSealController.onPageLoad(arrivalId, equipmentMode, equipmentIndex)
+    controllers.transportEquipment.index.routes.AddAnotherSealController
+      .onPageLoad(arrivalId, equipmentMode, equipmentIndex)
 
-  def onPageLoad(arrivalId: ArrivalId, equipmentMode: Mode, equipmentIndex: Index, sealIndex: Index): Action[AnyContent] = actions
-    .requireIndex(arrivalId, SealSection(equipmentIndex, sealIndex), addAnother(arrivalId, equipmentMode, equipmentIndex))
-    .andThen(getMandatoryPage(SealIdentificationNumberPage(equipmentIndex, sealIndex))) {
-      implicit request =>
-        Ok(view(form(equipmentIndex), request.userAnswers.mrn, arrivalId, equipmentMode, equipmentIndex, sealIndex, request.arg))
+  def onPageLoad(
+      arrivalId: ArrivalId,
+      equipmentMode: Mode,
+      equipmentIndex: Index,
+      sealIndex: Index
+  ): Action[AnyContent] = actions
+    .requireIndex(
+      arrivalId,
+      SealSection(equipmentIndex, sealIndex),
+      addAnother(arrivalId, equipmentMode, equipmentIndex)
+    )
+    .andThen(getMandatoryPage(SealIdentificationNumberPage(equipmentIndex, sealIndex))) { implicit request =>
+      Ok(
+        view(
+          form(equipmentIndex),
+          request.userAnswers.mrn,
+          arrivalId,
+          equipmentMode,
+          equipmentIndex,
+          sealIndex,
+          request.arg
+        )
+      )
     }
 
-  def onSubmit(arrivalId: ArrivalId, equipmentMode: Mode, equipmentIndex: Index, sealIndex: Index): Action[AnyContent] = actions
-    .requireIndex(arrivalId, SealSection(equipmentIndex, sealIndex), addAnother(arrivalId, equipmentMode, equipmentIndex))
-    .andThen(getMandatoryPage(SealIdentificationNumberPage(equipmentIndex, sealIndex)))
-    .async {
-      implicit request =>
+  def onSubmit(arrivalId: ArrivalId, equipmentMode: Mode, equipmentIndex: Index, sealIndex: Index): Action[AnyContent] =
+    actions
+      .requireIndex(
+        arrivalId,
+        SealSection(equipmentIndex, sealIndex),
+        addAnother(arrivalId, equipmentMode, equipmentIndex)
+      )
+      .andThen(getMandatoryPage(SealIdentificationNumberPage(equipmentIndex, sealIndex)))
+      .async { implicit request =>
         form(equipmentIndex)
           .bindFromRequest()
           .fold(
             formWithErrors =>
               Future.successful(
                 BadRequest(
-                  view(formWithErrors, request.userAnswers.mrn, arrivalId, equipmentMode, equipmentIndex, sealIndex, request.arg)
+                  view(
+                    formWithErrors,
+                    request.userAnswers.mrn,
+                    arrivalId,
+                    equipmentMode,
+                    equipmentIndex,
+                    sealIndex,
+                    request.arg
+                  )
                 )
               ),
             value =>
@@ -84,5 +115,6 @@ class RemoveSealYesNoController @Inject() (
                 _ <- sessionRepository.set(updatedAnswers)
               } yield Redirect(addAnother(arrivalId, equipmentMode, equipmentIndex))
           )
-    }
+      }
+
 }

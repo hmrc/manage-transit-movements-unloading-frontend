@@ -29,30 +29,33 @@ class Navigation extends Navigator {
 
   // scalastyle:off cyclomatic.complexity
   override def normalRoutes: PartialFunction[Page, UserAnswers => Option[Call]] = {
-    case NewAuthYesNoPage                                    => ua => newAuthNavigation(ua, NormalMode)
-    case UnloadingTypePage                                   => ua => Some(routes.DateGoodsUnloadedController.onPageLoad(ua.id, NormalMode))
-    case DateGoodsUnloadedPage                               => ua => dateGoodsUnloadedNavigation(ua)
-    case CanSealsBeReadPage                                  => ua => Some(routes.AreAnySealsBrokenController.onPageLoad(ua.id, NormalMode))
-    case AreAnySealsBrokenPage                               => ua => stateOfSealsNavigation(ua, NormalMode)
+    case NewAuthYesNoPage      => ua => newAuthNavigation(ua, NormalMode)
+    case UnloadingTypePage     => ua => Some(routes.DateGoodsUnloadedController.onPageLoad(ua.id, NormalMode))
+    case DateGoodsUnloadedPage => ua => dateGoodsUnloadedNavigation(ua)
+    case CanSealsBeReadPage    => ua => Some(routes.AreAnySealsBrokenController.onPageLoad(ua.id, NormalMode))
+    case AreAnySealsBrokenPage => ua => stateOfSealsNavigation(ua, NormalMode)
     case AddTransitUnloadingPermissionDiscrepanciesYesNoPage => ua => anyDiscrepanciesNavigation(ua, NormalMode)
-    case UnloadingCommentsPage                               => ua => Some(routes.DoYouHaveAnythingElseToReportYesNoController.onPageLoad(ua.id, NormalMode))
-    case DoYouHaveAnythingElseToReportYesNoPage              => ua => anythingElseToReportNavigation(ua, NormalMode)
-    case OtherThingsToReportPage                             => ua => Some(routes.CheckYourAnswersController.onPageLoad(ua.id))
-    case GoodsTooLargeForContainerYesNoPage                  => ua => goodsTooLargeForContainerNavigation(ua, NormalMode)
-    case SealsReplacedByCustomsAuthorityYesNoPage            => ua => sealsReplacedNavigation(ua, NormalMode)
-    case RevisedUnloadingProcedureConditionsYesNoPage        => ua => revisedUnloadingProcedureConditionsYesNoNavigation(ua, NormalMode)
+    case UnloadingCommentsPage =>
+      ua => Some(routes.DoYouHaveAnythingElseToReportYesNoController.onPageLoad(ua.id, NormalMode))
+    case DoYouHaveAnythingElseToReportYesNoPage   => ua => anythingElseToReportNavigation(ua, NormalMode)
+    case OtherThingsToReportPage                  => ua => Some(routes.CheckYourAnswersController.onPageLoad(ua.id))
+    case GoodsTooLargeForContainerYesNoPage       => ua => goodsTooLargeForContainerNavigation(ua, NormalMode)
+    case SealsReplacedByCustomsAuthorityYesNoPage => ua => sealsReplacedNavigation(ua, NormalMode)
+    case RevisedUnloadingProcedureConditionsYesNoPage =>
+      ua => revisedUnloadingProcedureConditionsYesNoNavigation(ua, NormalMode)
   }
   // scalastyle:on cyclomatic.complexity
 
   override def checkRoutes: PartialFunction[Page, UserAnswers => Option[Call]] = {
-    case NewAuthYesNoPage                                    => ua => newAuthNavigation(ua, CheckMode)
-    case RevisedUnloadingProcedureConditionsYesNoPage        => ua => revisedUnloadingProcedureConditionsYesNoNavigation(ua, CheckMode)
+    case NewAuthYesNoPage => ua => newAuthNavigation(ua, CheckMode)
+    case RevisedUnloadingProcedureConditionsYesNoPage =>
+      ua => revisedUnloadingProcedureConditionsYesNoNavigation(ua, CheckMode)
     case CanSealsBeReadPage | AreAnySealsBrokenPage          => ua => stateOfSealsNavigation(ua, CheckMode)
     case AddTransitUnloadingPermissionDiscrepanciesYesNoPage => ua => anyDiscrepanciesNavigation(ua, CheckMode)
     case DoYouHaveAnythingElseToReportYesNoPage              => ua => anythingElseToReportNavigation(ua, CheckMode)
     case GoodsTooLargeForContainerYesNoPage                  => ua => goodsTooLargeForContainerNavigation(ua, CheckMode)
     case SealsReplacedByCustomsAuthorityYesNoPage            => ua => sealsReplacedNavigation(ua, CheckMode)
-    case _                                                   => ua => Some(routes.CheckYourAnswersController.onPageLoad(ua.id))
+    case _ => ua => Some(routes.CheckYourAnswersController.onPageLoad(ua.id))
   }
 
   private def newAuthNavigation(ua: UserAnswers, mode: Mode): Option[Call] =
@@ -75,14 +78,29 @@ class Navigation extends Navigator {
       case CheckMode =>
         ua.get(GoodsTooLargeForContainerYesNoPage).map {
           case true =>
-            navigateToNext(ua, AddTransitUnloadingPermissionDiscrepanciesYesNoPage, routes.UnloadingGuidanceController.onPageLoad(ua.id))
+            navigateToNext(
+              ua,
+              AddTransitUnloadingPermissionDiscrepanciesYesNoPage,
+              routes.UnloadingGuidanceController.onPageLoad(ua.id)
+            )
           case false =>
-            navigateToNext(ua, SealsReplacedByCustomsAuthorityYesNoPage, routes.UnloadingGuidanceController.onPageLoad(ua.id))
+            navigateToNext(
+              ua,
+              SealsReplacedByCustomsAuthorityYesNoPage,
+              routes.UnloadingGuidanceController.onPageLoad(ua.id)
+            )
         }
     }
 
   private def sealsReplacedNavigation(ua: UserAnswers, mode: Mode): Option[Call] =
-    Some(navigateToNext(ua, mode, OtherThingsToReportPage, routes.OtherThingsToReportController.onPageLoad(ua.id, NormalMode)))
+    Some(
+      navigateToNext(
+        ua,
+        mode,
+        OtherThingsToReportPage,
+        routes.OtherThingsToReportController.onPageLoad(ua.id, NormalMode)
+      )
+    )
 
   private def stateOfSealsNavigation(ua: UserAnswers, mode: Mode): Option[Call] =
     Some {
@@ -107,7 +125,7 @@ class Navigation extends Navigator {
     }
 
   private def anythingElseToReportNavigation(ua: UserAnswers, mode: Mode): Option[Call] =
-    ua.get(DoYouHaveAnythingElseToReportYesNoPage) map {
+    ua.get(DoYouHaveAnythingElseToReportYesNoPage).map {
       case true =>
         navigateToNext(ua, mode, OtherThingsToReportPage, routes.OtherThingsToReportController.onPageLoad(ua.id, mode))
       case false =>
@@ -121,7 +139,7 @@ class Navigation extends Navigator {
       case RevisedAndGoodsTooLarge =>
         Some(routes.CheckYourAnswersController.onPageLoad(ua.id))
       case _ =>
-        ua.get(AddTransitUnloadingPermissionDiscrepanciesYesNoPage) map {
+        ua.get(AddTransitUnloadingPermissionDiscrepanciesYesNoPage).map {
           case true =>
             navigateToNext(
               ua,
@@ -149,16 +167,26 @@ class Navigation extends Navigator {
   private def revisedUnloadingProcedureConditionsYesNoNavigation(ua: UserAnswers, mode: Mode): Option[Call] =
     ua.get(RevisedUnloadingProcedureConditionsYesNoPage).map {
       case true =>
-        navigateToNext(ua, mode, GoodsTooLargeForContainerYesNoPage, routes.GoodsTooLargeForContainerYesNoController.onPageLoad(ua.id, mode))
+        navigateToNext(
+          ua,
+          mode,
+          GoodsTooLargeForContainerYesNoPage,
+          routes.GoodsTooLargeForContainerYesNoController.onPageLoad(ua.id, mode)
+        )
       case false =>
-        navigateToNext(ua, mode, UnloadingTypePage, routes.RevisedUnloadingProcedureUnmetConditionsController.onPageLoad(ua.id))
+        navigateToNext(
+          ua,
+          mode,
+          UnloadingTypePage,
+          routes.RevisedUnloadingProcedureUnmetConditionsController.onPageLoad(ua.id)
+        )
     }
 
   private def navigateToNext[T](
-    ua: UserAnswers,
-    mode: Mode,
-    nextPageToAnswer: QuestionPage[T],
-    nextPageSequentially: Call
+      ua: UserAnswers,
+      mode: Mode,
+      nextPageToAnswer: QuestionPage[T],
+      nextPageSequentially: Call
   )(implicit reads: Reads[T]): Call =
     mode match
       case NormalMode =>
@@ -167,14 +195,13 @@ class Navigation extends Navigator {
         navigateToNext(ua, nextPageToAnswer, nextPageSequentially)
 
   private def navigateToNext[T](
-    ua: UserAnswers,
-    nextPageToAnswer: QuestionPage[T],
-    nextPageSequentially: Call
+      ua: UserAnswers,
+      nextPageToAnswer: QuestionPage[T],
+      nextPageSequentially: Call
   )(implicit reads: Reads[T]): Call =
     ua.get(nextPageToAnswer)
       .fold {
         nextPageSequentially
-      } {
-        _ => routes.CheckYourAnswersController.onPageLoad(ua.id)
-      }
+      }(_ => routes.CheckYourAnswersController.onPageLoad(ua.id))
+
 }

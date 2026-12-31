@@ -31,29 +31,38 @@ class WeightFormProviderSpec extends BigDecimalFieldBehaviours {
 
   val generatedBigDecimal: Gen[BigDecimal] = Gen.choose(BigDecimal(1), maxValue)
 
-  private val form      = new WeightFormProvider().apply(prefix, grossWeightDecimalPlaces, grossWeightIntegerLength, isZeroAllowed = true)
+  private val form =
+    new WeightFormProvider().apply(prefix, grossWeightDecimalPlaces, grossWeightIntegerLength, isZeroAllowed = true)
+
   private val fieldName = "value"
 
   ".value" - {
 
-    behave like fieldThatBindsValidData(
-      form,
-      fieldName,
-      generatedBigDecimal.toString
+    behave.like(
+      fieldThatBindsValidData(
+        form,
+        fieldName,
+        generatedBigDecimal.toString
+      )
     )
 
-    behave like bigDecimalField(
-      form,
-      fieldName,
-      invalidCharactersError = FormError(fieldName, invalidCharacters),
-      invalidFormatError = FormError(fieldName, invalidFormat),
-      invalidValueError = FormError(fieldName, invalidValue)
+    behave.like(
+      bigDecimalField(
+        form,
+        fieldName,
+        invalidCharactersError = FormError(fieldName, invalidCharacters),
+        invalidFormatError = FormError(fieldName, invalidFormat),
+        invalidValueError = FormError(fieldName, invalidValue)
+      )
     )
 
-    behave like mandatoryField(
-      form,
-      fieldName,
-      requiredError = FormError(fieldName, requiredKey)
+    behave.like(
+      mandatoryField(
+        form,
+        fieldName,
+        requiredError = FormError(fieldName, requiredKey)
+      )
     )
   }
+
 }

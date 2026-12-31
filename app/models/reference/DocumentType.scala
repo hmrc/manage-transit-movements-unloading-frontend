@@ -31,17 +31,15 @@ case class DocumentType(`type`: DocType, code: String, description: String) exte
 object DocumentType {
 
   def reads(`type`: DocType): Reads[DocumentType] =
-    (
-      (__ \ "key").read[String] and
-        (__ \ "value").read[String]
-    ).apply {
-      (code, description) =>
-        DocumentType(`type`, code, description)
-    }
+    (__ \ "key")
+      .read[String]
+      .and((__ \ "value").read[String])
+      .apply((code, description) => DocumentType(`type`, code, description))
 
   implicit val format: OFormat[DocumentType] = Json.format[DocumentType]
 
-  implicit val order: Order[DocumentType] = (x: DocumentType, y: DocumentType) => (x, y).compareBy(_.code, _.description, _.`type`.display)
+  implicit val order: Order[DocumentType] = (x: DocumentType, y: DocumentType) =>
+    (x, y).compareBy(_.code, _.description, _.`type`.display)
 
   def queryParams(code: String): Seq[(String, String)] = Seq("keys" -> code)
 }

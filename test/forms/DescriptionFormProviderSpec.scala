@@ -36,23 +36,29 @@ class DescriptionFormProviderSpec extends StringFieldBehaviours {
 
   ".value" - {
 
-    behave like fieldThatBindsValidData(
-      form,
-      fieldName,
-      stringsWithMaxLength(maxItemDescriptionLength)
+    behave.like(
+      fieldThatBindsValidData(
+        form,
+        fieldName,
+        stringsWithMaxLength(maxItemDescriptionLength)
+      )
     )
 
-    behave like mandatoryField(
-      form,
-      fieldName,
-      requiredError = FormError(fieldName, requiredKey)
+    behave.like(
+      mandatoryField(
+        form,
+        fieldName,
+        requiredError = FormError(fieldName, requiredKey)
+      )
     )
 
-    behave like fieldWithInvalidCharacters(
-      form,
-      fieldName,
-      error = FormError(fieldName, invalidKey, Seq(stringFieldRegexComma.regex)),
-      maxItemDescriptionLength
+    behave.like(
+      fieldWithInvalidCharacters(
+        form,
+        fieldName,
+        error = FormError(fieldName, invalidKey, Seq(stringFieldRegexComma.regex)),
+        maxItemDescriptionLength
+      )
     )
 
     "must not bind strings over max length" in {
@@ -62,11 +68,11 @@ class DescriptionFormProviderSpec extends StringFieldBehaviours {
         description <- stringsLongerThan(maxItemDescriptionLength, Gen.alphaNumChar)
       } yield description
 
-      forAll(gen) {
-        invalidString =>
-          val result: Field = form.bind(Map(fieldName -> invalidString)).apply(fieldName)
-          result.errors must contain(expectedError)
+      forAll(gen) { invalidString =>
+        val result: Field = form.bind(Map(fieldName -> invalidString)).apply(fieldName)
+        result.errors must contain(expectedError)
       }
     }
   }
+
 }

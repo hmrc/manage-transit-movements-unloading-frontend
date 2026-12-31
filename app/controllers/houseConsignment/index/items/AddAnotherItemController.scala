@@ -34,13 +34,13 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AddAnotherItemController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: AddAnotherFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: AddAnotherItemView,
-  viewModelProvider: AddAnotherItemViewModelProvider
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: AddAnotherFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: AddAnotherItemView,
+    viewModelProvider: AddAnotherItemViewModelProvider
 )(implicit ec: ExecutionContext, config: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
@@ -48,18 +48,18 @@ class AddAnotherItemController @Inject() (
   private def form(viewModel: AddAnotherItemViewModel, houseConsignmentIndex: Index): Form[Boolean] =
     formProvider(viewModel.prefix, viewModel.allowMore, houseConsignmentIndex.display)
 
-  def onPageLoad(arrivalId: ArrivalId, houseConsignmentIndex: Index, mode: Mode): Action[AnyContent] = actions.requireData(arrivalId) {
-    implicit request =>
+  def onPageLoad(arrivalId: ArrivalId, houseConsignmentIndex: Index, mode: Mode): Action[AnyContent] =
+    actions.requireData(arrivalId) { implicit request =>
       val viewModel = viewModelProvider(request.userAnswers, arrivalId, houseConsignmentIndex, mode)
       val preparedForm = request.userAnswers.get(AddAnotherItemPage(houseConsignmentIndex)) match {
         case None        => form(viewModel, houseConsignmentIndex)
         case Some(value) => form(viewModel, houseConsignmentIndex).fill(value)
       }
       Ok(view(preparedForm, request.userAnswers.mrn, arrivalId, viewModel))
-  }
+    }
 
-  def onSubmit(arrivalId: ArrivalId, houseConsignmentIndex: Index, mode: Mode): Action[AnyContent] = actions.requireData(arrivalId).async {
-    implicit request =>
+  def onSubmit(arrivalId: ArrivalId, houseConsignmentIndex: Index, mode: Mode): Action[AnyContent] =
+    actions.requireData(arrivalId).async { implicit request =>
       val userAnswers = request.userAnswers
       val viewModel   = viewModelProvider(userAnswers, arrivalId, houseConsignmentIndex, mode)
       form(viewModel, houseConsignmentIndex)
@@ -72,16 +72,22 @@ class AddAnotherItemController @Inject() (
               _              <- sessionRepository.set(updatedAnswers)
             } yield
               if (value) {
-                Redirect(routes.DescriptionController.onPageLoad(arrivalId, mode, NormalMode, houseConsignmentIndex, viewModel.nextIndex))
+                Redirect(
+                  routes.DescriptionController
+                    .onPageLoad(arrivalId, mode, NormalMode, houseConsignmentIndex, viewModel.nextIndex)
+                )
               } else {
                 mode match {
                   case NormalMode =>
-                    Redirect(controllers.houseConsignment.routes.AddAnotherHouseConsignmentController.onPageLoad(arrivalId, mode))
+                    Redirect(
+                      controllers.houseConsignment.routes.AddAnotherHouseConsignmentController
+                        .onPageLoad(arrivalId, mode)
+                    )
                   case CheckMode =>
                     Redirect(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, houseConsignmentIndex))
                 }
               }
         )
-  }
+    }
 
 }

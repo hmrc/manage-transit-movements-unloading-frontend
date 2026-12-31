@@ -22,7 +22,11 @@ import models.{CheckMode, NormalMode}
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import viewModels.houseConsignment.index.items.document.ItemsDocumentReferenceNumberViewModel.ItemsDocumentReferenceNumberViewModelProvider
 
-class ItemsDocumentReferenceNumberViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class ItemsDocumentReferenceNumberViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "must create view model" - {
     "when Normal mode" in {
@@ -41,4 +45,5 @@ class ItemsDocumentReferenceNumberViewModelSpec extends SpecBase with AppWithDef
       result.heading mustEqual s"What is the new document’s reference number for item ${itemIndex.display} in house consignment ${hcIndex.display}?"
     }
   }
+
 }

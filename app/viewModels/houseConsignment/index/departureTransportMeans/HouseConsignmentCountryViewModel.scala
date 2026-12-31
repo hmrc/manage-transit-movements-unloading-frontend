@@ -36,5 +36,7 @@ object HouseConsignmentCountryViewModel {
         title(mode, houseConsignmentIndex),
         requiredError(mode, houseConsignmentIndex)
       )
+
   }
+
 }

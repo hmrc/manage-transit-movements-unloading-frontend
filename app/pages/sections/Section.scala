@@ -29,34 +29,34 @@ trait Section[T <: JsValue] extends QuestionPage[T] {
   def readArray[A](implicit reads: (Index, BigInt) => Reads[Option[A]]): Reads[Seq[A]] =
     path.last
       .readWithDefault(JsArray())
-      .map {
-        jsArray =>
-          @tailrec
-          def rec(values: List[(JsValue, Int)], acc: Seq[A] = Nil, sequenceNumber: BigInt = 1): Seq[A] =
-            values match {
-              case Nil =>
-                acc
-              case (jsValue, index) :: tail =>
-                val updatedSequenceNumber = jsValue
-                  .validate[Option[BigInt]]((__ \ SequenceNumber).readNullable[BigInt])
-                  .asOpt
-                  .flatten
-                  .getOrElse(sequenceNumber)
+      .map { jsArray =>
+        @tailrec
+        def rec(values: List[(JsValue, Int)], acc: Seq[A] = Nil, sequenceNumber: BigInt = 1): Seq[A] =
+          values match {
+            case Nil =>
+              acc
+            case (jsValue, index) :: tail =>
+              val updatedSequenceNumber = jsValue
+                .validate[Option[BigInt]]((__ \ SequenceNumber).readNullable[BigInt])
+                .asOpt
+                .flatten
+                .getOrElse(sequenceNumber)
 
-                val updatedAcc = jsValue
-                  .validate[Option[A]](reads(Index(index), updatedSequenceNumber))
-                  .asOpt
-                  .flatten
-                  .fold(acc)(acc :+ _)
+              val updatedAcc = jsValue
+                .validate[Option[A]](reads(Index(index), updatedSequenceNumber))
+                .asOpt
+                .flatten
+                .fold(acc)(acc :+ _)
 
-                rec(tail, updatedAcc, updatedSequenceNumber + 1)
-            }
+              rec(tail, updatedAcc, updatedSequenceNumber + 1)
+          }
 
-          rec(jsArray.value.zipWithIndex.toList)
+        rec(jsArray.value.zipWithIndex.toList)
       }
 
   def count(f: JsValue => Boolean): Reads[BigInt] =
     path.last
       .readWithDefault(JsArray())
       .map(_.value.count(f))
+
 }

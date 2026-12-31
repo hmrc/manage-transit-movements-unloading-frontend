@@ -32,66 +32,72 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class RemoveConsignmentItemYesNoController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: RemoveConsignmentItemYesNoView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: RemoveConsignmentItemYesNoView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
-  private def formatInsetText(userAnswers: UserAnswers, houseConsignmentIndex: Index, itemIndex: Index): Option[String] =
+  private def formatInsetText(
+      userAnswers: UserAnswers,
+      houseConsignmentIndex: Index,
+      itemIndex: Index
+  ): Option[String] =
     userAnswers.get(ItemDescriptionPage(houseConsignmentIndex, itemIndex))
 
   private def form(houseConsignmentIndex: Index, itemIndex: Index): Form[Boolean] =
     formProvider("houseConsignment.removeConsignmentItemYesNo", itemIndex.display, houseConsignmentIndex.display)
 
   def onPageLoad(arrivalId: ArrivalId, houseConsignmentIndex: Index, itemIndex: Index, mode: Mode): Action[AnyContent] =
-    actions.requireData(arrivalId) {
-      implicit request =>
-        Ok(
-          view(
-            form(houseConsignmentIndex, itemIndex),
-            request.userAnswers.mrn,
-            arrivalId,
-            houseConsignmentIndex,
-            itemIndex,
-            mode,
-            formatInsetText(request.userAnswers, houseConsignmentIndex, itemIndex)
-          )
+    actions.requireData(arrivalId) { implicit request =>
+      Ok(
+        view(
+          form(houseConsignmentIndex, itemIndex),
+          request.userAnswers.mrn,
+          arrivalId,
+          houseConsignmentIndex,
+          itemIndex,
+          mode,
+          formatInsetText(request.userAnswers, houseConsignmentIndex, itemIndex)
         )
+      )
     }
 
   def onSubmit(arrivalId: ArrivalId, houseConsignmentIndex: Index, itemIndex: Index, mode: Mode): Action[AnyContent] =
-    actions.requireData(arrivalId).async {
-      implicit request =>
-        form(houseConsignmentIndex, itemIndex)
-          .bindFromRequest()
-          .fold(
-            formWithErrors =>
-              Future.successful(
-                BadRequest(
-                  view(
-                    formWithErrors,
-                    request.userAnswers.mrn,
-                    arrivalId,
-                    houseConsignmentIndex,
-                    itemIndex,
-                    mode,
-                    formatInsetText(request.userAnswers, houseConsignmentIndex, itemIndex)
-                  )
+    actions.requireData(arrivalId).async { implicit request =>
+      form(houseConsignmentIndex, itemIndex)
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future.successful(
+              BadRequest(
+                view(
+                  formWithErrors,
+                  request.userAnswers.mrn,
+                  arrivalId,
+                  houseConsignmentIndex,
+                  itemIndex,
+                  mode,
+                  formatInsetText(request.userAnswers, houseConsignmentIndex, itemIndex)
                 )
-              ),
-            value =>
-              for {
-                updatedAnswers <-
-                  if (value) {
-                    Future.fromTry(request.userAnswers.removeItem(ItemSection(houseConsignmentIndex, itemIndex)))
-                  } else { Future.successful(request.userAnswers) }
-                _ <- sessionRepository.set(updatedAnswers)
-              } yield Redirect(controllers.houseConsignment.index.items.routes.AddAnotherItemController.onPageLoad(arrivalId, houseConsignmentIndex, mode))
-          )
+              )
+            ),
+          value =>
+            for {
+              updatedAnswers <-
+                if (value) {
+                  Future.fromTry(request.userAnswers.removeItem(ItemSection(houseConsignmentIndex, itemIndex)))
+                } else { Future.successful(request.userAnswers) }
+              _ <- sessionRepository.set(updatedAnswers)
+            } yield Redirect(
+              controllers.houseConsignment.index.items.routes.AddAnotherItemController
+                .onPageLoad(arrivalId, houseConsignmentIndex, mode)
+            )
+        )
     }
+
 }

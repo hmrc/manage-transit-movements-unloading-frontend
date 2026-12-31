@@ -35,11 +35,16 @@ import scala.concurrent.Future
 class RemoveCommodityCodeYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with Generators {
 
   private val formProvider = new YesNoFormProvider()
-  private val form         = formProvider("houseConsignment.removeCommodityCodeYesNo", houseConsignmentIndex.display, itemIndex.display)
-  private val mode         = NormalMode
+
+  private val form =
+    formProvider("houseConsignment.removeCommodityCodeYesNo", houseConsignmentIndex.display, itemIndex.display)
+
+  private val mode = NormalMode
 
   private lazy val removeCommodityCodeRoute =
-    controllers.houseConsignment.index.items.routes.RemoveCommodityCodeYesNoController.onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, mode).url
+    controllers.houseConsignment.index.items.routes.RemoveCommodityCodeYesNoController
+      .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, mode)
+      .url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -47,35 +52,35 @@ class RemoveCommodityCodeYesNoControllerSpec extends SpecBase with AppWithDefaul
 
   "RemoveCommodityCodeYesNoController " - {
 
-    "must return OK and the correct view for a GET" in {
+    "must return OK and the correct view for a GET" in
+      forAll(nonEmptyString) { commodityCode =>
+        val userAnswers = emptyUserAnswers
+          .setValue(CommodityCodePage(houseConsignmentIndex, itemIndex), commodityCode)
+          .setValue(VehicleIdentificationNumberPage(transportMeansIndex), commodityCode)
 
-      forAll(nonEmptyString) {
-        commodityCode =>
-          val userAnswers = emptyUserAnswers
-            .setValue(CommodityCodePage(houseConsignmentIndex, itemIndex), commodityCode)
-            .setValue(VehicleIdentificationNumberPage(transportMeansIndex), commodityCode)
+        setExistingUserAnswers(userAnswers)
 
-          setExistingUserAnswers(userAnswers)
+        val request = FakeRequest(GET, removeCommodityCodeRoute)
 
-          val request = FakeRequest(GET, removeCommodityCodeRoute)
+        val result = route(app, request).value
 
-          val result = route(app, request).value
+        val view = injector.instanceOf[RemoveCommodityCodeYesNoView]
 
-          val view = injector.instanceOf[RemoveCommodityCodeYesNoView]
+        status(result) mustEqual OK
 
-          status(result) mustEqual OK
-
-          contentAsString(result) mustEqual
-            view(form, mrn, arrivalId, houseConsignmentIndex, itemIndex, mode, Some(commodityCode))(request, messages).toString
+        contentAsString(result) mustEqual
+          view(form, mrn, arrivalId, houseConsignmentIndex, itemIndex, mode, Some(commodityCode))(
+            request,
+            messages
+          ).toString
       }
-    }
 
     "when yes submitted" - {
       "must redirect to house consignment summary and remove commodity code at specified index" in {
         val userAnswers = emptyUserAnswers.setValue(CommodityCodePage(houseConsignmentIndex, itemIndex), "3")
 
         setExistingUserAnswers(userAnswers)
-        when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+        when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
         val request = FakeRequest(POST, removeCommodityCodeRoute)
           .withFormUrlEncodedBody(("value", "true"))
@@ -84,7 +89,9 @@ class RemoveCommodityCodeYesNoControllerSpec extends SpecBase with AppWithDefaul
 
         status(result) mustEqual SEE_OTHER
 
-        redirectLocation(result).value mustEqual controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, houseConsignmentIndex).url
+        redirectLocation(result).value mustEqual controllers.routes.HouseConsignmentController
+          .onPageLoad(arrivalId, houseConsignmentIndex)
+          .url
 
         val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
         verify(mockSessionRepository).set(userAnswersCaptor.capture())
@@ -94,7 +101,7 @@ class RemoveCommodityCodeYesNoControllerSpec extends SpecBase with AppWithDefaul
 
     "when no submitted" - {
       "must redirect to house consignment summary and not remove departureTransportMeans at specified index" in {
-        when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+        when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
         val userAnswers = emptyUserAnswers.setValue(CommodityCodePage(houseConsignmentIndex, itemIndex), "3")
 
         setExistingUserAnswers(userAnswers)
@@ -106,7 +113,9 @@ class RemoveCommodityCodeYesNoControllerSpec extends SpecBase with AppWithDefaul
 
         status(result) mustEqual SEE_OTHER
 
-        redirectLocation(result).value mustEqual controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, houseConsignmentIndex).url
+        redirectLocation(result).value mustEqual controllers.routes.HouseConsignmentController
+          .onPageLoad(arrivalId, houseConsignmentIndex)
+          .url
 
         val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
         verify(mockSessionRepository).set(userAnswersCaptor.capture())
@@ -114,30 +123,30 @@ class RemoveCommodityCodeYesNoControllerSpec extends SpecBase with AppWithDefaul
       }
     }
 
-    "must return a Bad Request and errors when invalid data is submitted" in {
+    "must return a Bad Request and errors when invalid data is submitted" in
+      forAll(nonEmptyString) { commodityCode =>
+        val userAnswers = emptyUserAnswers
+          .setValue(CommodityCodePage(houseConsignmentIndex, itemIndex), commodityCode)
 
-      forAll(nonEmptyString) {
-        commodityCode =>
-          val userAnswers = emptyUserAnswers
-            .setValue(CommodityCodePage(houseConsignmentIndex, itemIndex), commodityCode)
+        setExistingUserAnswers(userAnswers)
 
-          setExistingUserAnswers(userAnswers)
+        val invalidAnswer = ""
 
-          val invalidAnswer = ""
+        val request    = FakeRequest(POST, removeCommodityCodeRoute).withFormUrlEncodedBody(("value", ""))
+        val filledForm = form.bind(Map("value" -> invalidAnswer))
 
-          val request    = FakeRequest(POST, removeCommodityCodeRoute).withFormUrlEncodedBody(("value", ""))
-          val filledForm = form.bind(Map("value" -> invalidAnswer))
+        val result = route(app, request).value
 
-          val result = route(app, request).value
+        status(result) mustEqual BAD_REQUEST
 
-          status(result) mustEqual BAD_REQUEST
+        val view = injector.instanceOf[RemoveCommodityCodeYesNoView]
 
-          val view = injector.instanceOf[RemoveCommodityCodeYesNoView]
-
-          contentAsString(result) mustEqual
-            view(filledForm, mrn, arrivalId, houseConsignmentIndex, itemIndex, mode, Some(commodityCode))(request, messages).toString
+        contentAsString(result) mustEqual
+          view(filledForm, mrn, arrivalId, houseConsignmentIndex, itemIndex, mode, Some(commodityCode))(
+            request,
+            messages
+          ).toString
       }
-    }
 
     "must redirect to Session Expired for a GET if no existing data is found" in {
 
@@ -166,4 +175,5 @@ class RemoveCommodityCodeYesNoControllerSpec extends SpecBase with AppWithDefaul
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

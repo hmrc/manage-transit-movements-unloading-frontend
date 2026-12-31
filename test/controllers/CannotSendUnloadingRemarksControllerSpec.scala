@@ -33,7 +33,11 @@ import views.html.CannotSendUnloadingRemarksView
 
 import scala.concurrent.Future
 
-class CannotSendUnloadingRemarksControllerSpec extends SpecBase with AppWithDefaultMockFixtures with JsonMatchers with Generators {
+class CannotSendUnloadingRemarksControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with JsonMatchers
+    with Generators {
 
   val mockReferenceDataService: ReferenceDataService = mock[ReferenceDataService]
 
@@ -55,7 +59,8 @@ class CannotSendUnloadingRemarksControllerSpec extends SpecBase with AppWithDefa
     "return OK and the correct view for a GET" in {
       when(mockReferenceDataService.getCustomsOffice(any())(any())).thenReturn(Future.successful(customsOffice))
 
-      val ie043Data = basicIe043.copy(CustomsOfficeOfDestinationActual = CustomsOfficeOfDestinationActualType03(customsOfficeId))
+      val ie043Data =
+        basicIe043.copy(CustomsOfficeOfDestinationActual = CustomsOfficeOfDestinationActualType03(customsOfficeId))
       setExistingUserAnswers(emptyUserAnswers.copy(ie043Data = ie043Data))
 
       val request = FakeRequest(GET, routes.CannotSendUnloadingRemarksController.onPageLoad(arrivalId).url)
@@ -66,9 +71,14 @@ class CannotSendUnloadingRemarksControllerSpec extends SpecBase with AppWithDefa
 
       status(result) mustEqual OK
 
-      contentAsString(result) mustEqual view(mrn, arrivalId, CannotSendUnloadingRemarksViewModel(customsOffice, customsOfficeId))(request, messages).toString
+      contentAsString(result) mustEqual view(
+        mrn,
+        arrivalId,
+        CannotSendUnloadingRemarksViewModel(customsOffice, customsOfficeId)
+      )(request, messages).toString
 
       verify(mockReferenceDataService).getCustomsOffice(eqTo(customsOfficeId))(any())
     }
   }
+
 }

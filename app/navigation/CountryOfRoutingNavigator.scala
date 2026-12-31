@@ -25,12 +25,12 @@ import play.api.mvc.Call
 @Singleton
 class CountryOfRoutingNavigator extends Navigator {
 
-  override def normalRoutes: PartialFunction[Page, UserAnswers => Option[Call]] = {
-    case CountryOfRoutingPage(_) =>
-      ua => Some(controllers.countriesOfRouting.routes.AddAnotherCountryController.onPageLoad(ua.id, NormalMode))
+  override def normalRoutes: PartialFunction[Page, UserAnswers => Option[Call]] = { case CountryOfRoutingPage(_) =>
+    ua => Some(controllers.countriesOfRouting.routes.AddAnotherCountryController.onPageLoad(ua.id, NormalMode))
   }
 
-  override def checkRoutes: PartialFunction[Page, UserAnswers => Option[Call]] = {
-    case CountryOfRoutingPage(_) => ua => Some(controllers.routes.UnloadingFindingsController.onPageLoad(ua.id))
+  override def checkRoutes: PartialFunction[Page, UserAnswers => Option[Call]] = { case CountryOfRoutingPage(_) =>
+    ua => Some(controllers.routes.UnloadingFindingsController.onPageLoad(ua.id))
   }
+
 }

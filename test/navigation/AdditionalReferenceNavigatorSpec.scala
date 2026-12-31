@@ -35,7 +35,10 @@ class AdditionalReferenceNavigatorSpec extends SpecBase with ScalaCheckPropertyC
 
       "must go from AdditionalReferenceTypePage to UnloadingFindingsPage page" in {
 
-        val userAnswers = emptyUserAnswers.setValue(AdditionalReferenceTypePage(additionalReferenceIndex), AdditionalReferenceType("test", "test"))
+        val userAnswers = emptyUserAnswers.setValue(
+          AdditionalReferenceTypePage(additionalReferenceIndex),
+          AdditionalReferenceType("test", "test")
+        )
 
         navigator
           .nextPage(AdditionalReferenceTypePage(additionalReferenceIndex), mode, userAnswers)
@@ -59,12 +62,16 @@ class AdditionalReferenceNavigatorSpec extends SpecBase with ScalaCheckPropertyC
 
       "must go from AdditionalReferenceTypePage to AdditionalReferenceNumberYesNoPage page" in {
 
-        val userAnswers = emptyUserAnswers.setValue(AdditionalReferenceTypePage(additionalReferenceIndex), AdditionalReferenceType("test", "test"))
+        val userAnswers = emptyUserAnswers.setValue(
+          AdditionalReferenceTypePage(additionalReferenceIndex),
+          AdditionalReferenceType("test", "test")
+        )
 
         navigator
           .nextPage(AdditionalReferenceTypePage(additionalReferenceIndex), mode, userAnswers)
           .mustEqual(
-            controllers.additionalReference.index.routes.AdditionalReferenceNumberYesNoController.onPageLoad(arrivalId, additionalReferenceIndex, mode)
+            controllers.additionalReference.index.routes.AdditionalReferenceNumberYesNoController
+              .onPageLoad(arrivalId, additionalReferenceIndex, mode)
           )
       }
 
@@ -74,7 +81,10 @@ class AdditionalReferenceNavigatorSpec extends SpecBase with ScalaCheckPropertyC
 
         navigator
           .nextPage(AdditionalReferenceNumberYesNoPage(additionalReferenceIndex), mode, userAnswers)
-          .mustEqual(controllers.additionalReference.index.routes.AdditionalReferenceNumberController.onPageLoad(arrivalId, additionalReferenceIndex, mode))
+          .mustEqual(
+            controllers.additionalReference.index.routes.AdditionalReferenceNumberController
+              .onPageLoad(arrivalId, additionalReferenceIndex, mode)
+          )
       }
 
       "must go from AdditionalReferenceNumberYesNoPage to AddAnotherAdditionalReference page when Yes is selected" in {
@@ -84,7 +94,8 @@ class AdditionalReferenceNavigatorSpec extends SpecBase with ScalaCheckPropertyC
         navigator
           .nextPage(AdditionalReferenceNumberYesNoPage(additionalReferenceIndex), mode, userAnswers)
           .mustEqual(
-            controllers.additionalReference.index.routes.AdditionalReferenceNumberController.onPageLoad(arrivalId, additionalReferenceIndex, NormalMode)
+            controllers.additionalReference.index.routes.AdditionalReferenceNumberController
+              .onPageLoad(arrivalId, additionalReferenceIndex, NormalMode)
           )
       }
 
@@ -94,9 +105,13 @@ class AdditionalReferenceNavigatorSpec extends SpecBase with ScalaCheckPropertyC
 
         navigator
           .nextPage(AdditionalReferenceNumberYesNoPage(additionalReferenceIndex), mode, userAnswers)
-          .mustEqual(controllers.additionalReference.index.routes.AddAnotherAdditionalReferenceController.onPageLoad(arrivalId, mode))
+          .mustEqual(
+            controllers.additionalReference.index.routes.AddAnotherAdditionalReferenceController
+              .onPageLoad(arrivalId, mode)
+          )
       }
 
     }
   }
+
 }

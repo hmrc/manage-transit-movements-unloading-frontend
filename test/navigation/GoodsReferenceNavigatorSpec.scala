@@ -42,7 +42,8 @@ class GoodsReferenceNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks
         navigator
           .nextPage(ItemPage(equipmentIndex, itemIndex), goodsReferenceMode, userAnswers)
           .mustEqual(
-            controllers.transportEquipment.index.routes.ApplyAnotherItemController.onPageLoad(arrivalId, equipmentMode, equipmentIndex)
+            controllers.transportEquipment.index.routes.ApplyAnotherItemController
+              .onPageLoad(arrivalId, equipmentMode, equipmentIndex)
           )
 
       }
@@ -64,4 +65,5 @@ class GoodsReferenceNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks
       }
     }
   }
+
 }

@@ -20,7 +20,10 @@ import models.Index
 import pages.sections.Section
 import play.api.libs.json.{JsObject, JsPath}
 
-case class DangerousGoodsSection(houseConsignmentIndex: Index, itemIndex: Index, dangerousGoodsIndex: Index) extends Section[JsObject] {
+case class DangerousGoodsSection(houseConsignmentIndex: Index, itemIndex: Index, dangerousGoodsIndex: Index)
+    extends Section[JsObject] {
 
-  override def path: JsPath = DangerousGoodsListSection(houseConsignmentIndex, itemIndex).path \ dangerousGoodsIndex.position
+  override def path: JsPath =
+    DangerousGoodsListSection(houseConsignmentIndex, itemIndex).path \ dangerousGoodsIndex.position
+
 }

@@ -31,7 +31,11 @@ import services.ReferenceDataService
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
 
-class DepartureTransportMeansTransformerSpec extends SpecBase with BeforeAndAfterEach with ScalaCheckPropertyChecks with Generators {
+class DepartureTransportMeansTransformerSpec
+    extends SpecBase
+    with BeforeAndAfterEach
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private lazy val mockReferenceDataService: ReferenceDataService = mock[ReferenceDataService]
 
@@ -44,99 +48,105 @@ class DepartureTransportMeansTransformerSpec extends SpecBase with BeforeAndAfte
 
   "must transform data" - {
     "when consignment level" - {
-      import pages.departureMeansOfTransport.{CountryPage, TransportMeansIdentificationPage, VehicleIdentificationNumberPage}
+      import pages.departureMeansOfTransport.{
+        CountryPage,
+        TransportMeansIdentificationPage,
+        VehicleIdentificationNumberPage
+      }
       import pages.sections.TransportMeansSection
 
-      def departureTransportMeansGen(implicit a: Arbitrary[CUSTOM_DepartureTransportMeansType01]): Gen[Seq[CUSTOM_DepartureTransportMeansType01]] =
+      def departureTransportMeansGen(
+          implicit a: Arbitrary[CUSTOM_DepartureTransportMeansType01]
+      ): Gen[Seq[CUSTOM_DepartureTransportMeansType01]] =
         listWithMaxLength[CUSTOM_DepartureTransportMeansType01]()(a)
           .map {
             _.distinctBy(_.typeOfIdentification)
               .distinctBy(_.nationality)
           }
 
-      "when values defined" in {
+      "when values defined" in
         forAll(departureTransportMeansGen(arbitraryCUSTOM_DepartureTransportMeansType01AllDefined)) {
           departureTransportMeans =>
             beforeEach()
 
-            departureTransportMeans.zipWithIndex.map {
-              case (dtm, i) =>
-                when(mockReferenceDataService.getMeansOfTransportIdentificationType(eqTo(dtm.typeOfIdentification.value))(any()))
-                  .thenReturn(Future.successful(TransportMeansIdentification(dtm.typeOfIdentification.value, i.toString)))
+            departureTransportMeans.zipWithIndex.map { case (dtm, i) =>
+              when(
+                mockReferenceDataService.getMeansOfTransportIdentificationType(eqTo(dtm.typeOfIdentification.value))(
+                  any()
+                )
+              )
+                .thenReturn(Future.successful(TransportMeansIdentification(dtm.typeOfIdentification.value, i.toString)))
 
-                when(mockReferenceDataService.getCountry(eqTo(dtm.nationality.value))(any()))
-                  .thenReturn(Future.successful(Country(dtm.nationality.value, i.toString)))
+              when(mockReferenceDataService.getCountry(eqTo(dtm.nationality.value))(any()))
+                .thenReturn(Future.successful(Country(dtm.nationality.value, i.toString)))
             }
 
             val result = transformer.transform(departureTransportMeans).apply(emptyUserAnswers).futureValue
 
-            departureTransportMeans.zipWithIndex.map {
-              case (dtm, i) =>
-                val dtmIndex = Index(i)
+            departureTransportMeans.zipWithIndex.map { case (dtm, i) =>
+              val dtmIndex = Index(i)
 
-                result.getSequenceNumber(TransportMeansSection(dtmIndex)) mustEqual dtm.sequenceNumber
-                result.getValue(TransportMeansIdentificationPage(dtmIndex)).code mustEqual dtm.typeOfIdentification.value
-                result.getValue(TransportMeansIdentificationPage(dtmIndex)).description mustEqual i.toString
-                result.getValue(VehicleIdentificationNumberPage(dtmIndex)) mustEqual dtm.identificationNumber.value
-                result.getValue(CountryPage(dtmIndex)).code mustEqual dtm.nationality.value
-                result.getValue(CountryPage(dtmIndex)).description mustEqual i.toString
+              result.getSequenceNumber(TransportMeansSection(dtmIndex)) mustEqual dtm.sequenceNumber
+              result.getValue(TransportMeansIdentificationPage(dtmIndex)).code mustEqual dtm.typeOfIdentification.value
+              result.getValue(TransportMeansIdentificationPage(dtmIndex)).description mustEqual i.toString
+              result.getValue(VehicleIdentificationNumberPage(dtmIndex)) mustEqual dtm.identificationNumber.value
+              result.getValue(CountryPage(dtmIndex)).code mustEqual dtm.nationality.value
+              result.getValue(CountryPage(dtmIndex)).description mustEqual i.toString
             }
         }
-      }
 
-      "when no values defined" in {
+      "when no values defined" in
         forAll(departureTransportMeansGen(arbitraryCUSTOM_DepartureTransportMeansType01NoneDefined)) {
           departureTransportMeans =>
             beforeEach()
 
             val result = transformer.transform(departureTransportMeans).apply(emptyUserAnswers).futureValue
 
-            departureTransportMeans.zipWithIndex.map {
-              case (dtm, i) =>
-                val dtmIndex = Index(i)
+            departureTransportMeans.zipWithIndex.map { case (dtm, i) =>
+              val dtmIndex = Index(i)
 
-                result.getSequenceNumber(TransportMeansSection(dtmIndex)) mustEqual dtm.sequenceNumber
-                result.get(TransportMeansIdentificationPage(dtmIndex)) must not be defined
-                result.get(VehicleIdentificationNumberPage(dtmIndex)) must not be defined
-                result.get(CountryPage(dtmIndex)) must not be defined
+              result.getSequenceNumber(TransportMeansSection(dtmIndex)) mustEqual dtm.sequenceNumber
+              result.get(TransportMeansIdentificationPage(dtmIndex)) must not be defined
+              result.get(VehicleIdentificationNumberPage(dtmIndex)) must not be defined
+              result.get(CountryPage(dtmIndex)) must not be defined
             }
         }
-      }
     }
 
     "when house consignment level" in {
       import pages.houseConsignment.index.departureMeansOfTransport.*
       import pages.sections.houseConsignment.index.departureTransportMeans.TransportMeansSection
 
-      def departureTransportMeansGen(implicit a: Arbitrary[DepartureTransportMeansType01]): Gen[Seq[DepartureTransportMeansType01]] =
+      def departureTransportMeansGen(
+          implicit a: Arbitrary[DepartureTransportMeansType01]
+      ): Gen[Seq[DepartureTransportMeansType01]] =
         listWithMaxLength[DepartureTransportMeansType01]()(a)
           .map {
             _.distinctBy(_.typeOfIdentification)
               .distinctBy(_.nationality)
           }
 
-      forAll(departureTransportMeansGen(arbitraryDepartureTransportMeansType01)) {
-        departureTransportMeans =>
-          departureTransportMeans.zipWithIndex.map {
-            case (dtm, i) =>
-              when(mockReferenceDataService.getMeansOfTransportIdentificationType(any())(any()))
-                .thenReturn(Future.successful(TransportMeansIdentification(dtm.typeOfIdentification, i.toString)))
+      forAll(departureTransportMeansGen(arbitraryDepartureTransportMeansType01)) { departureTransportMeans =>
+        departureTransportMeans.zipWithIndex.map { case (dtm, i) =>
+          when(mockReferenceDataService.getMeansOfTransportIdentificationType(any())(any()))
+            .thenReturn(Future.successful(TransportMeansIdentification(dtm.typeOfIdentification, i.toString)))
 
-              when(mockReferenceDataService.getCountry(any())(any()))
-                .thenReturn(Future.successful(Country(dtm.nationality, i.toString)))
+          when(mockReferenceDataService.getCountry(any())(any()))
+            .thenReturn(Future.successful(Country(dtm.nationality, i.toString)))
 
-              val result = transformer.transform(departureTransportMeans, hcIndex).apply(emptyUserAnswers).futureValue
+          val result = transformer.transform(departureTransportMeans, hcIndex).apply(emptyUserAnswers).futureValue
 
-              val dtmIndex = Index(i)
+          val dtmIndex = Index(i)
 
-              result.getSequenceNumber(TransportMeansSection(hcIndex, dtmIndex)) mustEqual dtm.sequenceNumber
-              result.getValue(TransportMeansIdentificationPage(hcIndex, dtmIndex)).code mustEqual dtm.typeOfIdentification
-              result.getValue(TransportMeansIdentificationPage(hcIndex, dtmIndex)).description mustEqual i.toString
-              result.getValue(VehicleIdentificationNumberPage(hcIndex, dtmIndex)) mustEqual dtm.identificationNumber
-              result.getValue(CountryPage(hcIndex, dtmIndex)).code mustEqual dtm.nationality
-              result.getValue(CountryPage(hcIndex, dtmIndex)).description mustEqual i.toString
-          }
+          result.getSequenceNumber(TransportMeansSection(hcIndex, dtmIndex)) mustEqual dtm.sequenceNumber
+          result.getValue(TransportMeansIdentificationPage(hcIndex, dtmIndex)).code mustEqual dtm.typeOfIdentification
+          result.getValue(TransportMeansIdentificationPage(hcIndex, dtmIndex)).description mustEqual i.toString
+          result.getValue(VehicleIdentificationNumberPage(hcIndex, dtmIndex)) mustEqual dtm.identificationNumber
+          result.getValue(CountryPage(hcIndex, dtmIndex)).code mustEqual dtm.nationality
+          result.getValue(CountryPage(hcIndex, dtmIndex)).description mustEqual i.toString
+        }
       }
     }
   }
+
 }

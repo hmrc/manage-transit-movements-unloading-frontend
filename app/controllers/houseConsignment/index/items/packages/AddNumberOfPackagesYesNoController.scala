@@ -31,14 +31,14 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AddNumberOfPackagesYesNoController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: PackagesNavigatorProvider,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: AddNumberOfPackagesYesNoView,
-  getMandatoryPage: SpecificDataRequiredActionProvider
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: PackagesNavigatorProvider,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: AddNumberOfPackagesYesNoView,
+    getMandatoryPage: SpecificDataRequiredActionProvider
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -46,85 +46,92 @@ class AddNumberOfPackagesYesNoController @Inject() (
   private val form = formProvider("houseConsignment.index.items.packages.addNumberOfPackagesYesNo")
 
   def onPageLoad(
-    arrivalId: ArrivalId,
-    houseConsignmentMode: Mode,
-    itemMode: Mode,
-    packageMode: Mode,
-    houseConsignmentIndex: Index,
-    itemIndex: Index,
-    packageIndex: Index
+      arrivalId: ArrivalId,
+      houseConsignmentMode: Mode,
+      itemMode: Mode,
+      packageMode: Mode,
+      houseConsignmentIndex: Index,
+      itemIndex: Index,
+      packageIndex: Index
   ): Action[AnyContent] =
     actions
       .requireData(arrivalId)
-      .andThen(getMandatoryPage(PackageTypePage(houseConsignmentIndex, itemIndex, packageIndex))) {
-        implicit request =>
-          val preparedForm = request.userAnswers.get(AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex)) match {
+      .andThen(getMandatoryPage(PackageTypePage(houseConsignmentIndex, itemIndex, packageIndex))) { implicit request =>
+        val preparedForm =
+          request.userAnswers.get(AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex)) match {
             case None        => form
             case Some(value) => form.fill(value)
           }
 
-          Ok(
-            view(
-              preparedForm,
-              request.userAnswers.mrn,
-              arrivalId,
-              houseConsignmentIndex,
-              itemIndex,
-              packageIndex,
-              request.arg.toString,
-              houseConsignmentMode,
-              itemMode,
-              packageMode
-            )
+        Ok(
+          view(
+            preparedForm,
+            request.userAnswers.mrn,
+            arrivalId,
+            houseConsignmentIndex,
+            itemIndex,
+            packageIndex,
+            request.arg.toString,
+            houseConsignmentMode,
+            itemMode,
+            packageMode
           )
+        )
       }
 
   def onSubmit(
-    arrivalId: ArrivalId,
-    houseConsignmentMode: Mode,
-    itemMode: Mode,
-    packageMode: Mode,
-    houseConsignmentIndex: Index,
-    itemIndex: Index,
-    packageIndex: Index
+      arrivalId: ArrivalId,
+      houseConsignmentMode: Mode,
+      itemMode: Mode,
+      packageMode: Mode,
+      houseConsignmentIndex: Index,
+      itemIndex: Index,
+      packageIndex: Index
   ): Action[AnyContent] =
     actions
       .requireData(arrivalId)
       .andThen(getMandatoryPage(PackageTypePage(houseConsignmentIndex, itemIndex, packageIndex)))
-      .async {
-        implicit request =>
-          form
-            .bindFromRequest()
-            .fold(
-              formWithErrors =>
-                Future.successful(
-                  BadRequest(
-                    view(
-                      formWithErrors,
-                      request.userAnswers.mrn,
-                      arrivalId,
-                      houseConsignmentIndex,
-                      itemIndex,
-                      packageIndex,
-                      request.arg.toString,
-                      houseConsignmentMode,
-                      itemMode,
-                      packageMode
+      .async { implicit request =>
+        form
+          .bindFromRequest()
+          .fold(
+            formWithErrors =>
+              Future.successful(
+                BadRequest(
+                  view(
+                    formWithErrors,
+                    request.userAnswers.mrn,
+                    arrivalId,
+                    houseConsignmentIndex,
+                    itemIndex,
+                    packageIndex,
+                    request.arg.toString,
+                    houseConsignmentMode,
+                    itemMode,
+                    packageMode
+                  )
+                )
+              ),
+            value =>
+              for {
+                updatedAnswers <- Future
+                  .fromTry(
+                    request.userAnswers
+                      .set(AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), value)
+                  )
+                _ <- sessionRepository.set(updatedAnswers)
+              } yield {
+                val navigator = navigatorProvider.apply(houseConsignmentMode, itemMode)
+                Redirect(
+                  navigator
+                    .nextPage(
+                      AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex),
+                      packageMode,
+                      updatedAnswers
                     )
-                  )
-                ),
-              value =>
-                for {
-                  updatedAnswers <- Future
-                    .fromTry(request.userAnswers.set(AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), value))
-                  _ <- sessionRepository.set(updatedAnswers)
-                } yield {
-                  val navigator = navigatorProvider.apply(houseConsignmentMode, itemMode)
-                  Redirect(
-                    navigator
-                      .nextPage(AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), packageMode, updatedAnswers)
-                  )
-                }
-            )
+                )
+              }
+          )
       }
+
 }

@@ -34,23 +34,30 @@ class PackageShippingMarkFormProviderSpec extends StringFieldBehaviours with App
 
   ".value" - {
 
-    behave like fieldThatBindsValidData(
-      form,
-      fieldName,
-      Gen.chooseNum(0, maxPackageShippingMarkLength).toString
+    behave.like(
+      fieldThatBindsValidData(
+        form,
+        fieldName,
+        Gen.chooseNum(0, maxPackageShippingMarkLength).toString
+      )
     )
 
-    behave like mandatoryField(
-      form,
-      fieldName,
-      requiredError = FormError(fieldName, messages(requiredKey))
+    behave.like(
+      mandatoryField(
+        form,
+        fieldName,
+        requiredError = FormError(fieldName, messages(requiredKey))
+      )
     )
   }
 
-  behave like fieldWithInvalidCharacters(
-    form,
-    fieldName,
-    error = FormError(fieldName, invalidKey, Seq(alphaNumericRegex)),
-    maxPackageShippingMarkLength
+  behave.like(
+    fieldWithInvalidCharacters(
+      form,
+      fieldName,
+      error = FormError(fieldName, invalidKey, Seq(alphaNumericRegex)),
+      maxPackageShippingMarkLength
+    )
   )
+
 }

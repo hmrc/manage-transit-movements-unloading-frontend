@@ -27,16 +27,17 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class CountriesOfRoutingTransformer @Inject() (
-  referenceDataService: ReferenceDataService
+    referenceDataService: ReferenceDataService
 )(implicit ec: ExecutionContext)
     extends PageTransformer {
 
   def transform(
-    countriesOfRouting: Seq[CountryOfRoutingOfConsignmentType02]
+      countriesOfRouting: Seq[CountryOfRoutingOfConsignmentType02]
   )(implicit hc: HeaderCarrier): UserAnswers => Future[UserAnswers] =
-    countriesOfRouting.mapWithSets {
-      (value, index) =>
-        setSequenceNumber(CountryOfRoutingSection(index), value.sequenceNumber) andThen
-          set(CountryOfRoutingPage(index), value.country, referenceDataService.getCountry)
+    countriesOfRouting.mapWithSets { (value, index) =>
+      setSequenceNumber(CountryOfRoutingSection(index), value.sequenceNumber).andThen(
+        set(CountryOfRoutingPage(index), value.country, referenceDataService.getCountry)
+      )
     }
+
 }

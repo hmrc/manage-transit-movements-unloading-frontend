@@ -23,7 +23,11 @@ import org.scalacheck.Arbitrary.arbitrary
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import pages.documents.TypePage
 
-class ConsignmentLevelDocumentsSpec extends SpecBase with ScalaCheckPropertyChecks with AppWithDefaultMockFixtures with Generators {
+class ConsignmentLevelDocumentsSpec
+    extends SpecBase
+    with ScalaCheckPropertyChecks
+    with AppWithDefaultMockFixtures
+    with Generators {
 
   "Consignment Level Documents" - {
 
@@ -31,56 +35,48 @@ class ConsignmentLevelDocumentsSpec extends SpecBase with ScalaCheckPropertyChec
 
       "when there is a supporting document" - {
 
-        "when index not provided" in {
-          forAll(arbitrary[DocumentType](arbitrarySupportDocument)) {
-            document =>
-              val userAnswers = emptyUserAnswers
-                .setValue(TypePage(index), document)
+        "when index not provided" in
+          forAll(arbitrary[DocumentType](arbitrarySupportDocument)) { document =>
+            val userAnswers = emptyUserAnswers
+              .setValue(TypePage(index), document)
 
-              val result = ConsignmentLevelDocuments.apply(userAnswers)
-              result.supporting mustEqual 1
-              result.transport mustEqual 0
+            val result = ConsignmentLevelDocuments.apply(userAnswers)
+            result.supporting mustEqual 1
+            result.transport mustEqual 0
           }
-        }
 
-        "when filtering out current index (to allow an amend)" in {
-          forAll(arbitrary[DocumentType](arbitrarySupportDocument)) {
-            document =>
-              val userAnswers = emptyUserAnswers
-                .setValue(TypePage(index), document)
+        "when filtering out current index (to allow an amend)" in
+          forAll(arbitrary[DocumentType](arbitrarySupportDocument)) { document =>
+            val userAnswers = emptyUserAnswers
+              .setValue(TypePage(index), document)
 
-              val result = ConsignmentLevelDocuments.apply(userAnswers, Some(index))
-              result.supporting mustEqual 0
-              result.transport mustEqual 0
+            val result = ConsignmentLevelDocuments.apply(userAnswers, Some(index))
+            result.supporting mustEqual 0
+            result.transport mustEqual 0
           }
-        }
       }
 
       "when there is a transport document" - {
 
-        "when index not provided" in {
-          forAll(arbitrary[DocumentType](arbitraryTransportDocument)) {
-            document =>
-              val userAnswers = emptyUserAnswers
-                .setValue(TypePage(index), document)
+        "when index not provided" in
+          forAll(arbitrary[DocumentType](arbitraryTransportDocument)) { document =>
+            val userAnswers = emptyUserAnswers
+              .setValue(TypePage(index), document)
 
-              val result = ConsignmentLevelDocuments.apply(userAnswers)
-              result.supporting mustEqual 0
-              result.transport mustEqual 1
+            val result = ConsignmentLevelDocuments.apply(userAnswers)
+            result.supporting mustEqual 0
+            result.transport mustEqual 1
           }
-        }
 
-        "when filtering out current index (to allow an amend)" in {
-          forAll(arbitrary[DocumentType](arbitraryTransportDocument)) {
-            document =>
-              val userAnswers = emptyUserAnswers
-                .setValue(TypePage(index), document)
+        "when filtering out current index (to allow an amend)" in
+          forAll(arbitrary[DocumentType](arbitraryTransportDocument)) { document =>
+            val userAnswers = emptyUserAnswers
+              .setValue(TypePage(index), document)
 
-              val result = ConsignmentLevelDocuments.apply(userAnswers, Some(index))
-              result.supporting mustEqual 0
-              result.transport mustEqual 0
+            val result = ConsignmentLevelDocuments.apply(userAnswers, Some(index))
+            result.supporting mustEqual 0
+            result.transport mustEqual 0
           }
-        }
       }
     }
 
@@ -90,9 +86,13 @@ class ConsignmentLevelDocumentsSpec extends SpecBase with ScalaCheckPropertyChec
       val documents    = Seq(transportDoc, supportDoc)
 
       val consignmentLevelDocuments =
-        ConsignmentLevelDocuments(frontendAppConfig.maxSupportingDocumentsConsignment - 1, frontendAppConfig.maxTransportDocumentsConsignment)
+        ConsignmentLevelDocuments(
+          frontendAppConfig.maxSupportingDocumentsConsignment - 1,
+          frontendAppConfig.maxTransportDocumentsConsignment
+        )
 
       consignmentLevelDocuments.availableDocuments(documents) mustEqual Seq(supportDoc)
     }
   }
+
 }

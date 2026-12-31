@@ -28,4 +28,5 @@ class UniqueConsignmentReferencePageSpec extends PageBehaviours {
 
     beRemovable[String](UniqueConsignmentReferencePage(houseConsignmentIndex))
   }
+
 }

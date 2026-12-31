@@ -28,4 +28,5 @@ class CombinedNomenclatureCodePageSpec extends PageBehaviours {
 
     beRemovable[String](CombinedNomenclatureCodePage(index, index))
   }
+
 }

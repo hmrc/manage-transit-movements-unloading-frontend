@@ -28,4 +28,5 @@ class NetWeightPageSpec extends PageBehaviours {
 
     beRemovable[BigDecimal](NetWeightPage(index, itemIndex))
   }
+
 }

@@ -35,6 +35,7 @@ class DoYouHaveAnythingElseToReportYesNoControllerSpec extends SpecBase with App
 
   private lazy val doYouHaveAnythingElseToReportYesNoRoute =
     controllers.routes.DoYouHaveAnythingElseToReportYesNoController.onPageLoad(arrivalId, mode).url
+
   private val formProvider = new YesNoFormProvider()
   private val form         = formProvider("doYouHaveAnythingElseToReportYesNo")
   private val mode         = NormalMode
@@ -87,7 +88,7 @@ class DoYouHaveAnythingElseToReportYesNoControllerSpec extends SpecBase with App
 
       setExistingUserAnswers(emptyUserAnswers)
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, doYouHaveAnythingElseToReportYesNoRoute)
         .withFormUrlEncodedBody(("value", "true"))
@@ -145,4 +146,5 @@ class DoYouHaveAnythingElseToReportYesNoControllerSpec extends SpecBase with App
       redirectLocation(result).value mustEqual routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

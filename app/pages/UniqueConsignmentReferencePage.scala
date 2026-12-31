@@ -28,4 +28,5 @@ case object UniqueConsignmentReferencePage extends DiscrepancyQuestionPage[Strin
 
   override def valueInIE043(ie043: Option[ConsignmentType05], sequenceNumber: Option[BigInt]): Option[String] =
     ie043.flatMap(_.referenceNumberUCR)
+
 }

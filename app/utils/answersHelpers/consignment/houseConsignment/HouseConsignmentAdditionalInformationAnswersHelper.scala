@@ -18,15 +18,18 @@ package utils.answersHelpers.consignment.houseConsignment
 
 import models.reference.AdditionalInformationCode
 import models.{Index, UserAnswers}
-import pages.houseConsignment.index.additionalinformation.{HouseConsignmentAdditionalInformationCodePage, HouseConsignmentAdditionalInformationTextPage}
+import pages.houseConsignment.index.additionalinformation.{
+  HouseConsignmentAdditionalInformationCodePage,
+  HouseConsignmentAdditionalInformationTextPage
+}
 import play.api.i18n.Messages
 import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryListRow
 import utils.answersHelpers.AnswersHelper
 
 class HouseConsignmentAdditionalInformationAnswersHelper(
-  userAnswers: UserAnswers,
-  houseConsignmentIndex: Index,
-  additionalInformationIndex: Index
+    userAnswers: UserAnswers,
+    houseConsignmentIndex: Index,
+    additionalInformationIndex: Index
 )(implicit messages: Messages)
     extends AnswersHelper(userAnswers) {
 
@@ -45,4 +48,5 @@ class HouseConsignmentAdditionalInformationAnswersHelper(
     id = None,
     call = None
   )
+
 }

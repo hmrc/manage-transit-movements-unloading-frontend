@@ -35,17 +35,17 @@ class RemoveCombinedNomenclatureCodeYesNoViewSpec extends YesNoViewBehaviours wi
 
   override val prefix: String = "houseConsignment.removeCombinedNomenclatureCodeYesNo"
 
-  behave like pageWithTitle(itemIndex.display, houseConsignmentIndex.display)
+  behave.like(pageWithTitle(itemIndex.display, houseConsignmentIndex.display))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading(itemIndex.display, houseConsignmentIndex.display)
+  behave.like(pageWithHeading(itemIndex.display, houseConsignmentIndex.display))
 
-  behave like pageWithRadioItems(args = Seq(houseConsignmentIndex.display, itemIndex.display))
+  behave.like(pageWithRadioItems(args = Seq(houseConsignmentIndex.display, itemIndex.display)))
 
-  behave like pageWithInsetText(insetText)
+  behave.like(pageWithInsetText(insetText))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

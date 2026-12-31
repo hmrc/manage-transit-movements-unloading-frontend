@@ -39,55 +39,55 @@ class HouseConsignmentDocumentNavigatorSpec extends SpecBase with ScalaCheckProp
       val documentMode         = NormalMode
       val navigator            = navigatorProvider.apply(houseConsignmentMode)
 
-      "must go from TypePage to Reference number page" in {
-        forAll(arbitrary[DocumentType](arbitrarySupportDocument)) {
-          document =>
-            val userAnswers = emptyUserAnswers
-              .setValue(TypePage(hcIndex, documentIndex), document)
+      "must go from TypePage to Reference number page" in
+        forAll(arbitrary[DocumentType](arbitrarySupportDocument)) { document =>
+          val userAnswers = emptyUserAnswers
+            .setValue(TypePage(hcIndex, documentIndex), document)
 
-            navigator
-              .nextPage(TypePage(hcIndex, documentIndex), documentMode, userAnswers)
-              .mustEqual(
-                controllers.houseConsignment.index.documents.routes.ReferenceNumberController
-                  .onPageLoad(arrivalId, houseConsignmentMode, documentMode, houseConsignmentIndex, documentIndex)
-              )
-
-        }
-      }
-
-      "must go from DocumentReferenceNumberPage to AddAdditionalInformationYesNoController when DocType is supporting" in {
-        forAll(arbitrary[String]) {
-          ref =>
-            val userAnswers = emptyUserAnswers
-              .setValue(TypePage(houseConsignmentIndex, documentIndex), DocumentType(`type` = Support, code = "codeValue", description = "descriptionValue"))
-              .setValue(DocumentReferenceNumberPage(hcIndex, documentIndex), ref)
-
-            navigator
-              .nextPage(DocumentReferenceNumberPage(hcIndex, documentIndex), documentMode, userAnswers)
-              .mustEqual(
-                controllers.houseConsignment.index.documents.routes.AddAdditionalInformationYesNoController
-                  .onPageLoad(arrivalId, houseConsignmentMode, documentMode, houseConsignmentIndex, documentIndex)
-              )
+          navigator
+            .nextPage(TypePage(hcIndex, documentIndex), documentMode, userAnswers)
+            .mustEqual(
+              controllers.houseConsignment.index.documents.routes.ReferenceNumberController
+                .onPageLoad(arrivalId, houseConsignmentMode, documentMode, houseConsignmentIndex, documentIndex)
+            )
 
         }
-      }
 
-      "must go from DocumentReferenceNumberPage to AddAnotherDocumentController when DocType is Transport" in {
-        forAll(arbitrary[String]) {
-          ref =>
-            val userAnswers = emptyUserAnswers
-              .setValue(TypePage(houseConsignmentIndex, documentIndex), DocumentType(`type` = Transport, code = "codeValue", description = "descriptionValue"))
-              .setValue(DocumentReferenceNumberPage(hcIndex, documentIndex), ref)
+      "must go from DocumentReferenceNumberPage to AddAdditionalInformationYesNoController when DocType is supporting" in
+        forAll(arbitrary[String]) { ref =>
+          val userAnswers = emptyUserAnswers
+            .setValue(
+              TypePage(houseConsignmentIndex, documentIndex),
+              DocumentType(`type` = Support, code = "codeValue", description = "descriptionValue")
+            )
+            .setValue(DocumentReferenceNumberPage(hcIndex, documentIndex), ref)
 
-            navigator
-              .nextPage(DocumentReferenceNumberPage(hcIndex, documentIndex), documentMode, userAnswers)
-              .mustEqual(
-                controllers.houseConsignment.index.documents.routes.AddAnotherDocumentController
-                  .onPageLoad(arrivalId, houseConsignmentIndex, houseConsignmentMode)
-              )
+          navigator
+            .nextPage(DocumentReferenceNumberPage(hcIndex, documentIndex), documentMode, userAnswers)
+            .mustEqual(
+              controllers.houseConsignment.index.documents.routes.AddAdditionalInformationYesNoController
+                .onPageLoad(arrivalId, houseConsignmentMode, documentMode, houseConsignmentIndex, documentIndex)
+            )
 
         }
-      }
+
+      "must go from DocumentReferenceNumberPage to AddAnotherDocumentController when DocType is Transport" in
+        forAll(arbitrary[String]) { ref =>
+          val userAnswers = emptyUserAnswers
+            .setValue(
+              TypePage(houseConsignmentIndex, documentIndex),
+              DocumentType(`type` = Transport, code = "codeValue", description = "descriptionValue")
+            )
+            .setValue(DocumentReferenceNumberPage(hcIndex, documentIndex), ref)
+
+          navigator
+            .nextPage(DocumentReferenceNumberPage(hcIndex, documentIndex), documentMode, userAnswers)
+            .mustEqual(
+              controllers.houseConsignment.index.documents.routes.AddAnotherDocumentController
+                .onPageLoad(arrivalId, houseConsignmentIndex, houseConsignmentMode)
+            )
+
+        }
 
       "must go from AddAdditionalInformationYesNo page to AdditionalInformationController when user answers yes" in {
 
@@ -138,42 +138,37 @@ class HouseConsignmentDocumentNavigatorSpec extends SpecBase with ScalaCheckProp
       val documentMode         = CheckMode
       val navigator            = navigatorProvider.apply(houseConsignmentMode)
 
-      "must go from TypePage to HouseConsignmentController" in {
-        forAll(arbitrary[DocumentType](arbitrarySupportDocument)) {
-          document =>
-            val userAnswers = emptyUserAnswers
-              .setValue(TypePage(hcIndex, documentIndex), document)
+      "must go from TypePage to HouseConsignmentController" in
+        forAll(arbitrary[DocumentType](arbitrarySupportDocument)) { document =>
+          val userAnswers = emptyUserAnswers
+            .setValue(TypePage(hcIndex, documentIndex), document)
 
-            navigator
-              .nextPage(TypePage(hcIndex, documentIndex), documentMode, userAnswers)
-              .mustEqual(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, houseConsignmentIndex))
+          navigator
+            .nextPage(TypePage(hcIndex, documentIndex), documentMode, userAnswers)
+            .mustEqual(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, houseConsignmentIndex))
         }
-      }
 
-      "must go from DocumentReferenceNumberPage to HouseConsignmentController" in {
-        forAll(arbitrary[DocumentType](arbitrarySupportDocument)) {
-          document =>
-            val userAnswers = emptyUserAnswers
-              .setValue(TypePage(hcIndex, documentIndex), document)
+      "must go from DocumentReferenceNumberPage to HouseConsignmentController" in
+        forAll(arbitrary[DocumentType](arbitrarySupportDocument)) { document =>
+          val userAnswers = emptyUserAnswers
+            .setValue(TypePage(hcIndex, documentIndex), document)
 
-            navigator
-              .nextPage(DocumentReferenceNumberPage(hcIndex, documentIndex), documentMode, userAnswers)
-              .mustEqual(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, houseConsignmentIndex))
+          navigator
+            .nextPage(DocumentReferenceNumberPage(hcIndex, documentIndex), documentMode, userAnswers)
+            .mustEqual(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, houseConsignmentIndex))
         }
-      }
 
-      "must go from AdditionalInformationPage to HouseConsignmentController" in {
-        forAll(arbitrary[DocumentType](arbitrarySupportDocument)) {
-          document =>
-            val userAnswers = emptyUserAnswers
-              .setValue(TypePage(hcIndex, documentIndex), document)
+      "must go from AdditionalInformationPage to HouseConsignmentController" in
+        forAll(arbitrary[DocumentType](arbitrarySupportDocument)) { document =>
+          val userAnswers = emptyUserAnswers
+            .setValue(TypePage(hcIndex, documentIndex), document)
 
-            navigator
-              .nextPage(AdditionalInformationPage(hcIndex, documentIndex), documentMode, userAnswers)
-              .mustEqual(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, houseConsignmentIndex))
+          navigator
+            .nextPage(AdditionalInformationPage(hcIndex, documentIndex), documentMode, userAnswers)
+            .mustEqual(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, houseConsignmentIndex))
         }
-      }
 
     }
   }
+
 }

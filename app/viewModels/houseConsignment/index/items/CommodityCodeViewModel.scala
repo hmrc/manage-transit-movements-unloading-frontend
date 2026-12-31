@@ -25,15 +25,15 @@ import viewModels.ModeViewModelProvider
 import javax.inject.Inject
 
 case class CommodityCodeViewModel(
-  heading: String,
-  title: String,
-  requiredError: String,
-  arrivalId: ArrivalId,
-  houseConsignmentMode: Mode,
-  itemMode: Mode,
-  houseConsignmentIndex: Index,
-  itemIndex: Index,
-  invalidError: String
+    heading: String,
+    title: String,
+    requiredError: String,
+    arrivalId: ArrivalId,
+    houseConsignmentMode: Mode,
+    itemMode: Mode,
+    houseConsignmentIndex: Index,
+    itemIndex: Index,
+    invalidError: String
 ) {
 
   def onSubmit(): Call = routes.CommodityCodeController.onSubmit(
@@ -43,6 +43,7 @@ case class CommodityCodeViewModel(
     houseConsignmentMode,
     itemMode
   )
+
 }
 
 object CommodityCodeViewModel {
@@ -52,11 +53,11 @@ object CommodityCodeViewModel {
     override val prefix = "houseConsignment.commodityCode"
 
     def apply(
-      arrivalId: ArrivalId,
-      houseConsignmentMode: Mode,
-      itemMode: Mode,
-      houseConsignmentIndex: Index,
-      itemIndex: Index
+        arrivalId: ArrivalId,
+        houseConsignmentMode: Mode,
+        itemMode: Mode,
+        houseConsignmentIndex: Index,
+        itemIndex: Index
     )(implicit message: Messages): CommodityCodeViewModel =
       new CommodityCodeViewModel(
         heading(itemMode, houseConsignmentIndex, itemIndex),
@@ -69,5 +70,7 @@ object CommodityCodeViewModel {
         itemIndex,
         s"$prefix.error.not.exists"
       )
+
   }
+
 }

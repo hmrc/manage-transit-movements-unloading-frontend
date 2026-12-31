@@ -22,20 +22,23 @@ import models.{Procedure, UserAnswers}
 import javax.inject.Inject
 
 case class UnloadingGuidanceViewModel(
-  title: String,
-  heading: String,
-  preLinkText: Option[String],
-  linkText: String,
-  postLinkText: Option[String],
-  para1: Option[String],
-  para2: Option[String],
-  para3: Option[Para3]
+    title: String,
+    heading: String,
+    preLinkText: Option[String],
+    linkText: String,
+    postLinkText: Option[String],
+    para1: Option[String],
+    para2: Option[String],
+    para3: Option[Para3]
 )
 
 case class Para3(preLinkText: String, linkText: String, postLinkText: String)
 
 object Para3 {
-  def apply(prefix: String): Para3 = new Para3(s"$prefix.para3.preLinkText", s"$prefix.para3.linkText", s"$prefix.para3.postLinkText")
+
+  def apply(prefix: String): Para3 =
+    new Para3(s"$prefix.para3.preLinkText", s"$prefix.para3.linkText", s"$prefix.para3.postLinkText")
+
 }
 
 object UnloadingGuidanceViewModel {
@@ -88,5 +91,7 @@ object UnloadingGuidanceViewModel {
 
       UnloadingGuidanceViewModel(title, heading, preLinkText, linkText, postLinkText, para1, para2, para3)
     }
+
   }
+
 }

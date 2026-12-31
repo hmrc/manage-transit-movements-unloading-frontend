@@ -26,72 +26,90 @@ import pages.transportEquipment.index.ItemPage
 import viewModels.ListItem
 import viewModels.transportEquipment.index.ApplyAnotherItemViewModel.ApplyAnotherItemViewModelProvider
 
-class ApplyAnotherItemViewModelSpec extends SpecBase with Generators with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks {
+class ApplyAnotherItemViewModelSpec
+    extends SpecBase
+    with Generators
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks {
 
   private val availableGoodsReferences = Seq(
     GoodsReference(BigInt(1), "")
   )
 
   "must get list items" - {
-    "when there is one item" in {
-      forAll(arbitrary[Mode], arbitrary[BigInt]) {
-        (mode, item) =>
-          val userAnswers = emptyUserAnswers
-            .setValue(ItemPage(equipmentIndex, itemIndex), item)
+    "when there is one item" in
+      forAll(arbitrary[Mode], arbitrary[BigInt]) { (mode, item) =>
+        val userAnswers = emptyUserAnswers
+          .setValue(ItemPage(equipmentIndex, itemIndex), item)
 
-          val result = new ApplyAnotherItemViewModelProvider().apply(userAnswers, arrivalId, mode, equipmentIndex, availableGoodsReferences)
+        val result = new ApplyAnotherItemViewModelProvider().apply(
+          userAnswers,
+          arrivalId,
+          mode,
+          equipmentIndex,
+          availableGoodsReferences
+        )
 
-          result.listItems.length mustEqual 1
-          result.title mustEqual "You have applied 1 item to transport equipment 1"
-          result.heading mustEqual "You have applied 1 item to transport equipment 1"
-          result.legend mustEqual "Do any other items apply to transport equipment 1?"
-          result.maxLimitLabel mustEqual "You cannot apply any more items. To apply another, you need to remove one first."
+        result.listItems.length mustEqual 1
+        result.title mustEqual "You have applied 1 item to transport equipment 1"
+        result.heading mustEqual "You have applied 1 item to transport equipment 1"
+        result.legend mustEqual "Do any other items apply to transport equipment 1?"
+        result.maxLimitLabel mustEqual "You cannot apply any more items. To apply another, you need to remove one first."
 
-          result.listItems mustEqual Seq(
-            ListItem(
-              name = s"Item ${item.toString}",
-              changeUrl = None,
-              removeUrl = Some(
-                controllers.transportEquipment.index.routes.RemoveGoodsReferenceYesNoController.onPageLoad(arrivalId, equipmentIndex, itemIndex, mode).url
-              )
+        result.listItems mustEqual Seq(
+          ListItem(
+            name = s"Item ${item.toString}",
+            changeUrl = None,
+            removeUrl = Some(
+              controllers.transportEquipment.index.routes.RemoveGoodsReferenceYesNoController
+                .onPageLoad(arrivalId, equipmentIndex, itemIndex, mode)
+                .url
             )
           )
+        )
       }
-    }
 
-    "when there are multiple items" in {
+    "when there are multiple items" in
+      forAll(arbitrary[Mode], arbitrary[BigInt], arbitrary[BigInt]) { (mode, item1, item2) =>
+        val userAnswers = emptyUserAnswers
+          .setValue(ItemPage(equipmentIndex, itemIndex), item1)
+          .setValue(ItemPage(equipmentIndex, Index(1)), item2)
 
-      forAll(arbitrary[Mode], arbitrary[BigInt], arbitrary[BigInt]) {
-        (mode, item1, item2) =>
-          val userAnswers = emptyUserAnswers
-            .setValue(ItemPage(equipmentIndex, itemIndex), item1)
-            .setValue(ItemPage(equipmentIndex, Index(1)), item2)
+        val result = new ApplyAnotherItemViewModelProvider().apply(
+          userAnswers,
+          arrivalId,
+          mode,
+          equipmentIndex,
+          availableGoodsReferences
+        )
 
-          val result = new ApplyAnotherItemViewModelProvider().apply(userAnswers, arrivalId, mode, equipmentIndex, availableGoodsReferences)
+        result.listItems.length mustEqual 2
+        result.title mustEqual "You have applied 2 items to transport equipment 1"
+        result.heading mustEqual "You have applied 2 items to transport equipment 1"
+        result.legend mustEqual "Do any other items apply to transport equipment 1?"
+        result.maxLimitLabel mustEqual "You cannot apply any more items. To apply another, you need to remove one first."
 
-          result.listItems.length mustEqual 2
-          result.title mustEqual "You have applied 2 items to transport equipment 1"
-          result.heading mustEqual "You have applied 2 items to transport equipment 1"
-          result.legend mustEqual "Do any other items apply to transport equipment 1?"
-          result.maxLimitLabel mustEqual "You cannot apply any more items. To apply another, you need to remove one first."
-
-          result.listItems mustEqual Seq(
-            ListItem(
-              name = s"Item ${item1.toString}",
-              changeUrl = None,
-              removeUrl = Some(
-                controllers.transportEquipment.index.routes.RemoveGoodsReferenceYesNoController.onPageLoad(arrivalId, equipmentIndex, itemIndex, mode).url
-              )
-            ),
-            ListItem(
-              name = s"Item ${item2.toString}",
-              changeUrl = None,
-              removeUrl = Some(
-                controllers.transportEquipment.index.routes.RemoveGoodsReferenceYesNoController.onPageLoad(arrivalId, equipmentIndex, Index(1), mode).url
-              )
+        result.listItems mustEqual Seq(
+          ListItem(
+            name = s"Item ${item1.toString}",
+            changeUrl = None,
+            removeUrl = Some(
+              controllers.transportEquipment.index.routes.RemoveGoodsReferenceYesNoController
+                .onPageLoad(arrivalId, equipmentIndex, itemIndex, mode)
+                .url
+            )
+          ),
+          ListItem(
+            name = s"Item ${item2.toString}",
+            changeUrl = None,
+            removeUrl = Some(
+              controllers.transportEquipment.index.routes.RemoveGoodsReferenceYesNoController
+                .onPageLoad(arrivalId, equipmentIndex, Index(1), mode)
+                .url
             )
           )
+        )
       }
-    }
   }
+
 }

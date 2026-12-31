@@ -26,4 +26,5 @@ class ConfirmRemoveSealFormProvider @Inject() extends Mappings {
     Form(
       "value" -> boolean("confirmRemoveSeal.error.required", args = Seq(description))
     )
+
 }

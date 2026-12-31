@@ -22,7 +22,11 @@ import models.{CheckMode, NormalMode}
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import viewModels.houseConsignment.index.departureTransportMeans.IdentificationNumberViewModel.IdentificationNumberViewModelProvider
 
-class IdentificationNumberModelSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class IdentificationNumberModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "must create view model" - {
     "when NormalMode" in {
@@ -42,4 +46,5 @@ class IdentificationNumberModelSpec extends SpecBase with AppWithDefaultMockFixt
       result.heading mustEqual s"What is the identification for the new departure means of transport in house consignment ${houseConsignmentIndex.display}?"
     }
   }
+
 }

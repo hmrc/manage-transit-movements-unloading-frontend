@@ -25,11 +25,15 @@ import services.UnloadingPermissionMessageService
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
 
-class FakeUnloadingPermissionAction(arrivalId: ArrivalId, unloadingPermissionMessageService: UnloadingPermissionMessageService)
-    extends UnloadingPermissionAction(arrivalId, unloadingPermissionMessageService)
+class FakeUnloadingPermissionAction(
+    arrivalId: ArrivalId,
+    unloadingPermissionMessageService: UnloadingPermissionMessageService
+) extends UnloadingPermissionAction(arrivalId, unloadingPermissionMessageService)
     with TestMessageData {
 
-  override protected def refine[A](request: IdentifierRequest[A]): Future[Either[Result, UnloadingPermissionRequest[A]]] =
+  override protected def refine[A](
+      request: IdentifierRequest[A]
+  ): Future[Either[Result, UnloadingPermissionRequest[A]]] =
     Future.successful(Right(UnloadingPermissionRequest(request, EoriNumber("AB123"), basicIe043)))
 
 }

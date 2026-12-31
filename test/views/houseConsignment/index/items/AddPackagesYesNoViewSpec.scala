@@ -31,19 +31,19 @@ class AddPackagesYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "houseConsignment.item.addPackagesYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This means the packaging used to store and protect the item during transit.")
+  behave.like(pageWithContent("p", "This means the packaging used to store and protect the item during transit."))
 
-  behave like pageWithHint("Adding a package is optional.")
+  behave.like(pageWithHint("Adding a package is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

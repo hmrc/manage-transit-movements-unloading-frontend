@@ -21,7 +21,7 @@ import play.api.mvc.JavascriptLiteral
 
 sealed trait Mode
 
-case object CheckMode extends Mode
+case object CheckMode  extends Mode
 case object NormalMode extends Mode
 
 object Mode {
@@ -34,16 +34,13 @@ object Mode {
     }
   }
 
-  implicit val normalWrites: Writes[NormalMode.type] = Writes {
-    _ => JsString("NormalMode")
-  }
+  implicit val normalWrites: Writes[NormalMode.type] = Writes(_ => JsString("NormalMode"))
 
-  implicit val checkWrites: Writes[CheckMode.type] = Writes {
-    _ => JsString("CheckMode")
-  }
+  implicit val checkWrites: Writes[CheckMode.type] = Writes(_ => JsString("CheckMode"))
 
   implicit val writes: Writes[Mode] = Writes {
     case NormalMode => JsString("NormalMode")
     case CheckMode  => JsString("CheckMode")
   }
+
 }

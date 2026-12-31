@@ -38,7 +38,11 @@ import viewModels.houseConsignment.index.departureTransportMeans.AddAnotherDepar
 import viewModels.houseConsignment.index.departureTransportMeans.AddAnotherDepartureMeansOfTransportViewModel.AddAnotherDepartureMeansOfTransportViewModelProvider
 import views.html.houseConsignment.index.departureMeansOfTransport.AddAnotherDepartureMeansOfTransportView
 
-class AddAnotherDepartureMeansOfTransportControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar with Generators {
+class AddAnotherDepartureMeansOfTransportControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with MockitoSugar
+    with Generators {
 
   private val formProvider = new AddAnotherFormProvider()
 
@@ -48,7 +52,9 @@ class AddAnotherDepartureMeansOfTransportControllerSpec extends SpecBase with Ap
   private val houseConsignmentMode = NormalMode
 
   private lazy val addAnotherDepartureMeansOfTransportRoute =
-    departureMeansOfTransportRoutes.AddAnotherDepartureMeansOfTransportController.onPageLoad(arrivalId, houseConsignmentIndex, houseConsignmentMode).url
+    departureMeansOfTransportRoutes.AddAnotherDepartureMeansOfTransportController
+      .onPageLoad(arrivalId, houseConsignmentIndex, houseConsignmentMode)
+      .url
 
   private val mockViewModelProvider = mock[AddAnotherDepartureMeansOfTransportViewModelProvider]
 
@@ -62,8 +68,11 @@ class AddAnotherDepartureMeansOfTransportControllerSpec extends SpecBase with Ap
     reset(mockViewModelProvider)
   }
 
-  private val listItem          = arbitrary[ListItem].sample.value
-  private val listItems         = Seq.fill(Gen.choose(1, frontendAppConfig.maxDepartureMeansOfTransportHouseConsignment - 1).sample.value)(listItem)
+  private val listItem = arbitrary[ListItem].sample.value
+
+  private val listItems =
+    Seq.fill(Gen.choose(1, frontendAppConfig.maxDepartureMeansOfTransportHouseConsignment - 1).sample.value)(listItem)
+
   private val maxedOutListItems = Seq.fill(frontendAppConfig.maxDepartureMeansOfTransportHouseConsignment)(listItem)
 
   private val viewModel = arbitrary[AddAnotherDepartureMeansOfTransportViewModel].sample.value
@@ -88,7 +97,11 @@ class AddAnotherDepartureMeansOfTransportControllerSpec extends SpecBase with Ap
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(notMaxedOutViewModel), mrn, arrivalId, notMaxedOutViewModel)(request, messages, frontendAppConfig).toString
+          view(form(notMaxedOutViewModel), mrn, arrivalId, notMaxedOutViewModel)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
 
       "when max limit reached" in {
@@ -106,7 +119,11 @@ class AddAnotherDepartureMeansOfTransportControllerSpec extends SpecBase with Ap
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(maxedOutViewModel), mrn, arrivalId, maxedOutViewModel)(request, messages, frontendAppConfig).toString
+          view(form(maxedOutViewModel), mrn, arrivalId, maxedOutViewModel)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
     }
 
@@ -115,7 +132,9 @@ class AddAnotherDepartureMeansOfTransportControllerSpec extends SpecBase with Ap
         when(mockViewModelProvider.apply(any(), any(), any(), any())(any()))
           .thenReturn(notMaxedOutViewModel)
 
-        setExistingUserAnswers(emptyUserAnswers.setValue(AddAnotherDepartureMeansOfTransportPage(houseConsignmentIndex), true))
+        setExistingUserAnswers(
+          emptyUserAnswers.setValue(AddAnotherDepartureMeansOfTransportPage(houseConsignmentIndex), true)
+        )
 
         val request = FakeRequest(GET, addAnotherDepartureMeansOfTransportRoute)
 
@@ -135,7 +154,9 @@ class AddAnotherDepartureMeansOfTransportControllerSpec extends SpecBase with Ap
         when(mockViewModelProvider.apply(any(), any(), any(), any())(any()))
           .thenReturn(maxedOutViewModel)
 
-        setExistingUserAnswers(emptyUserAnswers.setValue(AddAnotherDepartureMeansOfTransportPage(houseConsignmentIndex), true))
+        setExistingUserAnswers(
+          emptyUserAnswers.setValue(AddAnotherDepartureMeansOfTransportPage(houseConsignmentIndex), true)
+        )
 
         val request = FakeRequest(GET, addAnotherDepartureMeansOfTransportRoute)
 
@@ -168,21 +189,30 @@ class AddAnotherDepartureMeansOfTransportControllerSpec extends SpecBase with Ap
           status(result) mustEqual SEE_OTHER
 
           redirectLocation(result).value mustEqual departureMeansOfTransportRoutes.IdentificationController
-            .onPageLoad(arrivalId, houseConsignmentIndex, notMaxedOutViewModel.nextIndex, houseConsignmentMode, NormalMode)
+            .onPageLoad(
+              arrivalId,
+              houseConsignmentIndex,
+              notMaxedOutViewModel.nextIndex,
+              houseConsignmentMode,
+              NormalMode
+            )
             .url
 
           val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
           verify(mockSessionRepository).set(userAnswersCaptor.capture())
-          userAnswersCaptor.getValue.getValue(AddAnotherDepartureMeansOfTransportPage(houseConsignmentIndex)) mustEqual true
+          userAnswersCaptor.getValue.getValue(
+            AddAnotherDepartureMeansOfTransportPage(houseConsignmentIndex)
+          ) mustEqual true
         }
       }
 
       "when no submitted" - {
         "must redirect to next page" - {
           "when house consignment mode is CheckMode" in {
-            lazy val addAnotherDepartureMeansOfTransportRoute = departureMeansOfTransportRoutes.AddAnotherDepartureMeansOfTransportController
-              .onPageLoad(arrivalId, houseConsignmentIndex, CheckMode)
-              .url
+            lazy val addAnotherDepartureMeansOfTransportRoute =
+              departureMeansOfTransportRoutes.AddAnotherDepartureMeansOfTransportController
+                .onPageLoad(arrivalId, houseConsignmentIndex, CheckMode)
+                .url
 
             when(mockViewModelProvider.apply(any(), any(), any(), any())(any()))
               .thenReturn(notMaxedOutViewModel)
@@ -201,13 +231,16 @@ class AddAnotherDepartureMeansOfTransportControllerSpec extends SpecBase with Ap
 
             val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
             verify(mockSessionRepository).set(userAnswersCaptor.capture())
-            userAnswersCaptor.getValue.getValue(AddAnotherDepartureMeansOfTransportPage(houseConsignmentIndex)) mustEqual false
+            userAnswersCaptor.getValue.getValue(
+              AddAnotherDepartureMeansOfTransportPage(houseConsignmentIndex)
+            ) mustEqual false
           }
 
           "when house consignment mode is NormalMode" in {
-            lazy val addAnotherDepartureMeansOfTransportRoute = departureMeansOfTransportRoutes.AddAnotherDepartureMeansOfTransportController
-              .onPageLoad(arrivalId, houseConsignmentIndex, NormalMode)
-              .url
+            lazy val addAnotherDepartureMeansOfTransportRoute =
+              departureMeansOfTransportRoutes.AddAnotherDepartureMeansOfTransportController
+                .onPageLoad(arrivalId, houseConsignmentIndex, NormalMode)
+                .url
 
             when(mockViewModelProvider.apply(any(), any(), any(), any())(any()))
               .thenReturn(notMaxedOutViewModel)
@@ -222,11 +255,15 @@ class AddAnotherDepartureMeansOfTransportControllerSpec extends SpecBase with Ap
             status(result) mustEqual SEE_OTHER
 
             redirectLocation(result).value mustEqual
-              controllers.houseConsignment.index.routes.AddDocumentsYesNoController.onPageLoad(arrivalId, NormalMode, houseConsignmentIndex).url
+              controllers.houseConsignment.index.routes.AddDocumentsYesNoController
+                .onPageLoad(arrivalId, NormalMode, houseConsignmentIndex)
+                .url
 
             val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
             verify(mockSessionRepository).set(userAnswersCaptor.capture())
-            userAnswersCaptor.getValue.getValue(AddAnotherDepartureMeansOfTransportPage(houseConsignmentIndex)) mustEqual false
+            userAnswersCaptor.getValue.getValue(
+              AddAnotherDepartureMeansOfTransportPage(houseConsignmentIndex)
+            ) mustEqual false
           }
         }
       }
@@ -252,7 +289,9 @@ class AddAnotherDepartureMeansOfTransportControllerSpec extends SpecBase with Ap
 
         val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
         verify(mockSessionRepository).set(userAnswersCaptor.capture())
-        userAnswersCaptor.getValue.getValue(AddAnotherDepartureMeansOfTransportPage(houseConsignmentIndex)) mustEqual false
+        userAnswersCaptor.getValue.getValue(
+          AddAnotherDepartureMeansOfTransportPage(houseConsignmentIndex)
+        ) mustEqual false
       }
     }
 
@@ -305,4 +344,5 @@ class AddAnotherDepartureMeansOfTransportControllerSpec extends SpecBase with Ap
       redirectLocation(result).value mustEqual routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

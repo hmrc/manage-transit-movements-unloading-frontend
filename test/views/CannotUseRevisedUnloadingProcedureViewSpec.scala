@@ -28,17 +28,19 @@ class CannotUseRevisedUnloadingProcedureViewSpec extends ViewBehaviours {
 
   override val prefix: String = "cannotUseRevisedUnloadingProcedure"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This is due to the discrepancies between the transit movement and unloading permission.")
+  behave.like(
+    pageWithContent("p", "This is due to the discrepancies between the transit movement and unloading permission.")
+  )
 
-  behave like pageWithContent("p", "Continue with your unloading remarks and report the discrepancies.")
+  behave.like(pageWithContent("p", "Continue with your unloading remarks and report the discrepancies."))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

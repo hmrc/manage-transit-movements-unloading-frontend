@@ -37,19 +37,19 @@ class RemoveCountryYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "countriesOfRouting.removeCountryYesNo"
 
-  behave like pageWithTitle(index.display)
+  behave.like(pageWithTitle(index.display))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: $mrn")
+  behave.like(pageWithCaption(s"This notification is MRN: $mrn"))
 
-  behave like pageWithHeading(index.display)
+  behave.like(pageWithHeading(index.display))
 
-  behave like pageWithRadioItems(args = Seq(index.display))
+  behave.like(pageWithRadioItems(args = Seq(index.display)))
 
-  behave like pageWithInsetText(insetText)
+  behave.like(pageWithInsetText(insetText))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 
   "when inset text undefined" - {
     val view = injector
@@ -57,6 +57,7 @@ class RemoveCountryYesNoViewSpec extends YesNoViewBehaviours {
       .apply(form, mrn, arrivalId, index, mode, None)(fakeRequest, messages)
     val doc = parseView(view)
 
-    behave like pageWithoutInsetText(doc)
+    behave.like(pageWithoutInsetText(doc))
   }
+
 }

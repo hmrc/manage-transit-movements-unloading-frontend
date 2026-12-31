@@ -27,11 +27,11 @@ import views.html.PhotographExternalSealView
 import javax.inject.Inject
 
 class PhotographExternalSealController @Inject() (
-  override val messagesApi: MessagesApi,
-  val controllerComponents: MessagesControllerComponents,
-  actions: Actions,
-  dateTimeService: DateTimeService,
-  view: PhotographExternalSealView
+    override val messagesApi: MessagesApi,
+    val controllerComponents: MessagesControllerComponents,
+    actions: Actions,
+    dateTimeService: DateTimeService,
+    view: PhotographExternalSealView
 ) extends FrontendBaseController
     with I18nSupport {
 
@@ -39,13 +39,11 @@ class PhotographExternalSealController @Inject() (
 
   def onPageLoad(arrivalId: ArrivalId): Action[AnyContent] =
     actions
-      .requireData(arrivalId) {
-        implicit request =>
-          Ok(view(request.userAnswers.mrn, arrivalId, NormalMode, expiryYear))
-      }
+      .requireData(arrivalId)(implicit request => Ok(view(request.userAnswers.mrn, arrivalId, NormalMode, expiryYear)))
 
   def onSubmit(arrivalId: ArrivalId): Action[AnyContent] =
     actions.requireData(arrivalId) {
       Redirect(routes.SealsReplacedByCustomsAuthorityYesNoController.onPageLoad(arrivalId, NormalMode))
     }
+
 }

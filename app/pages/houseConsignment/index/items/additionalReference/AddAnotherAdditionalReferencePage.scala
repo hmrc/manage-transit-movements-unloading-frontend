@@ -21,7 +21,8 @@ import pages.QuestionPage
 import pages.sections.ItemSection
 import play.api.libs.json.JsPath
 
-case class AddAnotherAdditionalReferencePage(houseConsignmentIndex: Index, itemIndex: Index) extends QuestionPage[Boolean] {
+case class AddAnotherAdditionalReferencePage(houseConsignmentIndex: Index, itemIndex: Index)
+    extends QuestionPage[Boolean] {
 
   override def path: JsPath = ItemSection(houseConsignmentIndex, itemIndex).path \ toString
 

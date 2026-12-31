@@ -36,22 +36,20 @@ class DepartureTransportMeansAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(arbitrary[TransportMeansIdentification]) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(arbitrary[TransportMeansIdentification]) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new DepartureTransportMeansAnswersHelper(answers, hcIndex, dtmIndex)
-              val result = helper.transportMeansID.value
+            val helper = new DepartureTransportMeansAnswersHelper(answers, hcIndex, dtmIndex)
+            val result = helper.transportMeansID.value
 
-              result.key.value mustEqual "Identification type"
-              result.value.value mustEqual value.description
-              val action = result.actions.value.items.head
-              action.content.value mustEqual "Change"
-              action.visuallyHiddenText.value mustEqual "identification type for departure means of transport 1"
-              action.href mustEqual "/manage-transit-movements/unloading/AB123/change-house-consignment/1/change-departure-means-of-transport/1/identification"
+            result.key.value mustEqual "Identification type"
+            result.value.value mustEqual value.description
+            val action = result.actions.value.items.head
+            action.content.value mustEqual "Change"
+            action.visuallyHiddenText.value mustEqual "identification type for departure means of transport 1"
+            action.href mustEqual "/manage-transit-movements/unloading/AB123/change-house-consignment/1/change-departure-means-of-transport/1/identification"
           }
-        }
       }
     }
 
@@ -65,22 +63,20 @@ class DepartureTransportMeansAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(Gen.alphaNumStr) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(Gen.alphaNumStr) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new DepartureTransportMeansAnswersHelper(answers, hcIndex, dtmIndex)
-              val result = helper.transportMeansIDNumber.value
+            val helper = new DepartureTransportMeansAnswersHelper(answers, hcIndex, dtmIndex)
+            val result = helper.transportMeansIDNumber.value
 
-              result.key.value mustEqual "Identification"
-              result.value.value mustEqual value
-              val action = result.actions.value.items.head
-              action.content.value mustEqual "Change"
-              action.visuallyHiddenText.value mustEqual "identification for departure means of transport 1"
-              action.href mustEqual "/manage-transit-movements/unloading/AB123/change-house-consignment/1/change-departure-means-of-transport/1/identification-number"
+            result.key.value mustEqual "Identification"
+            result.value.value mustEqual value
+            val action = result.actions.value.items.head
+            action.content.value mustEqual "Change"
+            action.visuallyHiddenText.value mustEqual "identification for departure means of transport 1"
+            action.href mustEqual "/manage-transit-movements/unloading/AB123/change-house-consignment/1/change-departure-means-of-transport/1/identification-number"
           }
-        }
       }
     }
 
@@ -94,23 +90,22 @@ class DepartureTransportMeansAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(arbitrary[Country]) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(arbitrary[Country]) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new DepartureTransportMeansAnswersHelper(answers, hcIndex, dtmIndex)
-              val result = helper.buildVehicleNationalityRow.value
+            val helper = new DepartureTransportMeansAnswersHelper(answers, hcIndex, dtmIndex)
+            val result = helper.buildVehicleNationalityRow.value
 
-              result.key.value mustEqual "Registered country"
-              result.value.value mustEqual value.description
-              val action = result.actions.value.items.head
-              action.content.value mustEqual "Change"
-              action.visuallyHiddenText.value mustEqual "registered country for departure means of transport 1"
-              action.href mustEqual "/manage-transit-movements/unloading/AB123/change-house-consignment/1/change-departure-means-of-transport/1/country"
+            result.key.value mustEqual "Registered country"
+            result.value.value mustEqual value.description
+            val action = result.actions.value.items.head
+            action.content.value mustEqual "Change"
+            action.visuallyHiddenText.value mustEqual "registered country for departure means of transport 1"
+            action.href mustEqual "/manage-transit-movements/unloading/AB123/change-house-consignment/1/change-departure-means-of-transport/1/country"
           }
-        }
       }
     }
   }
+
 }

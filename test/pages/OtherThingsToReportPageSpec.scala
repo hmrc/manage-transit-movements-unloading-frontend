@@ -28,4 +28,5 @@ class OtherThingsToReportPageSpec extends PageBehaviours {
 
     beRemovable[String](OtherThingsToReportPage)
   }
+
 }

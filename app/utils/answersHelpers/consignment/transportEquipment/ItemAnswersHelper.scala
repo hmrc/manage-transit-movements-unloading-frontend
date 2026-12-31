@@ -23,9 +23,9 @@ import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryListRow
 import utils.answersHelpers.AnswersHelper
 
 class ItemAnswersHelper(
-  userAnswers: UserAnswers,
-  equipmentIndex: Index,
-  itemIndex: Index
+    userAnswers: UserAnswers,
+    equipmentIndex: Index,
+    itemIndex: Index
 )(implicit messages: Messages)
     extends AnswersHelper(userAnswers) {
 
@@ -34,7 +34,11 @@ class ItemAnswersHelper(
     formatAnswer = formatAsText,
     prefix = "unloadingFindings.rowHeadings.consignment.item",
     id = Some(s"change-consignment-item-details-${equipmentIndex.display}-${itemIndex.display}"),
-    call = Some(controllers.transportEquipment.index.routes.GoodsReferenceController.onPageLoad(arrivalId, equipmentIndex, itemIndex, CheckMode, CheckMode)),
+    call = Some(
+      controllers.transportEquipment.index.routes.GoodsReferenceController
+        .onPageLoad(arrivalId, equipmentIndex, itemIndex, CheckMode, CheckMode)
+    ),
     args = Seq(itemIndex.display, equipmentIndex.display)*
   )
+
 }

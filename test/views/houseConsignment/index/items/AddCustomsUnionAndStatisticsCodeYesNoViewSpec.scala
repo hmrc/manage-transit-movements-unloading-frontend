@@ -31,19 +31,24 @@ class AddCustomsUnionAndStatisticsCodeYesNoViewSpec extends YesNoViewBehaviours 
 
   override val prefix: String = "houseConsignment.item.addCustomsUnionAndStatisticsCodeYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This is a reference number to identify any chemicals in your transit, such as haemoglobin or insulin.")
+  behave.like(
+    pageWithContent(
+      "p",
+      "This is a reference number to identify any chemicals in your transit, such as haemoglobin or insulin."
+    )
+  )
 
-  behave like pageWithHint("Adding a Customs Union and Statistics (CUS) code is optional.")
+  behave.like(pageWithHint("Adding a Customs Union and Statistics (CUS) code is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

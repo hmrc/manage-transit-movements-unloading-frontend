@@ -31,23 +31,26 @@ class RemoveAdditionalReferenceYesNoViewSpec extends YesNoViewBehaviours {
   override def applyView(form: Form[Boolean]): HtmlFormat.Appendable =
     injector
       .instanceOf[RemoveAdditionalReferenceYesNoView]
-      .apply(form, mrn, arrivalId, mode, houseConsignmentIndex, additionalReferenceIndex, Some(insetText))(fakeRequest, messages)
+      .apply(form, mrn, arrivalId, mode, houseConsignmentIndex, additionalReferenceIndex, Some(insetText))(
+        fakeRequest,
+        messages
+      )
 
   override val prefix: String = "houseConsignment.index.additionalReference.removeAdditionalReferenceYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: $mrn")
+  behave.like(pageWithCaption(s"This notification is MRN: $mrn"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithInsetText(insetText)
+  behave.like(pageWithInsetText(insetText))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 
   "when inset text undefined" - {
     val view = injector
@@ -56,6 +59,7 @@ class RemoveAdditionalReferenceYesNoViewSpec extends YesNoViewBehaviours {
 
     val doc = parseView(view)
 
-    behave like pageWithoutInsetText(doc)
+    behave.like(pageWithoutInsetText(doc))
   }
+
 }

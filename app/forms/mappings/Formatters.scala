@@ -25,7 +25,9 @@ import scala.util.control.Exception.nonFatalCatch
 
 trait Formatters {
 
-  private[mappings] def stringFormatter(errorKey: String, args: Seq[Any] = Seq.empty)(f: String => String): Formatter[String] = new Formatter[String] {
+  private[mappings] def stringFormatter(errorKey: String, args: Seq[Any] = Seq.empty)(
+      f: String => String
+  ): Formatter[String] = new Formatter[String] {
 
     override def bind(key: String, data: Map[String, String]): Either[Seq[FormError], String] = {
       val g: String => String = x => f(x.trim)
@@ -40,7 +42,11 @@ trait Formatters {
       Map(key -> value)
   }
 
-  private[mappings] def booleanFormatter(requiredKey: String, invalidKey: String, args: Seq[Any] = Seq.empty): Formatter[Boolean] =
+  private[mappings] def booleanFormatter(
+      requiredKey: String,
+      invalidKey: String,
+      args: Seq[Any] = Seq.empty
+  ): Formatter[Boolean] =
     new Formatter[Boolean] {
 
       private val baseFormatter = stringFormatter(requiredKey, args)(identity)
@@ -57,7 +63,12 @@ trait Formatters {
       def unbind(key: String, value: Boolean): Map[String, String] = Map(key -> value.toString)
     }
 
-  private[mappings] def bigIntFormatter(requiredKey: String, wholeNumberKey: String, nonNumericKey: String, args: Seq[String] = Seq.empty): Formatter[BigInt] =
+  private[mappings] def bigIntFormatter(
+      requiredKey: String,
+      wholeNumberKey: String,
+      nonNumericKey: String,
+      args: Seq[String] = Seq.empty
+  ): Formatter[BigInt] =
     new Formatter[BigInt] {
 
       val decimalRegexp = """^-?(\d*\.\d*)$"""
@@ -74,16 +85,19 @@ trait Formatters {
               nonFatalCatch
                 .either(BigInt(s))
                 .left
-                .map(
-                  _ => Seq(FormError(key, nonNumericKey, args))
-                )
+                .map(_ => Seq(FormError(key, nonNumericKey, args)))
           }
 
       override def unbind(key: String, value: BigInt): Map[String, String] =
         baseFormatter.unbind(key, value.toString)
     }
 
-  private[mappings] def intFormatter(requiredKey: String, wholeNumberKey: String, nonNumericKey: String, args: Seq[String] = Seq.empty): Formatter[Int] =
+  private[mappings] def intFormatter(
+      requiredKey: String,
+      wholeNumberKey: String,
+      nonNumericKey: String,
+      args: Seq[String] = Seq.empty
+  ): Formatter[Int] =
     new Formatter[Int] {
 
       val decimalRegexp = """^-?(\d*\.\d*)$"""
@@ -100,9 +114,7 @@ trait Formatters {
               nonFatalCatch
                 .either(s.toInt)
                 .left
-                .map(
-                  _ => Seq(FormError(key, nonNumericKey, args))
-                )
+                .map(_ => Seq(FormError(key, nonNumericKey, args)))
           }
 
       override def unbind(key: String, value: Int): Map[String, String] =
@@ -110,19 +122,19 @@ trait Formatters {
     }
 
   private[mappings] def bigDecimalFormatter(
-    decimalPlaces: Int,
-    integerLength: Int,
-    isZeroAllowed: Boolean,
-    prefix: String,
-    requiredKey: String,
-    args: Seq[String] = Seq.empty
+      decimalPlaces: Int,
+      integerLength: Int,
+      isZeroAllowed: Boolean,
+      prefix: String,
+      requiredKey: String,
+      args: Seq[String] = Seq.empty
   ): Formatter[BigDecimal] =
     new Formatter[BigDecimal] {
 
       private val validCharactersRegex = """^[0-9.]*$"""
       private val validFractionRegex   = s"""^[0-9]*(\\.[0-9]{1,$decimalPlaces})?$$"""
       private val validIntegerRegex    = s"""^([0-9]{1,$integerLength})(\\.[0-9]*)?$$"""
-      private val validLengthRegex     = s"""^[0-9.]{1,${integerLength + decimalPlaces + 1}}$$""" // +1 for the separator '.'
+      private val validLengthRegex = s"""^[0-9.]{1,${integerLength + decimalPlaces + 1}}$$""" // +1 for the separator '.'
 
       private val baseFormatter = stringFormatter(requiredKey, args)(_.replace(",", "").removeSpaces())
 
@@ -147,17 +159,18 @@ trait Formatters {
         baseFormatter.unbind(key, value.toString())
     }
 
-  private[mappings] def enumerableFormatter[A <: Radioable[A]](requiredKey: String, invalidKey: String, args: Seq[Any] = Seq.empty)(implicit
-    ev: Enumerable[A]
-  ): Formatter[A] =
+  private[mappings] def enumerableFormatter[A <: Radioable[A]](
+      requiredKey: String,
+      invalidKey: String,
+      args: Seq[Any] = Seq.empty
+  )(implicit ev: Enumerable[A]): Formatter[A] =
     new Formatter[A] {
 
       private val baseFormatter = stringFormatter(requiredKey, args)(identity)
 
       override def bind(key: String, data: Map[String, String]): Either[Seq[FormError], A] =
-        baseFormatter.bind(key, data).flatMap {
-          str =>
-            ev.withName(str).map(Right.apply).getOrElse(Left(Seq(FormError(key, invalidKey, args))))
+        baseFormatter.bind(key, data).flatMap { str =>
+          ev.withName(str).map(Right.apply).getOrElse(Left(Seq(FormError(key, invalidKey, args))))
         }
 
       override def unbind(key: String, value: A): Map[String, String] =
@@ -165,9 +178,9 @@ trait Formatters {
     }
 
   private[mappings] def selectableFormatter[T <: Selectable](
-    selectableList: SelectableList[T],
-    errorKey: String,
-    args: Seq[Any] = Seq.empty
+      selectableList: SelectableList[T],
+      errorKey: String,
+      args: Seq[Any] = Seq.empty
   ): Formatter[T] = new Formatter[T] {
 
     override def bind(key: String, data: Map[String, String]): Either[Seq[FormError], T] = {
@@ -186,4 +199,5 @@ trait Formatters {
     override def unbind(key: String, selectable: T): Map[String, String] =
       Map(key -> selectable.value)
   }
+
 }

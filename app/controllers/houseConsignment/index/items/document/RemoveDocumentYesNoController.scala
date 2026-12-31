@@ -32,103 +32,119 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class RemoveDocumentYesNoController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: RemoveDocumentYesNoView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: RemoveDocumentYesNoView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
   def onPageLoad(
-    arrivalId: ArrivalId,
-    houseConsignmentMode: Mode,
-    itemMode: Mode,
-    houseConsignmentIndex: Index,
-    itemIndex: Index,
-    documentIndex: Index
+      arrivalId: ArrivalId,
+      houseConsignmentMode: Mode,
+      itemMode: Mode,
+      houseConsignmentIndex: Index,
+      itemIndex: Index,
+      documentIndex: Index
   ): Action[AnyContent] =
     actions
       .requireIndex(
         arrivalId,
         DocumentSection(houseConsignmentIndex, itemIndex, documentIndex),
         addAnother(arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex)
-      ) {
-        implicit request =>
-          val insetText = formatInsetText(request.userAnswers, houseConsignmentIndex, itemIndex, documentIndex)
-          Ok(
-            view(
-              form(houseConsignmentIndex, itemIndex),
-              request.userAnswers.mrn,
-              arrivalId,
-              houseConsignmentIndex,
-              itemIndex,
-              documentIndex,
-              houseConsignmentMode,
-              itemMode,
-              insetText
-            )
+      ) { implicit request =>
+        val insetText = formatInsetText(request.userAnswers, houseConsignmentIndex, itemIndex, documentIndex)
+        Ok(
+          view(
+            form(houseConsignmentIndex, itemIndex),
+            request.userAnswers.mrn,
+            arrivalId,
+            houseConsignmentIndex,
+            itemIndex,
+            documentIndex,
+            houseConsignmentMode,
+            itemMode,
+            insetText
           )
+        )
       }
 
   def onSubmit(
-    arrivalId: ArrivalId,
-    houseConsignmentMode: Mode,
-    itemMode: Mode,
-    houseConsignmentIndex: Index,
-    itemIndex: Index,
-    documentIndex: Index
+      arrivalId: ArrivalId,
+      houseConsignmentMode: Mode,
+      itemMode: Mode,
+      houseConsignmentIndex: Index,
+      itemIndex: Index,
+      documentIndex: Index
   ): Action[AnyContent] = actions
     .requireIndex(
       arrivalId,
       DocumentSection(houseConsignmentIndex, itemIndex, documentIndex),
       addAnother(arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex)
     )
-    .async {
-      implicit request =>
-        val insetText = formatInsetText(request.userAnswers, houseConsignmentIndex, itemIndex, documentIndex)
-        form(houseConsignmentIndex, itemIndex)
-          .bindFromRequest()
-          .fold(
-            formWithErrors =>
-              Future
-                .successful(
-                  BadRequest(
-                    view(
-                      formWithErrors,
-                      request.userAnswers.mrn,
-                      arrivalId,
-                      houseConsignmentIndex: Index,
-                      itemIndex: Index,
-                      documentIndex,
-                      houseConsignmentMode,
-                      itemMode,
-                      insetText
-                    )
+    .async { implicit request =>
+      val insetText = formatInsetText(request.userAnswers, houseConsignmentIndex, itemIndex, documentIndex)
+      form(houseConsignmentIndex, itemIndex)
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future
+              .successful(
+                BadRequest(
+                  view(
+                    formWithErrors,
+                    request.userAnswers.mrn,
+                    arrivalId,
+                    houseConsignmentIndex: Index,
+                    itemIndex: Index,
+                    documentIndex,
+                    houseConsignmentMode,
+                    itemMode,
+                    insetText
                   )
-                ),
-            value =>
-              for {
-                updatedAnswers <-
-                  if (value) {
-                    Future.fromTry(request.userAnswers.removeDocument(DocumentSection(houseConsignmentIndex, itemIndex, documentIndex)))
-                  } else {
-                    Future.successful(request.userAnswers)
-                  }
-                _ <- sessionRepository.set(updatedAnswers)
-              } yield Redirect(addAnother(arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex))
-          )
+                )
+              ),
+          value =>
+            for {
+              updatedAnswers <-
+                if (value) {
+                  Future.fromTry(
+                    request.userAnswers.removeDocument(DocumentSection(houseConsignmentIndex, itemIndex, documentIndex))
+                  )
+                } else {
+                  Future.successful(request.userAnswers)
+                }
+              _ <- sessionRepository.set(updatedAnswers)
+            } yield Redirect(addAnother(arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex))
+        )
     }
 
   def form(houseConsignmentIndex: Index, itemIndex: Index): Form[Boolean] =
-    formProvider("houseConsignment.index.items.document.removeDocumentYesNo", houseConsignmentIndex.display, itemIndex.display)
+    formProvider(
+      "houseConsignment.index.items.document.removeDocumentYesNo",
+      houseConsignmentIndex.display,
+      itemIndex.display
+    )
 
-  private def addAnother(arrivalId: ArrivalId, houseConsignmentMode: Mode, itemMode: Mode, houseConsignmentIndex: Index, itemIndex: Index): Call =
+  private def addAnother(
+      arrivalId: ArrivalId,
+      houseConsignmentMode: Mode,
+      itemMode: Mode,
+      houseConsignmentIndex: Index,
+      itemIndex: Index
+  ): Call =
     controllers.houseConsignment.index.items.document.routes.AddAnotherDocumentController
       .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
 
-  private def formatInsetText(userAnswers: UserAnswers, houseConsignmentIndex: Index, itemIndex: Index, documentIndex: Index): Option[String] =
+  private def formatInsetText(
+      userAnswers: UserAnswers,
+      houseConsignmentIndex: Index,
+      itemIndex: Index,
+      documentIndex: Index
+  ): Option[String] =
     Document(userAnswers, houseConsignmentIndex, itemIndex, documentIndex).map(_.forDisplay)
+
 }

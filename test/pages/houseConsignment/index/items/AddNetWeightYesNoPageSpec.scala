@@ -31,30 +31,27 @@ class AddNetWeightYesNoPageSpec extends PageBehaviours {
   }
 
   "cleanup" - {
-    "must remove Net weight when no selected" in {
-      forAll(arbitrary[BigDecimal]) {
-        value =>
-          val userAnswers = emptyUserAnswers
-            .setValue(AddNetWeightYesNoPage(houseConsignmentIndex, itemIndex), true)
-            .setValue(NetWeightPage(houseConsignmentIndex, itemIndex), value)
+    "must remove Net weight when no selected" in
+      forAll(arbitrary[BigDecimal]) { value =>
+        val userAnswers = emptyUserAnswers
+          .setValue(AddNetWeightYesNoPage(houseConsignmentIndex, itemIndex), true)
+          .setValue(NetWeightPage(houseConsignmentIndex, itemIndex), value)
 
-          val result = userAnswers.setValue(AddNetWeightYesNoPage(houseConsignmentIndex, itemIndex), false)
+        val result = userAnswers.setValue(AddNetWeightYesNoPage(houseConsignmentIndex, itemIndex), false)
 
-          result.get(NetWeightPage(houseConsignmentIndex, itemIndex)) must not be defined
+        result.get(NetWeightPage(houseConsignmentIndex, itemIndex)) must not be defined
       }
-    }
 
-    "must keep Net weight when yes selected" in {
-      forAll(arbitrary[BigDecimal]) {
-        value =>
-          val userAnswers = emptyUserAnswers
-            .setValue(AddNetWeightYesNoPage(houseConsignmentIndex, itemIndex), true)
-            .setValue(NetWeightPage(houseConsignmentIndex, itemIndex), value)
+    "must keep Net weight when yes selected" in
+      forAll(arbitrary[BigDecimal]) { value =>
+        val userAnswers = emptyUserAnswers
+          .setValue(AddNetWeightYesNoPage(houseConsignmentIndex, itemIndex), true)
+          .setValue(NetWeightPage(houseConsignmentIndex, itemIndex), value)
 
-          val result = userAnswers.setValue(AddNetWeightYesNoPage(houseConsignmentIndex, itemIndex), true)
+        val result = userAnswers.setValue(AddNetWeightYesNoPage(houseConsignmentIndex, itemIndex), true)
 
-          result.get(NetWeightPage(houseConsignmentIndex, itemIndex)) mustBe defined
+        result.get(NetWeightPage(houseConsignmentIndex, itemIndex)) mustBe defined
       }
-    }
   }
+
 }

@@ -24,8 +24,8 @@ import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryListRow
 import utils.answersHelpers.AnswersHelper
 
 class AdditionalInformationAnswersHelper(
-  userAnswers: UserAnswers,
-  additionalInformationIndex: Index
+    userAnswers: UserAnswers,
+    additionalInformationIndex: Index
 )(implicit messages: Messages)
     extends AnswersHelper(userAnswers) {
 
@@ -44,4 +44,5 @@ class AdditionalInformationAnswersHelper(
     id = None,
     call = None
   )
+
 }

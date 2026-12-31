@@ -45,7 +45,8 @@ class AddINationalityYesNoControllerSpec extends SpecBase with AppWithDefaultMoc
     super
       .guiceApplicationBuilder()
       .overrides(
-        bind(classOf[DepartureTransportMeansNavigator]).toInstance(FakeConsignmentNavigators.fakeDepartureTransportMeansNavigator)
+        bind(classOf[DepartureTransportMeansNavigator])
+          .toInstance(FakeConsignmentNavigators.fakeDepartureTransportMeansNavigator)
       )
 
   "AddIdentificationNumberYesNo Controller" - {
@@ -89,7 +90,7 @@ class AddINationalityYesNoControllerSpec extends SpecBase with AppWithDefaultMoc
 
       setExistingUserAnswers(emptyUserAnswers)
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, addNationalityYesNoRoute)
         .withFormUrlEncodedBody(("value", "true"))
@@ -147,4 +148,5 @@ class AddINationalityYesNoControllerSpec extends SpecBase with AppWithDefaultMoc
       redirectLocation(result).value mustEqual routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

@@ -35,22 +35,25 @@ class UniqueConsignmentReferenceViewSpec extends InputTextViewBehaviours[String]
 
   override def form: Form[String] = new UniqueConsignmentReferenceFormProvider()(prefix, viewModel.requiredError)
 
-  private val viewModel: UniqueConsignmentReferenceViewModel = arbitrary[UniqueConsignmentReferenceViewModel].sample.value
+  private val viewModel: UniqueConsignmentReferenceViewModel =
+    arbitrary[UniqueConsignmentReferenceViewModel].sample.value
 
   override def applyView(form: Form[String]): HtmlFormat.Appendable =
-    injector.instanceOf[UniqueConsignmentReferenceView].apply(form, mrn, arrivalId, index, mode, viewModel)(fakeRequest, messages)
+    injector
+      .instanceOf[UniqueConsignmentReferenceView]
+      .apply(form, mrn, arrivalId, index, mode, viewModel)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
+  override implicit val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
 
-  behave like pageWithTitle(viewModel.title)
+  behave.like(pageWithTitle(viewModel.title))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithHeading(viewModel.heading)
+  behave.like(pageWithHeading(viewModel.heading))
 
-  behave like pageWithHint("This can be up to 70 characters long and include both letters and numbers.")
+  behave.like(pageWithHint("This can be up to 70 characters long and include both letters and numbers."))
 
-  behave like pageWithInputText(Some(InputSize.Width20))
+  behave.like(pageWithInputText(Some(InputSize.Width20)))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

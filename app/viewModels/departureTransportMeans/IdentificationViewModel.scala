@@ -36,5 +36,7 @@ object IdentificationViewModel {
         title(mode),
         requiredError(mode)
       )
+
   }
+
 }

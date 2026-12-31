@@ -16,7 +16,7 @@
 
 package pages
 
-import play.api.libs.json.{__, Reads}
+import play.api.libs.json.{Reads, __}
 import queries.{Gettable, Settable}
 import services.submission.RichJsPath
 import utils.transformers._
@@ -52,4 +52,5 @@ trait DiscrepancyQuestionPage[A, B, C] extends QuestionPage[A] {
           None
       }
     }
+
 }

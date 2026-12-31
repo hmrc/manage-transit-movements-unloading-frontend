@@ -29,17 +29,17 @@ class NewAuthYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "newAuthYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This allows you to make unloading remarks without physically unloading the goods.")
+  behave.like(pageWithContent("p", "This allows you to make unloading remarks without physically unloading the goods."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

@@ -29,4 +29,5 @@ class NationalityPageSpec extends PageBehaviours {
 
     beRemovable[Country](NationalityPage(index))
   }
+
 }

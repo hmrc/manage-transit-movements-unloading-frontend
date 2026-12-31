@@ -30,7 +30,11 @@ import viewModels.UnloadingFindingsViewModel
 import viewModels.UnloadingFindingsViewModel.UnloadingFindingsViewModelProvider
 import views.html.UnloadingFindingsView
 
-class UnloadingFindingsControllerSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class UnloadingFindingsControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val mockUnloadingFindingsViewModelProvider = mock[UnloadingFindingsViewModelProvider]
 
@@ -84,8 +88,11 @@ class UnloadingFindingsControllerSpec extends SpecBase with AppWithDefaultMockFi
       val result = route(app, request).value
 
       status(result) mustEqual SEE_OTHER
-      redirectLocation(result).value mustEqual controllers.routes.UnloadingCommentsController.onPageLoad(arrivalId, NormalMode).url
+      redirectLocation(result).value mustEqual controllers.routes.UnloadingCommentsController
+        .onPageLoad(arrivalId, NormalMode)
+        .url
     }
 
   }
+
 }

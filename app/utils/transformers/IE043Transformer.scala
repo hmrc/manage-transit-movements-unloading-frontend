@@ -25,19 +25,29 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class IE043Transformer @Inject() (
-  consignmentTransformer: ConsignmentTransformer,
-  transitOperationTransformer: TransitOperationTransformer,
-  holderOfTheTransitProcedureTransformer: HolderOfTheTransitProcedureTransformer,
-  referenceDataService: ReferenceDataService
+    consignmentTransformer: ConsignmentTransformer,
+    transitOperationTransformer: TransitOperationTransformer,
+    holderOfTheTransitProcedureTransformer: HolderOfTheTransitProcedureTransformer,
+    referenceDataService: ReferenceDataService
 ) extends PageTransformer {
 
-  def transform(userAnswers: UserAnswers)(implicit headerCarrier: HeaderCarrier, ec: ExecutionContext): Future[UserAnswers] = {
+  def transform(
+      userAnswers: UserAnswers
+  )(implicit headerCarrier: HeaderCarrier, ec: ExecutionContext): Future[UserAnswers] = {
     val pipeline =
-      transitOperationTransformer.transform(userAnswers.ie043Data.TransitOperation) andThen
-        consignmentTransformer.transform(userAnswers.ie043Data.Consignment) andThen
-        holderOfTheTransitProcedureTransformer.transform(userAnswers.ie043Data.HolderOfTheTransitProcedure) andThen
-        set(CustomsOfficeOfDestinationActualPage, userAnswers.ie043Data.CustomsOfficeOfDestinationActual.referenceNumber, referenceDataService.getCustomsOffice)
+      transitOperationTransformer
+        .transform(userAnswers.ie043Data.TransitOperation)
+        .andThen(consignmentTransformer.transform(userAnswers.ie043Data.Consignment))
+        .andThen(holderOfTheTransitProcedureTransformer.transform(userAnswers.ie043Data.HolderOfTheTransitProcedure))
+        .andThen(
+          set(
+            CustomsOfficeOfDestinationActualPage,
+            userAnswers.ie043Data.CustomsOfficeOfDestinationActual.referenceNumber,
+            referenceDataService.getCustomsOffice
+          )
+        )
 
     pipeline(userAnswers)
   }
+
 }

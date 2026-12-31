@@ -25,4 +25,5 @@ case class GoodsReference(declarationGoodsItemNumber: BigInt, itemDescription: S
 
   def asString(implicit messages: Messages): String =
     messages("goodsReference.label", declarationGoodsItemNumber, itemDescription)
+
 }

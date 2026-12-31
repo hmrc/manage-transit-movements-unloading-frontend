@@ -32,57 +32,98 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class RemoveDocumentYesNoController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: RemoveDocumentYesNoView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: RemoveDocumentYesNoView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
-  def onPageLoad(arrivalId: ArrivalId, mode: Mode, houseConsignmentIndex: Index, documentIndex: Index): Action[AnyContent] = actions
-    .requireIndex(arrivalId, DocumentSection(houseConsignmentIndex, documentIndex), addAnother(arrivalId, mode, houseConsignmentIndex)) {
-      implicit request =>
-        val insetText = formatInsetText(request.userAnswers, houseConsignmentIndex, documentIndex)
-        Ok(view(form(houseConsignmentIndex), request.userAnswers.mrn, arrivalId, houseConsignmentIndex, documentIndex, mode, insetText))
+  def onPageLoad(
+      arrivalId: ArrivalId,
+      mode: Mode,
+      houseConsignmentIndex: Index,
+      documentIndex: Index
+  ): Action[AnyContent] = actions
+    .requireIndex(
+      arrivalId,
+      DocumentSection(houseConsignmentIndex, documentIndex),
+      addAnother(arrivalId, mode, houseConsignmentIndex)
+    ) { implicit request =>
+      val insetText = formatInsetText(request.userAnswers, houseConsignmentIndex, documentIndex)
+      Ok(
+        view(
+          form(houseConsignmentIndex),
+          request.userAnswers.mrn,
+          arrivalId,
+          houseConsignmentIndex,
+          documentIndex,
+          mode,
+          insetText
+        )
+      )
     }
 
-  def onSubmit(arrivalId: ArrivalId, mode: Mode, houseConsignmentIndex: Index, documentIndex: Index): Action[AnyContent] = actions
-    .requireIndex(arrivalId, DocumentSection(houseConsignmentIndex, documentIndex), addAnother(arrivalId, mode, houseConsignmentIndex))
-    .async {
-      implicit request =>
-        val insetText = formatInsetText(request.userAnswers, houseConsignmentIndex, documentIndex)
-        form(houseConsignmentIndex)
-          .bindFromRequest()
-          .fold(
-            formWithErrors =>
-              Future
-                .successful(
-                  BadRequest(
-                    view(formWithErrors, request.userAnswers.mrn, arrivalId, houseConsignmentIndex, documentIndex, mode, insetText)
+  def onSubmit(
+      arrivalId: ArrivalId,
+      mode: Mode,
+      houseConsignmentIndex: Index,
+      documentIndex: Index
+  ): Action[AnyContent] = actions
+    .requireIndex(
+      arrivalId,
+      DocumentSection(houseConsignmentIndex, documentIndex),
+      addAnother(arrivalId, mode, houseConsignmentIndex)
+    )
+    .async { implicit request =>
+      val insetText = formatInsetText(request.userAnswers, houseConsignmentIndex, documentIndex)
+      form(houseConsignmentIndex)
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future
+              .successful(
+                BadRequest(
+                  view(
+                    formWithErrors,
+                    request.userAnswers.mrn,
+                    arrivalId,
+                    houseConsignmentIndex,
+                    documentIndex,
+                    mode,
+                    insetText
                   )
-                ),
-            value =>
-              for {
-                updatedAnswers <-
-                  if (value) {
-                    Future.fromTry(request.userAnswers.removeDocument(DocumentSection(houseConsignmentIndex, documentIndex)))
-                  } else {
-                    Future.successful(request.userAnswers)
-                  }
-                _ <- sessionRepository.set(updatedAnswers)
-              } yield Redirect(addAnother(arrivalId, mode, houseConsignmentIndex))
-          )
+                )
+              ),
+          value =>
+            for {
+              updatedAnswers <-
+                if (value) {
+                  Future
+                    .fromTry(request.userAnswers.removeDocument(DocumentSection(houseConsignmentIndex, documentIndex)))
+                } else {
+                  Future.successful(request.userAnswers)
+                }
+              _ <- sessionRepository.set(updatedAnswers)
+            } yield Redirect(addAnother(arrivalId, mode, houseConsignmentIndex))
+        )
     }
 
   def form(houseConsignmentIndex: Index): Form[Boolean] =
     formProvider("houseConsignment.index.documents.removeDocumentYesNo", houseConsignmentIndex.display)
 
   private def addAnother(arrivalId: ArrivalId, mode: Mode, houseConsignmentIndex: Index): Call =
-    controllers.houseConsignment.index.documents.routes.AddAnotherDocumentController.onPageLoad(arrivalId, houseConsignmentIndex, mode)
+    controllers.houseConsignment.index.documents.routes.AddAnotherDocumentController
+      .onPageLoad(arrivalId, houseConsignmentIndex, mode)
 
-  private def formatInsetText(userAnswers: UserAnswers, houseConsignmentIndex: Index, documentIndex: Index): Option[String] =
+  private def formatInsetText(
+      userAnswers: UserAnswers,
+      houseConsignmentIndex: Index,
+      documentIndex: Index
+  ): Option[String] =
     Document(userAnswers, houseConsignmentIndex, documentIndex).map(_.forDisplay)
+
 }

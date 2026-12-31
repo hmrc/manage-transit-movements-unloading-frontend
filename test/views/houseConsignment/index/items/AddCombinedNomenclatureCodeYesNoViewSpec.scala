@@ -31,19 +31,19 @@ class AddCombinedNomenclatureCodeYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "houseConsignment.item.addCombinedNomenclatureCodeYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This is used to classify goods when they’re declared to Customs in the EU.")
+  behave.like(pageWithContent("p", "This is used to classify goods when they’re declared to Customs in the EU."))
 
-  behave like pageWithHint("Adding a combined nomenclature code is optional.")
+  behave.like(pageWithHint("Adding a combined nomenclature code is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

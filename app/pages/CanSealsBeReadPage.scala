@@ -36,7 +36,8 @@ case object CanSealsBeReadPage extends QuestionPage[Boolean] {
       case _ =>
         Procedure(userAnswers) match {
           case CannotUseRevisedDueToDiscrepancies => super.cleanup(value, userAnswers)
-          case _                                  => userAnswers.remove(AddTransitUnloadingPermissionDiscrepanciesYesNoPage)
+          case _ => userAnswers.remove(AddTransitUnloadingPermissionDiscrepanciesYesNoPage)
         }
     }
+
 }

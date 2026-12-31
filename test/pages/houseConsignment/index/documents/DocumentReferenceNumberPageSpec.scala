@@ -28,4 +28,5 @@ class DocumentReferenceNumberPageSpec extends PageBehaviours {
 
     beRemovable[String](DocumentReferenceNumberPage(houseConsignmentIndex, documentIndex))
   }
+
 }

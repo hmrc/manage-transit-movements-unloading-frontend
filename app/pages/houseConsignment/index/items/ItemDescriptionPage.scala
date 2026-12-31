@@ -22,7 +22,8 @@ import pages.DiscrepancyQuestionPage
 import pages.sections.houseConsignment.index.items.CommoditySection
 import play.api.libs.json.JsPath
 
-case class ItemDescriptionPage(houseConsignmentIndex: Index, itemIndex: Index) extends DiscrepancyQuestionPage[String, Option[CommodityType09], String] {
+case class ItemDescriptionPage(houseConsignmentIndex: Index, itemIndex: Index)
+    extends DiscrepancyQuestionPage[String, Option[CommodityType09], String] {
 
   override def path: JsPath = CommoditySection(houseConsignmentIndex, itemIndex).path \ toString
 
@@ -30,4 +31,5 @@ case class ItemDescriptionPage(houseConsignmentIndex: Index, itemIndex: Index) e
 
   override def valueInIE043(ie043: Option[CommodityType09], sequenceNumber: Option[BigInt]): Option[String] =
     ie043.map(_.descriptionOfGoods)
+
 }

@@ -35,19 +35,19 @@ class RemoveTransportEquipmentYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "transportEquipment.index.removeTransportEquipmentYesNo"
 
-  behave like pageWithTitle(transportEquipmentIndex.display)
+  behave.like(pageWithTitle(transportEquipmentIndex.display))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: $mrn")
+  behave.like(pageWithCaption(s"This notification is MRN: $mrn"))
 
-  behave like pageWithHeading(transportEquipmentIndex.display)
+  behave.like(pageWithHeading(transportEquipmentIndex.display))
 
-  behave like pageWithRadioItems(args = Seq(equipmentIndex.display))
+  behave.like(pageWithRadioItems(args = Seq(equipmentIndex.display)))
 
-  behave like pageWithInsetText(insetText)
+  behave.like(pageWithInsetText(insetText))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 
   "when inset text undefined" - {
     val view = injector
@@ -55,6 +55,7 @@ class RemoveTransportEquipmentYesNoViewSpec extends YesNoViewBehaviours {
       .apply(form, mrn, arrivalId, transportEquipmentIndex, None, mode)(fakeRequest, messages)
     val doc = parseView(view)
 
-    behave like pageWithoutInsetText(doc)
+    behave.like(pageWithoutInsetText(doc))
   }
+
 }

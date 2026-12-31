@@ -28,4 +28,5 @@ class AddAnotherCountryPageSpec extends PageBehaviours {
 
     beRemovable[Boolean](AddAnotherCountryPage)
   }
+
 }

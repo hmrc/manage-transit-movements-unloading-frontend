@@ -21,7 +21,12 @@ import models.DocType.Previous
 import models.reference.{Country, SecurityType}
 import models.{CheckMode, DynamicAddress, Index, Link, RichOptionalJsArray, UserAnswers}
 import pages.houseConsignment.consignor.CountryPage
-import pages.houseConsignment.index.{CountryOfDestinationPage, GrossWeightPage, SecurityIndicatorFromExportDeclarationPage, UniqueConsignmentReferencePage}
+import pages.houseConsignment.index.{
+  CountryOfDestinationPage,
+  GrossWeightPage,
+  SecurityIndicatorFromExportDeclarationPage,
+  UniqueConsignmentReferencePage
+}
 import pages.sections.ItemsSection
 import pages.sections.houseConsignment.index
 import pages.sections.houseConsignment.index.additionalInformation.AdditionalInformationListSection
@@ -36,8 +41,8 @@ import viewModels.sections.Section
 import viewModels.sections.Section.{AccordionSection, StaticSection}
 
 class HouseConsignmentAnswersHelper(
-  userAnswers: UserAnswers,
-  houseConsignmentIndex: Index
+    userAnswers: UserAnswers,
+    houseConsignmentIndex: Index
 )(implicit messages: Messages)
     extends AnswersHelper(userAnswers) {
 
@@ -173,7 +178,9 @@ class HouseConsignmentAnswersHelper(
     import controllers.houseConsignment.index.departureMeansOfTransport.routes
     Link(
       id = s"add-remove-departure-transport-means",
-      href = routes.AddAnotherDepartureMeansOfTransportController.onPageLoad(arrivalId, houseConsignmentIndex, CheckMode).url,
+      href = routes.AddAnotherDepartureMeansOfTransportController
+        .onPageLoad(arrivalId, houseConsignmentIndex, CheckMode)
+        .url,
       text = messages("houseConsignment.departureTransportMeans.addRemove")
     )
   }
@@ -188,19 +195,18 @@ class HouseConsignmentAnswersHelper(
   }
 
   def departureTransportMeansSection: Section =
-    userAnswers.get(TransportMeansListSection(houseConsignmentIndex)).mapWithIndex {
-      case (_, index) =>
-        val helper = new DepartureTransportMeansAnswersHelper(userAnswers, houseConsignmentIndex, index)
-        val rows = Seq(
-          helper.transportMeansID,
-          helper.transportMeansIDNumber,
-          helper.buildVehicleNationalityRow
-        ).flatten
-        AccordionSection(
-          sectionTitle = Some(messages("unloadingFindings.subsections.transportMeans", index.display)),
-          rows = rows,
-          id = Some(s"departureTransportMeans$index")
-        )
+    userAnswers.get(TransportMeansListSection(houseConsignmentIndex)).mapWithIndex { case (_, index) =>
+      val helper = new DepartureTransportMeansAnswersHelper(userAnswers, houseConsignmentIndex, index)
+      val rows = Seq(
+        helper.transportMeansID,
+        helper.transportMeansIDNumber,
+        helper.buildVehicleNationalityRow
+      ).flatten
+      AccordionSection(
+        sectionTitle = Some(messages("unloadingFindings.subsections.transportMeans", index.display)),
+        rows = rows,
+        id = Some(s"departureTransportMeans$index")
+      )
     } match {
       case children =>
         AccordionSection(
@@ -214,22 +220,24 @@ class HouseConsignmentAnswersHelper(
   def documentSection: Section =
     userAnswers
       .get(index.documents.DocumentsSection(houseConsignmentIndex))
-      .mapWithIndex {
-        case (_, index) =>
-          val helper   = new DocumentAnswersHelper(userAnswers, houseConsignmentIndex, index)
-          val readOnly = userAnswers.get(houseConsignment.index.documents.TypePage(houseConsignmentIndex, index)).map(_.`type`).contains(Previous)
+      .mapWithIndex { case (_, index) =>
+        val helper = new DocumentAnswersHelper(userAnswers, houseConsignmentIndex, index)
+        val readOnly = userAnswers
+          .get(houseConsignment.index.documents.TypePage(houseConsignmentIndex, index))
+          .map(_.`type`)
+          .contains(Previous)
 
-          val rows = Seq(
-            helper.documentType(readOnly),
-            helper.referenceNumber(readOnly),
-            helper.additionalInformation(readOnly)
-          ).flatten
+        val rows = Seq(
+          helper.documentType(readOnly),
+          helper.referenceNumber(readOnly),
+          helper.additionalInformation(readOnly)
+        ).flatten
 
-          AccordionSection(
-            sectionTitle = Some(messages("unloadingFindings.document.heading", index.display)),
-            rows = rows,
-            id = Some(s"document-$index")
-          )
+        AccordionSection(
+          sectionTitle = Some(messages("unloadingFindings.document.heading", index.display)),
+          rows = rows,
+          id = Some(s"document-$index")
+        )
       } match {
       case children =>
         AccordionSection(
@@ -241,18 +249,17 @@ class HouseConsignmentAnswersHelper(
     }
 
   def additionalReferencesSection: Section =
-    userAnswers.get(AdditionalReferenceListSection(houseConsignmentIndex)).mapWithIndex {
-      case (_, index) =>
-        val helper = new HouseConsignmentAdditionalReferencesAnswersHelper(userAnswers, houseConsignmentIndex, index)
-        val rows = Seq(
-          helper.referenceType,
-          helper.referenceNumber
-        ).flatten
-        AccordionSection(
-          sectionTitle = Some(messages("unloadingFindings.houseConsignment.additionalReference", index.display)),
-          rows = rows,
-          id = Some(s"additionalReference$index")
-        )
+    userAnswers.get(AdditionalReferenceListSection(houseConsignmentIndex)).mapWithIndex { case (_, index) =>
+      val helper = new HouseConsignmentAdditionalReferencesAnswersHelper(userAnswers, houseConsignmentIndex, index)
+      val rows = Seq(
+        helper.referenceType,
+        helper.referenceNumber
+      ).flatten
+      AccordionSection(
+        sectionTitle = Some(messages("unloadingFindings.houseConsignment.additionalReference", index.display)),
+        rows = rows,
+        id = Some(s"additionalReference$index")
+      )
     } match {
       case children =>
         AccordionSection(
@@ -264,18 +271,17 @@ class HouseConsignmentAnswersHelper(
     }
 
   def additionalInformationSection: Section =
-    userAnswers.get(AdditionalInformationListSection(houseConsignmentIndex)).mapWithIndex {
-      case (_, index) =>
-        val helper = new HouseConsignmentAdditionalInformationAnswersHelper(userAnswers, houseConsignmentIndex, index)
-        val rows = Seq(
-          helper.code,
-          helper.description
-        ).flatten
-        AccordionSection(
-          sectionTitle = Some(messages("unloadingFindings.additionalInformation.label", index.display)),
-          rows = rows,
-          id = Some(s"additionalInformation$index")
-        )
+    userAnswers.get(AdditionalInformationListSection(houseConsignmentIndex)).mapWithIndex { case (_, index) =>
+      val helper = new HouseConsignmentAdditionalInformationAnswersHelper(userAnswers, houseConsignmentIndex, index)
+      val rows = Seq(
+        helper.code,
+        helper.description
+      ).flatten
+      AccordionSection(
+        sectionTitle = Some(messages("unloadingFindings.additionalInformation.label", index.display)),
+        rows = rows,
+        id = Some(s"additionalInformation$index")
+      )
     } match {
       case children =>
         AccordionSection(
@@ -286,37 +292,36 @@ class HouseConsignmentAnswersHelper(
     }
 
   def itemSection: Section =
-    userAnswers.get(ItemsSection(houseConsignmentIndex)).mapWithIndex {
-      case (_, index) =>
-        val helper = new ConsignmentItemAnswersHelper(userAnswers, houseConsignmentIndex, index)
+    userAnswers.get(ItemsSection(houseConsignmentIndex)).mapWithIndex { case (_, index) =>
+      val helper = new ConsignmentItemAnswersHelper(userAnswers, houseConsignmentIndex, index)
 
-        val rows = Seq(
-          helper.descriptionRow,
-          helper.ucrRow,
-          helper.declarationType,
-          helper.countryOfDestination,
-          Seq(helper.grossWeightRow),
-          Seq(helper.netWeightRow),
-          helper.cusCodeRow,
-          Seq(helper.commodityCodeRow),
-          Seq(helper.nomenclatureCodeRow)
-        ).flatten
+      val rows = Seq(
+        helper.descriptionRow,
+        helper.ucrRow,
+        helper.declarationType,
+        helper.countryOfDestination,
+        Seq(helper.grossWeightRow),
+        Seq(helper.netWeightRow),
+        helper.cusCodeRow,
+        Seq(helper.commodityCodeRow),
+        Seq(helper.nomenclatureCodeRow)
+      ).flatten
 
-        val children = Seq(
-          helper.dangerousGoodsSection,
-          helper.itemLevelConsigneeSection,
-          helper.documentSection,
-          helper.additionalReferencesSection,
-          helper.additionalInformationSection,
-          helper.packageSection
-        )
+      val children = Seq(
+        helper.dangerousGoodsSection,
+        helper.itemLevelConsigneeSection,
+        helper.documentSection,
+        helper.additionalReferencesSection,
+        helper.additionalInformationSection,
+        helper.packageSection
+      )
 
-        AccordionSection(
-          sectionTitle = Some(messages("unloadingFindings.subsections.item", index.display)),
-          rows = rows,
-          children = children,
-          id = Some(s"item-$index")
-        )
+      AccordionSection(
+        sectionTitle = Some(messages("unloadingFindings.subsections.item", index.display)),
+        rows = rows,
+        children = children,
+        id = Some(s"item-$index")
+      )
     } match {
       case children =>
         AccordionSection(
@@ -330,14 +335,19 @@ class HouseConsignmentAnswersHelper(
   private[consignment] def documentAddRemoveLink: Link =
     Link(
       id = s"add-remove-document",
-      href = controllers.houseConsignment.index.documents.routes.AddAnotherDocumentController.onPageLoad(arrivalId, houseConsignmentIndex, CheckMode).url,
+      href = controllers.houseConsignment.index.documents.routes.AddAnotherDocumentController
+        .onPageLoad(arrivalId, houseConsignmentIndex, CheckMode)
+        .url,
       text = messages("documentLink.addRemove")
     )
 
   def itemsAddRemoveLink: Link =
     Link(
       id = "add-remove-items",
-      href = controllers.houseConsignment.index.items.routes.AddAnotherItemController.onPageLoad(arrivalId, houseConsignmentIndex, CheckMode).url,
+      href = controllers.houseConsignment.index.items.routes.AddAnotherItemController
+        .onPageLoad(arrivalId, houseConsignmentIndex, CheckMode)
+        .url,
       text = messages("itemsLink.addRemove")
     )
+
 }

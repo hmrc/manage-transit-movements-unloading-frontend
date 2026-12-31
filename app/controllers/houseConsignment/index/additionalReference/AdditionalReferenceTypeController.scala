@@ -35,15 +35,15 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AdditionalReferenceTypeController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: AdditionalReferenceNavigatorProvider,
-  actions: Actions,
-  formProvider: AdditionalReferenceTypeFormProvider,
-  referenceDataService: ReferenceDataService,
-  val controllerComponents: MessagesControllerComponents,
-  view: AdditionalReferenceTypeView,
-  viewModelProvider: AdditionalReferenceTypeViewModelProvider
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: AdditionalReferenceNavigatorProvider,
+    actions: Actions,
+    formProvider: AdditionalReferenceTypeFormProvider,
+    referenceDataService: ReferenceDataService,
+    val controllerComponents: MessagesControllerComponents,
+    view: AdditionalReferenceTypeView,
+    viewModelProvider: AdditionalReferenceTypeViewModelProvider
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -51,77 +51,97 @@ class AdditionalReferenceTypeController @Inject() (
   private val prefix: String = "houseConsignment.index.additionalReference.additionalReferenceType"
 
   def onPageLoad(
-    arrivalId: ArrivalId,
-    houseConsignmentMode: Mode,
-    additionalReferenceMode: Mode,
-    houseConsignmentIndex: Index,
-    additionalReferenceIndex: Index
+      arrivalId: ArrivalId,
+      houseConsignmentMode: Mode,
+      additionalReferenceMode: Mode,
+      houseConsignmentIndex: Index,
+      additionalReferenceIndex: Index
   ): Action[AnyContent] =
     actions
       .requireData(arrivalId)
-      .async {
-        implicit request =>
-          referenceDataService.getAdditionalReferences().map {
-            additionalReferences =>
-              val form      = formProvider(additionalReferenceMode, prefix, additionalReferences, houseConsignmentIndex.display)
-              val viewModel = viewModelProvider.apply(arrivalId, houseConsignmentMode, additionalReferenceMode, houseConsignmentIndex, additionalReferenceIndex)
-              val preparedForm = request.userAnswers.get(HouseConsignmentAdditionalReferenceTypePage(houseConsignmentIndex, additionalReferenceIndex)) match {
-                case None        => form
-                case Some(value) => form.fill(value)
-              }
-
-              Ok(
-                view(preparedForm, request.userAnswers.mrn, additionalReferences.values, viewModel)
-              )
+      .async { implicit request =>
+        referenceDataService.getAdditionalReferences().map { additionalReferences =>
+          val form = formProvider(additionalReferenceMode, prefix, additionalReferences, houseConsignmentIndex.display)
+          val viewModel = viewModelProvider.apply(
+            arrivalId,
+            houseConsignmentMode,
+            additionalReferenceMode,
+            houseConsignmentIndex,
+            additionalReferenceIndex
+          )
+          val preparedForm = request.userAnswers.get(
+            HouseConsignmentAdditionalReferenceTypePage(houseConsignmentIndex, additionalReferenceIndex)
+          ) match {
+            case None        => form
+            case Some(value) => form.fill(value)
           }
+
+          Ok(
+            view(preparedForm, request.userAnswers.mrn, additionalReferences.values, viewModel)
+          )
+        }
       }
 
   def onSubmit(
-    arrivalId: ArrivalId,
-    houseConsignmentMode: Mode,
-    additionalReferenceMode: Mode,
-    houseConsignmentIndex: Index,
-    additionalReferenceIndex: Index
+      arrivalId: ArrivalId,
+      houseConsignmentMode: Mode,
+      additionalReferenceMode: Mode,
+      houseConsignmentIndex: Index,
+      additionalReferenceIndex: Index
   ): Action[AnyContent] =
-    actions.requireData(arrivalId).async {
-      implicit request =>
-        referenceDataService.getAdditionalReferences().flatMap {
-          additionalReferences =>
-            val form      = formProvider(additionalReferenceMode, prefix, additionalReferences, houseConsignmentIndex.display)
-            val viewModel = viewModelProvider.apply(arrivalId, houseConsignmentMode, additionalReferenceMode, houseConsignmentIndex, additionalReferenceIndex)
-            form
-              .bindFromRequest()
-              .fold(
-                formWithErrors =>
-                  Future.successful(
-                    BadRequest(
-                      view(formWithErrors, request.userAnswers.mrn, additionalReferences.values, viewModel)
-                    )
-                  ),
-                value => redirect(value, houseConsignmentIndex, additionalReferenceIndex, houseConsignmentMode, additionalReferenceMode)
+    actions.requireData(arrivalId).async { implicit request =>
+      referenceDataService.getAdditionalReferences().flatMap { additionalReferences =>
+        val form = formProvider(additionalReferenceMode, prefix, additionalReferences, houseConsignmentIndex.display)
+        val viewModel = viewModelProvider.apply(
+          arrivalId,
+          houseConsignmentMode,
+          additionalReferenceMode,
+          houseConsignmentIndex,
+          additionalReferenceIndex
+        )
+        form
+          .bindFromRequest()
+          .fold(
+            formWithErrors =>
+              Future.successful(
+                BadRequest(
+                  view(formWithErrors, request.userAnswers.mrn, additionalReferences.values, viewModel)
+                )
+              ),
+            value =>
+              redirect(
+                value,
+                houseConsignmentIndex,
+                additionalReferenceIndex,
+                houseConsignmentMode,
+                additionalReferenceMode
               )
-        }
+          )
+      }
     }
 
   private def redirect(
-    value: AdditionalReferenceType,
-    houseConsignmentIndex: Index,
-    additionalReferenceIndex: Index,
-    houseConsignmentMode: Mode,
-    additionalReferenceMode: Mode
+      value: AdditionalReferenceType,
+      houseConsignmentIndex: Index,
+      additionalReferenceIndex: Index,
+      houseConsignmentMode: Mode,
+      additionalReferenceMode: Mode
   )(implicit request: MandatoryDataRequest[?]): Future[Result] =
     for {
       updatedAnswers <- Future.fromTry(
-        request.userAnswers.set(HouseConsignmentAdditionalReferenceTypePage(houseConsignmentIndex, additionalReferenceIndex), value)
+        request.userAnswers
+          .set(HouseConsignmentAdditionalReferenceTypePage(houseConsignmentIndex, additionalReferenceIndex), value)
       )
       _ <- sessionRepository.set(updatedAnswers)
     } yield {
       val navigator = navigatorProvider.apply(houseConsignmentMode)
       Redirect(
-        navigator.nextPage(HouseConsignmentAdditionalReferenceTypePage(houseConsignmentIndex, additionalReferenceIndex),
-                           additionalReferenceMode,
-                           request.userAnswers
+        navigator.nextPage(
+          HouseConsignmentAdditionalReferenceTypePage(houseConsignmentIndex, additionalReferenceIndex),
+          additionalReferenceMode,
+          request.userAnswers
         )
       )
     }
+
 }

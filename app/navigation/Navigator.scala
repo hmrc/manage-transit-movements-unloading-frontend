@@ -55,4 +55,5 @@ trait Navigator extends Logging {
           case Some(call) => handleCall(userAnswers, call)
         }
     }
+
 }

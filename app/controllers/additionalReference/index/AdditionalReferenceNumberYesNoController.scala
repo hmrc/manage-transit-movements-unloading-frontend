@@ -31,41 +31,47 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AdditionalReferenceNumberYesNoController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigator: AdditionalReferenceNavigator,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: AdditionalReferenceNumberYesNoView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigator: AdditionalReferenceNavigator,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: AdditionalReferenceNumberYesNoView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
   private val form = formProvider("additionalReference.index.additionalReferenceNumberYesNo")
 
-  def onPageLoad(arrivalId: ArrivalId, additionalReferenceIndex: Index, mode: Mode): Action[AnyContent] = actions.requireData(arrivalId) {
-
-    implicit request =>
+  def onPageLoad(arrivalId: ArrivalId, additionalReferenceIndex: Index, mode: Mode): Action[AnyContent] =
+    actions.requireData(arrivalId) { implicit request =>
       val preparedForm = request.userAnswers.get(AdditionalReferenceNumberYesNoPage(additionalReferenceIndex)) match {
         case None        => form
         case Some(value) => form.fill(value)
       }
 
       Ok(view(preparedForm, request.userAnswers.mrn, arrivalId, additionalReferenceIndex, mode))
-  }
+    }
 
-  def onSubmit(arrivalId: ArrivalId, additionalReferenceIndex: Index, mode: Mode): Action[AnyContent] = actions.requireData(arrivalId).async {
-    implicit request =>
+  def onSubmit(arrivalId: ArrivalId, additionalReferenceIndex: Index, mode: Mode): Action[AnyContent] =
+    actions.requireData(arrivalId).async { implicit request =>
       form
         .bindFromRequest()
         .fold(
-          formWithErrors => Future.successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, additionalReferenceIndex, mode))),
+          formWithErrors =>
+            Future.successful(
+              BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, additionalReferenceIndex, mode))
+            ),
           value =>
             for {
-              updatedAnswers <- Future.fromTry(request.userAnswers.set(AdditionalReferenceNumberYesNoPage(additionalReferenceIndex), value))
-              _              <- sessionRepository.set(updatedAnswers)
-            } yield Redirect(navigator.nextPage(AdditionalReferenceNumberYesNoPage(additionalReferenceIndex), mode, updatedAnswers))
+              updatedAnswers <- Future
+                .fromTry(request.userAnswers.set(AdditionalReferenceNumberYesNoPage(additionalReferenceIndex), value))
+              _ <- sessionRepository.set(updatedAnswers)
+            } yield Redirect(
+              navigator.nextPage(AdditionalReferenceNumberYesNoPage(additionalReferenceIndex), mode, updatedAnswers)
+            )
         )
-  }
+    }
+
 }

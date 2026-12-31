@@ -28,7 +28,10 @@ class NewContainerIdentificationNumberFormProvider @Inject() extends Mappings {
     Form(
       "value" -> text("newContainerIdentificationNumber.error.required")
         .verifying(
-          maxLength(UnloadingRemarksRequest.newContainerIdentificationNumberMaximumLength, "newContainerIdentificationNumber.error.length")
+          maxLength(
+            UnloadingRemarksRequest.newContainerIdentificationNumberMaximumLength,
+            "newContainerIdentificationNumber.error.length"
+          )
         )
         .verifying(
           regexp(
@@ -37,4 +40,5 @@ class NewContainerIdentificationNumberFormProvider @Inject() extends Mappings {
           )
         )
     )
+
 }

@@ -32,4 +32,5 @@ case class CannotSendUnloadingRemarksViewModel(customsOffice: CustomsOffice, cus
       messages("cannotSendUnloadingRemarks.officeNameNotAvailAndPhoneNumberAvailable", id, phone)
     case _ => messages("cannotSendUnloadingRemarks.officeNotAvailable", customsOfficeId)
   }
+
 }

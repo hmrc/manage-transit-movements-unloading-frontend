@@ -37,16 +37,16 @@ class DateGoodsUnloadedViewSpec extends DateInputViewBehaviour {
 
   override val prefix: String = "dateGoodsUnloaded"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithHint("For example, 15 08 2022.")
+  behave.like(pageWithHint("For example, 15 08 2022."))
 
-  behave like pageWithDateInput()
+  behave.like(pageWithDateInput())
 
 }

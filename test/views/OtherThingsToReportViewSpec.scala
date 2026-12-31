@@ -34,10 +34,13 @@ class OtherThingsToReportViewSpec extends CharacterCountViewBehaviours with Gene
 
   private val mode: Mode = NormalMode
 
-  override def form: Form[String] = new OtherThingsToReportFormProvider()(viewModel.requiredError, viewModel.maxLengthError, viewModel.invalidError)
+  override def form: Form[String] =
+    new OtherThingsToReportFormProvider()(viewModel.requiredError, viewModel.maxLengthError, viewModel.invalidError)
 
   override def applyView(form: Form[String]): HtmlFormat.Appendable =
-    injector.instanceOf[OtherThingsToReportView].apply(form, mrn, arrivalId, otherThingsToReportLength, mode, viewModel)(fakeRequest, messages)
+    injector
+      .instanceOf[OtherThingsToReportView]
+      .apply(form, mrn, arrivalId, otherThingsToReportLength, mode, viewModel)(fakeRequest, messages)
 
   override val prefix: String = Gen
     .oneOf(
@@ -48,17 +51,17 @@ class OtherThingsToReportViewSpec extends CharacterCountViewBehaviours with Gene
     .sample
     .value
 
-  behave like pageWithTitle(viewModel.title)
+  behave.like(pageWithTitle(viewModel.title))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading(viewModel.heading)
+  behave.like(pageWithHeading(viewModel.heading))
 
-  behave like pageWithCharacterCount(otherThingsToReportLength)
+  behave.like(pageWithCharacterCount(otherThingsToReportLength))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 
   "when using revised unloading procedure" - {
 
@@ -66,21 +69,25 @@ class OtherThingsToReportViewSpec extends CharacterCountViewBehaviours with Gene
     val viewModelNewAuth = viewModel.copy(additionalHtml = Some(additionalHtml))
 
     val doc = parseView(
-      injector.instanceOf[OtherThingsToReportView].apply(form, mrn, arrivalId, otherThingsToReportLength, NormalMode, viewModelNewAuth)(fakeRequest, messages)
+      injector
+        .instanceOf[OtherThingsToReportView]
+        .apply(form, mrn, arrivalId, otherThingsToReportLength, NormalMode, viewModelNewAuth)(fakeRequest, messages)
     )
 
-    behave like pageWithContent(doc, "p", additionalHtml.paragraph1)
+    behave.like(pageWithContent(doc, "p", additionalHtml.paragraph1))
 
-    behave like pageWithPartialContent(doc, "p", additionalHtml.paragraph2)
+    behave.like(pageWithPartialContent(doc, "p", additionalHtml.paragraph2))
 
-    behave like pageWithLink(
-      doc = doc,
-      id = "link",
-      expectedText = additionalHtml.linkText,
-      expectedHref = additionalHtml.linkHref.url
+    behave.like(
+      pageWithLink(
+        doc = doc,
+        id = "link",
+        expectedText = additionalHtml.linkText,
+        expectedHref = additionalHtml.linkHref.url
+      )
     )
 
-    behave like pageWithPartialContent(doc, "p", additionalHtml.paragraph3)
+    behave.like(pageWithPartialContent(doc, "p", additionalHtml.paragraph3))
   }
 
   "when not using revised unloading procedure" - {
@@ -89,18 +96,23 @@ class OtherThingsToReportViewSpec extends CharacterCountViewBehaviours with Gene
     val viewModelNewAuth = viewModel.copy(additionalHtml = None)
 
     val doc = parseView(
-      injector.instanceOf[OtherThingsToReportView].apply(form, mrn, arrivalId, otherThingsToReportLength, NormalMode, viewModelNewAuth)(fakeRequest, messages)
+      injector
+        .instanceOf[OtherThingsToReportView]
+        .apply(form, mrn, arrivalId, otherThingsToReportLength, NormalMode, viewModelNewAuth)(fakeRequest, messages)
     )
 
-    behave like pageWithoutContent(doc, "p", additionalHtml.paragraph1)
+    behave.like(pageWithoutContent(doc, "p", additionalHtml.paragraph1))
 
-    behave like pageWithoutContent(doc, "p", additionalHtml.paragraph2)
+    behave.like(pageWithoutContent(doc, "p", additionalHtml.paragraph2))
 
-    behave like pageWithoutLink(
-      doc = doc,
-      id = "link"
+    behave.like(
+      pageWithoutLink(
+        doc = doc,
+        id = "link"
+      )
     )
 
-    behave like pageWithoutContent(doc, "p", additionalHtml.paragraph3)
+    behave.like(pageWithoutContent(doc, "p", additionalHtml.paragraph3))
   }
+
 }

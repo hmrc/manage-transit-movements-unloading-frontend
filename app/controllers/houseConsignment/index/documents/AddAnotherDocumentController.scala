@@ -34,41 +34,48 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AddAnotherDocumentController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: AddAnotherFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: AddAnotherDocumentView,
-  viewModelProvider: AddAnotherHouseConsignmentDocumentViewModelProvider
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: AddAnotherFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: AddAnotherDocumentView,
+    viewModelProvider: AddAnotherHouseConsignmentDocumentViewModelProvider
 )(implicit ec: ExecutionContext, config: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
 
-  private def form(viewModel: AddAnotherHouseConsignmentDocumentViewModel, houseConsignmentIndex: Index): Form[Boolean] =
+  private def form(
+      viewModel: AddAnotherHouseConsignmentDocumentViewModel,
+      houseConsignmentIndex: Index
+  ): Form[Boolean] =
     formProvider(viewModel.prefix, viewModel.allowMore, houseConsignmentIndex.display)
 
-  def onPageLoad(arrivalId: ArrivalId, houseConsignmentIndex: Index, mode: Mode): Action[AnyContent] = actions.requireData(arrivalId) {
-    implicit request =>
+  def onPageLoad(arrivalId: ArrivalId, houseConsignmentIndex: Index, mode: Mode): Action[AnyContent] =
+    actions.requireData(arrivalId) { implicit request =>
       val viewModel = viewModelProvider(request.userAnswers, arrivalId, houseConsignmentIndex, mode)
       val preparedForm = request.userAnswers.get(AddAnotherDocumentPage(houseConsignmentIndex)) match {
         case None        => form(viewModel, houseConsignmentIndex)
         case Some(value) => form(viewModel, houseConsignmentIndex).fill(value)
       }
       Ok(view(preparedForm, request.userAnswers.mrn, arrivalId, houseConsignmentIndex, viewModel))
-  }
+    }
 
-  def onSubmit(arrivalId: ArrivalId, houseConsignmentIndex: Index, mode: Mode): Action[AnyContent] = actions.requireData(arrivalId).async {
-    implicit request =>
+  def onSubmit(arrivalId: ArrivalId, houseConsignmentIndex: Index, mode: Mode): Action[AnyContent] =
+    actions.requireData(arrivalId).async { implicit request =>
       val viewModel = viewModelProvider(request.userAnswers, arrivalId, houseConsignmentIndex, mode)
       form(viewModel, houseConsignmentIndex)
         .bindFromRequest()
         .fold(
-          formWithErrors => Future.successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, houseConsignmentIndex, viewModel))),
+          formWithErrors =>
+            Future.successful(
+              BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, houseConsignmentIndex, viewModel))
+            ),
           value =>
             for {
-              updatedAnswers <- Future.fromTry(request.userAnswers.set(AddAnotherDocumentPage(houseConsignmentIndex), value))
-              _              <- sessionRepository.set(updatedAnswers)
+              updatedAnswers <- Future
+                .fromTry(request.userAnswers.set(AddAnotherDocumentPage(houseConsignmentIndex), value))
+              _ <- sessionRepository.set(updatedAnswers)
             } yield
               if (value) {
                 Redirect(
@@ -78,11 +85,15 @@ class AddAnotherDocumentController @Inject() (
               } else {
                 mode match {
                   case NormalMode =>
-                    Redirect(controllers.houseConsignment.index.routes.AddAdditionalReferenceYesNoController.onPageLoad(arrivalId, mode, houseConsignmentIndex))
+                    Redirect(
+                      controllers.houseConsignment.index.routes.AddAdditionalReferenceYesNoController
+                        .onPageLoad(arrivalId, mode, houseConsignmentIndex)
+                    )
                   case CheckMode =>
                     Redirect(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, houseConsignmentIndex))
                 }
               }
         )
-  }
+    }
+
 }

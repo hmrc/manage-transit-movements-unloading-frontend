@@ -23,7 +23,8 @@ import pages.DiscrepancyQuestionPage
 import pages.sections.additionalReference.AdditionalReferenceSection
 import play.api.libs.json.JsPath
 
-case class AdditionalReferenceTypePage(referenceIndex: Index) extends DiscrepancyQuestionPage[AdditionalReferenceType, Seq[AdditionalReferenceType02], String] {
+case class AdditionalReferenceTypePage(referenceIndex: Index)
+    extends DiscrepancyQuestionPage[AdditionalReferenceType, Seq[AdditionalReferenceType02], String] {
 
   override def path: JsPath = AdditionalReferenceSection(referenceIndex).path \ toString
 
@@ -31,8 +32,7 @@ case class AdditionalReferenceTypePage(referenceIndex: Index) extends Discrepanc
 
   override def valueInIE043(ie043: Seq[AdditionalReferenceType02], sequenceNumber: Option[BigInt]): Option[String] =
     ie043
-      .find {
-        x => sequenceNumber.contains(x.sequenceNumber)
-      }
+      .find(x => sequenceNumber.contains(x.sequenceNumber))
       .map(_.typeValue)
+
 }

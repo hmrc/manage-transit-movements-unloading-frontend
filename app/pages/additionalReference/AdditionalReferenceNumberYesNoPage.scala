@@ -34,4 +34,5 @@ case class AdditionalReferenceNumberYesNoPage(referenceIndex: Index) extends Que
       case Some(false) => userAnswers.remove(AdditionalReferenceNumberPage(referenceIndex))
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

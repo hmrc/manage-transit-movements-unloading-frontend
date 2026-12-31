@@ -18,7 +18,10 @@ package utils.answersHelpers.consignment.houseConsignment
 
 import models.reference.AdditionalInformationCode
 import org.scalacheck.Arbitrary.arbitrary
-import pages.houseConsignment.index.additionalinformation.{HouseConsignmentAdditionalInformationCodePage, HouseConsignmentAdditionalInformationTextPage}
+import pages.houseConsignment.index.additionalinformation.{
+  HouseConsignmentAdditionalInformationCodePage,
+  HouseConsignmentAdditionalInformationTextPage
+}
 import utils.answersHelpers.AnswersHelperSpecBase
 
 class HouseConsignmentAdditionalInformationAnswersHelperSpec extends AnswersHelperSpecBase {
@@ -30,25 +33,28 @@ class HouseConsignmentAdditionalInformationAnswersHelperSpec extends AnswersHelp
 
       "must return None" - {
         s"when $page undefined" in {
-          val helper = new HouseConsignmentAdditionalInformationAnswersHelper(emptyUserAnswers, hcIndex, additionalInformationIndex)
+          val helper = new HouseConsignmentAdditionalInformationAnswersHelper(
+            emptyUserAnswers,
+            hcIndex,
+            additionalInformationIndex
+          )
           helper.code must not be defined
         }
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(arbitrary[AdditionalInformationCode]) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(arbitrary[AdditionalInformationCode]) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new HouseConsignmentAdditionalInformationAnswersHelper(answers, hcIndex, additionalInformationIndex)
-              val result = helper.code.value
+            val helper =
+              new HouseConsignmentAdditionalInformationAnswersHelper(answers, hcIndex, additionalInformationIndex)
+            val result = helper.code.value
 
-              result.key.value mustEqual "Type"
-              result.value.value mustEqual value.toString
-              result.actions must not be defined
+            result.key.value mustEqual "Type"
+            result.value.value mustEqual value.toString
+            result.actions must not be defined
           }
-        }
       }
     }
 
@@ -57,26 +63,30 @@ class HouseConsignmentAdditionalInformationAnswersHelperSpec extends AnswersHelp
 
       "must return None" - {
         s"when $page undefined" in {
-          val helper = new HouseConsignmentAdditionalInformationAnswersHelper(emptyUserAnswers, hcIndex, additionalInformationIndex)
+          val helper = new HouseConsignmentAdditionalInformationAnswersHelper(
+            emptyUserAnswers,
+            hcIndex,
+            additionalInformationIndex
+          )
           helper.description must not be defined
         }
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(nonEmptyString) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(nonEmptyString) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new HouseConsignmentAdditionalInformationAnswersHelper(answers, hcIndex, additionalInformationIndex)
-              val result = helper.description.value
+            val helper =
+              new HouseConsignmentAdditionalInformationAnswersHelper(answers, hcIndex, additionalInformationIndex)
+            val result = helper.description.value
 
-              result.key.value mustEqual "Description"
-              result.value.value mustEqual value
-              result.actions must not be defined
+            result.key.value mustEqual "Description"
+            result.value.value mustEqual value
+            result.actions must not be defined
           }
-        }
       }
     }
   }
+
 }

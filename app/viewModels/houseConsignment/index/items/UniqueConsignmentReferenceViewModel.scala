@@ -25,14 +25,14 @@ import viewModels.ModeViewModelProvider
 import javax.inject.Inject
 
 case class UniqueConsignmentReferenceViewModel(
-  heading: String,
-  title: String,
-  requiredError: String,
-  arrivalId: ArrivalId,
-  houseConsignmentMode: Mode,
-  itemMode: Mode,
-  houseConsignmentIndex: Index,
-  itemIndex: Index
+    heading: String,
+    title: String,
+    requiredError: String,
+    arrivalId: ArrivalId,
+    houseConsignmentMode: Mode,
+    itemMode: Mode,
+    houseConsignmentIndex: Index,
+    itemIndex: Index
 ) {
 
   def onSubmit(): Call = routes.UniqueConsignmentReferenceController.onSubmit(
@@ -42,6 +42,7 @@ case class UniqueConsignmentReferenceViewModel(
     houseConsignmentIndex,
     itemIndex
   )
+
 }
 
 object UniqueConsignmentReferenceViewModel {
@@ -51,11 +52,11 @@ object UniqueConsignmentReferenceViewModel {
     override val prefix = "houseConsignment.item.uniqueConsignmentReference"
 
     def apply(
-      arrivalId: ArrivalId,
-      houseConsignmentMode: Mode,
-      itemMode: Mode,
-      houseConsignmentIndex: Index,
-      itemIndex: Index
+        arrivalId: ArrivalId,
+        houseConsignmentMode: Mode,
+        itemMode: Mode,
+        houseConsignmentIndex: Index,
+        itemIndex: Index
     )(implicit message: Messages): UniqueConsignmentReferenceViewModel =
       new UniqueConsignmentReferenceViewModel(
         heading(itemMode, houseConsignmentIndex, itemIndex),
@@ -67,5 +68,7 @@ object UniqueConsignmentReferenceViewModel {
         houseConsignmentIndex,
         itemIndex
       )
+
   }
+
 }

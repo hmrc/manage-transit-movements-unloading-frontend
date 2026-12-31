@@ -131,4 +131,5 @@ class ArrivalMovementConnectorSpec extends ItSpecBase with WireMockServerHandler
       }
     }
   }
+
 }

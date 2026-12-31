@@ -29,26 +29,31 @@ import uk.gov.hmrc.play.http.HeaderCarrierConverter
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
-class UnloadingPermissionActionProvider @Inject() (unloadingPermissionMessageService: UnloadingPermissionMessageService)(implicit ec: ExecutionContext) {
+class UnloadingPermissionActionProvider @Inject() (
+    unloadingPermissionMessageService: UnloadingPermissionMessageService
+)(implicit ec: ExecutionContext) {
 
   def apply(arrivalId: ArrivalId): ActionRefiner[IdentifierRequest, UnloadingPermissionRequest] =
     new UnloadingPermissionAction(arrivalId, unloadingPermissionMessageService)
+
 }
 
-class UnloadingPermissionAction(arrivalId: ArrivalId, unloadingPermissionMessageService: UnloadingPermissionMessageService)(implicit
-  protected val executionContext: ExecutionContext
-) extends ActionRefiner[IdentifierRequest, UnloadingPermissionRequest] {
+class UnloadingPermissionAction(
+    arrivalId: ArrivalId,
+    unloadingPermissionMessageService: UnloadingPermissionMessageService
+)(implicit protected val executionContext: ExecutionContext)
+    extends ActionRefiner[IdentifierRequest, UnloadingPermissionRequest] {
 
-  override protected def refine[A](request: IdentifierRequest[A]): Future[Either[Result, UnloadingPermissionRequest[A]]] = {
+  override protected def refine[A](
+      request: IdentifierRequest[A]
+  ): Future[Either[Result, UnloadingPermissionRequest[A]]] = {
 
     implicit val hc: HeaderCarrier = HeaderCarrierConverter.fromRequestAndSession(request, request.session)
 
     OptionT(unloadingPermissionMessageService.getIE043(arrivalId))
-      .map {
-        unloadingPermission =>
-          UnloadingPermissionRequest(request, request.eoriNumber, unloadingPermission)
-      }
+      .map(unloadingPermission => UnloadingPermissionRequest(request, request.eoriNumber, unloadingPermission))
       .toRight(Redirect(routes.ErrorController.technicalDifficulties()))
       .value
   }
+
 }

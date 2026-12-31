@@ -28,4 +28,5 @@ class GrossWeightPageSpec extends PageBehaviours {
 
     beRemovable[BigDecimal](GrossWeightPage)
   }
+
 }

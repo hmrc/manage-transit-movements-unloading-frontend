@@ -28,36 +28,41 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class ConsignmentTransformer @Inject() (
-  consignorTransformer: ConsignorTransformer,
-  consigneeTransformer: ConsigneeTransformer,
-  transportEquipmentTransformer: TransportEquipmentTransformer,
-  departureTransportMeansTransformer: DepartureTransportMeansTransformer,
-  countriesOfRoutingTransformer: CountriesOfRoutingTransformer,
-  documentsTransformer: DocumentsTransformer,
-  houseConsignmentsTransformer: HouseConsignmentsTransformer,
-  additionalReferencesTransformer: AdditionalReferencesTransformer,
-  additionalInformationTransformer: AdditionalInformationTransformer,
-  incidentsTransformer: IncidentsTransformer,
-  referenceDataService: ReferenceDataService
+    consignorTransformer: ConsignorTransformer,
+    consigneeTransformer: ConsigneeTransformer,
+    transportEquipmentTransformer: TransportEquipmentTransformer,
+    departureTransportMeansTransformer: DepartureTransportMeansTransformer,
+    countriesOfRoutingTransformer: CountriesOfRoutingTransformer,
+    documentsTransformer: DocumentsTransformer,
+    houseConsignmentsTransformer: HouseConsignmentsTransformer,
+    additionalReferencesTransformer: AdditionalReferencesTransformer,
+    additionalInformationTransformer: AdditionalInformationTransformer,
+    incidentsTransformer: IncidentsTransformer,
+    referenceDataService: ReferenceDataService
 )(implicit ec: ExecutionContext)
     extends PageTransformer {
 
-  def transform(consignment: Option[ConsignmentType05])(implicit hc: HeaderCarrier): UserAnswers => Future[UserAnswers] =
-    consignment.mapWithSets {
-      value =>
-        consignorTransformer.transform(value.Consignor) andThen
-          consigneeTransformer.transform(value.Consignee) andThen
-          transportEquipmentTransformer.transform(value.TransportEquipment) andThen
-          departureTransportMeansTransformer.transform(value.DepartureTransportMeans) andThen
-          countriesOfRoutingTransformer.transform(value.CountryOfRoutingOfConsignment) andThen
-          documentsTransformer.transform(value.SupportingDocument, value.TransportDocument, value.PreviousDocument) andThen
-          houseConsignmentsTransformer.transform(value.HouseConsignment) andThen
-          additionalInformationTransformer.transform(value.AdditionalInformation) andThen
-          set(GrossWeightPage, value.grossMass) andThen
-          set(UniqueConsignmentReferencePage, value.referenceNumberUCR) andThen
-          additionalReferencesTransformer.transform(value.AdditionalReference) andThen
-          incidentsTransformer.transform(value.Incident) andThen
-          set(CountryOfDestinationPage, value.countryOfDestination, referenceDataService.getCountry) andThen
-          set(InlandModeOfTransportPage, value.inlandModeOfTransport, referenceDataService.getTransportModeCode)
+  def transform(
+      consignment: Option[ConsignmentType05]
+  )(implicit hc: HeaderCarrier): UserAnswers => Future[UserAnswers] =
+    consignment.mapWithSets { value =>
+      consignorTransformer
+        .transform(value.Consignor)
+        .andThen(consigneeTransformer.transform(value.Consignee))
+        .andThen(transportEquipmentTransformer.transform(value.TransportEquipment))
+        .andThen(departureTransportMeansTransformer.transform(value.DepartureTransportMeans))
+        .andThen(countriesOfRoutingTransformer.transform(value.CountryOfRoutingOfConsignment))
+        .andThen(
+          documentsTransformer.transform(value.SupportingDocument, value.TransportDocument, value.PreviousDocument)
+        )
+        .andThen(houseConsignmentsTransformer.transform(value.HouseConsignment))
+        .andThen(additionalInformationTransformer.transform(value.AdditionalInformation))
+        .andThen(set(GrossWeightPage, value.grossMass))
+        .andThen(set(UniqueConsignmentReferencePage, value.referenceNumberUCR))
+        .andThen(additionalReferencesTransformer.transform(value.AdditionalReference))
+        .andThen(incidentsTransformer.transform(value.Incident))
+        .andThen(set(CountryOfDestinationPage, value.countryOfDestination, referenceDataService.getCountry))
+        .andThen(set(InlandModeOfTransportPage, value.inlandModeOfTransport, referenceDataService.getTransportModeCode))
     }
+
 }

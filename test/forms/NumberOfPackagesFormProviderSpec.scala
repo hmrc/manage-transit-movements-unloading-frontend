@@ -87,4 +87,5 @@ class NumberOfPackagesFormProviderSpec extends FieldBehaviours with Generators {
     }
 
   }
+
 }

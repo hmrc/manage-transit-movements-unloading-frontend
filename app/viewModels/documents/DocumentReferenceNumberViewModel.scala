@@ -32,5 +32,7 @@ object DocumentReferenceNumberViewModel {
 
     def apply(mode: Mode)(implicit messages: Messages): DocumentReferenceNumberViewModel =
       new DocumentReferenceNumberViewModel(heading(mode), title(mode), requiredError(mode))
+
   }
+
 }

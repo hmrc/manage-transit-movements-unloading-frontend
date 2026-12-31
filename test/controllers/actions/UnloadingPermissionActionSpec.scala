@@ -73,4 +73,5 @@ class UnloadingPermissionActionSpec extends SpecBase with BeforeAndAfterEach wit
       redirectLocation(result).value mustEqual routes.ErrorController.technicalDifficulties().url
     }
   }
+
 }

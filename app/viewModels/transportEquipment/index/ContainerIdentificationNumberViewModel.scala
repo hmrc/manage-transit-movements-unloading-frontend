@@ -22,7 +22,12 @@ import viewModels.ModeViewModelProvider
 
 import javax.inject.Inject
 
-case class ContainerIdentificationNumberViewModel(heading: String, title: String, requiredError: String, paragraph: Option[String])
+case class ContainerIdentificationNumberViewModel(
+    heading: String,
+    title: String,
+    requiredError: String,
+    paragraph: Option[String]
+)
 
 object ContainerIdentificationNumberViewModel {
 
@@ -32,5 +37,7 @@ object ContainerIdentificationNumberViewModel {
 
     def apply(mode: Mode)(implicit messages: Messages): ContainerIdentificationNumberViewModel =
       new ContainerIdentificationNumberViewModel(heading(mode), title(mode), requiredError(mode), paragraph(mode))
+
   }
+
 }

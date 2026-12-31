@@ -28,32 +28,26 @@ class TransportMeansSpec extends SpecBase with ScalaCheckPropertyChecks with Gen
 
   "must format as string" - {
 
-    "when identification type and identification number defined" in {
-      forAll(arbitrary[TransportMeansIdentification], Gen.alphaNumStr) {
-        (identificationType, identificationNumber) =>
-          val transportMeans = TransportMeans(index, Some(identificationType), Some(identificationNumber))
-          val result         = transportMeans.forRemoveDisplay
-          result.value mustEqual s"${identificationType.toString} - $identificationNumber"
+    "when identification type and identification number defined" in
+      forAll(arbitrary[TransportMeansIdentification], Gen.alphaNumStr) { (identificationType, identificationNumber) =>
+        val transportMeans = TransportMeans(index, Some(identificationType), Some(identificationNumber))
+        val result         = transportMeans.forRemoveDisplay
+        result.value mustEqual s"${identificationType.toString} - $identificationNumber"
       }
-    }
 
-    "when identification type defined" in {
-      forAll(arbitrary[TransportMeansIdentification]) {
-        identificationType =>
-          val transportMeans = TransportMeans(index, Some(identificationType), None)
-          val result         = transportMeans.forRemoveDisplay
-          result.value mustEqual identificationType.toString
+    "when identification type defined" in
+      forAll(arbitrary[TransportMeansIdentification]) { identificationType =>
+        val transportMeans = TransportMeans(index, Some(identificationType), None)
+        val result         = transportMeans.forRemoveDisplay
+        result.value mustEqual identificationType.toString
       }
-    }
 
-    "when identification number defined" in {
-      forAll(Gen.alphaNumStr) {
-        identificationNumber =>
-          val transportMeans = TransportMeans(index, None, Some(identificationNumber))
-          val result         = transportMeans.forRemoveDisplay
-          result.value mustEqual identificationNumber
+    "when identification number defined" in
+      forAll(Gen.alphaNumStr) { identificationNumber =>
+        val transportMeans = TransportMeans(index, None, Some(identificationNumber))
+        val result         = transportMeans.forRemoveDisplay
+        result.value mustEqual identificationNumber
       }
-    }
 
     "when nothing defined" in {
       val transportMeans = TransportMeans(index, None, None)
@@ -61,4 +55,5 @@ class TransportMeansSpec extends SpecBase with ScalaCheckPropertyChecks with Gen
       result must not be defined
     }
   }
+
 }

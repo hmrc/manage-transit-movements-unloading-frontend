@@ -25,28 +25,27 @@ import play.api.mvc.{ActionBuilder, AnyContent, Call}
 import javax.inject.Inject
 
 class Actions @Inject() (
-  identifierAction: IdentifierAction,
-  checkArrivalStatusProvider: CheckArrivalStatusProvider,
-  dataRetrievalAction: DataRetrievalActionProvider,
-  dataRequiredAction: DataRequiredAction,
-  indexRequiredAction: IndexRequiredActionProvider
+    identifierAction: IdentifierAction,
+    checkArrivalStatusProvider: CheckArrivalStatusProvider,
+    dataRetrievalAction: DataRetrievalActionProvider,
+    dataRequiredAction: DataRequiredAction,
+    indexRequiredAction: IndexRequiredActionProvider
 ) {
 
   def getData(arrivalId: ArrivalId): ActionBuilder[OptionalDataRequest, AnyContent] =
-    identifierAction andThen
-      checkArrivalStatusProvider(arrivalId) andThen
-      dataRetrievalAction(arrivalId)
+    identifierAction.andThen(checkArrivalStatusProvider(arrivalId)).andThen(dataRetrievalAction(arrivalId))
 
   def requireData(arrivalId: ArrivalId): ActionBuilder[DataRequest, AnyContent] =
-    getData(arrivalId) andThen
-      dataRequiredAction
+    getData(arrivalId).andThen(dataRequiredAction)
 
   def requireDataOnly(arrivalId: ArrivalId): ActionBuilder[DataRequest, AnyContent] =
-    identifierAction andThen
-      dataRetrievalAction(arrivalId) andThen
-      dataRequiredAction
+    identifierAction.andThen(dataRetrievalAction(arrivalId)).andThen(dataRequiredAction)
 
-  def requireIndex(arrivalId: ArrivalId, section: Section[JsObject], addAnother: => Call): ActionBuilder[DataRequest, AnyContent] =
-    requireData(arrivalId) andThen
-      indexRequiredAction(section, addAnother)
+  def requireIndex(
+      arrivalId: ArrivalId,
+      section: Section[JsObject],
+      addAnother: => Call
+  ): ActionBuilder[DataRequest, AnyContent] =
+    requireData(arrivalId).andThen(indexRequiredAction(section, addAnother))
+
 }

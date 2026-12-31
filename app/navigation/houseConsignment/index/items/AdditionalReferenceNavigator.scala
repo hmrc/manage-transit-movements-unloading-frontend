@@ -43,11 +43,20 @@ class AdditionalReferenceNavigator(houseConsignmentMode: Mode, itemMode: Mode) e
     case AddAdditionalReferenceNumberYesNoPage(houseConsignmentIndex, itemIndex, referenceIndex) =>
       ua => additionalReferenceNumberYesNoRoute(ua, houseConsignmentIndex, itemIndex, referenceIndex)
     case AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, _) =>
-      ua => Some(routes.AddAnotherAdditionalReferenceController.onPageLoad(ua.id, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex))
+      ua =>
+        Some(
+          routes.AddAnotherAdditionalReferenceController
+            .onPageLoad(ua.id, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex)
+        )
   }
 
-  private def additionalReferenceNumberYesNoRoute(ua: UserAnswers, houseConsignmentIndex: Index, itemIndex: Index, referenceIndex: Index): Option[Call] =
-    ua.get(AddAdditionalReferenceNumberYesNoPage(houseConsignmentIndex, itemIndex, referenceIndex)) map {
+  private def additionalReferenceNumberYesNoRoute(
+      ua: UserAnswers,
+      houseConsignmentIndex: Index,
+      itemIndex: Index,
+      referenceIndex: Index
+  ): Option[Call] =
+    ua.get(AddAdditionalReferenceNumberYesNoPage(houseConsignmentIndex, itemIndex, referenceIndex)).map {
       case true =>
         routes.AdditionalReferenceNumberController.onPageLoad(
           ua.id,
@@ -59,7 +68,13 @@ class AdditionalReferenceNavigator(houseConsignmentMode: Mode, itemMode: Mode) e
           referenceIndex
         )
       case false =>
-        routes.AddAnotherAdditionalReferenceController.onPageLoad(ua.id, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex)
+        routes.AddAnotherAdditionalReferenceController.onPageLoad(
+          ua.id,
+          houseConsignmentMode,
+          itemMode,
+          houseConsignmentIndex,
+          itemIndex
+        )
     }
 
   override protected def checkRoutes: PartialFunction[Page, UserAnswers => Option[Call]] = {
@@ -82,15 +97,13 @@ class AdditionalReferenceNavigator(houseConsignmentMode: Mode, itemMode: Mode) e
                     referenceIndex
                   )
                 )
-              } {
-                _ =>
-                  Some(controllers.routes.HouseConsignmentController.onPageLoad(ua.id, houseConsignmentIndex))
-              }
+              }(_ => Some(controllers.routes.HouseConsignmentController.onPageLoad(ua.id, houseConsignmentIndex)))
         }
     case AdditionalReferenceNumberPage(houseConsignmentIndex, _, _) =>
       ua => Some(controllers.routes.HouseConsignmentController.onPageLoad(ua.id, houseConsignmentIndex))
 
   }
+
 }
 
 object AdditionalReferenceNavigator {
@@ -99,5 +112,7 @@ object AdditionalReferenceNavigator {
 
     def apply(houseConsignmentMode: Mode, itemMode: Mode): AdditionalReferenceNavigator =
       new AdditionalReferenceNavigator(houseConsignmentMode, itemMode)
+
   }
+
 }

@@ -25,20 +25,26 @@ import scala.concurrent.{ExecutionContext, Future}
 
 trait PageTransformer {
 
-  def set[T](page: QuestionPage[T], value: Option[T])(implicit writes: Writes[T], reads: Reads[T]): UserAnswers => Future[UserAnswers] =
+  def set[T](
+      page: QuestionPage[T],
+      value: Option[T]
+  )(implicit writes: Writes[T], reads: Reads[T]): UserAnswers => Future[UserAnswers] =
     userAnswers =>
       value match {
         case Some(t) => set(page, t).apply(userAnswers)
         case None    => Future.successful(userAnswers)
       }
 
-  def set[T](page: QuestionPage[T], t: T)(implicit writes: Writes[T], reads: Reads[T]): UserAnswers => Future[UserAnswers] =
+  def set[T](page: QuestionPage[T], t: T)(
+      implicit writes: Writes[T],
+      reads: Reads[T]
+  ): UserAnswers => Future[UserAnswers] =
     userAnswers => Future.fromTry(userAnswers.set(page, t))
 
   def set[T](
-    page: QuestionPage[T],
-    value: Option[String],
-    lookup: String => Future[T]
+      page: QuestionPage[T],
+      value: Option[String],
+      lookup: String => Future[T]
   )(implicit writes: Writes[T], reads: Reads[T], ec: ExecutionContext): UserAnswers => Future[UserAnswers] =
     userAnswers =>
       value match {
@@ -47,9 +53,9 @@ trait PageTransformer {
       }
 
   def set[T](
-    page: QuestionPage[T],
-    value: String,
-    lookup: String => Future[T]
+      page: QuestionPage[T],
+      value: String,
+      lookup: String => Future[T]
   )(implicit writes: Writes[T], reads: Reads[T], ec: ExecutionContext): UserAnswers => Future[UserAnswers] =
     userAnswers => lookup(value).flatMap(set(page, _).apply(userAnswers))
 
@@ -58,17 +64,23 @@ trait PageTransformer {
     * @param sequenceNumber
     *   the sequence number as defined in the IE043
     * @return
-    *   user answers with the sequence number and a `removed` value of `false`. We set this so we can distinguish between:
+    *   user answers with the sequence number and a `removed` value of `false`. We set this so we can distinguish
+    *   between:
     *   - something that has been removed in session and;
     *   - something with no information provided from the IE043
     */
-  def setSequenceNumber(section: Section[JsObject], sequenceNumber: BigInt)(implicit ec: ExecutionContext): UserAnswers => Future[UserAnswers] =
-    setValue(section, SequenceNumber, sequenceNumber) andThen
-      setValue(section, Removed, false)
+  def setSequenceNumber(section: Section[JsObject], sequenceNumber: BigInt)(
+      implicit ec: ExecutionContext
+  ): UserAnswers => Future[UserAnswers] =
+    setValue(section, SequenceNumber, sequenceNumber).andThen(setValue(section, Removed, false))
 
-  def setSequenceNumber(section: Section[JsObject], sequenceNumber: String)(implicit ec: ExecutionContext): UserAnswers => Future[UserAnswers] =
+  def setSequenceNumber(section: Section[JsObject], sequenceNumber: String)(
+      implicit ec: ExecutionContext
+  ): UserAnswers => Future[UserAnswers] =
     setSequenceNumber(section, BigInt(sequenceNumber))
 
-  private def setValue[A](section: Section[JsObject], key: String, value: A)(implicit writes: Writes[A]): UserAnswers => Future[UserAnswers] = userAnswers =>
-    Future.fromTry(userAnswers.set(section.path \ key, value))
+  private def setValue[A](section: Section[JsObject], key: String, value: A)(
+      implicit writes: Writes[A]
+  ): UserAnswers => Future[UserAnswers] = userAnswers => Future.fromTry(userAnswers.set(section.path \ key, value))
+
 }

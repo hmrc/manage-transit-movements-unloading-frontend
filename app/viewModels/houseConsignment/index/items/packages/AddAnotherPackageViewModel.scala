@@ -26,9 +26,9 @@ import play.api.mvc.Call
 import viewModels.{AddAnotherViewModel, ListItem}
 
 case class AddAnotherPackageViewModel(
-  listItems: Seq[ListItem],
-  onSubmitCall: Call,
-  nextIndex: Index
+    listItems: Seq[ListItem],
+    onSubmitCall: Call,
+    nextIndex: Index
 ) extends AddAnotherViewModel {
   override val prefix: String = "houseConsignment.index.items.packages.addAnotherPackage"
 
@@ -57,38 +57,39 @@ object AddAnotherPackageViewModel {
   class AddAnotherPackageViewModelProvider {
 
     def apply(
-      userAnswers: UserAnswers,
-      arrivalId: ArrivalId,
-      houseConsignmentIndex: Index,
-      itemIndex: Index,
-      houseConsignmentMode: Mode,
-      itemMode: Mode
+        userAnswers: UserAnswers,
+        arrivalId: ArrivalId,
+        houseConsignmentIndex: Index,
+        itemIndex: Index,
+        houseConsignmentMode: Mode,
+        itemMode: Mode
     ): AddAnotherPackageViewModel = {
 
       val array = userAnswers.get(PackagingListSection(houseConsignmentIndex, itemIndex))
 
       val listItems = array
-        .flatMapWithIndex {
-          case (_, packageIndex) =>
-            Packaging(userAnswers, houseConsignmentIndex, itemIndex, packageIndex).map {
-              packaging =>
-                ListItem(
-                  name = packaging.forAddAnotherDisplay,
-                  changeUrl = None,
-                  removeUrl = Some(
-                    routes.RemovePackageTypeYesNoController
-                      .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, packageIndex, houseConsignmentMode, itemMode)
-                      .url
-                  )
-                )
-            }
+        .flatMapWithIndex { case (_, packageIndex) =>
+          Packaging(userAnswers, houseConsignmentIndex, itemIndex, packageIndex).map { packaging =>
+            ListItem(
+              name = packaging.forAddAnotherDisplay,
+              changeUrl = None,
+              removeUrl = Some(
+                routes.RemovePackageTypeYesNoController
+                  .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, packageIndex, houseConsignmentMode, itemMode)
+                  .url
+              )
+            )
+          }
         }
 
       new AddAnotherPackageViewModel(
         listItems,
-        onSubmitCall = routes.AddAnotherPackageController.onSubmit(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode),
+        onSubmitCall = routes.AddAnotherPackageController
+          .onSubmit(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode),
         nextIndex = array.nextIndex
       )
     }
+
   }
+
 }

@@ -25,31 +25,35 @@ import views.html.RevisedUnloadingProcedureConditionsYesNoView
 class RevisedUnloadingProcedureConditionsYesNoViewSpec extends YesNoViewBehaviours {
 
   override def applyView(form: Form[Boolean]): HtmlFormat.Appendable =
-    injector.instanceOf[RevisedUnloadingProcedureConditionsYesNoView].apply(form, mrn, arrivalId, NormalMode)(fakeRequest, messages)
+    injector
+      .instanceOf[RevisedUnloadingProcedureConditionsYesNoView]
+      .apply(form, mrn, arrivalId, NormalMode)(fakeRequest, messages)
 
   override val prefix: String = "revisedUnloadingProcedureConditionsYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "You can only use the revised unloading procedure if:")
+  behave.like(pageWithContent("p", "You can only use the revised unloading procedure if:"))
 
-  behave like pageWithList(
-    "govuk-list--bullet",
-    "there are no discrepancies between the transit movement and unloading permission",
-    "there are no broken seals or they are not applicable, like goods on flatbed trucks or vehicles driven to their destination",
-    "the movement started in an authorised consignor location",
-    "all items have the same office of destination"
+  behave.like(
+    pageWithList(
+      "govuk-list--bullet",
+      "there are no discrepancies between the transit movement and unloading permission",
+      "there are no broken seals or they are not applicable, like goods on flatbed trucks or vehicles driven to their destination",
+      "the movement started in an authorised consignor location",
+      "all items have the same office of destination"
+    )
   )
 
-  behave like pageWithContent("legend", "Does the movement meet all these conditions?")
+  behave.like(pageWithContent("legend", "Does the movement meet all these conditions?"))
 
-  behave like pageWithRadioItems(legendIsHeading = false)
+  behave.like(pageWithRadioItems(legendIsHeading = false))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

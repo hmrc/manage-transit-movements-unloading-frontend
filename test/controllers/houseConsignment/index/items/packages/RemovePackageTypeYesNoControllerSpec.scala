@@ -37,7 +37,9 @@ class RemovePackageTypeYesNoControllerSpec extends SpecBase with AppWithDefaultM
 
   private val formProvider = new YesNoFormProvider()
   private val packageType  = arbitrary[PackageType].sample.value
-  private val form         = formProvider("houseConsignment.index.items.packages.removePackageTypeYesNo", houseConsignmentIndex, itemIndex)
+
+  private val form =
+    formProvider("houseConsignment.index.items.packages.removePackageTypeYesNo", houseConsignmentIndex, itemIndex)
 
   private val houseConsignmentMode = NormalMode
   private val itemMode             = NormalMode
@@ -53,139 +55,136 @@ class RemovePackageTypeYesNoControllerSpec extends SpecBase with AppWithDefaultM
 
   "RemovePackageTypeYesNoController " - {
 
-    "must return OK and the correct view for a GET" in {
+    "must return OK and the correct view for a GET" in
+      forAll(arbitrary[BigInt]) { quantity =>
+        val userAnswers = emptyUserAnswers
+          .setValue(NumberOfPackagesPage(houseConsignmentIndex, itemIndex, packageIndex), quantity)
+          .setValue(PackageTypePage(houseConsignmentIndex, itemIndex, packageIndex), packageType)
 
-      forAll(arbitrary[BigInt]) {
-        quantity =>
+        setExistingUserAnswers(userAnswers)
+
+        val request = FakeRequest(GET, removePackageTypeYesNoRoute)
+
+        val result = route(app, request).value
+
+        val view = injector.instanceOf[RemovePackageTypeYesNoView]
+
+        status(result) mustEqual OK
+
+        contentAsString(result) mustEqual
+          view(
+            form,
+            mrn,
+            arrivalId,
+            houseConsignmentIndex,
+            itemIndex,
+            packageIndex,
+            houseConsignmentMode,
+            itemMode,
+            Some(s"${quantity.toString} ${packageType.toString}")
+          )(request, messages).toString
+      }
+
+    "when yes submitted" - {
+      "must redirect to addAnotherPackageType page and remove package type at specified index" in
+        forAll(arbitrary[BigInt]) { quantity =>
+          beforeEach()
+
           val userAnswers = emptyUserAnswers
             .setValue(NumberOfPackagesPage(houseConsignmentIndex, itemIndex, packageIndex), quantity)
             .setValue(PackageTypePage(houseConsignmentIndex, itemIndex, packageIndex), packageType)
 
           setExistingUserAnswers(userAnswers)
+          when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
-          val request = FakeRequest(GET, removePackageTypeYesNoRoute)
+          val request = FakeRequest(POST, removePackageTypeYesNoRoute)
+            .withFormUrlEncodedBody(("value", "true"))
 
           val result = route(app, request).value
 
-          val view = injector.instanceOf[RemovePackageTypeYesNoView]
+          status(result) mustEqual SEE_OTHER
 
-          status(result) mustEqual OK
+          redirectLocation(
+            result
+          ).value mustEqual controllers.houseConsignment.index.items.packages.routes.AddAnotherPackageController
+            .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
+            .url
 
-          contentAsString(result) mustEqual
-            view(
-              form,
-              mrn,
-              arrivalId,
-              houseConsignmentIndex,
-              itemIndex,
-              packageIndex,
-              houseConsignmentMode,
-              itemMode,
-              Some(s"${quantity.toString} ${packageType.toString}")
-            )(request, messages).toString
-      }
-    }
-
-    "when yes submitted" - {
-      "must redirect to addAnotherPackageType page and remove package type at specified index" in {
-        forAll(arbitrary[BigInt]) {
-          quantity =>
-            beforeEach()
-
-            val userAnswers = emptyUserAnswers
-              .setValue(NumberOfPackagesPage(houseConsignmentIndex, itemIndex, packageIndex), quantity)
-              .setValue(PackageTypePage(houseConsignmentIndex, itemIndex, packageIndex), packageType)
-
-            setExistingUserAnswers(userAnswers)
-            when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
-
-            val request = FakeRequest(POST, removePackageTypeYesNoRoute)
-              .withFormUrlEncodedBody(("value", "true"))
-
-            val result = route(app, request).value
-
-            status(result) mustEqual SEE_OTHER
-
-            redirectLocation(result).value mustEqual controllers.houseConsignment.index.items.packages.routes.AddAnotherPackageController
-              .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
-              .url
-
-            val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-            verify(mockSessionRepository).set(userAnswersCaptor.capture())
-            userAnswersCaptor.getValue.get(PackageTypePage(houseConsignmentIndex, itemIndex, packageIndex)) mustNot be(defined)
+          val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
+          verify(mockSessionRepository).set(userAnswersCaptor.capture())
+          userAnswersCaptor.getValue.get(PackageTypePage(houseConsignmentIndex, itemIndex, packageIndex)) mustNot be(
+            defined
+          )
         }
 
-      }
     }
 
     "when no submitted" - {
-      "must redirect to addAnotherPackageType page and not remove package type at specified index" in {
+      "must redirect to addAnotherPackageType page and not remove package type at specified index" in
+        forAll(arbitrary[BigInt]) { quantity =>
+          beforeEach()
 
-        forAll(arbitrary[BigInt]) {
-          quantity =>
-            beforeEach()
-
-            val userAnswers = emptyUserAnswers
-              .setValue(NumberOfPackagesPage(houseConsignmentIndex, itemIndex, packageIndex), quantity)
-              .setValue(PackageTypePage(houseConsignmentIndex, itemIndex, packageIndex), packageType)
-
-            setExistingUserAnswers(userAnswers)
-            when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
-
-            val request = FakeRequest(POST, removePackageTypeYesNoRoute)
-              .withFormUrlEncodedBody(("value", "false"))
-
-            val result = route(app, request).value
-
-            status(result) mustEqual SEE_OTHER
-
-            redirectLocation(result).value mustEqual controllers.houseConsignment.index.items.packages.routes.AddAnotherPackageController
-              .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
-              .url
-
-            val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-            verify(mockSessionRepository).set(userAnswersCaptor.capture())
-            userAnswersCaptor.getValue.get(PackageTypePage(houseConsignmentIndex, itemIndex, packageIndex)) must be(defined)
-        }
-
-      }
-    }
-
-    "must return a Bad Request and errors when invalid data is submitted" in {
-
-      forAll(arbitrary[BigInt]) {
-        quantity =>
           val userAnswers = emptyUserAnswers
             .setValue(NumberOfPackagesPage(houseConsignmentIndex, itemIndex, packageIndex), quantity)
             .setValue(PackageTypePage(houseConsignmentIndex, itemIndex, packageIndex), packageType)
 
           setExistingUserAnswers(userAnswers)
+          when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
-          val invalidAnswer = ""
-
-          val request    = FakeRequest(POST, removePackageTypeYesNoRoute).withFormUrlEncodedBody(("value", ""))
-          val filledForm = form.bind(Map("value" -> invalidAnswer))
+          val request = FakeRequest(POST, removePackageTypeYesNoRoute)
+            .withFormUrlEncodedBody(("value", "false"))
 
           val result = route(app, request).value
 
-          status(result) mustEqual BAD_REQUEST
+          status(result) mustEqual SEE_OTHER
 
-          val view = injector.instanceOf[RemovePackageTypeYesNoView]
+          redirectLocation(
+            result
+          ).value mustEqual controllers.houseConsignment.index.items.packages.routes.AddAnotherPackageController
+            .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
+            .url
 
-          contentAsString(result) mustEqual
-            view(
-              filledForm,
-              mrn,
-              arrivalId,
-              houseConsignmentIndex,
-              itemIndex,
-              packageIndex,
-              houseConsignmentMode,
-              itemMode,
-              Some(s"${quantity.toString} ${packageType.toString}")
-            )(request, messages).toString
-      }
+          val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
+          verify(mockSessionRepository).set(userAnswersCaptor.capture())
+          userAnswersCaptor.getValue.get(PackageTypePage(houseConsignmentIndex, itemIndex, packageIndex)) must be(
+            defined
+          )
+        }
+
     }
+
+    "must return a Bad Request and errors when invalid data is submitted" in
+      forAll(arbitrary[BigInt]) { quantity =>
+        val userAnswers = emptyUserAnswers
+          .setValue(NumberOfPackagesPage(houseConsignmentIndex, itemIndex, packageIndex), quantity)
+          .setValue(PackageTypePage(houseConsignmentIndex, itemIndex, packageIndex), packageType)
+
+        setExistingUserAnswers(userAnswers)
+
+        val invalidAnswer = ""
+
+        val request    = FakeRequest(POST, removePackageTypeYesNoRoute).withFormUrlEncodedBody(("value", ""))
+        val filledForm = form.bind(Map("value" -> invalidAnswer))
+
+        val result = route(app, request).value
+
+        status(result) mustEqual BAD_REQUEST
+
+        val view = injector.instanceOf[RemovePackageTypeYesNoView]
+
+        contentAsString(result) mustEqual
+          view(
+            filledForm,
+            mrn,
+            arrivalId,
+            houseConsignmentIndex,
+            itemIndex,
+            packageIndex,
+            houseConsignmentMode,
+            itemMode,
+            Some(s"${quantity.toString} ${packageType.toString}")
+          )(request, messages).toString
+      }
 
     "must redirect to Session Expired for a GET if no existing data is found" in {
 
@@ -214,4 +213,5 @@ class RemovePackageTypeYesNoControllerSpec extends SpecBase with AppWithDefaultM
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

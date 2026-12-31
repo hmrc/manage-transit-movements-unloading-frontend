@@ -28,22 +28,23 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class MeansOfTransportIdentificationTypesService @Inject() (
-  referenceDataService: ReferenceDataService
+    referenceDataService: ReferenceDataService
 )(implicit ec: ExecutionContext) {
 
   def getMeansOfTransportIdentificationTypes(
-    userAnswers: UserAnswers
+      userAnswers: UserAnswers
   )(implicit hc: HeaderCarrier): Future[Seq[TransportMeansIdentification]] =
     referenceDataService
       .getMeansOfTransportIdentificationTypes()
       .map(filter(_, userAnswers.get(InlandModeOfTransportPage)))
 
   private def filter(
-    identificationTypes: Seq[TransportMeansIdentification],
-    inlandMode: Option[InlandMode]
+      identificationTypes: Seq[TransportMeansIdentification],
+      inlandMode: Option[InlandMode]
   ): Seq[TransportMeansIdentification] =
     inlandMode.map(_.code) match {
       case Some(code) if code != Fixed && code != Unknown => identificationTypes.filter(_.code.startsWith(code))
-      case _                                              => identificationTypes.filterNot(_.code == UnknownIdentification)
+      case _ => identificationTypes.filterNot(_.code == UnknownIdentification)
     }
+
 }

@@ -31,6 +31,7 @@ class IndexRequiredActionProviderImpl @Inject() (implicit ec: ExecutionContext) 
 
   override def apply(section: Section[JsObject], addAnotherPage: => Call): ActionFilter[DataRequest] =
     new IndexRequiredAction(section, addAnotherPage)
+
 }
 
 trait IndexRequiredActionProvider {
@@ -38,8 +39,9 @@ trait IndexRequiredActionProvider {
   def apply(section: Section[JsObject], addAnotherPage: => Call): ActionFilter[DataRequest]
 }
 
-class IndexRequiredAction(section: Section[JsObject], addAnotherPage: => Call)(implicit val executionContext: ExecutionContext)
-    extends ActionFilter[DataRequest]
+class IndexRequiredAction(section: Section[JsObject], addAnotherPage: => Call)(
+    implicit val executionContext: ExecutionContext
+) extends ActionFilter[DataRequest]
     with Logging {
 
   override protected def filter[A](request: DataRequest[A]): Future[Option[Result]] =
@@ -49,8 +51,7 @@ class IndexRequiredAction(section: Section[JsObject], addAnotherPage: => Call)(i
         .fold[Option[Result]] {
           logger.info(s"Nothing found at ${section.path}. Redirecting to add-another page.")
           Some(Redirect(addAnotherPage))
-        } {
-          _ => None
-        }
+        }(_ => None)
     }
+
 }

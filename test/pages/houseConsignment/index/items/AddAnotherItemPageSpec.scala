@@ -28,4 +28,5 @@ class AddAnotherItemPageSpec extends PageBehaviours {
 
     beRemovable[Boolean](AddAnotherItemPage(houseConsignmentIndex))
   }
+
 }

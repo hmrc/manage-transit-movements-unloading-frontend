@@ -28,58 +28,47 @@ class QualifierOfIdentificationSpec extends SpecBase with ScalaCheckPropertyChec
 
   "QualifierOfIdentification" - {
 
-    "must serialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val value = QualifierOfIdentification(code, description)
-          Json.toJson(value) mustEqual Json.parse(s"""
-              |{
-              |  "qualifier": "$code",
-              |  "description": "$description"
-              |}
-              |""".stripMargin)
+    "must serialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val value = QualifierOfIdentification(code, description)
+        Json.toJson(value) mustEqual Json.parse(s"""
+                                                   |{
+                                                   |  "qualifier": "$code",
+                                                   |  "description": "$description"
+                                                   |}
+                                                   |""".stripMargin)
       }
-    }
 
     "must deserialise" - {
-      "when reading from mongo" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (code, description) =>
-            val value = QualifierOfIdentification(code, description)
-            Json
-              .parse(s"""
-                   |{
-                   |  "qualifier": "$code",
-                   |  "description": "$description"
-                   |}
-                   |""".stripMargin)
-              .as[QualifierOfIdentification] mustEqual value
+      "when reading from mongo" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+          val value = QualifierOfIdentification(code, description)
+          Json
+            .parse(s"""
+                      |{
+                      |  "qualifier": "$code",
+                      |  "description": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[QualifierOfIdentification] mustEqual value
         }
-      }
 
-      "when reading from reference data" in {
-
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (code, description) =>
-            val value = QualifierOfIdentification(code, description)
-            Json
-              .parse(s"""
-                         |{
-                         |  "key": "$code",
-                         |  "value": "$description"
-                         |}
-                         |""".stripMargin)
-              .as[QualifierOfIdentification](QualifierOfIdentification.reads) mustEqual value
+      "when reading from reference data" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+          val value = QualifierOfIdentification(code, description)
+          Json
+            .parse(s"""
+                      |{
+                      |  "key": "$code",
+                      |  "value": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[QualifierOfIdentification](QualifierOfIdentification.reads) mustEqual value
         }
-      }
     }
 
-    "must format as string" in {
-      forAll(arbitrary[QualifierOfIdentification]) {
-        value =>
-          value.toString mustEqual value.description
-      }
-    }
+    "must format as string" in
+      forAll(arbitrary[QualifierOfIdentification])(value => value.toString mustEqual value.description)
 
     "must order" in {
       val value1 = QualifierOfIdentification("RS", "Serbia")

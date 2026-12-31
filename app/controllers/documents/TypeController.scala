@@ -36,68 +36,79 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class TypeController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigator: DocumentNavigator,
-  actions: Actions,
-  formProvider: DocumentTypeFormProvider,
-  service: DocumentsService,
-  val controllerComponents: MessagesControllerComponents,
-  view: TypeView,
-  viewModelProvider: TypeViewModelProvider
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigator: DocumentNavigator,
+    actions: Actions,
+    formProvider: DocumentTypeFormProvider,
+    service: DocumentsService,
+    val controllerComponents: MessagesControllerComponents,
+    view: TypeView,
+    viewModelProvider: TypeViewModelProvider
 )(implicit ec: ExecutionContext, config: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
 
   private val prefix: String = "document.type"
 
-  private def consignmentLevelDocuments(documentIndex: Index)(implicit request: DataRequest[AnyContent]): ConsignmentLevelDocuments =
+  private def consignmentLevelDocuments(documentIndex: Index)(
+      implicit request: DataRequest[AnyContent]
+  ): ConsignmentLevelDocuments =
     ConsignmentLevelDocuments(request.userAnswers, documentIndex)
 
   def onPageLoad(arrivalId: ArrivalId, mode: Mode, documentIndex: Index): Action[AnyContent] = actions
     .requireData(arrivalId)
-    .async {
-      implicit request =>
-        service.getDocumentList(request.userAnswers, documentIndex, mode).map {
-          documentList =>
-            val documents          = consignmentLevelDocuments(documentIndex)
-            val viewModel          = viewModelProvider.apply(mode, documents)
-            val availableDocuments = documents.availableDocuments(documentList.values)
-            val form               = formProvider(mode, prefix, SelectableList(availableDocuments))
-            val preparedForm = request.userAnswers.get(TypePage(documentIndex)) match {
-              case None        => form
-              case Some(value) => form.fill(value)
-            }
-
-            Ok(view(preparedForm, request.userAnswers.mrn, arrivalId, mode, availableDocuments, viewModel, documentIndex))
+    .async { implicit request =>
+      service.getDocumentList(request.userAnswers, documentIndex, mode).map { documentList =>
+        val documents          = consignmentLevelDocuments(documentIndex)
+        val viewModel          = viewModelProvider.apply(mode, documents)
+        val availableDocuments = documents.availableDocuments(documentList.values)
+        val form               = formProvider(mode, prefix, SelectableList(availableDocuments))
+        val preparedForm = request.userAnswers.get(TypePage(documentIndex)) match {
+          case None        => form
+          case Some(value) => form.fill(value)
         }
+
+        Ok(view(preparedForm, request.userAnswers.mrn, arrivalId, mode, availableDocuments, viewModel, documentIndex))
+      }
     }
 
   def onSubmit(arrivalId: ArrivalId, mode: Mode, documentIndex: Index): Action[AnyContent] = actions
     .requireData(arrivalId)
-    .async {
-      implicit request =>
-        service.getDocumentList(request.userAnswers, documentIndex, mode).flatMap {
-          documentList =>
-            val viewModel = viewModelProvider.apply(mode, consignmentLevelDocuments(documentIndex))
-            val form      = formProvider(mode, prefix, documentList)
-            form
-              .bindFromRequest()
-              .fold(
-                formWithErrors =>
-                  Future.successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, mode, documentList.values, viewModel, documentIndex))),
-                value => redirect(mode, value, documentIndex)
-              )
-        }
+    .async { implicit request =>
+      service.getDocumentList(request.userAnswers, documentIndex, mode).flatMap { documentList =>
+        val viewModel = viewModelProvider.apply(mode, consignmentLevelDocuments(documentIndex))
+        val form      = formProvider(mode, prefix, documentList)
+        form
+          .bindFromRequest()
+          .fold(
+            formWithErrors =>
+              Future.successful(
+                BadRequest(
+                  view(
+                    formWithErrors,
+                    request.userAnswers.mrn,
+                    arrivalId,
+                    mode,
+                    documentList.values,
+                    viewModel,
+                    documentIndex
+                  )
+                )
+              ),
+            value => redirect(mode, value, documentIndex)
+          )
+      }
     }
 
   private def redirect(
-    mode: Mode,
-    value: DocumentType,
-    documentIndex: Index
+      mode: Mode,
+      value: DocumentType,
+      documentIndex: Index
   )(implicit request: DataRequest[?]): Future[Result] =
     for {
       updatedAnswers <- Future.fromTry(request.userAnswers.set(TypePage(documentIndex), value))
       _              <- sessionRepository.set(updatedAnswers)
     } yield Redirect(navigator.nextPage(TypePage(documentIndex), mode, updatedAnswers))
+
 }

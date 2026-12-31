@@ -27,4 +27,5 @@ class AddAnotherFormProvider @Inject() extends Mappings {
     Form(
       "value" -> mandatoryIfBoolean(s"$prefix.error.required", allowMore, defaultValue = false, args*)
     )
+
 }

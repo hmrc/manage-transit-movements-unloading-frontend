@@ -36,5 +36,7 @@ object IdentificationNumberViewModel {
         title(mode, houseConsignmentIndex),
         requiredError(mode, houseConsignmentIndex)
       )
+
   }
+
 }

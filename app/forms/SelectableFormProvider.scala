@@ -26,12 +26,13 @@ trait SelectableFormProvider extends Mappings {
 
   val field: String
 
-  def apply[T <: Selectable](mode: Mode, prefix: String, selectableList: SelectableList[T], args: Any*)(implicit
-    messages: Messages
+  def apply[T <: Selectable](mode: Mode, prefix: String, selectableList: SelectableList[T], args: Any*)(
+      implicit messages: Messages
   ): Form[T] =
     Form(
       field -> selectable[T](selectableList, messages(s"$prefix.$mode.error.required", args*), args)
     )
+
 }
 
 object SelectableFormProvider {
@@ -75,4 +76,5 @@ object SelectableFormProvider {
   object PackageTypeFormProvider {
     val field: String = "package"
   }
+
 }

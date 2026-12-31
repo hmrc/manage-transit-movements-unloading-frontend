@@ -35,5 +35,7 @@ object UniqueConsignmentReferenceViewModel {
         title(mode),
         requiredError(mode)
       )
+
   }
+
 }

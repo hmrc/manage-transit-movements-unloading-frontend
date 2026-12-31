@@ -36,26 +36,25 @@ class HouseConsignmentViewSpec extends DetailsListViewBehaviours with Generators
   val houseConsignmentViewModel: HouseConsignmentViewModel = new HouseConsignmentViewModel(section)
 
   override def view: HtmlFormat.Appendable =
-    injector.instanceOf[HouseConsignmentView].apply(mrn, arrivalId, houseConsignmentViewModel, index)(fakeRequest, messages)
+    injector
+      .instanceOf[HouseConsignmentView]
+      .apply(mrn, arrivalId, houseConsignmentViewModel, index)(fakeRequest, messages)
 
-  behave like pageWithTitle(args = "1")
+  behave.like(pageWithTitle(args = "1"))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading(args = "1")
+  behave.like(pageWithHeading(args = "1"))
 
-  behave like pageWithContent("p", "Change the declaration details below to match the transit movement that arrived.")
+  behave.like(pageWithContent("p", "Change the declaration details below to match the transit movement that arrived."))
 
-  behave like pageWithChildSections()
+  behave.like(pageWithChildSections())
 
-  behave like pageWithSubmitButton("Back to summary")
+  behave.like(pageWithSubmitButton("Back to summary"))
 
-  "must render child section titles" - {
-    section.children.foreach(_.sectionTitle.map {
-      sectionTitle =>
-        behave like pageWithContent("span", sectionTitle)
-    })
-  }
+  "must render child section titles" -
+    section.children.foreach(_.sectionTitle.map(sectionTitle => behave.like(pageWithContent("span", sectionTitle))))
+
 }

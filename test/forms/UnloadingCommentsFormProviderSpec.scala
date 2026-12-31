@@ -37,25 +37,28 @@ class UnloadingCommentsFormProviderSpec extends StringFieldBehaviours {
 
     val fieldName = "value"
 
-    behave like fieldThatBindsValidData(
-      form,
-      fieldName,
-      stringsWithMaxLength(maxLength)
+    behave.like(
+      fieldThatBindsValidData(
+        form,
+        fieldName,
+        stringsWithMaxLength(maxLength)
+      )
     )
 
-    behave like mandatoryField(
-      form,
-      fieldName,
-      requiredError = FormError(fieldName, requiredKey)
+    behave.like(
+      mandatoryField(
+        form,
+        fieldName,
+        requiredError = FormError(fieldName, requiredKey)
+      )
     )
     "must not bind strings with invalid characters" in {
 
       val generator: Gen[String] = RegexpGen.from(s"[!£^*(){}_+=:;|`~<>±üçñèé]{$length}")
 
-      forAll(generator) {
-        invalidString =>
-          val result: Field = form.bind(Map(fieldName -> invalidString)).apply(fieldName)
-          result.errors must contain(FormError(fieldName, invalidKey, Seq(stringFieldRegexComma.toString())))
+      forAll(generator) { invalidString =>
+        val result: Field = form.bind(Map(fieldName -> invalidString)).apply(fieldName)
+        result.errors must contain(FormError(fieldName, invalidKey, Seq(stringFieldRegexComma.toString())))
       }
     }
 
@@ -68,4 +71,5 @@ class UnloadingCommentsFormProviderSpec extends StringFieldBehaviours {
     }
 
   }
+
 }

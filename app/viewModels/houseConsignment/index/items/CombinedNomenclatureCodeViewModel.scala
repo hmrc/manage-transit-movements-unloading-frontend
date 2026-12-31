@@ -25,14 +25,14 @@ import viewModels.ModeViewModelProvider
 import javax.inject.Inject
 
 case class CombinedNomenclatureCodeViewModel(
-  heading: String,
-  title: String,
-  requiredError: String,
-  arrivalId: ArrivalId,
-  houseConsignmentMode: Mode,
-  itemMode: Mode,
-  houseConsignmentIndex: Index,
-  itemIndex: Index
+    heading: String,
+    title: String,
+    requiredError: String,
+    arrivalId: ArrivalId,
+    houseConsignmentMode: Mode,
+    itemMode: Mode,
+    houseConsignmentIndex: Index,
+    itemIndex: Index
 ) {
 
   def onSubmit(): Call = routes.CombinedNomenclatureCodeController.onSubmit(
@@ -42,6 +42,7 @@ case class CombinedNomenclatureCodeViewModel(
     houseConsignmentMode,
     itemMode
   )
+
 }
 
 object CombinedNomenclatureCodeViewModel {
@@ -51,11 +52,11 @@ object CombinedNomenclatureCodeViewModel {
     override val prefix = "houseConsignment.combinedNomenclatureCode"
 
     def apply(
-      arrivalId: ArrivalId,
-      houseConsignmentMode: Mode,
-      itemMode: Mode,
-      houseConsignmentIndex: Index,
-      itemIndex: Index
+        arrivalId: ArrivalId,
+        houseConsignmentMode: Mode,
+        itemMode: Mode,
+        houseConsignmentIndex: Index,
+        itemIndex: Index
     )(implicit message: Messages): CombinedNomenclatureCodeViewModel =
       new CombinedNomenclatureCodeViewModel(
         heading(itemMode, houseConsignmentIndex, itemIndex),
@@ -67,5 +68,7 @@ object CombinedNomenclatureCodeViewModel {
         houseConsignmentIndex,
         itemIndex
       )
+
   }
+
 }

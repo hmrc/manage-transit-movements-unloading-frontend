@@ -23,42 +23,44 @@ import play.api.mvc.Call
 import viewModels.OtherThingsToReportViewModel.AdditionalHtml
 
 case class OtherThingsToReportViewModel(
-  title: String,
-  heading: String,
-  additionalHtml: Option[AdditionalHtml],
-  requiredError: String,
-  maxLengthError: String,
-  invalidError: String,
-  onSubmitCall: Call
+    title: String,
+    heading: String,
+    additionalHtml: Option[AdditionalHtml],
+    requiredError: String,
+    maxLengthError: String,
+    invalidError: String,
+    onSubmitCall: Call
 )
 
 object OtherThingsToReportViewModel {
 
   case class AdditionalHtml(
-    paragraph1: String,
-    paragraph2: String,
-    linkText: String,
-    linkHref: Call,
-    paragraph3: String
+      paragraph1: String,
+      paragraph2: String,
+      linkText: String,
+      linkHref: Call,
+      paragraph3: String
   )
 
   object AdditionalHtml {
 
-    def apply(prefix: String, arrivalId: ArrivalId, mode: Mode)(implicit messages: Messages): AdditionalHtml = new AdditionalHtml(
-      paragraph1 = messages(s"$prefix.paragraph1"),
-      paragraph2 = messages(s"$prefix.paragraph2"),
-      linkText = messages(s"$prefix.link"),
-      linkHref = controllers.routes.NewAuthYesNoController.onPageLoad(arrivalId, mode),
-      paragraph3 = messages(s"$prefix.paragraph3")
-    )
+    def apply(prefix: String, arrivalId: ArrivalId, mode: Mode)(implicit messages: Messages): AdditionalHtml =
+      new AdditionalHtml(
+        paragraph1 = messages(s"$prefix.paragraph1"),
+        paragraph2 = messages(s"$prefix.paragraph2"),
+        linkText = messages(s"$prefix.link"),
+        linkHref = controllers.routes.NewAuthYesNoController.onPageLoad(arrivalId, mode),
+        paragraph3 = messages(s"$prefix.paragraph3")
+      )
+
   }
 
   class OtherThingsToReportViewModelProvider {
 
     def apply(
-      userAnswers: UserAnswers,
-      arrivalId: ArrivalId,
-      mode: Mode
+        userAnswers: UserAnswers,
+        arrivalId: ArrivalId,
+        mode: Mode
     )(implicit messages: Messages): OtherThingsToReportViewModel = {
       val procedure = Procedure(userAnswers)
       val prefix    = OtherThingsToReport(userAnswers, procedure).prefix
@@ -75,5 +77,7 @@ object OtherThingsToReportViewModel {
         onSubmitCall = routes.OtherThingsToReportController.onSubmit(arrivalId, mode)
       )
     }
+
   }
+
 }

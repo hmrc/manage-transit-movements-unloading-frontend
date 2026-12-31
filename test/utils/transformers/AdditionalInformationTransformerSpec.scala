@@ -34,30 +34,31 @@ class AdditionalInformationTransformerSpec extends SpecBase with ScalaCheckPrope
 
   private lazy val mockReferenceDataService: ReferenceDataService = mock[ReferenceDataService]
 
-  private val transformer: AdditionalInformationTransformer = new AdditionalInformationTransformer(mockReferenceDataService)
+  private val transformer: AdditionalInformationTransformer = new AdditionalInformationTransformer(
+    mockReferenceDataService
+  )
 
   "must transform data" in {
     import pages.additionalInformation.*
     import pages.sections.additionalInformation.AdditionalInformationSection
 
-    val additionalInformationType02: Seq[AdditionalInformationType02] = arbitrary[Seq[AdditionalInformationType02]].sample.value
+    val additionalInformationType02: Seq[AdditionalInformationType02] =
+      arbitrary[Seq[AdditionalInformationType02]].sample.value
 
-    additionalInformationType02.map {
-      code0 =>
-        when(mockReferenceDataService.getAdditionalInformationCode(eqTo(code0.code))(any()))
-          .thenReturn(
-            Future.successful(AdditionalInformationCode(code = code0.code, description = "describe me"))
-          )
+    additionalInformationType02.map { code0 =>
+      when(mockReferenceDataService.getAdditionalInformationCode(eqTo(code0.code))(any()))
+        .thenReturn(
+          Future.successful(AdditionalInformationCode(code = code0.code, description = "describe me"))
+        )
     }
 
     val result = transformer.transform(additionalInformationType02).apply(emptyUserAnswers).futureValue
 
-    additionalInformationType02.zipWithIndex.map {
-      case (refType, i) =>
-        result.getSequenceNumber(AdditionalInformationSection(Index(i))) mustEqual refType.sequenceNumber
-        result.getValue(AdditionalInformationCodePage(Index(i))).code mustEqual refType.code
-        result.getValue(AdditionalInformationCodePage(Index(i))).description mustEqual "describe me"
-        result.get(AdditionalInformationTextPage(Index(i))) mustEqual refType.text
+    additionalInformationType02.zipWithIndex.map { case (refType, i) =>
+      result.getSequenceNumber(AdditionalInformationSection(Index(i))) mustEqual refType.sequenceNumber
+      result.getValue(AdditionalInformationCodePage(Index(i))).code mustEqual refType.code
+      result.getValue(AdditionalInformationCodePage(Index(i))).description mustEqual "describe me"
+      result.get(AdditionalInformationTextPage(Index(i))) mustEqual refType.text
     }
   }
 
@@ -65,22 +66,23 @@ class AdditionalInformationTransformerSpec extends SpecBase with ScalaCheckPrope
     import pages.houseConsignment.index.additionalinformation.*
     import pages.sections.houseConsignment.index.additionalInformation.AdditionalInformationSection
 
-    val additionalInformationType02: Seq[AdditionalInformationType02] = arbitrary[Seq[AdditionalInformationType02]].sample.value
+    val additionalInformationType02: Seq[AdditionalInformationType02] =
+      arbitrary[Seq[AdditionalInformationType02]].sample.value
 
-    additionalInformationType02.map {
-      type0 =>
-        when(mockReferenceDataService.getAdditionalInformationCode(eqTo(type0.code))(any()))
-          .thenReturn(Future.successful(AdditionalInformationCode(code = type0.code, description = "describe me")))
+    additionalInformationType02.map { type0 =>
+      when(mockReferenceDataService.getAdditionalInformationCode(eqTo(type0.code))(any()))
+        .thenReturn(Future.successful(AdditionalInformationCode(code = type0.code, description = "describe me")))
     }
 
     val result = transformer.transform(additionalInformationType02, hcIndex).apply(emptyUserAnswers).futureValue
 
-    additionalInformationType02.zipWithIndex.map {
-      case (refType, i) =>
-        result.getSequenceNumber(AdditionalInformationSection(hcIndex, Index(i))) mustEqual refType.sequenceNumber
-        result.getValue(HouseConsignmentAdditionalInformationCodePage(hcIndex, Index(i))).value mustEqual refType.code
-        result.getValue(HouseConsignmentAdditionalInformationCodePage(hcIndex, Index(i))).description mustEqual "describe me"
-        result.get(HouseConsignmentAdditionalInformationTextPage(hcIndex, Index(i))) mustEqual refType.text
+    additionalInformationType02.zipWithIndex.map { case (refType, i) =>
+      result.getSequenceNumber(AdditionalInformationSection(hcIndex, Index(i))) mustEqual refType.sequenceNumber
+      result.getValue(HouseConsignmentAdditionalInformationCodePage(hcIndex, Index(i))).value mustEqual refType.code
+      result
+        .getValue(HouseConsignmentAdditionalInformationCodePage(hcIndex, Index(i)))
+        .description mustEqual "describe me"
+      result.get(HouseConsignmentAdditionalInformationTextPage(hcIndex, Index(i))) mustEqual refType.text
     }
   }
 
@@ -88,24 +90,30 @@ class AdditionalInformationTransformerSpec extends SpecBase with ScalaCheckPrope
     import pages.houseConsignment.index.items.additionalinformation.*
     import pages.sections.houseConsignment.index.items.additionalInformation.AdditionalInformationSection
 
-    val additionalInformationType02: Seq[AdditionalInformationType02] = arbitrary[Seq[AdditionalInformationType02]].sample.value
+    val additionalInformationType02: Seq[AdditionalInformationType02] =
+      arbitrary[Seq[AdditionalInformationType02]].sample.value
 
-    additionalInformationType02.map {
-      type0 =>
-        when(mockReferenceDataService.getAdditionalInformationCode(eqTo(type0.code))(any()))
-          .thenReturn(
-            Future.successful(AdditionalInformationCode(code = type0.code, description = "describe me"))
-          )
+    additionalInformationType02.map { type0 =>
+      when(mockReferenceDataService.getAdditionalInformationCode(eqTo(type0.code))(any()))
+        .thenReturn(
+          Future.successful(AdditionalInformationCode(code = type0.code, description = "describe me"))
+        )
     }
 
-    val result = transformer.transform(additionalInformationType02, hcIndex, itemIndex).apply(emptyUserAnswers).futureValue
+    val result =
+      transformer.transform(additionalInformationType02, hcIndex, itemIndex).apply(emptyUserAnswers).futureValue
 
-    additionalInformationType02.zipWithIndex.map {
-      case (refType, i) =>
-        result.getSequenceNumber(AdditionalInformationSection(hcIndex, itemIndex, Index(i))) mustEqual refType.sequenceNumber
-        result.getValue(HouseConsignmentItemAdditionalInformationCodePage(hcIndex, itemIndex, Index(i))).value mustEqual refType.code
-        result.getValue(HouseConsignmentItemAdditionalInformationCodePage(hcIndex, itemIndex, Index(i))).description mustEqual "describe me"
-        result.get(HouseConsignmentItemAdditionalInformationTextPage(hcIndex, itemIndex, Index(i))) mustEqual refType.text
+    additionalInformationType02.zipWithIndex.map { case (refType, i) =>
+      result.getSequenceNumber(
+        AdditionalInformationSection(hcIndex, itemIndex, Index(i))
+      ) mustEqual refType.sequenceNumber
+      result
+        .getValue(HouseConsignmentItemAdditionalInformationCodePage(hcIndex, itemIndex, Index(i)))
+        .value mustEqual refType.code
+      result
+        .getValue(HouseConsignmentItemAdditionalInformationCodePage(hcIndex, itemIndex, Index(i)))
+        .description mustEqual "describe me"
+      result.get(HouseConsignmentItemAdditionalInformationTextPage(hcIndex, itemIndex, Index(i))) mustEqual refType.text
     }
   }
 

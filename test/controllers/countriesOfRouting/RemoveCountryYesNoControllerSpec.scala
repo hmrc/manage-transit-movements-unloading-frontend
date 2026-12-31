@@ -50,33 +50,30 @@ class RemoveCountryYesNoControllerSpec extends SpecBase with AppWithDefaultMockF
 
   "RemoveCountryYesNoController" - {
 
-    "must return OK and the correct view for a GET" in {
+    "must return OK and the correct view for a GET" in
+      forAll(arbitrary[Country]) { country =>
+        val userAnswers = emptyUserAnswers
+          .setValue(CountryOfRoutingPage(index), country)
 
-      forAll(arbitrary[Country]) {
-        country =>
-          val userAnswers = emptyUserAnswers
-            .setValue(CountryOfRoutingPage(index), country)
+        val insetText = Some(country.toString)
 
-          val insetText = Some(country.toString)
+        setExistingUserAnswers(userAnswers)
 
-          setExistingUserAnswers(userAnswers)
+        val request = FakeRequest(GET, removeRoute)
 
-          val request = FakeRequest(GET, removeRoute)
+        val result = route(app, request).value
 
-          val result = route(app, request).value
+        val view = injector.instanceOf[RemoveCountryYesNoView]
 
-          val view = injector.instanceOf[RemoveCountryYesNoView]
+        status(result) mustEqual OK
 
-          status(result) mustEqual OK
-
-          contentAsString(result) mustEqual
-            view(form, mrn, arrivalId, index, mode, insetText)(request, messages).toString
+        contentAsString(result) mustEqual
+          view(form, mrn, arrivalId, index, mode, insetText)(request, messages).toString
       }
-    }
 
     "when yes submitted" - {
       "must redirect to add another country and remove country at specified index" in {
-        when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+        when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
         val userAnswers = emptyUserAnswers.setValue(CountryOfRoutingSection(index), Json.obj())
 
         setExistingUserAnswers(userAnswers)
@@ -99,7 +96,7 @@ class RemoveCountryYesNoControllerSpec extends SpecBase with AppWithDefaultMockF
 
     "when no submitted" - {
       "must redirect to add another country and not remove country at specified index" in {
-        when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+        when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
         val userAnswers = emptyUserAnswers.setValue(CountryOfRoutingSection(index), Json.obj())
 
         setExistingUserAnswers(userAnswers)
@@ -124,7 +121,7 @@ class RemoveCountryYesNoControllerSpec extends SpecBase with AppWithDefaultMockF
 
       setExistingUserAnswers(emptyUserAnswers.setValue(CountryOfRoutingSection(index), Json.obj()))
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, removeRoute)
         .withFormUrlEncodedBody(("value", "true"))
@@ -137,32 +134,29 @@ class RemoveCountryYesNoControllerSpec extends SpecBase with AppWithDefaultMockF
         routes.AddAnotherCountryController.onPageLoad(arrivalId, mode).url
     }
 
-    "must return a Bad Request and errors when invalid data is submitted" in {
+    "must return a Bad Request and errors when invalid data is submitted" in
+      forAll(arbitrary[Country]) { country =>
+        val userAnswers = emptyUserAnswers
+          .setValue(CountryOfRoutingPage(index), country)
 
-      forAll(arbitrary[Country]) {
-        country =>
-          val userAnswers = emptyUserAnswers
-            .setValue(CountryOfRoutingPage(index), country)
+        val insetText = Some(country.toString)
 
-          val insetText = Some(country.toString)
+        setExistingUserAnswers(userAnswers)
 
-          setExistingUserAnswers(userAnswers)
+        val invalidAnswer = ""
 
-          val invalidAnswer = ""
+        val request    = FakeRequest(POST, removeRoute).withFormUrlEncodedBody(("value", invalidAnswer))
+        val filledForm = form.bind(Map("value" -> invalidAnswer))
 
-          val request    = FakeRequest(POST, removeRoute).withFormUrlEncodedBody(("value", invalidAnswer))
-          val filledForm = form.bind(Map("value" -> invalidAnswer))
+        val result = route(app, request).value
 
-          val result = route(app, request).value
+        status(result) mustEqual BAD_REQUEST
 
-          status(result) mustEqual BAD_REQUEST
+        val view = injector.instanceOf[RemoveCountryYesNoView]
 
-          val view = injector.instanceOf[RemoveCountryYesNoView]
-
-          contentAsString(result) mustEqual
-            view(filledForm, mrn, arrivalId, index, mode, insetText)(request, messages).toString
+        contentAsString(result) mustEqual
+          view(filledForm, mrn, arrivalId, index, mode, insetText)(request, messages).toString
       }
-    }
 
     "must redirect to Session Expired for a GET if no existing data is found" in {
 
@@ -191,4 +185,5 @@ class RemoveCountryYesNoControllerSpec extends SpecBase with AppWithDefaultMockF
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

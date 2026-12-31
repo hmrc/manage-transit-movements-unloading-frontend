@@ -22,7 +22,11 @@ import models.{CheckMode, NormalMode}
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import PackageTypeViewModel.PackageTypeViewModelProvider
 
-class PackageTypeViewModelSpec extends SpecBase with ScalaCheckPropertyChecks with AppWithDefaultMockFixtures with Generators {
+class PackageTypeViewModelSpec
+    extends SpecBase
+    with ScalaCheckPropertyChecks
+    with AppWithDefaultMockFixtures
+    with Generators {
 
   "must create view model" - {
     "when Normal mode" in {
@@ -42,4 +46,5 @@ class PackageTypeViewModelSpec extends SpecBase with ScalaCheckPropertyChecks wi
       result.heading mustEqual "What is the new package type for item 1 in house consignment 1?"
     }
   }
+
 }

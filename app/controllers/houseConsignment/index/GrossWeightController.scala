@@ -34,13 +34,13 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class GrossWeightController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  navigator: HouseConsignmentNavigator,
-  formProvider: WeightFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: GrossWeightView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    navigator: HouseConsignmentNavigator,
+    formProvider: WeightFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: GrossWeightView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -55,37 +55,39 @@ class GrossWeightController @Inject() (
     )
 
   def onPageLoad(arrivalId: ArrivalId, houseConsignmentIndex: Index, mode: Mode): Action[AnyContent] =
-    actions.requireData(arrivalId) {
-      implicit request =>
-        val preparedForm = request.userAnswers.get(GrossWeightPage(houseConsignmentIndex)) match {
-          case None        => form(houseConsignmentIndex, mode)
-          case Some(value) => form(houseConsignmentIndex, mode).fill(value)
-        }
+    actions.requireData(arrivalId) { implicit request =>
+      val preparedForm = request.userAnswers.get(GrossWeightPage(houseConsignmentIndex)) match {
+        case None        => form(houseConsignmentIndex, mode)
+        case Some(value) => form(houseConsignmentIndex, mode).fill(value)
+      }
 
-        Ok(view(preparedForm, request.userAnswers.mrn, arrivalId, houseConsignmentIndex, mode))
+      Ok(view(preparedForm, request.userAnswers.mrn, arrivalId, houseConsignmentIndex, mode))
     }
 
   def onSubmit(arrivalId: ArrivalId, houseConsignmentIndex: Index, mode: Mode): Action[AnyContent] =
     actions
       .requireData(arrivalId)
-      .async {
-        implicit request =>
-          form(houseConsignmentIndex, mode)
-            .bindFromRequest()
-            .fold(
-              formWithErrors => Future.successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, houseConsignmentIndex, mode))),
-              value => redirect(value, houseConsignmentIndex, mode)
-            )
+      .async { implicit request =>
+        form(houseConsignmentIndex, mode)
+          .bindFromRequest()
+          .fold(
+            formWithErrors =>
+              Future.successful(
+                BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, houseConsignmentIndex, mode))
+              ),
+            value => redirect(value, houseConsignmentIndex, mode)
+          )
 
       }
 
   private def redirect(
-    value: BigDecimal,
-    houseConsignmentIndex: Index,
-    mode: Mode
+      value: BigDecimal,
+      houseConsignmentIndex: Index,
+      mode: Mode
   )(implicit request: MandatoryDataRequest[?]): Future[Result] =
     for {
       updatedAnswers <- Future.fromTry(request.userAnswers.set(GrossWeightPage(houseConsignmentIndex), value))
       _              <- sessionRepository.set(updatedAnswers)
     } yield Redirect(navigator.nextPage(GrossWeightPage(houseConsignmentIndex), mode, request.userAnswers))
+
 }

@@ -35,16 +35,20 @@ class AddAnotherFormProviderSpec extends BooleanFieldBehaviours {
     "when max limit not hit" - {
       val form = new AddAnotherFormProvider().apply(prefix, allowMore = true)
 
-      behave like booleanField(
-        form,
-        fieldName,
-        invalidError = FormError(fieldName, invalidKey)
+      behave.like(
+        booleanField(
+          form,
+          fieldName,
+          invalidError = FormError(fieldName, invalidKey)
+        )
       )
 
-      behave like mandatoryField(
-        form,
-        fieldName,
-        requiredError = FormError(fieldName, requiredKey)
+      behave.like(
+        mandatoryField(
+          form,
+          fieldName,
+          requiredError = FormError(fieldName, requiredKey)
+        )
       )
     }
 
@@ -67,4 +71,5 @@ class AddAnotherFormProviderSpec extends BooleanFieldBehaviours {
       }
     }
   }
+
 }

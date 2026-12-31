@@ -49,14 +49,23 @@ class PackageTypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures
 
   private lazy val packageTypeRoute =
     routes.PackageTypeController
-      .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, packageIndex, houseConsignmentMode, itemMode, packageMode)
+      .onPageLoad(
+        arrivalId,
+        houseConsignmentIndex,
+        itemIndex,
+        packageIndex,
+        houseConsignmentMode,
+        itemMode,
+        packageMode
+      )
       .url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
       .guiceApplicationBuilder()
       .overrides(
-        bind(classOf[PackagesNavigatorProvider]).toInstance(FakeConsignmentItemNavigators.fakePackagesNavigatorProvider),
+        bind(classOf[PackagesNavigatorProvider])
+          .toInstance(FakeConsignmentItemNavigators.fakePackagesNavigatorProvider),
         bind(classOf[PackageTypeViewModelProvider]).toInstance(mockViewModelProvider),
         bind(classOf[ReferenceDataService]).toInstance(mockReferenceDataService)
       )
@@ -76,7 +85,13 @@ class PackageTypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures
   private val itemMode             = NormalMode
   private val packageMode          = NormalMode
 
-  private val form = formProvider(packageMode, "houseConsignment.index.item.packageType", packageTypeList, itemIndex.display, houseConsignmentIndex.display)
+  private val form = formProvider(
+    packageMode,
+    "houseConsignment.index.item.packageType",
+    packageTypeList,
+    itemIndex.display,
+    houseConsignmentIndex.display
+  )
 
   "PackageType Controller" - {
 
@@ -112,7 +127,8 @@ class PackageTypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures
     "must populate the view correctly on a GET when the question has previously been answered" in {
 
       when(mockReferenceDataService.getPackageTypes()(any())).thenReturn(Future.successful(packageTypeList))
-      val userAnswers = emptyUserAnswers.setValue(PackageTypePage(houseConsignmentIndex, itemIndex, packageIndex), packageType1)
+      val userAnswers =
+        emptyUserAnswers.setValue(PackageTypePage(houseConsignmentIndex, itemIndex, packageIndex), packageType1)
       setExistingUserAnswers(userAnswers)
 
       val request = FakeRequest(GET, packageTypeRoute)
@@ -144,7 +160,7 @@ class PackageTypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures
     "must redirect to the next page when valid data is submitted" in {
 
       when(mockReferenceDataService.getPackageTypes()(any())).thenReturn(Future.successful(packageTypeList))
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       setExistingUserAnswers(emptyUserAnswers)
 
@@ -215,4 +231,5 @@ class PackageTypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

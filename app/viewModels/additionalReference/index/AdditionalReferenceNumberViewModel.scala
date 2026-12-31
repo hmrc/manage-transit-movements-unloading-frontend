@@ -35,6 +35,7 @@ object AdditionalReferenceNumberViewModel {
         title(mode),
         requiredError(mode)
       )
+
   }
 
 }

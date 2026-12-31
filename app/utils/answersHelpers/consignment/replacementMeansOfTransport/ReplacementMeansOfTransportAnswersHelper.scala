@@ -25,9 +25,9 @@ import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryListRow
 import utils.answersHelpers.AnswersHelper
 
 class ReplacementMeansOfTransportAnswersHelper(
-  userAnswers: UserAnswers,
-  transhipment: Option[TranshipmentType],
-  incidentIndex: Index
+    userAnswers: UserAnswers,
+    transhipment: Option[TranshipmentType],
+    incidentIndex: Index
 )(implicit messages: Messages)
     extends AnswersHelper(userAnswers) {
 
@@ -54,4 +54,5 @@ class ReplacementMeansOfTransportAnswersHelper(
     id = None,
     call = None
   )
+
 }

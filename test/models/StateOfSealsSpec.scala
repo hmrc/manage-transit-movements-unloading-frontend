@@ -69,29 +69,26 @@ class StateOfSealsSpec extends SpecBase {
     }
 
     "must return None" - {
-      "when can seals be read is unanswered" in {
-        forAll(arbitrary[Boolean]) {
-          areAnySealsBroken =>
-            val userAnswers = emptyUserAnswers
-              .setValue(AreAnySealsBrokenPage, areAnySealsBroken)
+      "when can seals be read is unanswered" in
+        forAll(arbitrary[Boolean]) { areAnySealsBroken =>
+          val userAnswers = emptyUserAnswers
+            .setValue(AreAnySealsBrokenPage, areAnySealsBroken)
 
-            val stateOfSeals = StateOfSeals(userAnswers)
+          val stateOfSeals = StateOfSeals(userAnswers)
 
-            stateOfSeals.value must not be defined
+          stateOfSeals.value must not be defined
         }
-      }
 
-      "when are seals broken is unanswered" in {
-        forAll(arbitrary[Boolean]) {
-          canSealsBeRead =>
-            val userAnswers = emptyUserAnswers
-              .setValue(CanSealsBeReadPage, canSealsBeRead)
+      "when are seals broken is unanswered" in
+        forAll(arbitrary[Boolean]) { canSealsBeRead =>
+          val userAnswers = emptyUserAnswers
+            .setValue(CanSealsBeReadPage, canSealsBeRead)
 
-            val stateOfSeals = StateOfSeals(userAnswers)
+          val stateOfSeals = StateOfSeals(userAnswers)
 
-            stateOfSeals.value must not be defined
+          stateOfSeals.value must not be defined
         }
-      }
     }
   }
+
 }

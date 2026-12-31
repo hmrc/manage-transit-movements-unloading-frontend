@@ -36,15 +36,15 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class PackageTypeController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  navigatorProvider: PackagesNavigatorProvider,
-  val controllerComponents: MessagesControllerComponents,
-  formProvider: PackageTypeFormProvider,
-  referenceDataService: ReferenceDataService,
-  view: PackageTypeView,
-  viewModelProvider: PackageTypeViewModelProvider
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    navigatorProvider: PackagesNavigatorProvider,
+    val controllerComponents: MessagesControllerComponents,
+    formProvider: PackageTypeFormProvider,
+    referenceDataService: ReferenceDataService,
+    view: PackageTypeView,
+    viewModelProvider: PackageTypeViewModelProvider
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -52,98 +52,114 @@ class PackageTypeController @Inject() (
   private val prefix: String = "houseConsignment.index.item.packageType"
 
   def onPageLoad(
-    arrivalId: ArrivalId,
-    houseConsignmentIndex: Index,
-    itemIndex: Index,
-    packageIndex: Index,
-    houseConsignmentMode: Mode,
-    itemMode: Mode,
-    packageMode: Mode
+      arrivalId: ArrivalId,
+      houseConsignmentIndex: Index,
+      itemIndex: Index,
+      packageIndex: Index,
+      houseConsignmentMode: Mode,
+      itemMode: Mode,
+      packageMode: Mode
   ): Action[AnyContent] =
-    actions.requireData(arrivalId).async {
-      implicit request =>
-        referenceDataService.getPackageTypes().map {
-          packageTypeList =>
-            val form      = formProvider(packageMode, prefix, packageTypeList, houseConsignmentIndex.display, itemIndex.display)
-            val viewModel = viewModelProvider.apply(houseConsignmentIndex, itemIndex, packageMode)
-            val preparedForm = request.userAnswers.get(PackageTypePage(houseConsignmentIndex, itemIndex, packageIndex)) match {
-              case None        => form
-              case Some(value) => form.fill(value)
-            }
-            Ok(
-              view(
-                viewModel,
-                preparedForm,
-                request.userAnswers.mrn,
-                request.userAnswers.id,
-                packageTypeList.values,
-                houseConsignmentMode,
-                itemMode,
-                packageMode,
-                houseConsignmentIndex,
-                itemIndex,
-                packageIndex
-              )
-            )
-        }
+    actions.requireData(arrivalId).async { implicit request =>
+      referenceDataService.getPackageTypes().map { packageTypeList =>
+        val form = formProvider(packageMode, prefix, packageTypeList, houseConsignmentIndex.display, itemIndex.display)
+        val viewModel = viewModelProvider.apply(houseConsignmentIndex, itemIndex, packageMode)
+        val preparedForm =
+          request.userAnswers.get(PackageTypePage(houseConsignmentIndex, itemIndex, packageIndex)) match {
+            case None        => form
+            case Some(value) => form.fill(value)
+          }
+        Ok(
+          view(
+            viewModel,
+            preparedForm,
+            request.userAnswers.mrn,
+            request.userAnswers.id,
+            packageTypeList.values,
+            houseConsignmentMode,
+            itemMode,
+            packageMode,
+            houseConsignmentIndex,
+            itemIndex,
+            packageIndex
+          )
+        )
+      }
     }
 
   def onSubmit(
-    arrivalId: ArrivalId,
-    houseConsignmentIndex: Index,
-    itemIndex: Index,
-    packageIndex: Index,
-    houseConsignmentMode: Mode,
-    itemMode: Mode,
-    packageMode: Mode
+      arrivalId: ArrivalId,
+      houseConsignmentIndex: Index,
+      itemIndex: Index,
+      packageIndex: Index,
+      houseConsignmentMode: Mode,
+      itemMode: Mode,
+      packageMode: Mode
   ): Action[AnyContent] =
-    actions.requireData(arrivalId).async {
-      implicit request =>
-        referenceDataService.getPackageTypes().flatMap {
-          packagesTypeList =>
-            val viewModel               = viewModelProvider.apply(houseConsignmentIndex, itemIndex, packageMode)
-            val form: Form[PackageType] = formProvider(packageMode, prefix, packagesTypeList, houseConsignmentIndex.display, itemIndex.display)
-            form
-              .bindFromRequest()
-              .fold(
-                formWithErrors =>
-                  Future.successful(
-                    BadRequest(
-                      view(
-                        viewModel,
-                        formWithErrors,
-                        request.userAnswers.mrn,
-                        request.userAnswers.id,
-                        packagesTypeList.values,
-                        houseConsignmentMode,
-                        itemMode,
-                        packageMode,
-                        houseConsignmentIndex,
-                        itemIndex,
-                        packageIndex
-                      )
-                    )
-                  ),
-                value => redirect(value, houseConsignmentIndex, itemIndex, packageIndex, houseConsignmentMode, itemMode, packageMode)
+    actions.requireData(arrivalId).async { implicit request =>
+      referenceDataService.getPackageTypes().flatMap { packagesTypeList =>
+        val viewModel = viewModelProvider.apply(houseConsignmentIndex, itemIndex, packageMode)
+        val form: Form[PackageType] =
+          formProvider(packageMode, prefix, packagesTypeList, houseConsignmentIndex.display, itemIndex.display)
+        form
+          .bindFromRequest()
+          .fold(
+            formWithErrors =>
+              Future.successful(
+                BadRequest(
+                  view(
+                    viewModel,
+                    formWithErrors,
+                    request.userAnswers.mrn,
+                    request.userAnswers.id,
+                    packagesTypeList.values,
+                    houseConsignmentMode,
+                    itemMode,
+                    packageMode,
+                    houseConsignmentIndex,
+                    itemIndex,
+                    packageIndex
+                  )
+                )
+              ),
+            value =>
+              redirect(
+                value,
+                houseConsignmentIndex,
+                itemIndex,
+                packageIndex,
+                houseConsignmentMode,
+                itemMode,
+                packageMode
               )
+          )
 
-        }
+      }
     }
 
   private def redirect(
-    value: PackageType,
-    houseConsignmentIndex: Index,
-    itemIndex: Index,
-    packageIndex: Index,
-    houseConsignmentMode: Mode,
-    itemMode: Mode,
-    packageMode: Mode
+      value: PackageType,
+      houseConsignmentIndex: Index,
+      itemIndex: Index,
+      packageIndex: Index,
+      houseConsignmentMode: Mode,
+      itemMode: Mode,
+      packageMode: Mode
   )(implicit request: MandatoryDataRequest[?]): Future[Result] =
     for {
-      updatedAnswers <- Future.fromTry(request.userAnswers.set(PackageTypePage(houseConsignmentIndex, itemIndex, packageIndex), value))
-      _              <- sessionRepository.set(updatedAnswers)
+      updatedAnswers <- Future.fromTry(
+        request.userAnswers.set(PackageTypePage(houseConsignmentIndex, itemIndex, packageIndex), value)
+      )
+      _ <- sessionRepository.set(updatedAnswers)
     } yield {
       val navigator = navigatorProvider.apply(houseConsignmentMode, itemMode)
-      Redirect(navigator.nextPage(PackageTypePage(houseConsignmentIndex, itemIndex, packageIndex), packageMode, request.userAnswers))
+      Redirect(
+        navigator.nextPage(
+          PackageTypePage(houseConsignmentIndex, itemIndex, packageIndex),
+          packageMode,
+          request.userAnswers
+        )
+      )
     }
+
 }

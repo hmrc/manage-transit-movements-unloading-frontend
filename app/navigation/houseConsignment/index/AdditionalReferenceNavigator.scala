@@ -46,8 +46,12 @@ class AdditionalReferenceNavigator(houseConsignmentMode: Mode) extends Navigator
       ua => additionalReferenceNumberYesNoRoute(ua, houseConsignmentIndex, referenceIndex)
   }
 
-  private def additionalReferenceNumberYesNoRoute(ua: UserAnswers, houseConsignmentIndex: Index, referenceIndex: Index): Option[Call] =
-    ua.get(AddHouseConsignmentAdditionalReferenceNumberYesNoPage(houseConsignmentIndex, referenceIndex)) map {
+  private def additionalReferenceNumberYesNoRoute(
+      ua: UserAnswers,
+      houseConsignmentIndex: Index,
+      referenceIndex: Index
+  ): Option[Call] =
+    ua.get(AddHouseConsignmentAdditionalReferenceNumberYesNoPage(houseConsignmentIndex, referenceIndex)).map {
       case true =>
         controllers.houseConsignment.index.additionalReference.routes.AdditionalReferenceNumberController
           .onPageLoad(ua.id, houseConsignmentMode, NormalMode, houseConsignmentIndex, referenceIndex)
@@ -63,6 +67,7 @@ class AdditionalReferenceNavigator(houseConsignmentMode: Mode) extends Navigator
       ua => Some(controllers.routes.HouseConsignmentController.onPageLoad(ua.id, houseConsignmentIndex))
 
   }
+
 }
 
 object AdditionalReferenceNavigator {
@@ -71,5 +76,7 @@ object AdditionalReferenceNavigator {
 
     def apply(houseConsignmentMode: Mode): AdditionalReferenceNavigator =
       new AdditionalReferenceNavigator(houseConsignmentMode)
+
   }
+
 }

@@ -39,11 +39,16 @@ import scala.concurrent.Future
 class RemoveTransportEquipmentYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with Generators {
 
   private val formProvider = new YesNoFormProvider()
-  private val form         = formProvider("transportEquipment.index.removeTransportEquipmentYesNo", transportEquipmentIndex.display)
-  private val mode         = NormalMode
+
+  private val form =
+    formProvider("transportEquipment.index.removeTransportEquipmentYesNo", transportEquipmentIndex.display)
+
+  private val mode = NormalMode
 
   private lazy val removeTransportEquipmentMeansRoute =
-    controllers.transportEquipment.index.routes.RemoveTransportEquipmentYesNoController.onPageLoad(arrivalId, mode, transportEquipmentIndex).url
+    controllers.transportEquipment.index.routes.RemoveTransportEquipmentYesNoController
+      .onPageLoad(arrivalId, mode, transportEquipmentIndex)
+      .url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -51,33 +56,31 @@ class RemoveTransportEquipmentYesNoControllerSpec extends SpecBase with AppWithD
 
   "RemoveTransportEquipmentYesNoController Controller" - {
 
-    "must return OK and the correct view for a GET" in {
-      forAll(Gen.alphaNumStr) {
-        containerId =>
-          val userAnswers = emptyUserAnswers
-            .setValue(SealIdentificationNumberPage(equipmentIndex, sealIndex), "Seal-1")
-            .setValue(AddContainerIdentificationNumberYesNoPage(equipmentIndex), true)
-            .setValue(ContainerIdentificationNumberPage(equipmentIndex), containerId)
+    "must return OK and the correct view for a GET" in
+      forAll(Gen.alphaNumStr) { containerId =>
+        val userAnswers = emptyUserAnswers
+          .setValue(SealIdentificationNumberPage(equipmentIndex, sealIndex), "Seal-1")
+          .setValue(AddContainerIdentificationNumberYesNoPage(equipmentIndex), true)
+          .setValue(ContainerIdentificationNumberPage(equipmentIndex), containerId)
 
-          setExistingUserAnswers(userAnswers)
-          val insetText = Some(s"Container $containerId")
+        setExistingUserAnswers(userAnswers)
+        val insetText = Some(s"Container $containerId")
 
-          val request = FakeRequest(GET, removeTransportEquipmentMeansRoute)
+        val request = FakeRequest(GET, removeTransportEquipmentMeansRoute)
 
-          val result = route(app, request).value
+        val result = route(app, request).value
 
-          val view = injector.instanceOf[RemoveTransportEquipmentYesNoView]
+        val view = injector.instanceOf[RemoveTransportEquipmentYesNoView]
 
-          status(result) mustEqual OK
+        status(result) mustEqual OK
 
-          contentAsString(result) mustEqual
-            view(form, mrn, arrivalId, transportMeansIndex, insetText, mode)(request, messages).toString
+        contentAsString(result) mustEqual
+          view(form, mrn, arrivalId, transportMeansIndex, insetText, mode)(request, messages).toString
 
       }
-    }
     "when yes submitted" - {
       "must redirect to add another TransportEquipment and remove departureTransportMeans at specified index" in {
-        when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+        when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
         val userAnswers = emptyUserAnswers
           .setValue(SealIdentificationNumberPage(equipmentIndex, sealIndex), "Seal-1")
           .setValue(AddContainerIdentificationNumberYesNoPage(equipmentIndex), true)
@@ -104,7 +107,7 @@ class RemoveTransportEquipmentYesNoControllerSpec extends SpecBase with AppWithD
 
     "when no submitted" - {
       "must redirect to add another TransportEquipment and not remove TransportEquipment at specified index" in {
-        when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+        when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
         val userAnswers = emptyUserAnswers
           .setValue(SealIdentificationNumberPage(equipmentIndex, sealIndex), "Seal-1")
@@ -138,7 +141,7 @@ class RemoveTransportEquipmentYesNoControllerSpec extends SpecBase with AppWithD
         .setValue(ContainerIdentificationNumberPage(equipmentIndex), "CIN-1")
 
       setExistingUserAnswers(userAnswers)
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, removeTransportEquipmentMeansRoute)
         .withFormUrlEncodedBody(("value", "true"))
@@ -153,31 +156,29 @@ class RemoveTransportEquipmentYesNoControllerSpec extends SpecBase with AppWithD
 
     }
 
-    "must return a Bad Request and errors when invalid data is submitted" in {
-      forAll(Gen.alphaNumStr) {
-        containerId =>
-          val userAnswers = emptyUserAnswers
-            .setValue(SealIdentificationNumberPage(equipmentIndex, sealIndex), "Seal-1")
-            .setValue(AddContainerIdentificationNumberYesNoPage(equipmentIndex), true)
-            .setValue(ContainerIdentificationNumberPage(equipmentIndex), containerId)
+    "must return a Bad Request and errors when invalid data is submitted" in
+      forAll(Gen.alphaNumStr) { containerId =>
+        val userAnswers = emptyUserAnswers
+          .setValue(SealIdentificationNumberPage(equipmentIndex, sealIndex), "Seal-1")
+          .setValue(AddContainerIdentificationNumberYesNoPage(equipmentIndex), true)
+          .setValue(ContainerIdentificationNumberPage(equipmentIndex), containerId)
 
-          setExistingUserAnswers(userAnswers)
+        setExistingUserAnswers(userAnswers)
 
-          val invalidAnswer = ""
-          val request       = FakeRequest(POST, removeTransportEquipmentMeansRoute).withFormUrlEncodedBody(("value", ""))
-          val filledForm    = form.bind(Map("value" -> invalidAnswer))
-          val result        = route(app, request).value
-          val insetText     = Some(s"Container $containerId")
+        val invalidAnswer = ""
+        val request       = FakeRequest(POST, removeTransportEquipmentMeansRoute).withFormUrlEncodedBody(("value", ""))
+        val filledForm    = form.bind(Map("value" -> invalidAnswer))
+        val result        = route(app, request).value
+        val insetText     = Some(s"Container $containerId")
 
-          status(result) mustEqual BAD_REQUEST
+        status(result) mustEqual BAD_REQUEST
 
-          val view = injector.instanceOf[RemoveTransportEquipmentYesNoView]
+        val view = injector.instanceOf[RemoveTransportEquipmentYesNoView]
 
-          contentAsString(result) mustEqual
-            view(filledForm, mrn, arrivalId, transportEquipmentIndex, insetText, mode)(request, messages).toString
+        contentAsString(result) mustEqual
+          view(filledForm, mrn, arrivalId, transportEquipmentIndex, insetText, mode)(request, messages).toString
 
       }
-    }
     "must redirect to Session Expired for a GET if no existing data is found" in {
 
       setNoExistingUserAnswers()
@@ -205,4 +206,5 @@ class RemoveTransportEquipmentYesNoControllerSpec extends SpecBase with AppWithD
       redirectLocation(result).value mustEqual routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

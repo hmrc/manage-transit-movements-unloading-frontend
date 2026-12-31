@@ -27,50 +27,44 @@ class DocTypeExciseSpec extends SpecBase with ScalaCheckPropertyChecks with Gene
 
   "DocTypeExcise" - {
 
-    "must serialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val value = DocTypeExcise(code, description)
-          Json.toJson(value) mustEqual Json.parse(s"""
-               |{
-               |  "code": "$code",
-               |  "description": "$description"
-               |}
-               |""".stripMargin)
+    "must serialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val value = DocTypeExcise(code, description)
+        Json.toJson(value) mustEqual Json.parse(s"""
+                                                   |{
+                                                   |  "code": "$code",
+                                                   |  "description": "$description"
+                                                   |}
+                                                   |""".stripMargin)
       }
-    }
 
     "must deserialise" - {
-      "when reading from mongo" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (code, description) =>
-            val value = DocTypeExcise(code, description)
-            Json
-              .parse(s"""
-                   |{
-                   |  "code": "$code",
-                   |  "description": "$description"
-                   |}
-                   |""".stripMargin)
-              .as[DocTypeExcise] mustEqual value
-        }
-      }
-    }
-
-    "when reading from reference data" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
+      "when reading from mongo" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
           val value = DocTypeExcise(code, description)
           Json
             .parse(s"""
-                   |{
-                   |  "key": "$code",
-                   |  "value": "$description"
-                   |}
-                   |""".stripMargin)
-            .as[DocTypeExcise](DocTypeExcise.reads) mustEqual value
-      }
+                      |{
+                      |  "code": "$code",
+                      |  "description": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[DocTypeExcise] mustEqual value
+        }
     }
+
+    "when reading from reference data" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val value = DocTypeExcise(code, description)
+        Json
+          .parse(s"""
+                    |{
+                    |  "key": "$code",
+                    |  "value": "$description"
+                    |}
+                    |""".stripMargin)
+          .as[DocTypeExcise](DocTypeExcise.reads) mustEqual value
+      }
 
     "must order" in {
       val value1 = DocTypeExcise("RS", "Serbia")
@@ -88,4 +82,5 @@ class DocTypeExciseSpec extends SpecBase with ScalaCheckPropertyChecks with Gene
       )
     }
   }
+
 }

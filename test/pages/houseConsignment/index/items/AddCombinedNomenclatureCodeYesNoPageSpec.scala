@@ -30,30 +30,27 @@ class AddCombinedNomenclatureCodeYesNoPageSpec extends PageBehaviours {
   }
 
   "cleanup" - {
-    "must remove combined nomenclature code when no selected" in {
-      forAll(nonEmptyString) {
-        value =>
-          val userAnswers = emptyUserAnswers
-            .setValue(AddCombinedNomenclatureCodeYesNoPage(houseConsignmentIndex, itemIndex), true)
-            .setValue(CombinedNomenclatureCodePage(houseConsignmentIndex, itemIndex), value)
+    "must remove combined nomenclature code when no selected" in
+      forAll(nonEmptyString) { value =>
+        val userAnswers = emptyUserAnswers
+          .setValue(AddCombinedNomenclatureCodeYesNoPage(houseConsignmentIndex, itemIndex), true)
+          .setValue(CombinedNomenclatureCodePage(houseConsignmentIndex, itemIndex), value)
 
-          val result = userAnswers.setValue(AddCombinedNomenclatureCodeYesNoPage(houseConsignmentIndex, itemIndex), false)
+        val result = userAnswers.setValue(AddCombinedNomenclatureCodeYesNoPage(houseConsignmentIndex, itemIndex), false)
 
-          result.get(CombinedNomenclatureCodePage(houseConsignmentIndex, itemIndex)) must not be defined
+        result.get(CombinedNomenclatureCodePage(houseConsignmentIndex, itemIndex)) must not be defined
       }
-    }
 
-    "must keep combined nomenclature code when yes selected" in {
-      forAll(nonEmptyString) {
-        value =>
-          val userAnswers = emptyUserAnswers
-            .setValue(AddCombinedNomenclatureCodeYesNoPage(houseConsignmentIndex, itemIndex), true)
-            .setValue(CombinedNomenclatureCodePage(houseConsignmentIndex, itemIndex), value)
+    "must keep combined nomenclature code when yes selected" in
+      forAll(nonEmptyString) { value =>
+        val userAnswers = emptyUserAnswers
+          .setValue(AddCombinedNomenclatureCodeYesNoPage(houseConsignmentIndex, itemIndex), true)
+          .setValue(CombinedNomenclatureCodePage(houseConsignmentIndex, itemIndex), value)
 
-          val result = userAnswers.setValue(AddCombinedNomenclatureCodeYesNoPage(houseConsignmentIndex, itemIndex), true)
+        val result = userAnswers.setValue(AddCombinedNomenclatureCodeYesNoPage(houseConsignmentIndex, itemIndex), true)
 
-          result.get(CombinedNomenclatureCodePage(houseConsignmentIndex, itemIndex)) mustBe defined
+        result.get(CombinedNomenclatureCodePage(houseConsignmentIndex, itemIndex)) mustBe defined
       }
-    }
   }
+
 }

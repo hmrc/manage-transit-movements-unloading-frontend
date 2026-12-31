@@ -94,7 +94,9 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks {
             when(mockReferenceDataService.getDocuments()(any()))
               .thenReturn(Future.successful(documents))
 
-            service.getDocumentList(emptyUserAnswers, houseConsignmentIndex, itemIndex, documentIndex, CheckMode).futureValue mustEqual
+            service
+              .getDocumentList(emptyUserAnswers, houseConsignmentIndex, itemIndex, documentIndex, CheckMode)
+              .futureValue mustEqual
               SelectableList(documents)
           }
 
@@ -102,9 +104,14 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks {
             when(mockReferenceDataService.getTransportDocuments()(any()))
               .thenReturn(Future.successful(transportDocuments))
 
-            val userAnswers = emptyUserAnswers.setValue(ItemDocTypePage(houseConsignmentIndex, itemIndex, documentIndex), transportDocument2)
+            val userAnswers = emptyUserAnswers.setValue(
+              ItemDocTypePage(houseConsignmentIndex, itemIndex, documentIndex),
+              transportDocument2
+            )
 
-            service.getDocumentList(userAnswers, houseConsignmentIndex, itemIndex, documentIndex, CheckMode).futureValue mustEqual
+            service
+              .getDocumentList(userAnswers, houseConsignmentIndex, itemIndex, documentIndex, CheckMode)
+              .futureValue mustEqual
               SelectableList(transportDocuments)
           }
 
@@ -115,7 +122,8 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks {
             when(mockReferenceDataService.getSupportingDocuments()(any()))
               .thenReturn(Future.successful(supportingDocuments))
 
-            val userAnswers = emptyUserAnswers.setValue(TypePage(houseConsignmentIndex, documentIndex), supportingDocument2)
+            val userAnswers =
+              emptyUserAnswers.setValue(TypePage(houseConsignmentIndex, documentIndex), supportingDocument2)
 
             service.getDocumentList(userAnswers, houseConsignmentIndex, documentIndex, CheckMode).futureValue mustEqual
               SelectableList(supportingDocuments)
@@ -126,7 +134,9 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks {
             when(mockReferenceDataService.getDocuments()(any()))
               .thenReturn(Future.successful(documents))
 
-            service.getDocumentList(emptyUserAnswers, houseConsignmentIndex, documentIndex, CheckMode).futureValue mustEqual
+            service
+              .getDocumentList(emptyUserAnswers, houseConsignmentIndex, documentIndex, CheckMode)
+              .futureValue mustEqual
               SelectableList(documents)
           }
 
@@ -137,7 +147,8 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks {
             when(mockReferenceDataService.getTransportDocuments()(any()))
               .thenReturn(Future.successful(transportDocuments))
 
-            val userAnswers = emptyUserAnswers.setValue(TypePage(houseConsignmentIndex, documentIndex), transportDocument2)
+            val userAnswers =
+              emptyUserAnswers.setValue(TypePage(houseConsignmentIndex, documentIndex), transportDocument2)
 
             service.getDocumentList(userAnswers, houseConsignmentIndex, documentIndex, CheckMode).futureValue mustEqual
               SelectableList(transportDocuments)
@@ -150,7 +161,8 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks {
             when(mockReferenceDataService.getSupportingDocuments()(any()))
               .thenReturn(Future.successful(supportingDocuments))
 
-            val userAnswers = emptyUserAnswers.setValue(TypePage(houseConsignmentIndex, documentIndex), supportingDocument2)
+            val userAnswers =
+              emptyUserAnswers.setValue(TypePage(houseConsignmentIndex, documentIndex), supportingDocument2)
 
             service.getDocumentList(userAnswers, houseConsignmentIndex, documentIndex, CheckMode).futureValue mustEqual
               SelectableList(supportingDocuments)
@@ -162,11 +174,14 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks {
             when(mockReferenceDataService.getDocuments()(any()))
               .thenReturn(Future.successful(documents))
 
-            service.getDocumentList(emptyUserAnswers, houseConsignmentIndex, itemIndex, documentIndex, NormalMode).futureValue mustEqual
+            service
+              .getDocumentList(emptyUserAnswers, houseConsignmentIndex, itemIndex, documentIndex, NormalMode)
+              .futureValue mustEqual
               SelectableList(documents)
           }
         }
       }
     }
   }
+
 }

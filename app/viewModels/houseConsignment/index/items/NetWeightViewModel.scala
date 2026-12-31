@@ -25,14 +25,14 @@ import viewModels.ModeViewModelProvider
 import javax.inject.Inject
 
 case class NetWeightViewModel(
-  heading: String,
-  title: String,
-  requiredError: String,
-  arrivalId: ArrivalId,
-  houseConsignmentMode: Mode,
-  itemMode: Mode,
-  houseConsignmentIndex: Index,
-  itemIndex: Index
+    heading: String,
+    title: String,
+    requiredError: String,
+    arrivalId: ArrivalId,
+    houseConsignmentMode: Mode,
+    itemMode: Mode,
+    houseConsignmentIndex: Index,
+    itemIndex: Index
 ) {
 
   def onSubmit(): Call = routes.NetWeightController.onSubmit(
@@ -42,6 +42,7 @@ case class NetWeightViewModel(
     houseConsignmentMode,
     itemMode
   )
+
 }
 
 object NetWeightViewModel {
@@ -51,11 +52,11 @@ object NetWeightViewModel {
     override val prefix = "netWeight"
 
     def apply(
-      arrivalId: ArrivalId,
-      houseConsignmentMode: Mode,
-      itemMode: Mode,
-      houseConsignmentIndex: Index,
-      itemIndex: Index
+        arrivalId: ArrivalId,
+        houseConsignmentMode: Mode,
+        itemMode: Mode,
+        houseConsignmentIndex: Index,
+        itemIndex: Index
     )(implicit message: Messages): NetWeightViewModel =
       new NetWeightViewModel(
         heading(itemMode, houseConsignmentIndex, itemIndex),
@@ -67,5 +68,7 @@ object NetWeightViewModel {
         houseConsignmentIndex,
         itemIndex
       )
+
   }
+
 }

@@ -17,7 +17,7 @@
 package models.reference
 
 import cats.Order
-import play.api.libs.json.{__, Json, OFormat, Reads}
+import play.api.libs.json.{Json, OFormat, Reads, __}
 
 case class HSCode(code: String) extends Selectable {
 

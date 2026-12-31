@@ -67,4 +67,5 @@ class AreAnySealsBrokenPageSpec extends PageBehaviours {
       }
     }
   }
+
 }

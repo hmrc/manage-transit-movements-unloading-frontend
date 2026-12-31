@@ -34,7 +34,11 @@ import viewModels.transportEquipment.index.ApplyAnotherItemViewModel
 import viewModels.transportEquipment.index.ApplyAnotherItemViewModel.ApplyAnotherItemViewModelProvider
 import views.html.transportEquipment.index.ApplyAnotherItemView
 
-class ApplyAnotherItemControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar with Generators {
+class ApplyAnotherItemControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with MockitoSugar
+    with Generators {
 
   private val formProvider = new AddAnotherFormProvider()
 
@@ -86,7 +90,11 @@ class ApplyAnotherItemControllerSpec extends SpecBase with AppWithDefaultMockFix
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(emptyViewModel, equipmentIndex), mrn, arrivalId, emptyViewModel)(request, messages, frontendAppConfig).toString
+          view(form(emptyViewModel, equipmentIndex), mrn, arrivalId, emptyViewModel)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
 
       "when max limit not reached" in {
@@ -104,7 +112,11 @@ class ApplyAnotherItemControllerSpec extends SpecBase with AppWithDefaultMockFix
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(notMaxedOutViewModel, equipmentIndex), mrn, arrivalId, notMaxedOutViewModel)(request, messages, frontendAppConfig).toString
+          view(form(notMaxedOutViewModel, equipmentIndex), mrn, arrivalId, notMaxedOutViewModel)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
 
       "when max limit reached" in {
@@ -122,35 +134,39 @@ class ApplyAnotherItemControllerSpec extends SpecBase with AppWithDefaultMockFix
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(maxedOutViewModel, equipmentIndex), mrn, arrivalId, maxedOutViewModel)(request, messages, frontendAppConfig).toString
+          view(form(maxedOutViewModel, equipmentIndex), mrn, arrivalId, maxedOutViewModel)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
     }
 
     "when max limit not reached" - {
       "when yes submitted" - {
-        "must redirect to goods reference page at next index" in {
-          forAll(arbitrary[Mode]) {
-            equipmentMode =>
-              lazy val applyAnotherItemRoute =
-                routes.ApplyAnotherItemController.onPageLoad(arrivalId, equipmentMode, equipmentIndex).url
+        "must redirect to goods reference page at next index" in
+          forAll(arbitrary[Mode]) { equipmentMode =>
+            lazy val applyAnotherItemRoute =
+              routes.ApplyAnotherItemController.onPageLoad(arrivalId, equipmentMode, equipmentIndex).url
 
-              when(mockViewModelProvider.apply(any(), any(), any(), any(), any())(any()))
-                .thenReturn(notMaxedOutViewModel)
+            when(mockViewModelProvider.apply(any(), any(), any(), any(), any())(any()))
+              .thenReturn(notMaxedOutViewModel)
 
-              setExistingUserAnswers(emptyUserAnswers)
+            setExistingUserAnswers(emptyUserAnswers)
 
-              val request = FakeRequest(POST, applyAnotherItemRoute)
-                .withFormUrlEncodedBody(("value", "true"))
+            val request = FakeRequest(POST, applyAnotherItemRoute)
+              .withFormUrlEncodedBody(("value", "true"))
 
-              val result = route(app, request).value
+            val result = route(app, request).value
 
-              status(result) mustEqual SEE_OTHER
+            status(result) mustEqual SEE_OTHER
 
-              redirectLocation(result).value mustEqual controllers.transportEquipment.index.routes.GoodsReferenceController
-                .onPageLoad(arrivalId, equipmentIndex, notMaxedOutViewModel.nextIndex, equipmentMode, NormalMode)
-                .url
+            redirectLocation(
+              result
+            ).value mustEqual controllers.transportEquipment.index.routes.GoodsReferenceController
+              .onPageLoad(arrivalId, equipmentIndex, notMaxedOutViewModel.nextIndex, equipmentMode, NormalMode)
+              .url
           }
-        }
       }
 
       "when no submitted" - {
@@ -192,7 +208,9 @@ class ApplyAnotherItemControllerSpec extends SpecBase with AppWithDefaultMockFix
             status(result) mustEqual SEE_OTHER
 
             redirectLocation(result).value mustEqual
-              controllers.transportEquipment.routes.AddAnotherEquipmentController.onPageLoad(arrivalId, equipmentMode).url
+              controllers.transportEquipment.routes.AddAnotherEquipmentController
+                .onPageLoad(arrivalId, equipmentMode)
+                .url
           }
         }
       }
@@ -212,7 +230,9 @@ class ApplyAnotherItemControllerSpec extends SpecBase with AppWithDefaultMockFix
 
         status(result) mustEqual SEE_OTHER
 
-        redirectLocation(result).value mustEqual controllers.transportEquipment.routes.AddAnotherEquipmentController.onPageLoad(arrivalId, equipmentMode).url
+        redirectLocation(result).value mustEqual controllers.transportEquipment.routes.AddAnotherEquipmentController
+          .onPageLoad(arrivalId, equipmentMode)
+          .url
       }
     }
 
@@ -264,4 +284,5 @@ class ApplyAnotherItemControllerSpec extends SpecBase with AppWithDefaultMockFix
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

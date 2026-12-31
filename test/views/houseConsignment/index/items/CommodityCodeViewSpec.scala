@@ -43,34 +43,32 @@ class CommodityCodeViewSpec extends InputTextViewBehaviours[String] with SpecBas
     .sample
     .value
 
-  implicit override val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
+  override implicit val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
 
   private val paragraph =
     "The combination of your commodity code and combined nomenclature code must be a valid code in TARIC. This is the European Union’s database for classifying goods and determining the amount of duties required."
 
-  behave like pageWithTitle(viewModel.title)
+  behave.like(pageWithTitle(viewModel.title))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading(viewModel.heading)
+  behave.like(pageWithHeading(viewModel.heading))
 
-  behave like pageWithHint("This is 6 numbers long.")
+  behave.like(pageWithHint("This is 6 numbers long."))
 
-  behave like pageWithInputText()
+  behave.like(pageWithInputText())
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 
-  "when isXI is true" - {
-
-    behave like pageWithContent("p", paragraph)
-  }
+  "when isXI is true" -
+    behave.like(pageWithContent("p", paragraph))
 
   "when isXI is false" - {
     val view = injector.instanceOf[CommodityCodeView]
     val doc  = parseView(view.apply(form, mrn, isXI = false, viewModel)(fakeRequest, messages))
-    behave like pageWithoutContent(doc, "p", paragraph)
+    behave.like(pageWithoutContent(doc, "p", paragraph))
   }
 
 }

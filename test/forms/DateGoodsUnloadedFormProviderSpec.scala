@@ -40,13 +40,21 @@ class DateGoodsUnloadedFormProviderSpec extends DateBehaviours with AppWithDefau
       max = LocalDate.now(ZoneOffset.UTC)
     )
 
-    behave like dateField(form, "value", validData)
+    behave.like(dateField(form, "value", validData))
 
-    behave like mandatoryDateField(form, "value", "dateGoodsUnloaded.error.required.all", Seq("day", "month", "year"))
+    behave.like(mandatoryDateField(form, "value", "dateGoodsUnloaded.error.required.all", Seq("day", "month", "year")))
 
-    behave like dateFieldWithMin(form, "value", min = minDate, FormError("value", "dateGoodsUnloaded.error.min.date", Seq(minDateAsString)))
+    behave.like(
+      dateFieldWithMin(
+        form,
+        "value",
+        min = minDate,
+        FormError("value", "dateGoodsUnloaded.error.min.date", Seq(minDateAsString))
+      )
+    )
 
-    behave like dateFieldWithMax(form, "value", max = maxDate, FormError("value", "dateGoodsUnloaded.error.max.date"))
+    behave.like(dateFieldWithMax(form, "value", max = maxDate, FormError("value", "dateGoodsUnloaded.error.max.date")))
 
   }
+
 }

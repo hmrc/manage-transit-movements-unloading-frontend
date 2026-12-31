@@ -32,7 +32,11 @@ import services.ReferenceDataService
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
 
-class IncidentLocationTransformerSpec extends SpecBase with BeforeAndAfterEach with ScalaCheckPropertyChecks with Generators {
+class IncidentLocationTransformerSpec
+    extends SpecBase
+    with BeforeAndAfterEach
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private lazy val mockReferenceDataService: ReferenceDataService = mock[ReferenceDataService]
 
@@ -43,13 +47,14 @@ class IncidentLocationTransformerSpec extends SpecBase with BeforeAndAfterEach w
     reset(mockReferenceDataService)
   }
 
-  "must transform data" in {
+  "must transform data" in
     forAll(arbitrary[LocationType], Gen.alphaNumStr, Gen.alphaNumStr) {
       (location, qualifierDescription, countryDescription) =>
         beforeEach()
 
-        val qualifierOfIdentification = QualifierOfIdentification(location.qualifierOfIdentification, qualifierDescription)
-        val country                   = Country(location.country, countryDescription)
+        val qualifierOfIdentification =
+          QualifierOfIdentification(location.qualifierOfIdentification, qualifierDescription)
+        val country = Country(location.country, countryDescription)
 
         when(mockReferenceDataService.getQualifierOfIdentificationIncident(any())(any()))
           .thenReturn(Future.successful(qualifierOfIdentification))
@@ -63,8 +68,10 @@ class IncidentLocationTransformerSpec extends SpecBase with BeforeAndAfterEach w
         result.get(UNLocodePage(index)) mustEqual location.UNLocode
         result.getValue(CountryPage(index)) mustEqual country
 
-        verify(mockReferenceDataService).getQualifierOfIdentificationIncident(eqTo(location.qualifierOfIdentification))(any())
+        verify(mockReferenceDataService).getQualifierOfIdentificationIncident(eqTo(location.qualifierOfIdentification))(
+          any()
+        )
         verify(mockReferenceDataService).getCountry(eqTo(location.country))(any())
     }
-  }
+
 }

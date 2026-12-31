@@ -29,4 +29,5 @@ class AdditionalReferenceTypePageSpec extends PageBehaviours {
 
     beRemovable[AdditionalReferenceType](AdditionalReferenceTypePage(index))
   }
+
 }

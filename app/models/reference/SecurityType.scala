@@ -20,11 +20,11 @@ import cats.Order
 import models.{DynamicEnumerableType, Radioable}
 import org.apache.commons.text.StringEscapeUtils
 import play.api.libs.functional.syntax.*
-import play.api.libs.json.{__, Format, Json, Reads}
+import play.api.libs.json.{Format, Json, Reads, __}
 
 case class SecurityType(
-  code: String,
-  description: String
+    code: String,
+    description: String
 ) extends Radioable[SecurityType] {
 
   override def toString: String = StringEscapeUtils.unescapeXml(description)
@@ -35,10 +35,7 @@ case class SecurityType(
 object SecurityType extends DynamicEnumerableType[SecurityType] {
 
   val reads: Reads[SecurityType] =
-    (
-      (__ \ "key").read[String] and
-        (__ \ "value").read[String]
-    )(SecurityType.apply)
+    (__ \ "key").read[String].and((__ \ "value").read[String])(SecurityType.apply)
 
   implicit val format: Format[SecurityType] = Json.format[SecurityType]
 

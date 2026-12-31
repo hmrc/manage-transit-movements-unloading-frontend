@@ -27,23 +27,23 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class IncidentsTransformer @Inject() (
-  referenceDataService: ReferenceDataService,
-  incidentEndorsementTransformer: IncidentEndorsementTransformer,
-  incidentLocationTransformer: IncidentLocationTransformer,
-  transhipmentTransformer: TranshipmentTransformer
+    referenceDataService: ReferenceDataService,
+    incidentEndorsementTransformer: IncidentEndorsementTransformer,
+    incidentLocationTransformer: IncidentLocationTransformer,
+    transhipmentTransformer: TranshipmentTransformer
 )(implicit ec: ExecutionContext)
     extends PageTransformer {
 
   def transform(
-    incidents: Seq[IncidentType03]
+      incidents: Seq[IncidentType03]
   )(implicit hc: HeaderCarrier): UserAnswers => Future[UserAnswers] =
-    incidents.mapWithSets {
-      (value, incidentIndex) =>
-        setSequenceNumber(IncidentSection(incidentIndex), value.sequenceNumber) andThen
-          set(IncidentCodePage(incidentIndex), value.code, referenceDataService.getIncidentType) andThen
-          set(IncidentTextPage(incidentIndex), value.text) andThen
-          incidentEndorsementTransformer.transform(value.Endorsement, incidentIndex) andThen
-          incidentLocationTransformer.transform(value.Location, incidentIndex) andThen
-          transhipmentTransformer.transform(value.Transhipment, incidentIndex)
+    incidents.mapWithSets { (value, incidentIndex) =>
+      setSequenceNumber(IncidentSection(incidentIndex), value.sequenceNumber)
+        .andThen(set(IncidentCodePage(incidentIndex), value.code, referenceDataService.getIncidentType))
+        .andThen(set(IncidentTextPage(incidentIndex), value.text))
+        .andThen(incidentEndorsementTransformer.transform(value.Endorsement, incidentIndex))
+        .andThen(incidentLocationTransformer.transform(value.Location, incidentIndex))
+        .andThen(transhipmentTransformer.transform(value.Transhipment, incidentIndex))
     }
+
 }

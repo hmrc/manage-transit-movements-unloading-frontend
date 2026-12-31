@@ -39,7 +39,8 @@ class UnloadingCommentsControllerSpec extends SpecBase with AppWithDefaultMockFi
   private val form         = formProvider()
   private val mode         = NormalMode
 
-  private lazy val unloadingCommentsRoute = controllers.routes.UnloadingCommentsController.onPageLoad(arrivalId, NormalMode).url
+  private lazy val unloadingCommentsRoute =
+    controllers.routes.UnloadingCommentsController.onPageLoad(arrivalId, NormalMode).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -61,7 +62,10 @@ class UnloadingCommentsControllerSpec extends SpecBase with AppWithDefaultMockFi
 
       status(result) mustEqual OK
 
-      contentAsString(result) mustEqual view(form, mrn, arrivalId, unloadingCommentsLength, mode)(request, messages).toString
+      contentAsString(result) mustEqual view(form, mrn, arrivalId, unloadingCommentsLength, mode)(
+        request,
+        messages
+      ).toString
     }
 
     "must populate the view correctly on a GET when the question has previously been answered" in {
@@ -78,11 +82,14 @@ class UnloadingCommentsControllerSpec extends SpecBase with AppWithDefaultMockFi
 
       status(result) mustEqual OK
 
-      contentAsString(result) mustEqual view(filledForm, mrn, arrivalId, unloadingCommentsLength, mode)(request, messages).toString
+      contentAsString(result) mustEqual view(filledForm, mrn, arrivalId, unloadingCommentsLength, mode)(
+        request,
+        messages
+      ).toString
     }
 
     "must redirect to the next page when valid data is submitted" in {
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       setExistingUserAnswers(emptyUserAnswers)
 
@@ -107,7 +114,10 @@ class UnloadingCommentsControllerSpec extends SpecBase with AppWithDefaultMockFi
 
       status(result) mustEqual BAD_REQUEST
 
-      contentAsString(result) mustEqual view(boundForm, mrn, arrivalId, unloadingCommentsLength, mode)(request, messages).toString
+      contentAsString(result) mustEqual view(boundForm, mrn, arrivalId, unloadingCommentsLength, mode)(
+        request,
+        messages
+      ).toString
     }
 
     "must redirect to Session Expired for a GET if no existing data is found" in {
@@ -136,4 +146,5 @@ class UnloadingCommentsControllerSpec extends SpecBase with AppWithDefaultMockFi
     }
 
   }
+
 }

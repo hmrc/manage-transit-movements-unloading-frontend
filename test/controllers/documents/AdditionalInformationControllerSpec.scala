@@ -39,11 +39,14 @@ class AdditionalInformationControllerSpec extends SpecBase with AppWithDefaultMo
 
   private val viewModel = arbitrary[AdditionalInformationViewModel].sample.value
 
-  private val formProvider                            = new AdditionalInformationFormProvider()
-  private val form                                    = formProvider(viewModel.requiredError)
-  private val mode                                    = NormalMode
-  private lazy val documentAdditionalInformationRoute = routes.AdditionalInformationController.onPageLoad(arrivalId, mode, documentIndex).url
-  private val mockViewModelProvider                   = mock[AdditionalInformationViewModelProvider]
+  private val formProvider = new AdditionalInformationFormProvider()
+  private val form         = formProvider(viewModel.requiredError)
+  private val mode         = NormalMode
+
+  private lazy val documentAdditionalInformationRoute =
+    routes.AdditionalInformationController.onPageLoad(arrivalId, mode, documentIndex).url
+
+  private val mockViewModelProvider = mock[AdditionalInformationViewModelProvider]
 
   override def beforeEach(): Unit = {
     super.beforeEach()
@@ -101,7 +104,7 @@ class AdditionalInformationControllerSpec extends SpecBase with AppWithDefaultMo
 
       setExistingUserAnswers(emptyUserAnswers)
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, documentAdditionalInformationRoute)
         .withFormUrlEncodedBody(("value", "testString"))
@@ -159,4 +162,5 @@ class AdditionalInformationControllerSpec extends SpecBase with AppWithDefaultMo
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

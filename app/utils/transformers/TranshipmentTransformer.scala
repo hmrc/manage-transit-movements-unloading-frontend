@@ -26,14 +26,19 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class TranshipmentTransformer @Inject() (
-  referenceDataService: ReferenceDataService
+    referenceDataService: ReferenceDataService
 )(implicit ec: ExecutionContext)
     extends PageTransformer {
 
-  def transform(transhipment: Option[TranshipmentType], incidentIndex: Index)(implicit hc: HeaderCarrier): UserAnswers => Future[UserAnswers] =
-    transhipment.mapWithSets {
-      case TranshipmentType(_, transportMeans) =>
-        set(IdentificationPage(incidentIndex), transportMeans.typeOfIdentification, referenceDataService.getMeansOfTransportIdentificationType) andThen
-          set(NationalityPage(incidentIndex), transportMeans.nationality, referenceDataService.getCountry)
+  def transform(transhipment: Option[TranshipmentType], incidentIndex: Index)(
+      implicit hc: HeaderCarrier
+  ): UserAnswers => Future[UserAnswers] =
+    transhipment.mapWithSets { case TranshipmentType(_, transportMeans) =>
+      set(
+        IdentificationPage(incidentIndex),
+        transportMeans.typeOfIdentification,
+        referenceDataService.getMeansOfTransportIdentificationType
+      ).andThen(set(NationalityPage(incidentIndex), transportMeans.nationality, referenceDataService.getCountry))
     }
+
 }

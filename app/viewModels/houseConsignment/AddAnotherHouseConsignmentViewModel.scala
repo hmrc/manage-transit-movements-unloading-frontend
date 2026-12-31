@@ -25,9 +25,9 @@ import play.api.mvc.Call
 import viewModels.{AddAnotherViewModel, ListItem}
 
 case class AddAnotherHouseConsignmentViewModel(
-  listItems: Seq[ListItem],
-  onSubmitCall: Call,
-  nextIndex: Index
+    listItems: Seq[ListItem],
+    onSubmitCall: Call,
+    nextIndex: Index
 ) extends AddAnotherViewModel {
   override val prefix: String = "houseConsignment.addAnotherHouseConsignment"
 
@@ -40,21 +40,26 @@ object AddAnotherHouseConsignmentViewModel {
 
   class AddAnotherHouseConsignmentViewModelProvider() {
 
-    def apply(userAnswers: UserAnswers, arrivalId: ArrivalId, mode: Mode)(implicit messages: Messages): AddAnotherHouseConsignmentViewModel = {
+    def apply(userAnswers: UserAnswers, arrivalId: ArrivalId, mode: Mode)(
+        implicit messages: Messages
+    ): AddAnotherHouseConsignmentViewModel = {
 
       val array = userAnswers.get(HouseConsignmentsSection)
 
-      val listItems = array.mapWithIndex {
-        case (_, hcIndex) =>
-          def hcNumber(increment: Int): String = messages("houseConsignment.prefix", increment)
+      val listItems = array.mapWithIndex { case (_, hcIndex) =>
+        def hcNumber(increment: Int): String = messages("houseConsignment.prefix", increment)
 
-          val name = hcNumber(hcIndex.display)
+        val name = hcNumber(hcIndex.display)
 
-          ListItem(
-            name = name,
-            changeUrl = None,
-            removeUrl = Some(controllers.houseConsignment.index.routes.RemoveHouseConsignmentYesNoController.onPageLoad(arrivalId, hcIndex, mode).url)
+        ListItem(
+          name = name,
+          changeUrl = None,
+          removeUrl = Some(
+            controllers.houseConsignment.index.routes.RemoveHouseConsignmentYesNoController
+              .onPageLoad(arrivalId, hcIndex, mode)
+              .url
           )
+        )
       }
 
       new AddAnotherHouseConsignmentViewModel(
@@ -63,5 +68,7 @@ object AddAnotherHouseConsignmentViewModel {
         nextIndex = array.nextIndex
       )
     }
+
   }
+
 }

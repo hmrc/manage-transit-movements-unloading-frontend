@@ -47,40 +47,33 @@ class IE043TransformerSpec extends SpecBase with ScalaCheckPropertyChecks with G
     mockReferenceDataService
   )
 
-  "must transform data" in {
-    forAll(arbitrary[CC043CType]) {
-      ie043 =>
-        val customsOfficeOfDestination = ie043.CustomsOfficeOfDestinationActual.referenceNumber
-        val customsOffice              = CustomsOffice(customsOfficeOfDestination, "name", "countryID", None)
+  "must transform data" in
+    forAll(arbitrary[CC043CType]) { ie043 =>
+      val customsOfficeOfDestination = ie043.CustomsOfficeOfDestinationActual.referenceNumber
+      val customsOffice              = CustomsOffice(customsOfficeOfDestination, "name", "countryID", None)
 
-        when(mockConsignmentTransformer.transform(any())(any()))
-          .thenReturn {
-            ua => Future.successful(ua.setValue(ConsignmentSection, Json.obj("foo" -> "bar")))
-          }
+      when(mockConsignmentTransformer.transform(any())(any()))
+        .thenReturn(ua => Future.successful(ua.setValue(ConsignmentSection, Json.obj("foo" -> "bar"))))
 
-        when(mockHolderOfTheTransitProcedureTransformer.transform(any())(any()))
-          .thenReturn {
-            ua => Future.successful(ua.setValue(HolderOfTheTransitProcedureSection, Json.obj("foo" -> "bar")))
-          }
+      when(mockHolderOfTheTransitProcedureTransformer.transform(any())(any()))
+        .thenReturn(ua => Future.successful(ua.setValue(HolderOfTheTransitProcedureSection, Json.obj("foo" -> "bar"))))
 
-        when(mockTransitOperationTransformer.transform(any())(any()))
-          .thenReturn {
-            ua => Future.successful(ua.setValue(TransitOperationSection, Json.obj("foo" -> "bar")))
-          }
+      when(mockTransitOperationTransformer.transform(any())(any()))
+        .thenReturn(ua => Future.successful(ua.setValue(TransitOperationSection, Json.obj("foo" -> "bar"))))
 
-        when(mockReferenceDataService.getCustomsOffice(eqTo(customsOfficeOfDestination))(any()))
-          .thenReturn(
-            Future.successful(customsOffice)
-          )
+      when(mockReferenceDataService.getCustomsOffice(eqTo(customsOfficeOfDestination))(any()))
+        .thenReturn(
+          Future.successful(customsOffice)
+        )
 
-        val userAnswers = emptyUserAnswers.copy(ie043Data = ie043)
+      val userAnswers = emptyUserAnswers.copy(ie043Data = ie043)
 
-        val result = transformer.transform(userAnswers).futureValue
+      val result = transformer.transform(userAnswers).futureValue
 
-        result.getValue(ConsignmentSection) mustEqual Json.obj("foo" -> "bar")
-        result.getValue(TransitOperationSection) mustEqual Json.obj("foo" -> "bar")
-        result.getValue(HolderOfTheTransitProcedureSection) mustEqual Json.obj("foo" -> "bar")
-        result.getValue(CustomsOfficeOfDestinationActualPage) mustEqual customsOffice
+      result.getValue(ConsignmentSection) mustEqual Json.obj("foo" -> "bar")
+      result.getValue(TransitOperationSection) mustEqual Json.obj("foo" -> "bar")
+      result.getValue(HolderOfTheTransitProcedureSection) mustEqual Json.obj("foo" -> "bar")
+      result.getValue(CustomsOfficeOfDestinationActualPage) mustEqual customsOffice
     }
-  }
+
 }

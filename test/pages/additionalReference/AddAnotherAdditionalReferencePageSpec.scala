@@ -28,4 +28,5 @@ class AddAnotherAdditionalReferencePageSpec extends PageBehaviours {
 
     beRemovable[Boolean](AddAnotherAdditionalReferencePage)
   }
+
 }

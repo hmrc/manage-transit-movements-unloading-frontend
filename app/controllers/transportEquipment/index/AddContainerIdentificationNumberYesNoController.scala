@@ -31,40 +31,50 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AddContainerIdentificationNumberYesNoController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigator: TransportEquipmentNavigator,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: AddContainerIdentificationNumberYesNoView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigator: TransportEquipmentNavigator,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: AddContainerIdentificationNumberYesNoView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
   private val form = formProvider("transportEquipment.index.addContainerIdentificationNumberYesNo")
 
-  def onPageLoad(arrivalId: ArrivalId, mode: Mode, transportEquipmentIndex: Index): Action[AnyContent] = actions.requireData(arrivalId) {
-    implicit request =>
-      val preparedForm = request.userAnswers.get(AddContainerIdentificationNumberYesNoPage(transportEquipmentIndex)) match {
-        case None        => form
-        case Some(value) => form.fill(value)
-      }
+  def onPageLoad(arrivalId: ArrivalId, mode: Mode, transportEquipmentIndex: Index): Action[AnyContent] =
+    actions.requireData(arrivalId) { implicit request =>
+      val preparedForm =
+        request.userAnswers.get(AddContainerIdentificationNumberYesNoPage(transportEquipmentIndex)) match {
+          case None        => form
+          case Some(value) => form.fill(value)
+        }
 
       Ok(view(preparedForm, request.userAnswers.mrn, arrivalId, mode, transportEquipmentIndex))
-  }
+    }
 
-  def onSubmit(arrivalId: ArrivalId, mode: Mode, transportEquipmentIndex: Index): Action[AnyContent] = actions.requireData(arrivalId).async {
-    implicit request =>
+  def onSubmit(arrivalId: ArrivalId, mode: Mode, transportEquipmentIndex: Index): Action[AnyContent] =
+    actions.requireData(arrivalId).async { implicit request =>
       form
         .bindFromRequest()
         .fold(
-          formWithErrors => Future.successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, mode, transportEquipmentIndex))),
+          formWithErrors =>
+            Future.successful(
+              BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, mode, transportEquipmentIndex))
+            ),
           value =>
             for {
-              updatedAnswers <- Future.fromTry(request.userAnswers.set(AddContainerIdentificationNumberYesNoPage(transportEquipmentIndex), value))
-              _              <- sessionRepository.set(updatedAnswers)
-            } yield Redirect(navigator.nextPage(AddContainerIdentificationNumberYesNoPage(transportEquipmentIndex), mode, updatedAnswers))
+              updatedAnswers <- Future.fromTry(
+                request.userAnswers.set(AddContainerIdentificationNumberYesNoPage(transportEquipmentIndex), value)
+              )
+              _ <- sessionRepository.set(updatedAnswers)
+            } yield Redirect(
+              navigator
+                .nextPage(AddContainerIdentificationNumberYesNoPage(transportEquipmentIndex), mode, updatedAnswers)
+            )
         )
-  }
+    }
+
 }

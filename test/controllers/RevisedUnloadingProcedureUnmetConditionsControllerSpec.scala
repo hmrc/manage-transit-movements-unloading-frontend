@@ -23,7 +23,11 @@ import play.api.test.FakeRequest
 import play.api.test.Helpers.*
 import views.html.RevisedUnloadingProcedureUnmetConditionsView
 
-class RevisedUnloadingProcedureUnmetConditionsControllerSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class RevisedUnloadingProcedureUnmetConditionsControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private lazy val revisedUnloadingProcedureUnmet: String =
     routes.RevisedUnloadingProcedureUnmetConditionsController.onPageLoad(arrivalId).url
@@ -70,4 +74,5 @@ class RevisedUnloadingProcedureUnmetConditionsControllerSpec extends SpecBase wi
       redirectLocation(result).value mustEqual controllers.routes.UnloadingGuidanceController.onPageLoad(arrivalId).url
     }
   }
+
 }

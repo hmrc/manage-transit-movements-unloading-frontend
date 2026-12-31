@@ -38,22 +38,22 @@ trait BaseDocumentReferenceNumberPage[T] extends DiscrepancyQuestionPage[String,
   override def toString: String = DocumentReferenceNumberPage(documentIndex).toString
 }
 
-case class SupportingDocumentReferenceNumberPage(documentIndex: Index) extends BaseDocumentReferenceNumberPage[SupportingDocumentType02] {
+case class SupportingDocumentReferenceNumberPage(documentIndex: Index)
+    extends BaseDocumentReferenceNumberPage[SupportingDocumentType02] {
 
   override def valueInIE043(ie043: Seq[SupportingDocumentType02], sequenceNumber: Option[BigInt]): Option[String] =
     ie043
-      .find {
-        x => sequenceNumber.contains(x.sequenceNumber)
-      }
+      .find(x => sequenceNumber.contains(x.sequenceNumber))
       .map(_.referenceNumber)
+
 }
 
-case class TransportDocumentReferenceNumberPage(documentIndex: Index) extends BaseDocumentReferenceNumberPage[TransportDocumentType01] {
+case class TransportDocumentReferenceNumberPage(documentIndex: Index)
+    extends BaseDocumentReferenceNumberPage[TransportDocumentType01] {
 
   override def valueInIE043(ie043: Seq[TransportDocumentType01], sequenceNumber: Option[BigInt]): Option[String] =
     ie043
-      .find {
-        x => sequenceNumber.contains(x.sequenceNumber)
-      }
+      .find(x => sequenceNumber.contains(x.sequenceNumber))
       .map(_.referenceNumber)
+
 }

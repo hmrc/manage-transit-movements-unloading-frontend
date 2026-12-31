@@ -52,4 +52,5 @@ trait PageGenerators {
 
   implicit lazy val arbitraryDateGoodsUnloadedPage: Arbitrary[DateGoodsUnloadedPage.type] =
     Arbitrary(DateGoodsUnloadedPage)
+
 }

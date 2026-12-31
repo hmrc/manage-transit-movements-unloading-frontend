@@ -41,109 +41,147 @@ class AdditionalReferenceNavigatorSpec extends SpecBase with ScalaCheckPropertyC
 
       "must go from AdditionalReferenceTypePage" - {
         "to HouseConsignmentController page" - {
-          "when AddAdditionalReferenceNumberYesNoPage is false" in {
-            forAll(arbitrary[AdditionalReferenceType]) {
-              additionalReferenceType =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(AddAdditionalReferenceNumberYesNoPage(additionalReferenceIndex, hcIndex, itemIndex), false)
-                  .setValue(AdditionalReferenceTypePage(additionalReferenceIndex, hcIndex, itemIndex), additionalReferenceType)
+          "when AddAdditionalReferenceNumberYesNoPage is false" in
+            forAll(arbitrary[AdditionalReferenceType]) { additionalReferenceType =>
+              val userAnswers = emptyUserAnswers
+                .setValue(AddAdditionalReferenceNumberYesNoPage(additionalReferenceIndex, hcIndex, itemIndex), false)
+                .setValue(
+                  AdditionalReferenceTypePage(additionalReferenceIndex, hcIndex, itemIndex),
+                  additionalReferenceType
+                )
 
-                navigator
-                  .nextPage(AdditionalReferenceTypePage(additionalReferenceIndex, hcIndex, itemIndex), additionalReferenceMode, userAnswers)
-                  .mustEqual(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, hcIndex))
+              navigator
+                .nextPage(
+                  AdditionalReferenceTypePage(additionalReferenceIndex, hcIndex, itemIndex),
+                  additionalReferenceMode,
+                  userAnswers
+                )
+                .mustEqual(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, hcIndex))
             }
-          }
 
           "when AddAdditionalReferenceNumberYesNoPage is true" - {
-            "and AdditionalReferenceNumberPage is defined" in {
+            "and AdditionalReferenceNumberPage is defined" in
               forAll(nonEmptyString, arbitrary[AdditionalReferenceType]) {
                 (additionalReferenceNumber, additionalReferenceType) =>
                   val userAnswers = emptyUserAnswers
                     .setValue(AddAdditionalReferenceNumberYesNoPage(additionalReferenceIndex, hcIndex, itemIndex), true)
-                    .setValue(AdditionalReferenceNumberPage(additionalReferenceIndex, hcIndex, itemIndex), additionalReferenceNumber)
-                    .setValue(AdditionalReferenceTypePage(additionalReferenceIndex, hcIndex, itemIndex), additionalReferenceType)
+                    .setValue(
+                      AdditionalReferenceNumberPage(additionalReferenceIndex, hcIndex, itemIndex),
+                      additionalReferenceNumber
+                    )
+                    .setValue(
+                      AdditionalReferenceTypePage(additionalReferenceIndex, hcIndex, itemIndex),
+                      additionalReferenceType
+                    )
 
                   navigator
-                    .nextPage(AdditionalReferenceTypePage(additionalReferenceIndex, hcIndex, itemIndex), additionalReferenceMode, userAnswers)
+                    .nextPage(
+                      AdditionalReferenceTypePage(additionalReferenceIndex, hcIndex, itemIndex),
+                      additionalReferenceMode,
+                      userAnswers
+                    )
                     .mustEqual(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, hcIndex))
               }
-            }
           }
 
           "when AddAdditionalReferenceNumberYesNoPage is undefined" - {
-            "and AdditionalReferenceNumberPage is defined" in {
+            "and AdditionalReferenceNumberPage is defined" in
               forAll(nonEmptyString, arbitrary[AdditionalReferenceType]) {
                 (additionalReferenceNumber, additionalReferenceType) =>
                   val userAnswers = emptyUserAnswers
-                    .setValue(AdditionalReferenceNumberPage(additionalReferenceIndex, hcIndex, itemIndex), additionalReferenceNumber)
-                    .setValue(AdditionalReferenceTypePage(additionalReferenceIndex, hcIndex, itemIndex), additionalReferenceType)
+                    .setValue(
+                      AdditionalReferenceNumberPage(additionalReferenceIndex, hcIndex, itemIndex),
+                      additionalReferenceNumber
+                    )
+                    .setValue(
+                      AdditionalReferenceTypePage(additionalReferenceIndex, hcIndex, itemIndex),
+                      additionalReferenceType
+                    )
 
                   navigator
-                    .nextPage(AdditionalReferenceTypePage(additionalReferenceIndex, hcIndex, itemIndex), additionalReferenceMode, userAnswers)
+                    .nextPage(
+                      AdditionalReferenceTypePage(additionalReferenceIndex, hcIndex, itemIndex),
+                      additionalReferenceMode,
+                      userAnswers
+                    )
                     .mustEqual(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, hcIndex))
               }
-            }
           }
         }
 
         "to AdditionalReferenceNumberController page" - {
           "when AddAdditionalReferenceNumberYesNoPage is true" - {
-            "and AdditionalReferenceNumberPage is undefined" in {
-              forAll(arbitrary[AdditionalReferenceType]) {
-                additionalReferenceType =>
-                  val userAnswers = emptyUserAnswers
-                    .setValue(AddAdditionalReferenceNumberYesNoPage(additionalReferenceIndex, hcIndex, itemIndex), true)
-                    .setValue(AdditionalReferenceTypePage(additionalReferenceIndex, hcIndex, itemIndex), additionalReferenceType)
+            "and AdditionalReferenceNumberPage is undefined" in
+              forAll(arbitrary[AdditionalReferenceType]) { additionalReferenceType =>
+                val userAnswers = emptyUserAnswers
+                  .setValue(AddAdditionalReferenceNumberYesNoPage(additionalReferenceIndex, hcIndex, itemIndex), true)
+                  .setValue(
+                    AdditionalReferenceTypePage(additionalReferenceIndex, hcIndex, itemIndex),
+                    additionalReferenceType
+                  )
 
-                  navigator
-                    .nextPage(AdditionalReferenceTypePage(additionalReferenceIndex, hcIndex, itemIndex), additionalReferenceMode, userAnswers)
-                    .mustEqual(
-                      routes.AdditionalReferenceNumberController.onPageLoad(
-                        arrivalId,
-                        houseConsignmentMode,
-                        itemMode,
-                        additionalReferenceMode,
-                        additionalReferenceIndex,
-                        hcIndex,
-                        itemIndex
-                      )
+                navigator
+                  .nextPage(
+                    AdditionalReferenceTypePage(additionalReferenceIndex, hcIndex, itemIndex),
+                    additionalReferenceMode,
+                    userAnswers
+                  )
+                  .mustEqual(
+                    routes.AdditionalReferenceNumberController.onPageLoad(
+                      arrivalId,
+                      houseConsignmentMode,
+                      itemMode,
+                      additionalReferenceMode,
+                      additionalReferenceIndex,
+                      hcIndex,
+                      itemIndex
                     )
+                  )
               }
-            }
           }
 
           "when AddAdditionalReferenceNumberYesNoPage is undefined" - {
-            "and AdditionalReferenceNumberPage is defined" in {
-              forAll(arbitrary[AdditionalReferenceType]) {
-                additionalReferenceType =>
-                  val userAnswers = emptyUserAnswers
-                    .setValue(AdditionalReferenceTypePage(additionalReferenceIndex, hcIndex, itemIndex), additionalReferenceType)
+            "and AdditionalReferenceNumberPage is defined" in
+              forAll(arbitrary[AdditionalReferenceType]) { additionalReferenceType =>
+                val userAnswers = emptyUserAnswers
+                  .setValue(
+                    AdditionalReferenceTypePage(additionalReferenceIndex, hcIndex, itemIndex),
+                    additionalReferenceType
+                  )
 
-                  navigator
-                    .nextPage(AdditionalReferenceTypePage(additionalReferenceIndex, hcIndex, itemIndex), additionalReferenceMode, userAnswers)
-                    .mustEqual(
-                      routes.AdditionalReferenceNumberController.onPageLoad(
-                        arrivalId,
-                        houseConsignmentMode,
-                        itemMode,
-                        additionalReferenceMode,
-                        additionalReferenceIndex,
-                        hcIndex,
-                        itemIndex
-                      )
+                navigator
+                  .nextPage(
+                    AdditionalReferenceTypePage(additionalReferenceIndex, hcIndex, itemIndex),
+                    additionalReferenceMode,
+                    userAnswers
+                  )
+                  .mustEqual(
+                    routes.AdditionalReferenceNumberController.onPageLoad(
+                      arrivalId,
+                      houseConsignmentMode,
+                      itemMode,
+                      additionalReferenceMode,
+                      additionalReferenceIndex,
+                      hcIndex,
+                      itemIndex
                     )
+                  )
               }
-            }
           }
         }
       }
 
       "must go from AdditionalReferenceNumberPage to HouseConsignmentController page" in {
 
-        val userAnswers = emptyUserAnswers.setValue(AdditionalReferenceNumberPage(additionalReferenceIndex, hcIndex, itemIndex), "test")
+        val userAnswers =
+          emptyUserAnswers.setValue(AdditionalReferenceNumberPage(additionalReferenceIndex, hcIndex, itemIndex), "test")
 
         navigator
-          .nextPage(AdditionalReferenceNumberPage(additionalReferenceIndex, hcIndex, itemIndex), additionalReferenceMode, userAnswers)
+          .nextPage(
+            AdditionalReferenceNumberPage(additionalReferenceIndex, hcIndex, itemIndex),
+            additionalReferenceMode,
+            userAnswers
+          )
           .mustEqual(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, hcIndex))
       }
 
@@ -165,49 +203,105 @@ class AdditionalReferenceNavigatorSpec extends SpecBase with ScalaCheckPropertyC
       "must go from AdditionalReferenceTypePage to AdditionalReferenceNumberYesNoPage page" in {
 
         val userAnswers =
-          emptyUserAnswers.setValue(AdditionalReferenceTypePage(additionalReferenceIndex, hcIndex, itemIndex), AdditionalReferenceType("test", "test"))
+          emptyUserAnswers.setValue(
+            AdditionalReferenceTypePage(additionalReferenceIndex, hcIndex, itemIndex),
+            AdditionalReferenceType("test", "test")
+          )
 
         navigator
-          .nextPage(AdditionalReferenceTypePage(additionalReferenceIndex, houseConsignmentIndex, itemIndex), additionalReferenceMode, userAnswers)
+          .nextPage(
+            AdditionalReferenceTypePage(additionalReferenceIndex, houseConsignmentIndex, itemIndex),
+            additionalReferenceMode,
+            userAnswers
+          )
           .mustEqual(
             routes.AddAdditionalReferenceNumberYesNoController
-              .onPageLoad(arrivalId, houseConsignmentMode, itemMode, additionalReferenceMode, additionalReferenceIndex, hcIndex, itemIndex)
+              .onPageLoad(
+                arrivalId,
+                houseConsignmentMode,
+                itemMode,
+                additionalReferenceMode,
+                additionalReferenceIndex,
+                hcIndex,
+                itemIndex
+              )
           )
       }
 
       "must go from AdditionalReferenceNumberYesNoPage to AdditionalReferenceNumberPage page" in {
 
-        val userAnswers = emptyUserAnswers.setValue(AddAdditionalReferenceNumberYesNoPage(additionalReferenceIndex, hcIndex, itemIndex), true)
+        val userAnswers = emptyUserAnswers.setValue(
+          AddAdditionalReferenceNumberYesNoPage(additionalReferenceIndex, hcIndex, itemIndex),
+          true
+        )
 
         navigator
-          .nextPage(AddAdditionalReferenceNumberYesNoPage(additionalReferenceIndex, hcIndex, itemIndex), additionalReferenceMode, userAnswers)
+          .nextPage(
+            AddAdditionalReferenceNumberYesNoPage(additionalReferenceIndex, hcIndex, itemIndex),
+            additionalReferenceMode,
+            userAnswers
+          )
           .mustEqual(
             routes.AdditionalReferenceNumberController
-              .onPageLoad(arrivalId, houseConsignmentMode, itemMode, additionalReferenceMode, additionalReferenceIndex, hcIndex, itemIndex)
+              .onPageLoad(
+                arrivalId,
+                houseConsignmentMode,
+                itemMode,
+                additionalReferenceMode,
+                additionalReferenceIndex,
+                hcIndex,
+                itemIndex
+              )
           )
       }
 
       "must go from AdditionalReferenceNumberYesNoPage to AddAnotherAdditionalReference page when Yes is selected" in {
 
-        val userAnswers = emptyUserAnswers.setValue(AddAdditionalReferenceNumberYesNoPage(additionalReferenceIndex, hcIndex, itemIndex), true)
+        val userAnswers = emptyUserAnswers.setValue(
+          AddAdditionalReferenceNumberYesNoPage(additionalReferenceIndex, hcIndex, itemIndex),
+          true
+        )
 
         navigator
-          .nextPage(AddAdditionalReferenceNumberYesNoPage(additionalReferenceIndex, hcIndex, itemIndex), additionalReferenceMode, userAnswers)
+          .nextPage(
+            AddAdditionalReferenceNumberYesNoPage(additionalReferenceIndex, hcIndex, itemIndex),
+            additionalReferenceMode,
+            userAnswers
+          )
           .mustEqual(
             routes.AdditionalReferenceNumberController
-              .onPageLoad(arrivalId, houseConsignmentMode, itemMode, additionalReferenceMode, additionalReferenceIndex, hcIndex, itemIndex)
+              .onPageLoad(
+                arrivalId,
+                houseConsignmentMode,
+                itemMode,
+                additionalReferenceMode,
+                additionalReferenceIndex,
+                hcIndex,
+                itemIndex
+              )
           )
       }
 
       "must go from AdditionalReferenceNumberYesNoPage to AddAnotherAdditionalReference page when No is selected" in {
 
-        val userAnswers = emptyUserAnswers.setValue(AddAdditionalReferenceNumberYesNoPage(additionalReferenceIndex, hcIndex, itemIndex), false)
+        val userAnswers = emptyUserAnswers.setValue(
+          AddAdditionalReferenceNumberYesNoPage(additionalReferenceIndex, hcIndex, itemIndex),
+          false
+        )
 
         navigator
-          .nextPage(AddAdditionalReferenceNumberYesNoPage(additionalReferenceIndex, houseConsignmentIndex, itemIndex), additionalReferenceMode, userAnswers)
-          .mustEqual(routes.AddAnotherAdditionalReferenceController.onPageLoad(arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex))
+          .nextPage(
+            AddAdditionalReferenceNumberYesNoPage(additionalReferenceIndex, houseConsignmentIndex, itemIndex),
+            additionalReferenceMode,
+            userAnswers
+          )
+          .mustEqual(
+            routes.AddAnotherAdditionalReferenceController
+              .onPageLoad(arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex)
+          )
       }
 
     }
   }
+
 }

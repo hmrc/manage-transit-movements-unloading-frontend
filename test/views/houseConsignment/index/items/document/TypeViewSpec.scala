@@ -95,7 +95,7 @@ class TypeViewSpec extends InputSelectViewBehaviours[DocumentType] {
         documentIndex
       )(fakeRequest, messages, frontendAppConfig)
 
-  implicit override val arbitraryT: Arbitrary[DocumentType] = arbitraryDocumentType
+  override implicit val arbitraryT: Arbitrary[DocumentType] = arbitraryDocumentType
 
   override val prefix: String = Gen
     .oneOf(
@@ -105,37 +105,42 @@ class TypeViewSpec extends InputSelectViewBehaviours[DocumentType] {
     .sample
     .value
 
-  behave like pageWithTitle(text = viewModel.title)
+  behave.like(pageWithTitle(text = viewModel.title))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading(text = viewModel.heading)
+  behave.like(pageWithHeading(text = viewModel.heading))
 
-  behave like pageWithSelect()
+  behave.like(pageWithSelect())
 
-  behave like pageWithHint("Enter the document name or code.")
+  behave.like(pageWithHint("Enter the document name or code."))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 
   "page with maxed out transport documents content" - {
     val doc = parseView(applyMaxedOutTransportDocsView)
 
-    behave like pageWithContent(
-      doc,
-      "p",
-      "You cannot add any more transport documents to this item. You can, however, still add a supporting document."
+    behave.like(
+      pageWithContent(
+        doc,
+        "p",
+        "You cannot add any more transport documents to this item. You can, however, still add a supporting document."
+      )
     )
   }
 
   "page with maxed out support documents content" - {
     val doc = parseView(applyMaxedOutSupportDocsView)
 
-    behave like pageWithContent(
-      doc,
-      "p",
-      "You cannot add any more supporting documents to this item. You can, however, still add a transport document."
+    behave.like(
+      pageWithContent(
+        doc,
+        "p",
+        "You cannot add any more supporting documents to this item. You can, however, still add a transport document."
+      )
     )
   }
+
 }

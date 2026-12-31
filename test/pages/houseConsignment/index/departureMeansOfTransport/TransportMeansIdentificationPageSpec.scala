@@ -30,4 +30,5 @@ class TransportMeansIdentificationPageSpec extends PageBehaviours {
     beRemovable[TransportMeansIdentification](TransportMeansIdentificationPage(hcIndex, index))
 
   }
+
 }

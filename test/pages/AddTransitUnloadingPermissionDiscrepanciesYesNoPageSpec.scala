@@ -30,31 +30,28 @@ class AddTransitUnloadingPermissionDiscrepanciesYesNoPageSpec extends PageBehavi
 
     "cleanup" - {
       "when no selected" - {
-        "must remove answers for AddCommentsYesNoPage and UnloadingCommentsPage" in {
-          forAll(nonEmptyString) {
-            comments =>
-              val userAnswers = emptyUserAnswers
-                .setValue(UnloadingCommentsPage, comments)
+        "must remove answers for AddCommentsYesNoPage and UnloadingCommentsPage" in
+          forAll(nonEmptyString) { comments =>
+            val userAnswers = emptyUserAnswers
+              .setValue(UnloadingCommentsPage, comments)
 
-              val result = userAnswers.setValue(AddTransitUnloadingPermissionDiscrepanciesYesNoPage, false)
+            val result = userAnswers.setValue(AddTransitUnloadingPermissionDiscrepanciesYesNoPage, false)
 
-              result.get(UnloadingCommentsPage) must not be defined
+            result.get(UnloadingCommentsPage) must not be defined
           }
-        }
       }
       "when yes selected" - {
-        "must keep answers for AddCommentsYesNoPage and UnloadingCommentsPage" in {
-          forAll(nonEmptyString) {
-            comments =>
-              val userAnswers = emptyUserAnswers
-                .setValue(UnloadingCommentsPage, comments)
+        "must keep answers for AddCommentsYesNoPage and UnloadingCommentsPage" in
+          forAll(nonEmptyString) { comments =>
+            val userAnswers = emptyUserAnswers
+              .setValue(UnloadingCommentsPage, comments)
 
-              val result = userAnswers.setValue(AddTransitUnloadingPermissionDiscrepanciesYesNoPage, true)
+            val result = userAnswers.setValue(AddTransitUnloadingPermissionDiscrepanciesYesNoPage, true)
 
-              result.get(UnloadingCommentsPage) mustBe defined
+            result.get(UnloadingCommentsPage) mustBe defined
           }
-        }
       }
     }
   }
+
 }

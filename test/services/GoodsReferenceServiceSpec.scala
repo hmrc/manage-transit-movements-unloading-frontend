@@ -246,4 +246,5 @@ class GoodsReferenceServiceSpec extends SpecBase {
       }
     }
   }
+
 }

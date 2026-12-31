@@ -29,68 +29,58 @@ class AdditionalReferenceTypeSpec extends SpecBase with ScalaCheckPropertyChecks
 
   "AdditionalReferenceType" - {
 
-    "must serialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val value = AdditionalReferenceType(code, description)
-          Json.toJson(value) mustEqual Json.parse(s"""
-              |{
-              |  "documentType": "$code",
-              |  "description": "$description"
-              |}
-              |""".stripMargin)
+    "must serialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val value = AdditionalReferenceType(code, description)
+        Json.toJson(value) mustEqual Json.parse(s"""
+                                                   |{
+                                                   |  "documentType": "$code",
+                                                   |  "description": "$description"
+                                                   |}
+                                                   |""".stripMargin)
       }
-    }
 
     "must deserialise" - {
-      "when reading from mongo" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (code, description) =>
-            val value = AdditionalReferenceType(code, description)
-            Json
-              .parse(s"""
-                   |{
-                   |  "documentType": "$code",
-                   |  "description": "$description"
-                   |}
-                   |""".stripMargin)
-              .as[AdditionalReferenceType] mustEqual value
+      "when reading from mongo" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+          val value = AdditionalReferenceType(code, description)
+          Json
+            .parse(s"""
+                      |{
+                      |  "documentType": "$code",
+                      |  "description": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[AdditionalReferenceType] mustEqual value
         }
-      }
 
-      "when reading from reference data" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (code, description) =>
-            val value = AdditionalReferenceType(code, description)
-            Json
-              .parse(s"""
-                         |{
-                         |  "key": "$code",
-                         |  "value": "$description"
-                         |}
-                         |""".stripMargin)
-              .as[AdditionalReferenceType](AdditionalReferenceType.reads) mustEqual value
+      "when reading from reference data" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+          val value = AdditionalReferenceType(code, description)
+          Json
+            .parse(s"""
+                      |{
+                      |  "key": "$code",
+                      |  "value": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[AdditionalReferenceType](AdditionalReferenceType.reads) mustEqual value
         }
-      }
     }
 
-    "must convert to select item" in {
-      forAll(arbitrary[AdditionalReferenceType], arbitrary[Boolean]) {
-        (value, selected) =>
-          value.toSelectItem(selected) mustEqual SelectItem(
-            Some(value.documentType),
-            s"${value.documentType} - ${value.description}",
-            selected
-          )
+    "must convert to select item" in
+      forAll(arbitrary[AdditionalReferenceType], arbitrary[Boolean]) { (value, selected) =>
+        value.toSelectItem(selected) mustEqual SelectItem(
+          Some(value.documentType),
+          s"${value.documentType} - ${value.description}",
+          selected
+        )
       }
-    }
 
-    "must format as string" in {
-      forAll(arbitrary[AdditionalReferenceType]) {
-        value =>
-          value.toString mustEqual s"${value.documentType} - ${value.description}"
+    "must format as string" in
+      forAll(arbitrary[AdditionalReferenceType]) { value =>
+        value.toString mustEqual s"${value.documentType} - ${value.description}"
       }
-    }
 
     "must order" in {
       val value1 = AdditionalReferenceType("1", "Description B")
@@ -108,4 +98,5 @@ class AdditionalReferenceTypeSpec extends SpecBase with ScalaCheckPropertyChecks
       )
     }
   }
+
 }

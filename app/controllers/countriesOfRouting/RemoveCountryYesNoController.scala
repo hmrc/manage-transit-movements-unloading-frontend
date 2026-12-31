@@ -32,12 +32,12 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class RemoveCountryYesNoController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: RemoveCountryYesNoView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: RemoveCountryYesNoView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -52,31 +52,32 @@ class RemoveCountryYesNoController @Inject() (
     userAnswers.get(CountryOfRoutingPage(index)).map(_.toString)
 
   def onPageLoad(arrivalId: ArrivalId, mode: Mode, index: Index): Action[AnyContent] = actions
-    .requireIndex(arrivalId, CountryOfRoutingSection(index), addAnother(arrivalId, mode)) {
-      implicit request =>
-        val insetText = formatInsetText(request.userAnswers, index)
-        Ok(view(form(index), request.userAnswers.mrn, arrivalId, index, mode, insetText))
+    .requireIndex(arrivalId, CountryOfRoutingSection(index), addAnother(arrivalId, mode)) { implicit request =>
+      val insetText = formatInsetText(request.userAnswers, index)
+      Ok(view(form(index), request.userAnswers.mrn, arrivalId, index, mode, insetText))
     }
 
   def onSubmit(arrivalId: ArrivalId, mode: Mode, index: Index): Action[AnyContent] = actions
     .requireIndex(arrivalId, CountryOfRoutingSection(index), addAnother(arrivalId, mode))
-    .async {
-      implicit request =>
-        val insetText = formatInsetText(request.userAnswers, index)
-        form(index)
-          .bindFromRequest()
-          .fold(
-            formWithErrors => Future.successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, index, mode, insetText))),
-            value =>
-              for {
-                updatedAnswers <-
-                  if (value) {
-                    Future.fromTry(request.userAnswers.removeDataGroup(CountryOfRoutingSection(index)))
-                  } else {
-                    Future.successful(request.userAnswers)
-                  }
-                _ <- sessionRepository.set(updatedAnswers)
-              } yield Redirect(addAnother(arrivalId, mode))
-          )
+    .async { implicit request =>
+      val insetText = formatInsetText(request.userAnswers, index)
+      form(index)
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future
+              .successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, index, mode, insetText))),
+          value =>
+            for {
+              updatedAnswers <-
+                if (value) {
+                  Future.fromTry(request.userAnswers.removeDataGroup(CountryOfRoutingSection(index)))
+                } else {
+                  Future.successful(request.userAnswers)
+                }
+              _ <- sessionRepository.set(updatedAnswers)
+            } yield Redirect(addAnother(arrivalId, mode))
+        )
     }
+
 }

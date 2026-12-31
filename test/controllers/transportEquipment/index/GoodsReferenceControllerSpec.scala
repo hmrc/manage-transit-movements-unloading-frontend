@@ -48,7 +48,7 @@ class GoodsReferenceControllerSpec extends SpecBase with AppWithDefaultMockFixtu
   private val field              = formProvider.field
   private val equipmentMode      = NormalMode
   private val goodsReferenceMode = NormalMode
-  private val form               = formProvider(equipmentMode, "transport.equipment.selectItems", SelectableList(goodsReferences))
+  private val form = formProvider(equipmentMode, "transport.equipment.selectItems", SelectableList(goodsReferences))
 
   private lazy val controllerRoute =
     routes.GoodsReferenceController.onPageLoad(arrivalId, Index(0), itemIndex, equipmentMode, goodsReferenceMode).url
@@ -87,7 +87,10 @@ class GoodsReferenceControllerSpec extends SpecBase with AppWithDefaultMockFixtu
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, arrivalId, Index(0), itemIndex, mrn, goodsReferences, equipmentMode, goodsReferenceMode)(request, messages).toString
+        view(form, arrivalId, Index(0), itemIndex, mrn, goodsReferences, equipmentMode, goodsReferenceMode)(
+          request,
+          messages
+        ).toString
     }
 
     "must populate the view correctly on a GET when the question has previously been answered" in {
@@ -108,14 +111,17 @@ class GoodsReferenceControllerSpec extends SpecBase with AppWithDefaultMockFixtu
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(filledForm, arrivalId, Index(0), itemIndex, mrn, goodsReferences, equipmentMode, goodsReferenceMode)(request, messages).toString
+        view(filledForm, arrivalId, Index(0), itemIndex, mrn, goodsReferences, equipmentMode, goodsReferenceMode)(
+          request,
+          messages
+        ).toString
     }
 
     "must redirect to the next page when valid data is submitted" in {
 
       setExistingUserAnswers(emptyUserAnswers)
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, controllerRoute)
         .withFormUrlEncodedBody((field, goodsReference.declarationGoodsItemNumber.toString()))
@@ -141,7 +147,10 @@ class GoodsReferenceControllerSpec extends SpecBase with AppWithDefaultMockFixtu
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, arrivalId, Index(0), itemIndex, mrn, goodsReferences, equipmentMode, goodsReferenceMode)(request, messages).toString
+        view(boundForm, arrivalId, Index(0), itemIndex, mrn, goodsReferences, equipmentMode, goodsReferenceMode)(
+          request,
+          messages
+        ).toString
     }
 
     "must redirect to Session Expired for a GET if no existing data is found" in {
@@ -170,4 +179,5 @@ class GoodsReferenceControllerSpec extends SpecBase with AppWithDefaultMockFixtu
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

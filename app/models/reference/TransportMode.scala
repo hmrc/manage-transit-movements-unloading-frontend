@@ -20,7 +20,7 @@ import cats.Order
 import models.{DynamicEnumerableType, Radioable}
 import org.apache.commons.text.StringEscapeUtils
 import play.api.libs.functional.syntax.*
-import play.api.libs.json.{__, Format, Json, Reads}
+import play.api.libs.json.{Format, Json, Reads, __}
 
 trait TransportMode[T] extends Radioable[T] {
 
@@ -39,10 +39,7 @@ object TransportMode {
   object InlandMode extends DynamicEnumerableType[InlandMode] {
 
     val reads: Reads[InlandMode] =
-      (
-        (__ \ "key").read[String] and
-          (__ \ "value").read[String]
-      )(InlandMode.apply)
+      (__ \ "key").read[String].and((__ \ "value").read[String])(InlandMode.apply)
 
     implicit val format: Format[InlandMode] = Json.format[InlandMode]
 
@@ -60,10 +57,7 @@ object TransportMode {
   object BorderMode extends DynamicEnumerableType[BorderMode] {
 
     val reads: Reads[BorderMode] =
-      (
-        (__ \ "key").read[String] and
-          (__ \ "value").read[String]
-      )(BorderMode.apply)
+      (__ \ "key").read[String].and((__ \ "value").read[String])(BorderMode.apply)
 
     implicit val format: Format[BorderMode] = Json.format[BorderMode]
 
@@ -71,4 +65,5 @@ object TransportMode {
 
     val messageKeyPrefix = "transport.border.borderModeOfTransport"
   }
+
 }

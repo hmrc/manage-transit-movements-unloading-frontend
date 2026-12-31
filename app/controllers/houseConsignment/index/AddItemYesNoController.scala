@@ -34,14 +34,14 @@ import scala.concurrent.{ExecutionContext, Future}
 import scala.util.Success
 
 class AddItemYesNoController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigator: HouseConsignmentNavigator,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: AddItemYesNoView,
-  goodsReferenceService: GoodsReferenceService
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigator: HouseConsignmentNavigator,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: AddItemYesNoView,
+    goodsReferenceService: GoodsReferenceService
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -50,42 +50,45 @@ class AddItemYesNoController @Inject() (
     formProvider("houseConsignment.addItemYesNo", houseConsignmentIndex.display)
 
   def onPageLoad(arrivalId: ArrivalId, houseConsignmentIndex: Index, houseConsignmentMode: Mode): Action[AnyContent] =
-    actions.requireData(arrivalId) {
-      implicit request =>
-        val preparedForm = request.userAnswers.get(AddItemYesNoPage(houseConsignmentIndex)) match {
-          case None        => form(houseConsignmentIndex)
-          case Some(value) => form(houseConsignmentIndex).fill(value)
-        }
+    actions.requireData(arrivalId) { implicit request =>
+      val preparedForm = request.userAnswers.get(AddItemYesNoPage(houseConsignmentIndex)) match {
+        case None        => form(houseConsignmentIndex)
+        case Some(value) => form(houseConsignmentIndex).fill(value)
+      }
 
-        Ok(view(preparedForm, request.userAnswers.mrn, arrivalId, houseConsignmentIndex, houseConsignmentMode))
+      Ok(view(preparedForm, request.userAnswers.mrn, arrivalId, houseConsignmentIndex, houseConsignmentMode))
     }
 
   def onSubmit(arrivalId: ArrivalId, houseConsignmentIndex: Index, houseConsignmentMode: Mode): Action[AnyContent] =
-    actions.requireData(arrivalId).async {
-      implicit request =>
-        form(houseConsignmentIndex)
-          .bindFromRequest()
-          .fold(
-            formWithErrors =>
-              Future.successful(
-                BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, houseConsignmentIndex, houseConsignmentMode))
-              ),
-            value =>
-              for {
-                updatedAnswers <- Future.fromTry(
-                  request.userAnswers
-                    .set(AddItemYesNoPage(houseConsignmentIndex), value)
-                    .flatMap {
-                      userAnswers =>
-                        if (value) {
-                          goodsReferenceService.setNextDeclarationGoodsItemNumber(userAnswers, houseConsignmentIndex, Index(0))
-                        } else {
-                          Success(userAnswers)
-                        }
+    actions.requireData(arrivalId).async { implicit request =>
+      form(houseConsignmentIndex)
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future.successful(
+              BadRequest(
+                view(formWithErrors, request.userAnswers.mrn, arrivalId, houseConsignmentIndex, houseConsignmentMode)
+              )
+            ),
+          value =>
+            for {
+              updatedAnswers <- Future.fromTry(
+                request.userAnswers
+                  .set(AddItemYesNoPage(houseConsignmentIndex), value)
+                  .flatMap { userAnswers =>
+                    if (value) {
+                      goodsReferenceService
+                        .setNextDeclarationGoodsItemNumber(userAnswers, houseConsignmentIndex, Index(0))
+                    } else {
+                      Success(userAnswers)
                     }
-                )
-                _ <- sessionRepository.set(updatedAnswers)
-              } yield Redirect(navigator.nextPage(AddItemYesNoPage(houseConsignmentIndex), houseConsignmentMode, updatedAnswers))
-          )
+                  }
+              )
+              _ <- sessionRepository.set(updatedAnswers)
+            } yield Redirect(
+              navigator.nextPage(AddItemYesNoPage(houseConsignmentIndex), houseConsignmentMode, updatedAnswers)
+            )
+        )
     }
+
 }

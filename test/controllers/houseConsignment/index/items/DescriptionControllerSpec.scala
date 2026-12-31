@@ -63,7 +63,8 @@ class DescriptionControllerSpec extends SpecBase with AppWithDefaultMockFixtures
     super
       .guiceApplicationBuilder()
       .overrides(
-        bind[HouseConsignmentItemNavigatorProvider].toProvider(classOf[FakeHouseConsignmentItemNavigatorProviderProvider]),
+        bind[HouseConsignmentItemNavigatorProvider]
+          .toProvider(classOf[FakeHouseConsignmentItemNavigatorProviderProvider]),
         bind(classOf[DescriptionViewModelProvider]).toInstance(mockViewModelProvider),
         bind(classOf[GoodsReferenceService]).toInstance(mockGoodsReferenceService)
       )
@@ -120,15 +121,17 @@ class DescriptionControllerSpec extends SpecBase with AppWithDefaultMockFixtures
 
       val userAnswers = emptyUserAnswers
 
-      val userAnswersAfterFirstSet  = userAnswers.setValue(ItemDescriptionPage(houseConsignmentIndex, itemIndex), validAnswer)
-      val userAnswersAfterSecondSet = userAnswersAfterFirstSet.setValue(DeclarationGoodsItemNumberPage(houseConsignmentIndex, itemIndex), BigInt(1))
+      val userAnswersAfterFirstSet =
+        userAnswers.setValue(ItemDescriptionPage(houseConsignmentIndex, itemIndex), validAnswer)
+      val userAnswersAfterSecondSet =
+        userAnswersAfterFirstSet.setValue(DeclarationGoodsItemNumberPage(houseConsignmentIndex, itemIndex), BigInt(1))
 
       when(mockGoodsReferenceService.setNextDeclarationGoodsItemNumber(any(), any(), any()))
         .thenReturn(Success(userAnswersAfterSecondSet))
 
       setExistingUserAnswers(userAnswers)
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, itemDescriptionRoute)
         .withFormUrlEncodedBody(("value", validAnswer))
@@ -139,7 +142,11 @@ class DescriptionControllerSpec extends SpecBase with AppWithDefaultMockFixtures
 
       redirectLocation(result).value mustEqual onwardRoute.url
 
-      verify(mockGoodsReferenceService).setNextDeclarationGoodsItemNumber(eqTo(userAnswersAfterFirstSet), eqTo(houseConsignmentIndex), eqTo(itemIndex))
+      verify(mockGoodsReferenceService).setNextDeclarationGoodsItemNumber(
+        eqTo(userAnswersAfterFirstSet),
+        eqTo(houseConsignmentIndex),
+        eqTo(itemIndex)
+      )
 
       val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
       verify(mockSessionRepository).set(userAnswersCaptor.capture())
@@ -192,4 +199,5 @@ class DescriptionControllerSpec extends SpecBase with AppWithDefaultMockFixtures
       redirectLocation(result).value mustEqual routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

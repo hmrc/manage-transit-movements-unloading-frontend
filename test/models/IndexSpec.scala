@@ -40,4 +40,5 @@ class IndexSpec extends SpecBase {
       binder.unbind(key, Index(0)) mustEqual "1"
     }
   }
+
 }

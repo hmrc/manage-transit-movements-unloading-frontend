@@ -38,7 +38,8 @@ class AreAnySealsBrokenControllerSpec extends SpecBase with AppWithDefaultMockFi
   private val form         = formProvider()
   private val mode         = NormalMode
 
-  lazy val areAnySealsBrokenRoute: String = controllers.routes.AreAnySealsBrokenController.onPageLoad(arrivalId, mode).url
+  lazy val areAnySealsBrokenRoute: String =
+    controllers.routes.AreAnySealsBrokenController.onPageLoad(arrivalId, mode).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -85,7 +86,7 @@ class AreAnySealsBrokenControllerSpec extends SpecBase with AppWithDefaultMockFi
     }
 
     "must redirect to the next page when valid data is submitted" in {
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       setExistingUserAnswers(emptyUserAnswers)
 
@@ -143,4 +144,5 @@ class AreAnySealsBrokenControllerSpec extends SpecBase with AppWithDefaultMockFi
     }
 
   }
+
 }

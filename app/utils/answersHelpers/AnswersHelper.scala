@@ -28,36 +28,36 @@ class AnswersHelper(userAnswers: UserAnswers)(implicit messages: Messages) exten
   def arrivalId: ArrivalId = userAnswers.id
 
   def getAnswerAndBuildRow[T](
-    page: QuestionPage[T],
-    formatAnswer: T => Content,
-    prefix: => String,
-    id: Option[String],
-    call: Option[Call],
-    args: Any*
+      page: QuestionPage[T],
+      formatAnswer: T => Content,
+      prefix: => String,
+      id: Option[String],
+      call: Option[Call],
+      args: Any*
   )(implicit rds: Reads[T]): Option[SummaryListRow] =
-    userAnswers.get(page) map {
-      answer =>
-        buildRow(
-          prefix = prefix,
-          answer = formatAnswer(answer),
-          id = id,
-          call = call,
-          args = args*
-        )
+    userAnswers.get(page).map { answer =>
+      buildRow(
+        prefix = prefix,
+        answer = formatAnswer(answer),
+        id = id,
+        call = call,
+        args = args*
+      )
     }
 
   def getAnswerAndBuildRowWithRemove[T](
-    page: QuestionPage[T],
-    formatAnswer: T => Content,
-    prefix: String,
-    id: String,
-    change: Call,
-    remove: Call,
-    hiddenLink: String,
-    args: Any*
+      page: QuestionPage[T],
+      formatAnswer: T => Content,
+      prefix: String,
+      id: String,
+      change: Call,
+      remove: Call,
+      hiddenLink: String,
+      args: Any*
   )(implicit rds: Reads[T]): SummaryListRow =
-    (userAnswers.get(page) map {
-      answer =>
+    userAnswers
+      .get(page)
+      .map { answer =>
         buildRemovableRow(
           prefix = prefix,
           answer = formatAnswer(answer),
@@ -66,29 +66,30 @@ class AnswersHelper(userAnswers: UserAnswers)(implicit messages: Messages) exten
           removeCall = remove,
           args = args*
         )
-    }).getOrElse(
-      buildRow(
-        prefix = prefix,
-        answer = formatAsLink(messages(s"$hiddenLink.add.visuallyHidden"), change.url),
-        id = None,
-        call = None
-      )
-    )
-
-  def buildRowWithNoChangeLink[T](
-    data: Option[T],
-    formatAnswer: T => Content,
-    prefix: String,
-    args: Any*
-  ): Option[SummaryListRow] =
-    data map {
-      answer =>
+      }
+      .getOrElse(
         buildRow(
           prefix = prefix,
-          answer = formatAnswer(answer),
+          answer = formatAsLink(messages(s"$hiddenLink.add.visuallyHidden"), change.url),
           id = None,
-          call = None,
-          args = args*
+          call = None
         )
+      )
+
+  def buildRowWithNoChangeLink[T](
+      data: Option[T],
+      formatAnswer: T => Content,
+      prefix: String,
+      args: Any*
+  ): Option[SummaryListRow] =
+    data.map { answer =>
+      buildRow(
+        prefix = prefix,
+        answer = formatAnswer(answer),
+        id = None,
+        call = None,
+        args = args*
+      )
     }
+
 }

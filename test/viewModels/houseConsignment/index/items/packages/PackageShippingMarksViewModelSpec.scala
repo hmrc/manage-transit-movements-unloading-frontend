@@ -22,7 +22,11 @@ import models.{CheckMode, NormalMode}
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import PackageShippingMarksViewModel.PackageShippingMarksViewModelProvider
 
-class PackageShippingMarksViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class PackageShippingMarksViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "must create view model" - {
     "when NormalMode" in {
@@ -43,4 +47,5 @@ class PackageShippingMarksViewModelSpec extends SpecBase with AppWithDefaultMock
       result.heading mustEqual "What is the new shipping mark for item 1 in house consignment 1?"
     }
   }
+
 }

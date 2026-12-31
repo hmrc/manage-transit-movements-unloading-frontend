@@ -22,7 +22,11 @@ import models.{CheckMode, NormalMode}
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import viewModels.additionalReference.index.AdditionalReferenceTypeViewModel.AdditionalReferenceTypeViewModelProvider
 
-class AdditionalReferenceTypeViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class AdditionalReferenceTypeViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "must create view model" - {
     "when Normal mode" in {
@@ -42,4 +46,5 @@ class AdditionalReferenceTypeViewModelSpec extends SpecBase with AppWithDefaultM
       result.heading mustEqual "What is the new additional reference type?"
     }
   }
+
 }

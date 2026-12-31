@@ -43,7 +43,10 @@ class ArrivalStatusSpec extends SpecBase {
 
         val json = JsString("UnloadingRemarksSubmittedNegativeAcknowledgement")
 
-        json.validate[ArrivalStatus].asOpt.value mustEqual ArrivalStatus.UnloadingRemarksSubmittedNegativeAcknowledgement
+        json
+          .validate[ArrivalStatus]
+          .asOpt
+          .value mustEqual ArrivalStatus.UnloadingRemarksSubmittedNegativeAcknowledgement
       }
 
       "to an OtherStatus when given an unrecognised status" in {
@@ -54,11 +57,8 @@ class ArrivalStatusSpec extends SpecBase {
       }
     }
 
-    "must deserialise" in {
-
-      ArrivalStatus.values.map(
-        arrivalStatus => Json.toJson(arrivalStatus) mustEqual JsString(arrivalStatus.toString)
-      )
-    }
+    "must deserialise" in
+      ArrivalStatus.values.map(arrivalStatus => Json.toJson(arrivalStatus) mustEqual JsString(arrivalStatus.toString))
   }
+
 }

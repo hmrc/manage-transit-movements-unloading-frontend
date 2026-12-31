@@ -61,7 +61,11 @@ class PackagesNavigator(houseConsignmentMode: Mode, itemMode: Mode) extends Navi
       ua => addPackageShippingMarkYesNoNavigation(ua, houseConsignmentIndex, itemIndex, packageIndex, NormalMode)
 
     case PackageShippingMarkPage(houseConsignmentIndex, itemIndex, _) =>
-      ua => Some(routes.AddAnotherPackageController.onPageLoad(ua.id, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode))
+      ua =>
+        Some(
+          routes.AddAnotherPackageController
+            .onPageLoad(ua.id, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
+        )
   }
 
   override protected def checkRoutes: PartialFunction[Page, UserAnswers => Option[Call]] = {
@@ -82,43 +86,74 @@ class PackagesNavigator(houseConsignmentMode: Mode, itemMode: Mode) extends Navi
   }
 
   private def addNumberOfPackagesYesNoNavigation(
-    ua: UserAnswers,
-    houseConsignmentIndex: Index,
-    itemIndex: Index,
-    packageIndex: Index,
-    packageMode: Mode
+      ua: UserAnswers,
+      houseConsignmentIndex: Index,
+      itemIndex: Index,
+      packageIndex: Index,
+      packageMode: Mode
   ): Option[Call] =
     ua.get(AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex)).map {
       case true =>
-        routes.NumberOfPackagesController.onPageLoad(ua.id, houseConsignmentIndex, itemIndex, packageIndex, houseConsignmentMode, itemMode, packageMode)
+        routes.NumberOfPackagesController.onPageLoad(
+          ua.id,
+          houseConsignmentIndex,
+          itemIndex,
+          packageIndex,
+          houseConsignmentMode,
+          itemMode,
+          packageMode
+        )
       case false =>
         packageMode match {
           case NormalMode =>
             routes.AddPackageShippingMarkYesNoController
-              .onPageLoad(ua.id, houseConsignmentIndex, itemIndex, packageIndex, houseConsignmentMode, itemMode, packageMode)
+              .onPageLoad(
+                ua.id,
+                houseConsignmentIndex,
+                itemIndex,
+                packageIndex,
+                houseConsignmentMode,
+                itemMode,
+                packageMode
+              )
           case CheckMode =>
             controllers.routes.HouseConsignmentController.onPageLoad(ua.id, houseConsignmentIndex)
         }
     }
 
   private def addPackageShippingMarkYesNoNavigation(
-    ua: UserAnswers,
-    houseConsignmentIndex: Index,
-    itemIndex: Index,
-    packageIndex: Index,
-    packageMode: Mode
+      ua: UserAnswers,
+      houseConsignmentIndex: Index,
+      itemIndex: Index,
+      packageIndex: Index,
+      packageMode: Mode
   ): Option[Call] =
     ua.get(AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex)).map {
       case true =>
-        routes.PackageShippingMarkController.onPageLoad(ua.id, houseConsignmentIndex, itemIndex, packageIndex, houseConsignmentMode, itemMode, packageMode)
+        routes.PackageShippingMarkController.onPageLoad(
+          ua.id,
+          houseConsignmentIndex,
+          itemIndex,
+          packageIndex,
+          houseConsignmentMode,
+          itemMode,
+          packageMode
+        )
       case false =>
         packageMode match {
           case NormalMode =>
-            routes.AddAnotherPackageController.onPageLoad(ua.id, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
+            routes.AddAnotherPackageController.onPageLoad(
+              ua.id,
+              houseConsignmentIndex,
+              itemIndex,
+              houseConsignmentMode,
+              itemMode
+            )
           case CheckMode =>
             controllers.routes.HouseConsignmentController.onPageLoad(ua.id, houseConsignmentIndex)
         }
     }
+
 }
 
 object PackagesNavigator {
@@ -127,5 +162,7 @@ object PackagesNavigator {
 
     def apply(houseConsignmentMode: Mode, itemMode: Mode): PackagesNavigator =
       new PackagesNavigator(houseConsignmentMode, itemMode)
+
   }
+
 }

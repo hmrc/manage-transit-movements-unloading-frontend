@@ -54,7 +54,7 @@ class TypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with G
   private val mockViewModelProvider = mock[TypeViewModelProvider]
 
   private val mockDocumentTypesService: DocumentsService = mock[DocumentsService]
-  private def typeRoute(mode: Mode)                      = routes.TypeController.onPageLoad(arrivalId, mode, documentIndex).url
+  private def typeRoute(mode: Mode) = routes.TypeController.onPageLoad(arrivalId, mode, documentIndex).url
 
   override def beforeEach(): Unit = {
     super.beforeEach()
@@ -81,7 +81,8 @@ class TypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with G
 
         "must populate the view correctly on a GET when the question has previously been answered" in {
 
-          when(mockDocumentTypesService.getDocumentList(any(), any(), any())(any())).thenReturn(Future.successful(transportDocumentList))
+          when(mockDocumentTypesService.getDocumentList(any(), any(), any())(any()))
+            .thenReturn(Future.successful(transportDocumentList))
           val userAnswers = emptyUserAnswers.setValue(TypePage(documentIndex), document1)
           setExistingUserAnswers(userAnswers)
 
@@ -96,13 +97,18 @@ class TypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with G
           status(result) mustEqual OK
 
           contentAsString(result) mustEqual
-            view(filledForm, mrn, arrivalId, CheckMode, transportDocumentList.values, viewModel, documentIndex)(request, messages, frontendAppConfig).toString
+            view(filledForm, mrn, arrivalId, CheckMode, transportDocumentList.values, viewModel, documentIndex)(
+              request,
+              messages,
+              frontendAppConfig
+            ).toString
         }
 
         "must redirect to the next page when valid data is submitted" in {
 
-          when(mockDocumentTypesService.getDocumentList(any(), any(), any())(any())).thenReturn(Future.successful(transportDocumentList))
-          when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+          when(mockDocumentTypesService.getDocumentList(any(), any(), any())(any()))
+            .thenReturn(Future.successful(transportDocumentList))
+          when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
           val userAnswers = emptyUserAnswers.setValue(TypePage(documentIndex), document1)
           setExistingUserAnswers(userAnswers)
@@ -119,7 +125,8 @@ class TypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with G
 
         "must return a Bad Request and errors when invalid data is submitted" in {
 
-          when(mockDocumentTypesService.getDocumentList(any(), any(), any())(any())).thenReturn(Future.successful(transportDocumentList))
+          when(mockDocumentTypesService.getDocumentList(any(), any(), any())(any()))
+            .thenReturn(Future.successful(transportDocumentList))
           val userAnswers = emptyUserAnswers.setValue(TypePage(documentIndex), document1)
           setExistingUserAnswers(userAnswers)
 
@@ -133,7 +140,11 @@ class TypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with G
           status(result) mustEqual BAD_REQUEST
 
           contentAsString(result) mustEqual
-            view(boundForm, mrn, arrivalId, CheckMode, transportDocumentList.values, viewModel, documentIndex)(request, messages, frontendAppConfig).toString
+            view(boundForm, mrn, arrivalId, CheckMode, transportDocumentList.values, viewModel, documentIndex)(
+              request,
+              messages,
+              frontendAppConfig
+            ).toString
         }
 
         "must redirect to Session Expired for a GET if no existing data is found" in {
@@ -168,7 +179,8 @@ class TypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with G
 
         "must populate the view correctly on a GET when the question has previously been answered" in {
 
-          when(mockDocumentTypesService.getDocumentList(any(), any(), any())(any())).thenReturn(Future.successful(supportingDocumentList))
+          when(mockDocumentTypesService.getDocumentList(any(), any(), any())(any()))
+            .thenReturn(Future.successful(supportingDocumentList))
           val userAnswers = emptyUserAnswers.setValue(TypePage(documentIndex), document3)
           setExistingUserAnswers(userAnswers)
 
@@ -183,13 +195,18 @@ class TypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with G
           status(result) mustEqual OK
 
           contentAsString(result) mustEqual
-            view(filledForm, mrn, arrivalId, CheckMode, supportingDocumentList.values, viewModel, documentIndex)(request, messages, frontendAppConfig).toString
+            view(filledForm, mrn, arrivalId, CheckMode, supportingDocumentList.values, viewModel, documentIndex)(
+              request,
+              messages,
+              frontendAppConfig
+            ).toString
         }
 
         "must redirect to the next page when valid data is submitted" in {
 
-          when(mockDocumentTypesService.getDocumentList(any(), any(), any())(any())).thenReturn(Future.successful(supportingDocumentList))
-          when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+          when(mockDocumentTypesService.getDocumentList(any(), any(), any())(any()))
+            .thenReturn(Future.successful(supportingDocumentList))
+          when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
           val userAnswers = emptyUserAnswers.setValue(TypePage(documentIndex), document3)
           setExistingUserAnswers(userAnswers)
@@ -206,7 +223,8 @@ class TypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with G
 
         "must return a Bad Request and errors when invalid data is submitted" in {
 
-          when(mockDocumentTypesService.getDocumentList(any(), any(), any())(any())).thenReturn(Future.successful(supportingDocumentList))
+          when(mockDocumentTypesService.getDocumentList(any(), any(), any())(any()))
+            .thenReturn(Future.successful(supportingDocumentList))
           val userAnswers = emptyUserAnswers.setValue(TypePage(documentIndex), document3)
           setExistingUserAnswers(userAnswers)
 
@@ -220,7 +238,11 @@ class TypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with G
           status(result) mustEqual BAD_REQUEST
 
           contentAsString(result) mustEqual
-            view(boundForm, mrn, arrivalId, CheckMode, supportingDocumentList.values, viewModel, documentIndex)(request, messages, frontendAppConfig).toString
+            view(boundForm, mrn, arrivalId, CheckMode, supportingDocumentList.values, viewModel, documentIndex)(
+              request,
+              messages,
+              frontendAppConfig
+            ).toString
         }
 
         "must redirect to Session Expired for a GET if no existing data is found" in {
@@ -256,7 +278,8 @@ class TypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with G
 
       "must return OK and the correct view for a GET" in {
 
-        when(mockDocumentTypesService.getDocumentList(any(), any(), any())(any())).thenReturn(Future.successful(documentsList))
+        when(mockDocumentTypesService.getDocumentList(any(), any(), any())(any()))
+          .thenReturn(Future.successful(documentsList))
         val userAnswers = emptyUserAnswers
           .setValue(TypePage(Index(0)), document1)
           .setValue(TypePage(Index(1)), document2)
@@ -275,17 +298,22 @@ class TypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with G
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(filledForm, mrn, arrivalId, NormalMode, documentsList.values, viewModel, documentIndex)(request, messages, frontendAppConfig).toString
+          view(filledForm, mrn, arrivalId, NormalMode, documentsList.values, viewModel, documentIndex)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
 
       "must filter out maxed document types that cannot be added any more" in {
 
-        when(mockDocumentTypesService.getDocumentList(any(), any(), any())(any())).thenReturn(Future.successful(documentsList))
+        when(mockDocumentTypesService.getDocumentList(any(), any(), any())(any()))
+          .thenReturn(Future.successful(documentsList))
         val maxTransportLimit = frontendAppConfig.maxTransportDocumentsConsignment
         val supportDocsSize   = 2
 
-        val withTransportDocs = (0 until maxTransportLimit).foldLeft(emptyUserAnswers) {
-          (answers, index) => answers.setValue(TypePage(Index(index)), document1)
+        val withTransportDocs = (0 until maxTransportLimit).foldLeft(emptyUserAnswers) { (answers, index) =>
+          answers.setValue(TypePage(Index(index)), document1)
         }
 
         val withBothDocs = (maxTransportLimit until maxTransportLimit + supportDocsSize).foldLeft(withTransportDocs) {
@@ -308,13 +336,18 @@ class TypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with G
 
         // view should have only support docs listed. new transport docs cannot be added since they reached the limit
         contentAsString(result) mustEqual
-          view(filledForm, mrn, arrivalId, NormalMode, supportingDocumentList.values, viewModel, nextIndex)(request, messages, frontendAppConfig).toString
+          view(filledForm, mrn, arrivalId, NormalMode, supportingDocumentList.values, viewModel, nextIndex)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
 
       "must redirect to the next page when valid data is submitted" in {
 
-        when(mockDocumentTypesService.getDocumentList(any(), any(), any())(any())).thenReturn(Future.successful(transportDocumentList))
-        when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+        when(mockDocumentTypesService.getDocumentList(any(), any(), any())(any()))
+          .thenReturn(Future.successful(transportDocumentList))
+        when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
         val userAnswers = emptyUserAnswers.setValue(TypePage(documentIndex), document1)
         setExistingUserAnswers(userAnswers)
@@ -331,7 +364,8 @@ class TypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with G
 
       "must return a Bad Request and errors when invalid data is submitted" in {
 
-        when(mockDocumentTypesService.getDocumentList(any(), any(), any())(any())).thenReturn(Future.successful(transportDocumentList))
+        when(mockDocumentTypesService.getDocumentList(any(), any(), any())(any()))
+          .thenReturn(Future.successful(transportDocumentList))
         val userAnswers = emptyUserAnswers.setValue(TypePage(documentIndex), document1)
         setExistingUserAnswers(userAnswers)
 
@@ -345,7 +379,11 @@ class TypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with G
         status(result) mustEqual BAD_REQUEST
 
         contentAsString(result) mustEqual
-          view(boundForm, mrn, arrivalId, NormalMode, transportDocumentList.values, viewModel, documentIndex)(request, messages, frontendAppConfig).toString
+          view(boundForm, mrn, arrivalId, NormalMode, transportDocumentList.values, viewModel, documentIndex)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
 
       "must redirect to Session Expired for a GET if no existing data is found" in {
@@ -375,4 +413,5 @@ class TypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with G
       }
     }
   }
+
 }

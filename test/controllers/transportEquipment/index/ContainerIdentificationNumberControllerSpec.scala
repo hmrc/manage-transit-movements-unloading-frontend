@@ -39,11 +39,11 @@ import scala.concurrent.Future
 class ContainerIdentificationNumberControllerSpec extends SpecBase with AppWithDefaultMockFixtures with Generators {
 
   private val formProvider: ContainerIdentificationNumberFormProvider = new ContainerIdentificationNumberFormProvider()
-  private val mockViewModelProvider                                   = mock[ContainerIdentificationNumberViewModelProvider]
-  private val viewModel                                               = arbitrary[ContainerIdentificationNumberViewModel].sample.value
-  private val mode                                                    = NormalMode
-  private val form                                                    = formProvider(viewModel.requiredError, Seq("cin1"))
-  private val validAnswer                                             = "1"
+  private val mockViewModelProvider = mock[ContainerIdentificationNumberViewModelProvider]
+  private val viewModel             = arbitrary[ContainerIdentificationNumberViewModel].sample.value
+  private val mode                  = NormalMode
+  private val form                  = formProvider(viewModel.requiredError, Seq("cin1"))
+  private val validAnswer           = "1"
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -57,7 +57,9 @@ class ContainerIdentificationNumberControllerSpec extends SpecBase with AppWithD
     .thenReturn(viewModel)
 
   lazy val containerIdentificationNumberRoute: String =
-    controllers.transportEquipment.index.routes.ContainerIdentificationNumberController.onPageLoad(arrivalId, equipmentIndex, NormalMode).url
+    controllers.transportEquipment.index.routes.ContainerIdentificationNumberController
+      .onPageLoad(arrivalId, equipmentIndex, NormalMode)
+      .url
 
   "ContainerIdentificationNumber Controller" - {
 
@@ -92,7 +94,7 @@ class ContainerIdentificationNumberControllerSpec extends SpecBase with AppWithD
     }
 
     "must redirect to the next page when valid data is submitted" in {
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       setExistingUserAnswers(emptyUserAnswers)
 

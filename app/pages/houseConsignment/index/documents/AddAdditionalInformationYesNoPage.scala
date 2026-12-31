@@ -23,7 +23,8 @@ import pages.sections.houseConsignment.index.documents.DocumentSection
 
 import scala.util.Try
 
-case class AddAdditionalInformationYesNoPage(houseConsignmentIndex: Index, documentIndex: Index) extends QuestionPage[Boolean] {
+case class AddAdditionalInformationYesNoPage(houseConsignmentIndex: Index, documentIndex: Index)
+    extends QuestionPage[Boolean] {
 
   override def path: JsPath = DocumentSection(houseConsignmentIndex, documentIndex).path \ toString
 

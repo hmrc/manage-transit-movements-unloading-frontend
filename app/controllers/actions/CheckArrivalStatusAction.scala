@@ -27,15 +27,18 @@ import uk.gov.hmrc.play.http.HeaderCarrierConverter
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
-class CheckArrivalStatusProvider @Inject() (unloadingPermissionMessageService: UnloadingPermissionMessageService)(implicit ec: ExecutionContext) {
+class CheckArrivalStatusProvider @Inject() (unloadingPermissionMessageService: UnloadingPermissionMessageService)(
+    implicit ec: ExecutionContext
+) {
 
   def apply(arrivalId: ArrivalId): ActionFilter[IdentifierRequest] =
     new ArrivalStatusAction(arrivalId, unloadingPermissionMessageService)
+
 }
 
 class ArrivalStatusAction(
-  arrivalId: ArrivalId,
-  unloadingPermissionMessageService: UnloadingPermissionMessageService
+    arrivalId: ArrivalId,
+    unloadingPermissionMessageService: UnloadingPermissionMessageService
 )(implicit protected val executionContext: ExecutionContext)
     extends ActionFilter[IdentifierRequest] {
 

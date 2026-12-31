@@ -35,21 +35,20 @@ class DangerousGoodsAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(Gen.alphaNumStr) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(Gen.alphaNumStr) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new DangerousGoodsAnswerHelper(answers, hcIndex, itemIndex, additionalReferenceIndex)
-              val result = helper.dangerousGoodsRow.value
+            val helper = new DangerousGoodsAnswerHelper(answers, hcIndex, itemIndex, additionalReferenceIndex)
+            val result = helper.dangerousGoodsRow.value
 
-              result.key.value mustEqual "UN number 1"
-              result.value.value mustEqual value
-              result.actions must not be defined
+            result.key.value mustEqual "UN number 1"
+            result.value.value mustEqual value
+            result.actions must not be defined
 
           }
-        }
       }
     }
   }
+
 }

@@ -60,4 +60,5 @@ object Procedure {
       case (Some(true), Some(true), Some(false)) => RevisedAndGoodsNotTooLarge
       case _                                     => Unrevised
     }
+
 }

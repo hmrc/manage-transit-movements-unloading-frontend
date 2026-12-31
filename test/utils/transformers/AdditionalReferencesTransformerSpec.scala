@@ -26,7 +26,10 @@ import org.mockito.Mockito.when
 import org.scalacheck.Arbitrary.arbitrary
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import pages.additionalReference.AdditionalReferenceTypePage
-import pages.houseConsignment.index.items.additionalReference.{AdditionalReferenceInCL234Page, AdditionalReferenceTypePage as AdditionalReferenceTypeItemPage}
+import pages.houseConsignment.index.items.additionalReference.{
+  AdditionalReferenceInCL234Page,
+  AdditionalReferenceTypePage as AdditionalReferenceTypeItemPage
+}
 import pages.sections.houseConsignment.index.items.additionalReference.AdditionalReferenceSection
 import services.ReferenceDataService
 
@@ -37,26 +40,28 @@ class AdditionalReferencesTransformerSpec extends SpecBase with ScalaCheckProper
 
   private lazy val mockReferenceDataService: ReferenceDataService = mock[ReferenceDataService]
 
-  private val transformer: AdditionalReferencesTransformer = new AdditionalReferencesTransformer(mockReferenceDataService)
+  private val transformer: AdditionalReferencesTransformer = new AdditionalReferencesTransformer(
+    mockReferenceDataService
+  )
 
   "must transform data" in {
 
     val additionalReferences: Seq[AdditionalReferenceType02] = arbitrary[Seq[AdditionalReferenceType02]].sample.value
 
-    additionalReferences.map {
-      additionalReference =>
-        when(mockReferenceDataService.getAdditionalReference(eqTo(additionalReference.typeValue))(any()))
-          .thenReturn(
-            Future.successful(AdditionalReferenceType(documentType = additionalReference.typeValue, description = "describe me"))
+    additionalReferences.map { additionalReference =>
+      when(mockReferenceDataService.getAdditionalReference(eqTo(additionalReference.typeValue))(any()))
+        .thenReturn(
+          Future.successful(
+            AdditionalReferenceType(documentType = additionalReference.typeValue, description = "describe me")
           )
+        )
     }
 
     val result = transformer.transform(additionalReferences).apply(emptyUserAnswers).futureValue
 
-    additionalReferences.zipWithIndex.map {
-      case (refType, i) =>
-        result.getValue(AdditionalReferenceTypePage(Index(i))).documentType mustEqual refType.typeValue
-        result.getValue(AdditionalReferenceTypePage(Index(i))).description mustEqual "describe me"
+    additionalReferences.zipWithIndex.map { case (refType, i) =>
+      result.getValue(AdditionalReferenceTypePage(Index(i))).documentType mustEqual refType.typeValue
+      result.getValue(AdditionalReferenceTypePage(Index(i))).description mustEqual "describe me"
 
     }
   }
@@ -67,19 +72,21 @@ class AdditionalReferencesTransformerSpec extends SpecBase with ScalaCheckProper
 
     val additionalReferences: Seq[AdditionalReferenceType02] = arbitrary[Seq[AdditionalReferenceType02]].sample.value
 
-    additionalReferences.map {
-      additionalReference =>
-        when(mockReferenceDataService.getAdditionalReference(eqTo(additionalReference.typeValue))(any()))
-          .thenReturn(
-            Future.successful(AdditionalReferenceType(documentType = additionalReference.typeValue, description = "describe me"))
+    additionalReferences.map { additionalReference =>
+      when(mockReferenceDataService.getAdditionalReference(eqTo(additionalReference.typeValue))(any()))
+        .thenReturn(
+          Future.successful(
+            AdditionalReferenceType(documentType = additionalReference.typeValue, description = "describe me")
           )
+        )
     }
     val result = transformer.transform(additionalReferences, hcIndex).apply(emptyUserAnswers).futureValue
 
-    additionalReferences.zipWithIndex.map {
-      case (refType, i) =>
-        result.getSequenceNumber(AdditionalReferenceSection(hcIndex, Index(i))) mustEqual refType.sequenceNumber
-        result.getValue(HouseConsignmentAdditionalReferenceTypePage(hcIndex, Index(i))).documentType mustEqual refType.typeValue
+    additionalReferences.zipWithIndex.map { case (refType, i) =>
+      result.getSequenceNumber(AdditionalReferenceSection(hcIndex, Index(i))) mustEqual refType.sequenceNumber
+      result
+        .getValue(HouseConsignmentAdditionalReferenceTypePage(hcIndex, Index(i)))
+        .documentType mustEqual refType.typeValue
     }
   }
 
@@ -88,48 +95,57 @@ class AdditionalReferencesTransformerSpec extends SpecBase with ScalaCheckProper
     "when is docTypeExcise" in {
       val additionalReferences: Seq[AdditionalReferenceType01] = arbitrary[Seq[AdditionalReferenceType01]].sample.value
 
-      additionalReferences.map {
-        additionalReference =>
-          when(mockReferenceDataService.getAdditionalReference(eqTo(additionalReference.typeValue))(any()))
-            .thenReturn(
-              Future.successful(AdditionalReferenceType(documentType = additionalReference.typeValue, description = "describe me"))
+      additionalReferences.map { additionalReference =>
+        when(mockReferenceDataService.getAdditionalReference(eqTo(additionalReference.typeValue))(any()))
+          .thenReturn(
+            Future.successful(
+              AdditionalReferenceType(documentType = additionalReference.typeValue, description = "describe me")
             )
+          )
       }
 
       when(mockReferenceDataService.isDocumentTypeExcise(any())(any())).thenReturn(Future.successful(true))
 
       val result = transformer.transform(additionalReferences, hcIndex, itemIndex).apply(emptyUserAnswers).futureValue
 
-      additionalReferences.zipWithIndex.map {
-        case (refType, i) =>
-          result.getSequenceNumber(AdditionalReferenceSection(hcIndex, itemIndex, Index(i))) mustEqual refType.sequenceNumber
-          result.getValue(AdditionalReferenceTypeItemPage(hcIndex, itemIndex, Index(i))).documentType mustEqual refType.typeValue
-          result.getValue(AdditionalReferenceInCL234Page(hcIndex, itemIndex, Index(i))) mustEqual true
+      additionalReferences.zipWithIndex.map { case (refType, i) =>
+        result.getSequenceNumber(
+          AdditionalReferenceSection(hcIndex, itemIndex, Index(i))
+        ) mustEqual refType.sequenceNumber
+        result
+          .getValue(AdditionalReferenceTypeItemPage(hcIndex, itemIndex, Index(i)))
+          .documentType mustEqual refType.typeValue
+        result.getValue(AdditionalReferenceInCL234Page(hcIndex, itemIndex, Index(i))) mustEqual true
       }
     }
 
     "when is not docTypeExcise" in {
       val additionalReferences: Seq[AdditionalReferenceType01] = arbitrary[Seq[AdditionalReferenceType01]].sample.value
 
-      additionalReferences.map {
-        additionalReference =>
-          when(mockReferenceDataService.getAdditionalReference(eqTo(additionalReference.typeValue))(any()))
-            .thenReturn(
-              Future.successful(AdditionalReferenceType(documentType = additionalReference.typeValue, description = "describe me"))
+      additionalReferences.map { additionalReference =>
+        when(mockReferenceDataService.getAdditionalReference(eqTo(additionalReference.typeValue))(any()))
+          .thenReturn(
+            Future.successful(
+              AdditionalReferenceType(documentType = additionalReference.typeValue, description = "describe me")
             )
+          )
       }
 
       when(mockReferenceDataService.isDocumentTypeExcise(any())(any())).thenReturn(Future.successful(false))
 
       val result = transformer.transform(additionalReferences, hcIndex, itemIndex).apply(emptyUserAnswers).futureValue
 
-      additionalReferences.zipWithIndex.map {
-        case (refType, i) =>
-          result.getSequenceNumber(AdditionalReferenceSection(hcIndex, itemIndex, Index(i))) mustEqual refType.sequenceNumber
-          result.getValue(AdditionalReferenceTypeItemPage(hcIndex, itemIndex, Index(i))).documentType mustEqual refType.typeValue
-          result.getValue(AdditionalReferenceInCL234Page(hcIndex, itemIndex, Index(i))) mustEqual false
+      additionalReferences.zipWithIndex.map { case (refType, i) =>
+        result.getSequenceNumber(
+          AdditionalReferenceSection(hcIndex, itemIndex, Index(i))
+        ) mustEqual refType.sequenceNumber
+        result
+          .getValue(AdditionalReferenceTypeItemPage(hcIndex, itemIndex, Index(i)))
+          .documentType mustEqual refType.typeValue
+        result.getValue(AdditionalReferenceInCL234Page(hcIndex, itemIndex, Index(i))) mustEqual false
       }
     }
 
   }
+
 }

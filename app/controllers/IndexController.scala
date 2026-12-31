@@ -31,19 +31,19 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class IndexController @Inject() (
-  val controllerComponents: MessagesControllerComponents,
-  identify: IdentifierAction,
-  unloadingPermission: UnloadingPermissionActionProvider,
-  sessionRepository: SessionRepository,
-  dateTimeService: DateTimeService,
-  dataTransformer: IE043Transformer
+    val controllerComponents: MessagesControllerComponents,
+    identify: IdentifierAction,
+    unloadingPermission: UnloadingPermissionActionProvider,
+    sessionRepository: SessionRepository,
+    dateTimeService: DateTimeService,
+    dataTransformer: IE043Transformer
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport
     with Logging {
 
-  def unloadingRemarks(arrivalId: ArrivalId, messageId: String): Action[AnyContent] = (identify andThen unloadingPermission(arrivalId)).async {
-    implicit request =>
+  def unloadingRemarks(arrivalId: ArrivalId, messageId: String): Action[AnyContent] =
+    identify.andThen(unloadingPermission(arrivalId)).async { implicit request =>
       for {
         userAnswers <- sessionRepository.get(arrivalId, request.eoriNumber).flatMap {
           case Some(value) =>
@@ -61,5 +61,6 @@ class IndexController @Inject() (
         }
         _ <- sessionRepository.set(userAnswers)
       } yield Redirect(controllers.routes.NewAuthYesNoController.onPageLoad(arrivalId, NormalMode))
-  }
+    }
+
 }

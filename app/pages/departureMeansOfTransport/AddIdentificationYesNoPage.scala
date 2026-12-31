@@ -34,4 +34,5 @@ case class AddIdentificationYesNoPage(transportMeansIndex: Index) extends Questi
       case Some(false) => userAnswers.remove(TransportMeansIdentificationPage(transportMeansIndex))
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

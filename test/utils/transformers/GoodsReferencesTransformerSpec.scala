@@ -31,16 +31,14 @@ class GoodsReferencesTransformerSpec extends SpecBase with ScalaCheckPropertyChe
 
   private val transformer = new GoodsReferencesTransformer()
 
-  "must transform data" in {
-    forAll(arbitrary[Seq[GoodsReferenceType01]]) {
-      goodsReferences =>
-        val result = transformer.transform(goodsReferences, equipmentIndex).apply(emptyUserAnswers).futureValue
+  "must transform data" in
+    forAll(arbitrary[Seq[GoodsReferenceType01]]) { goodsReferences =>
+      val result = transformer.transform(goodsReferences, equipmentIndex).apply(emptyUserAnswers).futureValue
 
-        goodsReferences.zipWithIndex.map {
-          case (goodsReference, i) =>
-            result.getSequenceNumber(ItemSection(equipmentIndex, Index(i))) mustEqual goodsReference.sequenceNumber
-            result.getValue(ItemPage(equipmentIndex, Index(i))) mustEqual goodsReference.declarationGoodsItemNumber
-        }
+      goodsReferences.zipWithIndex.map { case (goodsReference, i) =>
+        result.getSequenceNumber(ItemSection(equipmentIndex, Index(i))) mustEqual goodsReference.sequenceNumber
+        result.getValue(ItemPage(equipmentIndex, Index(i))) mustEqual goodsReference.declarationGoodsItemNumber
+      }
     }
-  }
+
 }

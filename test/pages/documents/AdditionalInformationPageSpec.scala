@@ -28,4 +28,5 @@ class AdditionalInformationPageSpec extends PageBehaviours {
 
     beRemovable[String](AdditionalInformationPage(documentIndex))
   }
+
 }

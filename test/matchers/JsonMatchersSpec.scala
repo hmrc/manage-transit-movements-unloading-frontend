@@ -86,4 +86,5 @@ class JsonMatchersSpec extends AnyFreeSpec with Matchers with JsonMatchers with 
       ex.message.value mustEqual """{"foo":1} did not match for key(s) foo"""
     }
   }
+
 }

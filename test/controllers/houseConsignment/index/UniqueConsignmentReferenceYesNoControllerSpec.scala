@@ -89,7 +89,7 @@ class UniqueConsignmentReferenceYesNoControllerSpec extends SpecBase with AppWit
 
       setExistingUserAnswers(emptyUserAnswers)
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, uniqueConsignmentReferenceNumberYesNoRoute)
         .withFormUrlEncodedBody(("value", "true"))
@@ -107,7 +107,8 @@ class UniqueConsignmentReferenceYesNoControllerSpec extends SpecBase with AppWit
 
       val invalidAnswer = ""
 
-      val request    = FakeRequest(POST, uniqueConsignmentReferenceNumberYesNoRoute).withFormUrlEncodedBody(("value", invalidAnswer))
+      val request =
+        FakeRequest(POST, uniqueConsignmentReferenceNumberYesNoRoute).withFormUrlEncodedBody(("value", invalidAnswer))
       val filledForm = form.bind(Map("value" -> invalidAnswer))
 
       val result = route(app, request).value
@@ -147,4 +148,5 @@ class UniqueConsignmentReferenceYesNoControllerSpec extends SpecBase with AppWit
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

@@ -29,4 +29,5 @@ class DepartureMeansOfTransportCountryPageSpec extends PageBehaviours {
 
     beRemovable[Country](CountryPage(index))
   }
+
 }

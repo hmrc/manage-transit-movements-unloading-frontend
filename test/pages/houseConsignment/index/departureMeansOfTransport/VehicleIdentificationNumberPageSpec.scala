@@ -28,4 +28,5 @@ class VehicleIdentificationNumberPageSpec extends PageBehaviours {
 
     beRemovable[String](VehicleIdentificationNumberPage(houseConsignmentIndex, index))
   }
+
 }

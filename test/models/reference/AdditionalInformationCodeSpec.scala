@@ -29,68 +29,58 @@ class AdditionalInformationCodeSpec extends SpecBase with ScalaCheckPropertyChec
 
   "AdditionalInformationCode" - {
 
-    "must serialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val value = AdditionalInformationCode(code, description)
-          Json.toJson(value) mustEqual Json.parse(s"""
-              |{
-              |  "code": "$code",
-              |  "description": "$description"
-              |}
-              |""".stripMargin)
+    "must serialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val value = AdditionalInformationCode(code, description)
+        Json.toJson(value) mustEqual Json.parse(s"""
+                                                   |{
+                                                   |  "code": "$code",
+                                                   |  "description": "$description"
+                                                   |}
+                                                   |""".stripMargin)
       }
-    }
 
     "must deserialise" - {
-      "when reading from mongo" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (code, description) =>
-            val value = AdditionalInformationCode(code, description)
-            Json
-              .parse(s"""
-                   |{
-                   |  "code": "$code",
-                   |  "description": "$description"
-                   |}
-                   |""".stripMargin)
-              .as[AdditionalInformationCode] mustEqual value
+      "when reading from mongo" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+          val value = AdditionalInformationCode(code, description)
+          Json
+            .parse(s"""
+                      |{
+                      |  "code": "$code",
+                      |  "description": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[AdditionalInformationCode] mustEqual value
         }
-      }
 
-      "when reading from reference data" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (code, description) =>
-            val value = AdditionalInformationCode(code, description)
-            Json
-              .parse(s"""
-                         |{
-                         |  "key": "$code",
-                         |  "value": "$description"
-                         |}
-                         |""".stripMargin)
-              .as[AdditionalInformationCode](AdditionalInformationCode.reads) mustEqual value
+      "when reading from reference data" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+          val value = AdditionalInformationCode(code, description)
+          Json
+            .parse(s"""
+                      |{
+                      |  "key": "$code",
+                      |  "value": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[AdditionalInformationCode](AdditionalInformationCode.reads) mustEqual value
         }
-      }
     }
 
-    "must convert to select item" in {
-      forAll(arbitrary[AdditionalInformationCode], arbitrary[Boolean]) {
-        (value, selected) =>
-          value.toSelectItem(selected) mustEqual SelectItem(
-            Some(value.code),
-            s"${value.code} - ${value.description}",
-            selected
-          )
+    "must convert to select item" in
+      forAll(arbitrary[AdditionalInformationCode], arbitrary[Boolean]) { (value, selected) =>
+        value.toSelectItem(selected) mustEqual SelectItem(
+          Some(value.code),
+          s"${value.code} - ${value.description}",
+          selected
+        )
       }
-    }
 
-    "must format as string" in {
-      forAll(arbitrary[AdditionalInformationCode]) {
-        value =>
-          value.toString mustEqual s"${value.code} - ${value.description}"
+    "must format as string" in
+      forAll(arbitrary[AdditionalInformationCode]) { value =>
+        value.toString mustEqual s"${value.code} - ${value.description}"
       }
-    }
 
     "must order" in {
       val value1 = AdditionalInformationCode("B", "Description 1")
@@ -108,4 +98,5 @@ class AdditionalInformationCodeSpec extends SpecBase with ScalaCheckPropertyChec
       )
     }
   }
+
 }

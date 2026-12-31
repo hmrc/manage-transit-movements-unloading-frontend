@@ -26,10 +26,13 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class TransitOperationTransformer @Inject() (
-  referenceDataService: ReferenceDataService
+    referenceDataService: ReferenceDataService
 )(implicit ec: ExecutionContext)
     extends PageTransformer {
 
-  def transform(transitOperation: TransitOperationType10)(implicit hc: HeaderCarrier): UserAnswers => Future[UserAnswers] =
+  def transform(transitOperation: TransitOperationType10)(
+      implicit hc: HeaderCarrier
+  ): UserAnswers => Future[UserAnswers] =
     set(SecurityTypePage, transitOperation.security, referenceDataService.getSecurityType)
+
 }

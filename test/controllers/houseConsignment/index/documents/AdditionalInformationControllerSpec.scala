@@ -46,7 +46,10 @@ class AdditionalInformationControllerSpec extends SpecBase with AppWithDefaultMo
   private val documentMode         = NormalMode
 
   private lazy val additionalInformationRoute =
-    routes.AdditionalInformationController.onPageLoad(arrivalId, houseConsignmentMode, documentMode, houseConsignmentIndex, documentIndex).url
+    routes.AdditionalInformationController
+      .onPageLoad(arrivalId, houseConsignmentMode, documentMode, houseConsignmentIndex, documentIndex)
+      .url
+
   private val mockViewModelProvider = mock[AdditionalInformationViewModelProvider]
 
   override def beforeEach(): Unit = {
@@ -61,7 +64,8 @@ class AdditionalInformationControllerSpec extends SpecBase with AppWithDefaultMo
     super
       .guiceApplicationBuilder()
       .overrides(
-        bind[HouseConsignmentDocumentNavigatorProvider].toInstance(FakeHouseConsignmentNavigators.fakeDocumentNavigatorProvider),
+        bind[HouseConsignmentDocumentNavigatorProvider]
+          .toInstance(FakeHouseConsignmentNavigators.fakeDocumentNavigatorProvider),
         bind(classOf[AdditionalInformationViewModelProvider]).toInstance(mockViewModelProvider)
       )
 
@@ -79,12 +83,16 @@ class AdditionalInformationControllerSpec extends SpecBase with AppWithDefaultMo
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, mrn, arrivalId, houseConsignmentMode, documentMode, viewModel, houseConsignmentIndex, documentIndex)(request, messages).toString
+        view(form, mrn, arrivalId, houseConsignmentMode, documentMode, viewModel, houseConsignmentIndex, documentIndex)(
+          request,
+          messages
+        ).toString
     }
 
     "must populate the view correctly on a GET when the question has previously been answered" in {
 
-      val userAnswers = emptyUserAnswers.setValue(AdditionalInformationPage(houseConsignmentIndex, documentIndex), "testString")
+      val userAnswers =
+        emptyUserAnswers.setValue(AdditionalInformationPage(houseConsignmentIndex, documentIndex), "testString")
       setExistingUserAnswers(userAnswers)
 
       val request = FakeRequest(GET, additionalInformationRoute)
@@ -98,14 +106,23 @@ class AdditionalInformationControllerSpec extends SpecBase with AppWithDefaultMo
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(filledForm, mrn, arrivalId, houseConsignmentMode, documentMode, viewModel, houseConsignmentIndex, documentIndex)(request, messages).toString
+        view(
+          filledForm,
+          mrn,
+          arrivalId,
+          houseConsignmentMode,
+          documentMode,
+          viewModel,
+          houseConsignmentIndex,
+          documentIndex
+        )(request, messages).toString
     }
 
     "must redirect to the next page when valid data is submitted" in {
 
       setExistingUserAnswers(emptyUserAnswers)
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, additionalInformationRoute)
         .withFormUrlEncodedBody(("value", "testString"))
@@ -133,7 +150,16 @@ class AdditionalInformationControllerSpec extends SpecBase with AppWithDefaultMo
       val view = injector.instanceOf[AdditionalInformationView]
 
       contentAsString(result) mustEqual
-        view(filledForm, mrn, arrivalId, houseConsignmentMode, documentMode, viewModel, houseConsignmentIndex, documentIndex)(request, messages).toString
+        view(
+          filledForm,
+          mrn,
+          arrivalId,
+          houseConsignmentMode,
+          documentMode,
+          viewModel,
+          houseConsignmentIndex,
+          documentIndex
+        )(request, messages).toString
     }
 
     "must redirect to Session Expired for a GET if no existing data is found" in {
@@ -163,4 +189,5 @@ class AdditionalInformationControllerSpec extends SpecBase with AppWithDefaultMo
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

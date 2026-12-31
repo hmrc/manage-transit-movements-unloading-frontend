@@ -61,12 +61,12 @@ trait UserAnswersGenerator extends TryValues {
         mrn = mrn,
         eoriNumber = eoriNumber,
         ie043Data = ie043Data,
-        data = data.foldLeft(Json.obj()) {
-          case (obj, (path, value)) =>
-            obj.setObject(path.path, value).get
+        data = data.foldLeft(Json.obj()) { case (obj, (path, value)) =>
+          obj.setObject(path.path, value).get
         },
         lastUpdated = Instant.now
       )
     }
   }
+
 }

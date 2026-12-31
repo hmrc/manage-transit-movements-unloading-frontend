@@ -35,15 +35,19 @@ case class AdditionalReferenceTypePage(houseConsignmentIndex: Index, itemIndex: 
 
   override def valueInIE043(ie043: Seq[AdditionalReferenceType01], sequenceNumber: Option[BigInt]): Option[String] =
     ie043
-      .find {
-        x => sequenceNumber.contains(x.sequenceNumber)
-      }
+      .find(x => sequenceNumber.contains(x.sequenceNumber))
       .map(_.typeValue)
+
 }
 
-case class AdditionalReferenceInCL234Page(houseConsignmentIndex: Index, itemIndex: Index, additionalReferenceIndex: Index) extends QuestionPage[Boolean] {
+case class AdditionalReferenceInCL234Page(
+    houseConsignmentIndex: Index,
+    itemIndex: Index,
+    additionalReferenceIndex: Index
+) extends QuestionPage[Boolean] {
 
-  override def path: JsPath = AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, additionalReferenceIndex).path \ toString
+  override def path: JsPath =
+    AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, additionalReferenceIndex).path \ toString
 
   override def toString: String = "isInCL234"
 
@@ -55,4 +59,5 @@ case class AdditionalReferenceInCL234Page(houseConsignmentIndex: Index, itemInde
       case _                                  => super.cleanup(value, userAnswers)
     }
   }
+
 }

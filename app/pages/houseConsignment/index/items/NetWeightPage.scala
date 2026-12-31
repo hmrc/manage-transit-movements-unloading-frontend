@@ -29,6 +29,10 @@ case class NetWeightPage(houseConsignmentIndex: Index, itemIndex: Index)
 
   override def toString: String = "netMass"
 
-  override def valueInIE043(ie043: Option[CUSTOM_GoodsMeasureType05], sequenceNumber: Option[BigInt]): Option[BigDecimal] =
+  override def valueInIE043(
+      ie043: Option[CUSTOM_GoodsMeasureType05],
+      sequenceNumber: Option[BigInt]
+  ): Option[BigDecimal] =
     ie043.flatMap(_.netMass)
+
 }

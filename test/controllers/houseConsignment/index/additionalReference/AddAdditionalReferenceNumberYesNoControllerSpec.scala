@@ -34,21 +34,28 @@ import scala.concurrent.Future
 class AddAdditionalReferenceNumberYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures {
 
   private val formProvider = new YesNoFormProvider()
-  private val form         = formProvider("houseConsignment.index.additionalReference.addAdditionalReferenceNumberYesNo")
+  private val form = formProvider("houseConsignment.index.additionalReference.addAdditionalReferenceNumberYesNo")
 
   private val houseConsignmentMode    = NormalMode
   private val additionalReferenceMode = NormalMode
 
   private lazy val additionalReferenceNumberYesNoRoute =
     routes.AddAdditionalReferenceNumberYesNoController
-      .onPageLoad(arrivalId, houseConsignmentMode, additionalReferenceMode, houseConsignmentIndex, additionalReferenceIndex)
+      .onPageLoad(
+        arrivalId,
+        houseConsignmentMode,
+        additionalReferenceMode,
+        houseConsignmentIndex,
+        additionalReferenceIndex
+      )
       .url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
       .guiceApplicationBuilder()
       .overrides(
-        bind[AdditionalReferenceNavigatorProvider].toInstance(FakeHouseConsignmentNavigators.fakeAdditionalReferenceNavigatorProvider)
+        bind[AdditionalReferenceNavigatorProvider]
+          .toInstance(FakeHouseConsignmentNavigators.fakeAdditionalReferenceNavigatorProvider)
       )
 
   "AddAdditionalReferenceNumberYesNoController Controller" - {
@@ -66,12 +73,23 @@ class AddAdditionalReferenceNumberYesNoControllerSpec extends SpecBase with AppW
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, mrn, arrivalId, houseConsignmentMode, additionalReferenceMode, houseConsignmentIndex, additionalReferenceIndex)(request, messages).toString
+        view(
+          form,
+          mrn,
+          arrivalId,
+          houseConsignmentMode,
+          additionalReferenceMode,
+          houseConsignmentIndex,
+          additionalReferenceIndex
+        )(request, messages).toString
     }
 
     "must populate the view correctly on a GET when the question has previously been answered" in {
 
-      val userAnswers = emptyUserAnswers.setValue(AddHouseConsignmentAdditionalReferenceNumberYesNoPage(houseConsignmentIndex, additionalReferenceIndex), true)
+      val userAnswers = emptyUserAnswers.setValue(
+        AddHouseConsignmentAdditionalReferenceNumberYesNoPage(houseConsignmentIndex, additionalReferenceIndex),
+        true
+      )
       setExistingUserAnswers(userAnswers)
 
       val request = FakeRequest(GET, additionalReferenceNumberYesNoRoute)
@@ -85,16 +103,22 @@ class AddAdditionalReferenceNumberYesNoControllerSpec extends SpecBase with AppW
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(filledForm, mrn, arrivalId, houseConsignmentMode, additionalReferenceMode, houseConsignmentIndex, additionalReferenceIndex)(request,
-                                                                                                                                         messages
-        ).toString
+        view(
+          filledForm,
+          mrn,
+          arrivalId,
+          houseConsignmentMode,
+          additionalReferenceMode,
+          houseConsignmentIndex,
+          additionalReferenceIndex
+        )(request, messages).toString
     }
 
     "must redirect to the next page when valid data is submitted" in {
 
       setExistingUserAnswers(emptyUserAnswers)
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, additionalReferenceNumberYesNoRoute)
         .withFormUrlEncodedBody(("value", "true"))
@@ -122,9 +146,15 @@ class AddAdditionalReferenceNumberYesNoControllerSpec extends SpecBase with AppW
       val view = injector.instanceOf[AddAdditionalReferenceNumberYesNoView]
 
       contentAsString(result) mustEqual
-        view(filledForm, mrn, arrivalId, houseConsignmentMode, additionalReferenceMode, houseConsignmentIndex, additionalReferenceIndex)(request,
-                                                                                                                                         messages
-        ).toString
+        view(
+          filledForm,
+          mrn,
+          arrivalId,
+          houseConsignmentMode,
+          additionalReferenceMode,
+          houseConsignmentIndex,
+          additionalReferenceIndex
+        )(request, messages).toString
     }
 
     "must redirect to Session Expired for a GET if no existing data is found" in {
@@ -154,4 +184,5 @@ class AddAdditionalReferenceNumberYesNoControllerSpec extends SpecBase with AppW
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

@@ -29,8 +29,9 @@ class UnloadingCommentsFormProvider @Inject() extends Mappings {
     Form(
       "value" -> text("unloadingComments.error.required")
         .verifying(
-          forms.StopOnFirstFail[String](maxLength(RemarksNonConform.unloadingCommentsLength, "unloadingComments.error.length"),
-                                        regexp(stringFieldRegexComma, "unloadingComments.error.invalid")
+          forms.StopOnFirstFail[String](
+            maxLength(RemarksNonConform.unloadingCommentsLength, "unloadingComments.error.length"),
+            regexp(stringFieldRegexComma, "unloadingComments.error.invalid")
           )
         )
     )

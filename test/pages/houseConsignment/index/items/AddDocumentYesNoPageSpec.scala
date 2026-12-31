@@ -50,4 +50,5 @@ class AddDocumentYesNoPageSpec extends PageBehaviours {
       result.get(DocumentsSection(houseConsignmentIndex, itemIndex)) mustBe defined
     }
   }
+
 }

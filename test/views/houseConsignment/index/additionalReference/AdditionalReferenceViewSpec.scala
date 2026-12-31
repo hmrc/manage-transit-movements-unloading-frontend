@@ -43,22 +43,22 @@ class AdditionalReferenceViewSpec extends InputSelectViewBehaviours[AdditionalRe
       .instanceOf[AdditionalReferenceTypeView]
       .apply(form, mrn, values, viewModel)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[AdditionalReferenceType] = arbitraryAdditionalReference
+  override implicit val arbitraryT: Arbitrary[AdditionalReferenceType] = arbitraryAdditionalReference
 
   override val prefix: String =
     "houseConsignment.index.additionalReference.additionalReference"
 
-  behave like pageWithTitle(text = viewModel.title)
+  behave.like(pageWithTitle(text = viewModel.title))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading(text = viewModel.heading)
+  behave.like(pageWithHeading(text = viewModel.heading))
 
-  behave like pageWithSelect()
+  behave.like(pageWithSelect())
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 
-  behave like pageWithHint("Enter the reference name or code, like Carrier (AEO certificate number) or Y028.")
+  behave.like(pageWithHint("Enter the reference name or code, like Carrier (AEO certificate number) or Y028."))
 }

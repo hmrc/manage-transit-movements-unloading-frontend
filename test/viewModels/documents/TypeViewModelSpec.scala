@@ -43,21 +43,20 @@ class TypeViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with Sc
     }
   }
 
-  "when transport documents reached max limit" in {
-    forAll(arbitrary[Mode]) {
-      mode =>
-        val result = new TypeViewModelProvider().apply(mode, ConsignmentLevelDocuments(0, frontendAppConfig.maxTransportDocumentsConsignment))
+  "when transport documents reached max limit" in
+    forAll(arbitrary[Mode]) { mode =>
+      val result = new TypeViewModelProvider()
+        .apply(mode, ConsignmentLevelDocuments(0, frontendAppConfig.maxTransportDocumentsConsignment))
 
-        result.maxLimitLabelForType.get mustEqual "You cannot add any more transport documents to all items. To add another, you need to remove one first. You can, however, still add a supporting document to your items."
+      result.maxLimitLabelForType.get mustEqual "You cannot add any more transport documents to all items. To add another, you need to remove one first. You can, however, still add a supporting document to your items."
     }
-  }
 
-  "when supporting documents reached max limit" in {
-    forAll(arbitrary[Mode]) {
-      mode =>
-        val result = new TypeViewModelProvider().apply(mode, ConsignmentLevelDocuments(frontendAppConfig.maxSupportingDocumentsConsignment, 0))
+  "when supporting documents reached max limit" in
+    forAll(arbitrary[Mode]) { mode =>
+      val result = new TypeViewModelProvider()
+        .apply(mode, ConsignmentLevelDocuments(frontendAppConfig.maxSupportingDocumentsConsignment, 0))
 
-        result.maxLimitLabelForType.get mustEqual "You cannot add any more supporting documents to all items. To add another, you need to remove one first. You can, however, still add a transport document to your items."
+      result.maxLimitLabelForType.get mustEqual "You cannot add any more supporting documents to all items. To add another, you need to remove one first. You can, however, still add a transport document to your items."
     }
-  }
+
 }

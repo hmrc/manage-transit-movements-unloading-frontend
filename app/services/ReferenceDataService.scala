@@ -27,7 +27,10 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 import scala.util.matching.Regex
 
-class ReferenceDataService @Inject() (frontendAppConfig: FrontendAppConfig, referenceDataConnector: ReferenceDataConnector)(implicit ec: ExecutionContext) {
+class ReferenceDataService @Inject() (
+    frontendAppConfig: FrontendAppConfig,
+    referenceDataConnector: ReferenceDataConnector
+)(implicit ec: ExecutionContext) {
 
   private lazy val cusCodeRegex: Regex = "^\\d{7}-\\d$".r
 
@@ -127,7 +130,9 @@ class ReferenceDataService @Inject() (frontendAppConfig: FrontendAppConfig, refe
       .map(_.resolve())
       .map(_.toSeq)
 
-  def getMeansOfTransportIdentificationType(code: String)(implicit hc: HeaderCarrier): Future[TransportMeansIdentification] =
+  def getMeansOfTransportIdentificationType(
+      code: String
+  )(implicit hc: HeaderCarrier): Future[TransportMeansIdentification] =
     referenceDataConnector
       .getMeansOfTransportIdentificationType(code)
       .map(_.resolve())
@@ -152,7 +157,9 @@ class ReferenceDataService @Inject() (frontendAppConfig: FrontendAppConfig, refe
       .getTransportModeCode(code)
       .map(_.resolve())
 
-  def getQualifierOfIdentificationIncident(code: String)(implicit hc: HeaderCarrier): Future[QualifierOfIdentification] =
+  def getQualifierOfIdentificationIncident(
+      code: String
+  )(implicit hc: HeaderCarrier): Future[QualifierOfIdentification] =
     referenceDataConnector
       .getQualifierOfIdentificationIncident(code)
       .map(_.resolve())
@@ -161,4 +168,5 @@ class ReferenceDataService @Inject() (frontendAppConfig: FrontendAppConfig, refe
     referenceDataConnector
       .getIncidentType(code)
       .map(_.resolve())
+
 }

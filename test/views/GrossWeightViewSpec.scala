@@ -30,28 +30,31 @@ class GrossWeightViewSpec extends InputTextViewBehaviours[BigDecimal] {
   private val decimalPlace: Int   = positiveInts.sample.value
   private val characterCount: Int = positiveInts.sample.value
 
-  override def form: Form[BigDecimal] = app.injector.instanceOf[WeightFormProvider].apply(prefix, decimalPlace, characterCount, isZeroAllowed = true)
+  override def form: Form[BigDecimal] =
+    app.injector.instanceOf[WeightFormProvider].apply(prefix, decimalPlace, characterCount, isZeroAllowed = true)
 
   override def applyView(form: Form[BigDecimal]): HtmlFormat.Appendable =
     injector.instanceOf[GrossWeightView].apply(form, mrn, arrivalId, NormalMode)(fakeRequest, messages)
 
   override val prefix: String = "grossWeight"
 
-  implicit override val arbitraryT: Arbitrary[BigDecimal] = Arbitrary(positiveBigDecimals)
+  override implicit val arbitraryT: Arbitrary[BigDecimal] = Arbitrary(positiveBigDecimals)
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This is the combined weight of the goods and packaging for all house consignments.")
+  behave.like(
+    pageWithContent("p", "This is the combined weight of the goods and packaging for all house consignments.")
+  )
 
-  behave like pageWithHint("Enter the weight in kilograms (kg), up to 6 decimal places.")
+  behave.like(pageWithHint("Enter the weight in kilograms (kg), up to 6 decimal places."))
 
-  behave like pageWithInputText(inputFieldClassSize = Some(InputSize.Width10), suffix = Some("kg"))
+  behave.like(pageWithInputText(inputFieldClassSize = Some(InputSize.Width10), suffix = Some("kg")))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

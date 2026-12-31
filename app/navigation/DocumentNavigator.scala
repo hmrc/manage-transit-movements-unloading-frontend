@@ -29,10 +29,12 @@ import play.api.mvc.Call
 class DocumentNavigator extends Navigator {
 
   override protected def normalRoutes: PartialFunction[Page, UserAnswers => Option[Call]] = {
-    case TypePage(documentIndex)                          => ua => Some(routes.DocumentReferenceNumberController.onPageLoad(ua.id, NormalMode, documentIndex))
-    case DocumentReferenceNumberPage(documentIndex)       => ua => documentReferenceNumberRoute(ua, NormalMode, documentIndex)
-    case AddAdditionalInformationYesNoPage(documentIndex) => ua => addAdditionalInformationYesNoRoute(ua, NormalMode, documentIndex)
-    case AdditionalInformationPage(_)                     => ua => Some(routes.AddAnotherDocumentController.onPageLoad(ua.id, NormalMode))
+    case TypePage(documentIndex) =>
+      ua => Some(routes.DocumentReferenceNumberController.onPageLoad(ua.id, NormalMode, documentIndex))
+    case DocumentReferenceNumberPage(documentIndex) => ua => documentReferenceNumberRoute(ua, NormalMode, documentIndex)
+    case AddAdditionalInformationYesNoPage(documentIndex) =>
+      ua => addAdditionalInformationYesNoRoute(ua, NormalMode, documentIndex)
+    case AdditionalInformationPage(_) => ua => Some(routes.AddAnotherDocumentController.onPageLoad(ua.id, NormalMode))
   }
 
   override protected def checkRoutes: PartialFunction[Page, UserAnswers => Option[Call]] = {
@@ -59,4 +61,5 @@ class DocumentNavigator extends Navigator {
     logger.warn("Previous document unexpectedly selected for consignment level document type")
     routes.TypeController.onPageLoad(ua.id, houseConsignmentMode, documentIndex)
   }
+
 }

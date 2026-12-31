@@ -25,10 +25,10 @@ import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryListRow
 import utils.answersHelpers.AnswersHelper
 
 class DocumentAnswersHelper(
-  userAnswers: UserAnswers,
-  houseConsignmentIndex: Index,
-  itemIndex: Index,
-  documentIndex: Index
+    userAnswers: UserAnswers,
+    houseConsignmentIndex: Index,
+    itemIndex: Index,
+    documentIndex: Index
 )(implicit messages: Messages)
     extends AnswersHelper(userAnswers) {
 
@@ -45,7 +45,10 @@ class DocumentAnswersHelper(
         formatAnswer = formatAsText,
         prefix = "unloadingFindings.houseConsignment.item.document.type",
         id = Some(s"change-document-type-${itemIndex.display}-${documentIndex.display}"),
-        call = Some(routes.TypeController.onPageLoad(arrivalId, CheckMode, CheckMode, CheckMode, houseConsignmentIndex, itemIndex, documentIndex)),
+        call = Some(
+          routes.TypeController
+            .onPageLoad(arrivalId, CheckMode, CheckMode, CheckMode, houseConsignmentIndex, itemIndex, documentIndex)
+        ),
         args = Seq(documentIndex.display, itemIndex.display)*
       )
     }
@@ -64,7 +67,8 @@ class DocumentAnswersHelper(
         prefix = "unloadingFindings.houseConsignment.item.document.referenceNumber",
         id = Some(s"change-document-reference-number-${itemIndex.display}-${documentIndex.display}"),
         call = Some(
-          routes.DocumentReferenceNumberController.onPageLoad(arrivalId, CheckMode, CheckMode, CheckMode, houseConsignmentIndex, itemIndex, documentIndex)
+          routes.DocumentReferenceNumberController
+            .onPageLoad(arrivalId, CheckMode, CheckMode, CheckMode, houseConsignmentIndex, itemIndex, documentIndex)
         ),
         args = Seq(documentIndex.display, itemIndex.display)*
       )
@@ -83,9 +87,12 @@ class DocumentAnswersHelper(
         formatAnswer = formatAsText,
         prefix = "unloadingFindings.houseConsignment.item.document.additionalInformation",
         id = Some(s"change-document-additional-information-${itemIndex.display}-${documentIndex.display}"),
-        call =
-          Some(routes.AdditionalInformationController.onPageLoad(arrivalId, CheckMode, CheckMode, CheckMode, houseConsignmentIndex, itemIndex, documentIndex)),
+        call = Some(
+          routes.AdditionalInformationController
+            .onPageLoad(arrivalId, CheckMode, CheckMode, CheckMode, houseConsignmentIndex, itemIndex, documentIndex)
+        ),
         args = Seq(documentIndex.display, itemIndex.display)*
       )
     }
+
 }

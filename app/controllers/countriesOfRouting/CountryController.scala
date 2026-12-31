@@ -33,15 +33,15 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class CountryController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: CountryFormProvider,
-  referenceDataService: ReferenceDataService,
-  val controllerComponents: MessagesControllerComponents,
-  view: CountryView,
-  navigator: CountryOfRoutingNavigator,
-  countryViewModelProvider: CountryViewModelProvider
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: CountryFormProvider,
+    referenceDataService: ReferenceDataService,
+    val controllerComponents: MessagesControllerComponents,
+    view: CountryView,
+    navigator: CountryOfRoutingNavigator,
+    countryViewModelProvider: CountryViewModelProvider
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -49,44 +49,45 @@ class CountryController @Inject() (
   private val prefix = "countriesOfRouting.country"
 
   def onPageLoad(arrivalId: ArrivalId, index: Index, mode: Mode): Action[AnyContent] =
-    actions.requireData(arrivalId).async {
-      implicit request =>
-        referenceDataService
-          .getCountries()
-          .map(SelectableList(_))
-          .map {
-            countries =>
-              val viewModel = countryViewModelProvider.apply(mode)
-              val form      = formProvider(mode, prefix, countries, index)
-              val preparedForm = request.userAnswers.get(CountryOfRoutingPage(index)) match {
-                case None        => form
-                case Some(value) => form.fill(value)
-              }
-              Ok(view(preparedForm, countries.values, request.userAnswers.mrn, arrivalId, index, mode, viewModel))
+    actions.requireData(arrivalId).async { implicit request =>
+      referenceDataService
+        .getCountries()
+        .map(SelectableList(_))
+        .map { countries =>
+          val viewModel = countryViewModelProvider.apply(mode)
+          val form      = formProvider(mode, prefix, countries, index)
+          val preparedForm = request.userAnswers.get(CountryOfRoutingPage(index)) match {
+            case None        => form
+            case Some(value) => form.fill(value)
           }
+          Ok(view(preparedForm, countries.values, request.userAnswers.mrn, arrivalId, index, mode, viewModel))
+        }
     }
 
   def onSubmit(arrivalId: ArrivalId, index: Index, mode: Mode): Action[AnyContent] =
-    actions.requireData(arrivalId).async {
-      implicit request =>
-        referenceDataService
-          .getCountries()
-          .map(SelectableList(_))
-          .flatMap {
-            countries =>
-              val viewModel = countryViewModelProvider.apply(mode)
-              val form      = formProvider(mode, prefix, countries, index)
-              form
-                .bindFromRequest()
-                .fold(
-                  formWithErrors =>
-                    Future.successful(BadRequest(view(formWithErrors, countries.values, request.userAnswers.mrn, arrivalId, index, mode, viewModel))),
-                  value =>
-                    for {
-                      updatedAnswers <- Future.fromTry(request.userAnswers.set(CountryOfRoutingPage(index), value))
-                      _              <- sessionRepository.set(updatedAnswers)
-                    } yield Redirect(navigator.nextPage(CountryOfRoutingPage(index), mode, request.userAnswers))
-                )
-          }
+    actions.requireData(arrivalId).async { implicit request =>
+      referenceDataService
+        .getCountries()
+        .map(SelectableList(_))
+        .flatMap { countries =>
+          val viewModel = countryViewModelProvider.apply(mode)
+          val form      = formProvider(mode, prefix, countries, index)
+          form
+            .bindFromRequest()
+            .fold(
+              formWithErrors =>
+                Future.successful(
+                  BadRequest(
+                    view(formWithErrors, countries.values, request.userAnswers.mrn, arrivalId, index, mode, viewModel)
+                  )
+                ),
+              value =>
+                for {
+                  updatedAnswers <- Future.fromTry(request.userAnswers.set(CountryOfRoutingPage(index), value))
+                  _              <- sessionRepository.set(updatedAnswers)
+                } yield Redirect(navigator.nextPage(CountryOfRoutingPage(index), mode, request.userAnswers))
+            )
+        }
     }
+
 }

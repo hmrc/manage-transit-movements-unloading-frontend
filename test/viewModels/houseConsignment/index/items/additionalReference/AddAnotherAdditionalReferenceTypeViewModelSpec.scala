@@ -26,78 +26,123 @@ import pages.houseConsignment.index.items.additionalReference.AdditionalReferenc
 import pages.houseConsignment.index.items.additionalReference.AdditionalReferenceNumberPage
 import viewModels.houseConsignment.index.items.additionalReference.AddAnotherAdditionalReferenceViewModel.AddAnotherAdditionalReferenceViewModelProvider
 
-class AddAnotherAdditionalReferenceTypeViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with Generators with ScalaCheckPropertyChecks {
+class AddAnotherAdditionalReferenceTypeViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with Generators
+    with ScalaCheckPropertyChecks {
 
   "must get list items" - {
 
-    "when there is no additional references" in {
-      forAll(arbitrary[Mode]) {
-        mode =>
-          val result = new AddAnotherAdditionalReferenceViewModelProvider().apply(emptyUserAnswers, arrivalId, mode, mode, houseConsignmentIndex, itemIndex)
+    "when there is no additional references" in
+      forAll(arbitrary[Mode]) { mode =>
+        val result = new AddAnotherAdditionalReferenceViewModelProvider().apply(
+          emptyUserAnswers,
+          arrivalId,
+          mode,
+          mode,
+          houseConsignmentIndex,
+          itemIndex
+        )
 
-          result.listItems mustEqual Nil
+        result.listItems mustEqual Nil
 
-          result.title mustEqual s"You have added 0 additional references for item 1 in house consignment 1"
-          result.heading mustEqual s"You have added 0 additional references for item 1 in house consignment 1"
-          result.legend mustEqual s"Do you want to add a additional reference for item 1 in house consignment 1?"
-          result.maxLimitLabel mustEqual
-            s"You cannot add any more additional references for item 1 in house consignment 1. To add another, you need to remove one first."
+        result.title mustEqual s"You have added 0 additional references for item 1 in house consignment 1"
+        result.heading mustEqual s"You have added 0 additional references for item 1 in house consignment 1"
+        result.legend mustEqual s"Do you want to add a additional reference for item 1 in house consignment 1?"
+        result.maxLimitLabel mustEqual
+          s"You cannot add any more additional references for item 1 in house consignment 1. To add another, you need to remove one first."
       }
-    }
 
-    "when there is one additional reference" in {
-      forAll(arbitrary[Mode], arbitraryAdditionalReference.arbitrary.sample.value) {
-        (mode, identificationReference) =>
-          val userAnswers = emptyUserAnswers
-            .setValue(AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, additionalReferenceIndex), identificationReference)
+    "when there is one additional reference" in
+      forAll(arbitrary[Mode], arbitraryAdditionalReference.arbitrary.sample.value) { (mode, identificationReference) =>
+        val userAnswers = emptyUserAnswers
+          .setValue(
+            AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, additionalReferenceIndex),
+            identificationReference
+          )
 
-          val result = new AddAnotherAdditionalReferenceViewModelProvider().apply(userAnswers, arrivalId, mode, mode, houseConsignmentIndex, itemIndex)
+        val result = new AddAnotherAdditionalReferenceViewModelProvider().apply(
+          userAnswers,
+          arrivalId,
+          mode,
+          mode,
+          houseConsignmentIndex,
+          itemIndex
+        )
 
-          result.listItems.length mustEqual 1
-          result.title mustEqual s"You have added 1 additional reference for item 1 in house consignment 1"
-          result.heading mustEqual s"You have added 1 additional reference for item 1 in house consignment 1"
-          result.legend mustEqual s"Do you want to add another additional reference for item 1 in house consignment 1?"
-          result.maxLimitLabel mustEqual
-            s"You cannot add any more additional references for item 1 in house consignment 1. To add another, you need to remove one first."
+        result.listItems.length mustEqual 1
+        result.title mustEqual s"You have added 1 additional reference for item 1 in house consignment 1"
+        result.heading mustEqual s"You have added 1 additional reference for item 1 in house consignment 1"
+        result.legend mustEqual s"Do you want to add another additional reference for item 1 in house consignment 1?"
+        result.maxLimitLabel mustEqual
+          s"You cannot add any more additional references for item 1 in house consignment 1. To add another, you need to remove one first."
       }
-    }
 
-    "when there are multiple additional references" in {
+    "when there are multiple additional references" in
+      forAll(arbitrary[Mode], arbitraryAdditionalReference.arbitrary.sample.value) { (mode, identificationReference) =>
+        val userAnswers = emptyUserAnswers
+          .setValue(AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, Index(0)), identificationReference)
+          .setValue(AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, Index(1)), identificationReference)
+          .setValue(AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, Index(2)), identificationReference)
+          .setValue(AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, Index(3)), identificationReference)
 
-      forAll(arbitrary[Mode], arbitraryAdditionalReference.arbitrary.sample.value) {
-        (mode, identificationReference) =>
-          val userAnswers = emptyUserAnswers
-            .setValue(AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, Index(0)), identificationReference)
-            .setValue(AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, Index(1)), identificationReference)
-            .setValue(AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, Index(2)), identificationReference)
-            .setValue(AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, Index(3)), identificationReference)
-
-          val result = new AddAnotherAdditionalReferenceViewModelProvider().apply(userAnswers, arrivalId, mode, mode, houseConsignmentIndex, itemIndex)
-          result.listItems.length mustEqual 4
-          result.title mustEqual s"You have added 4 additional references for item 1 in house consignment 1"
-          result.heading mustEqual s"You have added 4 additional references for item 1 in house consignment 1"
-          result.legend mustEqual s"Do you want to add another additional reference for item 1 in house consignment 1?"
-          result.maxLimitLabel mustEqual
-            s"You cannot add any more additional references for item 1 in house consignment 1. To add another, you need to remove one first."
+        val result = new AddAnotherAdditionalReferenceViewModelProvider().apply(
+          userAnswers,
+          arrivalId,
+          mode,
+          mode,
+          houseConsignmentIndex,
+          itemIndex
+        )
+        result.listItems.length mustEqual 4
+        result.title mustEqual s"You have added 4 additional references for item 1 in house consignment 1"
+        result.heading mustEqual s"You have added 4 additional references for item 1 in house consignment 1"
+        result.legend mustEqual s"Do you want to add another additional reference for item 1 in house consignment 1?"
+        result.maxLimitLabel mustEqual
+          s"You cannot add any more additional references for item 1 in house consignment 1. To add another, you need to remove one first."
       }
-    }
 
     "when there is one additional reference and it displays code and description with additional reference number at HouseConsignment Item Level" in {
       val userAnswers = emptyUserAnswers
-        .setValue(AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, Index(0)), AdditionalReferenceType("code", "description"))
-        .setValue(AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, Index(0)), "additionalReferenceNumber")
-      val result = new AddAnotherAdditionalReferenceViewModelProvider().apply(userAnswers, arrivalId, NormalMode, NormalMode, houseConsignmentIndex, itemIndex)
+        .setValue(
+          AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, Index(0)),
+          AdditionalReferenceType("code", "description")
+        )
+        .setValue(
+          AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, Index(0)),
+          "additionalReferenceNumber"
+        )
+      val result = new AddAnotherAdditionalReferenceViewModelProvider().apply(
+        userAnswers,
+        arrivalId,
+        NormalMode,
+        NormalMode,
+        houseConsignmentIndex,
+        itemIndex
+      )
       result.listItems.length mustEqual 1
       result.listItems.head.name mustEqual "code - description - additionalReferenceNumber"
     }
 
     "when there is one additional reference and it displays code and description without additional reference number at HouseConsignment Item Level" in {
       val userAnswers = emptyUserAnswers
-        .setValue(AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, Index(0)), AdditionalReferenceType("code", "description"))
-      val result = new AddAnotherAdditionalReferenceViewModelProvider().apply(userAnswers, arrivalId, NormalMode, NormalMode, houseConsignmentIndex, itemIndex)
+        .setValue(
+          AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, Index(0)),
+          AdditionalReferenceType("code", "description")
+        )
+      val result = new AddAnotherAdditionalReferenceViewModelProvider().apply(
+        userAnswers,
+        arrivalId,
+        NormalMode,
+        NormalMode,
+        houseConsignmentIndex,
+        itemIndex
+      )
       result.listItems.length mustEqual 1
       result.listItems.head.name mustEqual "code - description"
     }
 
   }
+
 }

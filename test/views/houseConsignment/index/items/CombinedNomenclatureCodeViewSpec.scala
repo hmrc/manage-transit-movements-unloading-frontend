@@ -43,34 +43,32 @@ class CombinedNomenclatureCodeViewSpec extends InputTextViewBehaviours[String] w
     .sample
     .value
 
-  implicit override val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
+  override implicit val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
 
   private val paragraph =
     "The combination of your combined nomenclature code and commodity code must be a valid code in TARIC. This is the European Union’s database for classifying goods and determining the amount of duties required."
 
-  behave like pageWithTitle(viewModel.title)
+  behave.like(pageWithTitle(viewModel.title))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading(viewModel.heading)
+  behave.like(pageWithHeading(viewModel.heading))
 
-  behave like pageWithHint("This will be 2 characters long and include both letters and numbers.")
+  behave.like(pageWithHint("This will be 2 characters long and include both letters and numbers."))
 
-  behave like pageWithInputText()
+  behave.like(pageWithInputText())
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 
-  "when isXI is true" - {
-
-    behave like pageWithContent("p", paragraph)
-  }
+  "when isXI is true" -
+    behave.like(pageWithContent("p", paragraph))
 
   "when isXI is false" - {
     val view = injector.instanceOf[CombinedNomenclatureCodeView]
     val doc  = parseView(view.apply(form, mrn, isXI = false, viewModel)(fakeRequest, messages))
-    behave like pageWithoutContent(doc, "p", paragraph)
+    behave.like(pageWithoutContent(doc, "p", paragraph))
   }
 
 }

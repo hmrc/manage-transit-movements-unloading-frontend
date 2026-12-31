@@ -29,10 +29,10 @@ sealed trait Document {
 object Document {
 
   case class SupportingDocument(
-    sequenceNumber: BigInt,
-    typeValue: String,
-    referenceNumber: String,
-    complementOfInformation: Option[String]
+      sequenceNumber: BigInt,
+      typeValue: String,
+      referenceNumber: String,
+      complementOfInformation: Option[String]
   ) extends Document {
 
     override val `type`: DocType = Support
@@ -47,12 +47,13 @@ object Document {
         referenceNumber = document.referenceNumber,
         complementOfInformation = document.complementOfInformation
       )
+
   }
 
   case class TransportDocument(
-    sequenceNumber: BigInt,
-    typeValue: String,
-    referenceNumber: String
+      sequenceNumber: BigInt,
+      typeValue: String,
+      referenceNumber: String
   ) extends Document {
 
     override val `type`: DocType = Transport
@@ -66,13 +67,14 @@ object Document {
         typeValue = document.typeValue,
         referenceNumber = document.referenceNumber
       )
+
   }
 
   case class PreviousDocument(
-    sequenceNumber: BigInt,
-    typeValue: String,
-    referenceNumber: String,
-    complementOfInformation: Option[String]
+      sequenceNumber: BigInt,
+      typeValue: String,
+      referenceNumber: String,
+      complementOfInformation: Option[String]
   ) extends Document {
 
     override val `type`: DocType = Previous
@@ -103,5 +105,7 @@ object Document {
         referenceNumber = document.referenceNumber,
         complementOfInformation = document.complementOfInformation
       )
+
   }
+
 }

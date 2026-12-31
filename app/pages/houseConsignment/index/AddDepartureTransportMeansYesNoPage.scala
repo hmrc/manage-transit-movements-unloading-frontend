@@ -34,4 +34,5 @@ case class AddDepartureTransportMeansYesNoPage(houseConsignmentIndex: Index) ext
     case Some(false) => userAnswers.remove(TransportMeansListSection(houseConsignmentIndex))
     case _           => super.cleanup(value, userAnswers)
   }
+
 }

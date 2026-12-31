@@ -27,4 +27,5 @@ class AreAnySealsBrokenFormProvider @Inject() extends Mappings {
     Form(
       "value" -> boolean("areAnySealsBroken.error.required")
     )
+
 }

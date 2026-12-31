@@ -22,7 +22,11 @@ import models.{CheckMode, NormalMode}
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import viewModels.documents.DocumentReferenceNumberViewModel.DocumentReferenceNumberViewModelProvider
 
-class DocumentReferenceNumberViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class DocumentReferenceNumberViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "must create view model" - {
     "when Normal mode" in {
@@ -41,4 +45,5 @@ class DocumentReferenceNumberViewModelSpec extends SpecBase with AppWithDefaultM
       result.heading mustEqual "What is the document’s new reference number?"
     }
   }
+
 }

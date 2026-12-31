@@ -33,13 +33,13 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class GrossWeightController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigator: ConsignmentNavigator,
-  actions: Actions,
-  formProvider: WeightFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: GrossWeightView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigator: ConsignmentNavigator,
+    actions: Actions,
+    formProvider: WeightFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: GrossWeightView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -53,28 +53,28 @@ class GrossWeightController @Inject() (
     )
 
   def onPageLoad(arrivalId: ArrivalId, mode: Mode): Action[AnyContent] =
-    actions.requireData(arrivalId) {
-      implicit request =>
-        val preparedForm = request.userAnswers.get(GrossWeightPage) match {
-          case None        => form
-          case Some(value) => form.fill(value)
-        }
+    actions.requireData(arrivalId) { implicit request =>
+      val preparedForm = request.userAnswers.get(GrossWeightPage) match {
+        case None        => form
+        case Some(value) => form.fill(value)
+      }
 
-        Ok(view(preparedForm, request.userAnswers.mrn, arrivalId, mode))
+      Ok(view(preparedForm, request.userAnswers.mrn, arrivalId, mode))
     }
 
   def onSubmit(arrivalId: ArrivalId, mode: Mode): Action[AnyContent] =
-    actions.requireData(arrivalId).async {
-      implicit request =>
-        form
-          .bindFromRequest()
-          .fold(
-            formWithErrors => Future.successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, mode))),
-            value =>
-              for {
-                updatedAnswers <- Future.fromTry(request.userAnswers.set(GrossWeightPage, value))
-                _              <- sessionRepository.set(updatedAnswers)
-              } yield Redirect(navigator.nextPage(GrossWeightPage, mode, updatedAnswers))
-          )
+    actions.requireData(arrivalId).async { implicit request =>
+      form
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future.successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, mode))),
+          value =>
+            for {
+              updatedAnswers <- Future.fromTry(request.userAnswers.set(GrossWeightPage, value))
+              _              <- sessionRepository.set(updatedAnswers)
+            } yield Redirect(navigator.nextPage(GrossWeightPage, mode, updatedAnswers))
+        )
     }
+
 }

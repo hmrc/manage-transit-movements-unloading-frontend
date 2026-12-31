@@ -22,12 +22,13 @@ import viewModels.ModeViewModelProvider
 
 import javax.inject.Inject
 
-case class AdditionalReferenceTypeViewModel(heading: String,
-                                            title: String,
-                                            requiredError: String,
-                                            arrivalId: ArrivalId,
-                                            mode: Mode,
-                                            additionalReferenceIndex: Index
+case class AdditionalReferenceTypeViewModel(
+    heading: String,
+    title: String,
+    requiredError: String,
+    arrivalId: ArrivalId,
+    mode: Mode,
+    additionalReferenceIndex: Index
 )
 
 object AdditionalReferenceTypeViewModel {
@@ -36,8 +37,8 @@ object AdditionalReferenceTypeViewModel {
 
     override val prefix = "additionalReference.index.additionalReferenceType"
 
-    def apply(arrivalId: ArrivalId, mode: Mode, additionalReferenceIndex: Index)(implicit
-      message: Messages
+    def apply(arrivalId: ArrivalId, mode: Mode, additionalReferenceIndex: Index)(
+        implicit message: Messages
     ): AdditionalReferenceTypeViewModel =
       new AdditionalReferenceTypeViewModel(
         heading(mode),
@@ -47,5 +48,7 @@ object AdditionalReferenceTypeViewModel {
         mode,
         additionalReferenceIndex
       )
+
   }
+
 }

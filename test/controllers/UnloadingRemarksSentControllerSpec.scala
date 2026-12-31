@@ -48,7 +48,7 @@ class UnloadingRemarksSentControllerSpec extends SpecBase with AppWithDefaultMoc
       .overrides(bind[ReferenceDataService].toInstance(mockReferenceDataService))
 
   "UnloadingRemarksSent Controller" - {
-    "return OK and the correct view" in {
+    "return OK and the correct view" in
       forAll(arbitrary[CC044CType], nonEmptyString, arbitrary[CustomsOffice]) {
         (cc044cType, customsOfficeId, customsOffice) =>
           beforeEach()
@@ -78,13 +78,15 @@ class UnloadingRemarksSentControllerSpec extends SpecBase with AppWithDefaultMoc
 
           status(result) mustEqual OK
 
-          contentAsString(result) mustEqual view(mrn.toString, unloadingRemarksSentViewModel)(request, messages).toString
+          contentAsString(result) mustEqual view(mrn.toString, unloadingRemarksSentViewModel)(
+            request,
+            messages
+          ).toString
 
           verify(mockUnloadingPermissionMessageService).getIE044(eqTo(arrivalId))(any(), any())
           verify(mockReferenceDataService).getCustomsOffice(eqTo(customsOfficeId))(any())
           verify(mockSessionRepository).remove(eqTo(arrivalId))
       }
-    }
 
     "must redirect to tech difficulties" - {
       "when IE044 not found" in {
@@ -102,4 +104,5 @@ class UnloadingRemarksSentControllerSpec extends SpecBase with AppWithDefaultMoc
       }
     }
   }
+
 }

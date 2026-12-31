@@ -33,8 +33,10 @@ class ReferenceNumberViewSpec extends InputTextViewBehaviours[String] {
 
   private val mode: Mode = Gen.oneOf(NormalMode, CheckMode).sample.value
 
-  private val formProvider        = new DocumentReferenceNumberFormProvider()
-  override def form: Form[String] = formProvider("houseConsignment.index.documents.referenceNumber", viewModel.requiredError)
+  private val formProvider = new DocumentReferenceNumberFormProvider()
+
+  override def form: Form[String] =
+    formProvider("houseConsignment.index.documents.referenceNumber", viewModel.requiredError)
 
   def applyView(form: Form[String]): HtmlFormat.Appendable =
     injector
@@ -49,20 +51,20 @@ class ReferenceNumberViewSpec extends InputTextViewBehaviours[String] {
     .sample
     .value
 
-  implicit override val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
+  override implicit val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
 
-  behave like pageWithTitle(text = viewModel.title)
+  behave.like(pageWithTitle(text = viewModel.title))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading(text = viewModel.heading)
+  behave.like(pageWithHeading(text = viewModel.heading))
 
-  behave like pageWithHint("This can be up to 70 characters long and include letters, numbers and full stops.")
+  behave.like(pageWithHint("This can be up to 70 characters long and include letters, numbers and full stops."))
 
-  behave like pageWithInputText()
+  behave.like(pageWithInputText())
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 
 }

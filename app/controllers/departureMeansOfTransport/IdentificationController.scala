@@ -36,61 +36,77 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class IdentificationController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: EnumerableFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: IdentificationView,
-  navigator: DepartureTransportMeansNavigator,
-  service: MeansOfTransportIdentificationTypesService,
-  identificationViewModelProvider: IdentificationViewModelProvider
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: EnumerableFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: IdentificationView,
+    navigator: DepartureTransportMeansNavigator,
+    service: MeansOfTransportIdentificationTypesService,
+    identificationViewModelProvider: IdentificationViewModelProvider
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
-  private def form(mode: Mode, identificationTypes: Seq[TransportMeansIdentification]): Form[TransportMeansIdentification] =
+  private def form(
+      mode: Mode,
+      identificationTypes: Seq[TransportMeansIdentification]
+  ): Form[TransportMeansIdentification] =
     formProvider[TransportMeansIdentification](mode, "departureMeansOfTransport.identification", identificationTypes)
 
   def onPageLoad(arrivalId: ArrivalId, transportMeansIndex: Index, mode: Mode): Action[AnyContent] =
-    actions.requireData(arrivalId).async {
-      implicit request =>
-        service.getMeansOfTransportIdentificationTypes(request.userAnswers).flatMap {
-          identifiers =>
-            val viewModel = identificationViewModelProvider.apply(mode)
-            val preparedForm = request.userAnswers.get(TransportMeansIdentificationPage(transportMeansIndex)) match {
-              case None        => form(mode, identifiers)
-              case Some(value) => form(mode, identifiers).fill(value)
-            }
-            Future.successful(Ok(view(preparedForm, request.userAnswers.mrn, arrivalId, transportMeansIndex, identifiers, mode, viewModel)))
+    actions.requireData(arrivalId).async { implicit request =>
+      service.getMeansOfTransportIdentificationTypes(request.userAnswers).flatMap { identifiers =>
+        val viewModel = identificationViewModelProvider.apply(mode)
+        val preparedForm = request.userAnswers.get(TransportMeansIdentificationPage(transportMeansIndex)) match {
+          case None        => form(mode, identifiers)
+          case Some(value) => form(mode, identifiers).fill(value)
         }
+        Future.successful(
+          Ok(view(preparedForm, request.userAnswers.mrn, arrivalId, transportMeansIndex, identifiers, mode, viewModel))
+        )
+      }
     }
 
   def onSubmit(arrivalId: ArrivalId, transportMeansIndex: Index, mode: Mode): Action[AnyContent] =
-    actions.requireData(arrivalId).async {
-      implicit request =>
-        service.getMeansOfTransportIdentificationTypes(request.userAnswers).flatMap {
-          identifiers =>
-            val viewModel = identificationViewModelProvider.apply(mode)
-            form(mode, identifiers)
-              .bindFromRequest()
-              .fold(
-                formWithErrors =>
-                  Future.successful(
-                    BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, transportMeansIndex, identifiers, mode, viewModel))
-                  ),
-                value => redirect(value, transportMeansIndex, mode)
-              )
-        }
+    actions.requireData(arrivalId).async { implicit request =>
+      service.getMeansOfTransportIdentificationTypes(request.userAnswers).flatMap { identifiers =>
+        val viewModel = identificationViewModelProvider.apply(mode)
+        form(mode, identifiers)
+          .bindFromRequest()
+          .fold(
+            formWithErrors =>
+              Future.successful(
+                BadRequest(
+                  view(
+                    formWithErrors,
+                    request.userAnswers.mrn,
+                    arrivalId,
+                    transportMeansIndex,
+                    identifiers,
+                    mode,
+                    viewModel
+                  )
+                )
+              ),
+            value => redirect(value, transportMeansIndex, mode)
+          )
+      }
     }
 
   private def redirect(
-    value: TransportMeansIdentification,
-    transportMeansIndex: Index,
-    mode: Mode
+      value: TransportMeansIdentification,
+      transportMeansIndex: Index,
+      mode: Mode
   )(implicit request: MandatoryDataRequest[?]): Future[Result] =
     for {
-      updatedAnswers <- Future.fromTry(request.userAnswers.set(TransportMeansIdentificationPage(transportMeansIndex), value))
-      _              <- sessionRepository.set(updatedAnswers)
-    } yield Redirect(navigator.nextPage(TransportMeansIdentificationPage(transportMeansIndex), mode, request.userAnswers))
+      updatedAnswers <- Future.fromTry(
+        request.userAnswers.set(TransportMeansIdentificationPage(transportMeansIndex), value)
+      )
+      _ <- sessionRepository.set(updatedAnswers)
+    } yield Redirect(
+      navigator.nextPage(TransportMeansIdentificationPage(transportMeansIndex), mode, request.userAnswers)
+    )
+
 }

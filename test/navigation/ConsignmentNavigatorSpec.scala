@@ -71,4 +71,5 @@ class ConsignmentNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks wi
       }
     }
   }
+
 }

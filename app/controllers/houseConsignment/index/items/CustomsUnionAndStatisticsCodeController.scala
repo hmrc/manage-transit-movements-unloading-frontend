@@ -36,15 +36,15 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class CustomsUnionAndStatisticsCodeController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: HouseConsignmentItemNavigatorProvider,
-  formProvider: CUSCodeFormProvider,
-  referenceDataService: ReferenceDataService,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: CustomsUnionAndStatisticsCodeView,
-  viewModelProvider: CustomsUnionAndStatisticsCodeViewModelProvider
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: HouseConsignmentItemNavigatorProvider,
+    formProvider: CUSCodeFormProvider,
+    referenceDataService: ReferenceDataService,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: CustomsUnionAndStatisticsCodeView,
+    viewModelProvider: CustomsUnionAndStatisticsCodeViewModelProvider
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -54,48 +54,70 @@ class CustomsUnionAndStatisticsCodeController @Inject() (
   private def form(viewModel: CustomsUnionAndStatisticsCodeViewModel): Form[String] =
     formProvider(prefix, viewModel.requiredError)
 
-  def onPageLoad(arrivalId: ArrivalId, houseConsignmentMode: Mode, itemMode: Mode, houseConsignmentIndex: Index, itemIndex: Index): Action[AnyContent] =
-    actions.requireData(arrivalId) {
-      implicit request =>
-        val viewModel = viewModelProvider.apply(arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex)
-        val preparedForm = request.userAnswers.get(CustomsUnionAndStatisticsCodePage(houseConsignmentIndex, itemIndex)) match {
+  def onPageLoad(
+      arrivalId: ArrivalId,
+      houseConsignmentMode: Mode,
+      itemMode: Mode,
+      houseConsignmentIndex: Index,
+      itemIndex: Index
+  ): Action[AnyContent] =
+    actions.requireData(arrivalId) { implicit request =>
+      val viewModel =
+        viewModelProvider.apply(arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex)
+      val preparedForm =
+        request.userAnswers.get(CustomsUnionAndStatisticsCodePage(houseConsignmentIndex, itemIndex)) match {
           case None        => form(viewModel)
           case Some(value) => form(viewModel).fill(value)
         }
-        Ok(view(preparedForm, request.userAnswers.mrn, viewModel))
+      Ok(view(preparedForm, request.userAnswers.mrn, viewModel))
     }
 
-  def onSubmit(arrivalId: ArrivalId, houseConsignmentMode: Mode, itemMode: Mode, houseConsignmentIndex: Index, itemIndex: Index): Action[AnyContent] =
-    actions.requireData(arrivalId).async {
-      implicit request =>
-        val viewModel = viewModelProvider.apply(arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex)
-        val boundForm = form(viewModel).bindFromRequest()
-        boundForm
-          .fold(
-            formWithErrors => Future.successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, viewModel))),
-            value =>
-              referenceDataService.doesCUSCodeExist(value).flatMap {
-                case true =>
-                  redirect(value, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
-                case false =>
-                  val formWithErrors = boundForm.withError(FormError("value", s"$prefix.error.not.exists"))
-                  Future.successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, viewModel)))
-              }
-          )
+  def onSubmit(
+      arrivalId: ArrivalId,
+      houseConsignmentMode: Mode,
+      itemMode: Mode,
+      houseConsignmentIndex: Index,
+      itemIndex: Index
+  ): Action[AnyContent] =
+    actions.requireData(arrivalId).async { implicit request =>
+      val viewModel =
+        viewModelProvider.apply(arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex)
+      val boundForm = form(viewModel).bindFromRequest()
+      boundForm
+        .fold(
+          formWithErrors => Future.successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, viewModel))),
+          value =>
+            referenceDataService.doesCUSCodeExist(value).flatMap {
+              case true =>
+                redirect(value, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
+              case false =>
+                val formWithErrors = boundForm.withError(FormError("value", s"$prefix.error.not.exists"))
+                Future.successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, viewModel)))
+            }
+        )
     }
 
   private def redirect(
-    value: String,
-    houseConsignmentIndex: Index,
-    itemIndex: Index,
-    houseConsignmentMode: Mode,
-    itemMode: Mode
+      value: String,
+      houseConsignmentIndex: Index,
+      itemIndex: Index,
+      houseConsignmentMode: Mode,
+      itemMode: Mode
   )(implicit request: MandatoryDataRequest[?]): Future[Result] =
     for {
-      updatedAnswers <- Future.fromTry(request.userAnswers.set(CustomsUnionAndStatisticsCodePage(houseConsignmentIndex, itemIndex), value))
-      _              <- sessionRepository.set(updatedAnswers)
+      updatedAnswers <- Future.fromTry(
+        request.userAnswers.set(CustomsUnionAndStatisticsCodePage(houseConsignmentIndex, itemIndex), value)
+      )
+      _ <- sessionRepository.set(updatedAnswers)
     } yield {
       val navigator = navigatorProvider.apply(houseConsignmentMode)
-      Redirect(navigator.nextPage(CustomsUnionAndStatisticsCodePage(houseConsignmentIndex, itemIndex), itemMode, request.userAnswers))
+      Redirect(
+        navigator.nextPage(
+          CustomsUnionAndStatisticsCodePage(houseConsignmentIndex, itemIndex),
+          itemMode,
+          request.userAnswers
+        )
+      )
     }
+
 }

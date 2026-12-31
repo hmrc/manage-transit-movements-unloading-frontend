@@ -36,4 +36,5 @@ trait ModeViewModelProvider {
     case NormalMode => None
     case CheckMode  => Some(messages(s"$prefix.${mode.toString}.paragraph"))
   }
+
 }

@@ -28,4 +28,5 @@ class CustomsUnionAndStatisticsCodePageSpec extends PageBehaviours {
 
     beRemovable[String](CustomsUnionAndStatisticsCodePage(houseConsignmentIndex, itemIndex))
   }
+
 }

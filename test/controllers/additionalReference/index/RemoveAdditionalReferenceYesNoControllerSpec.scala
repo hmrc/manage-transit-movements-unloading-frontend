@@ -38,11 +38,16 @@ import scala.concurrent.Future
 class RemoveAdditionalReferenceYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with Generators {
 
   private val formProvider = new YesNoFormProvider()
-  private val form         = formProvider("additionalReference.index.removeAdditionalReferenceYesNo", additionalReferenceIndex.display)
-  private val mode         = NormalMode
+
+  private val form =
+    formProvider("additionalReference.index.removeAdditionalReferenceYesNo", additionalReferenceIndex.display)
+
+  private val mode = NormalMode
 
   private lazy val removeAdditionalReferenceRoute =
-    controllers.additionalReference.index.routes.RemoveAdditionalReferenceYesNoController.onPageLoad(arrivalId, additionalReferenceIndex, mode).url
+    controllers.additionalReference.index.routes.RemoveAdditionalReferenceYesNoController
+      .onPageLoad(arrivalId, additionalReferenceIndex, mode)
+      .url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -94,7 +99,7 @@ class RemoveAdditionalReferenceYesNoControllerSpec extends SpecBase with AppWith
     }
     "when yes submitted" - {
       "must redirect to add another Additional Reference and remove AdditionalReference at specified index" in {
-        when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+        when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
         val userAnswers = emptyUserAnswers
           .setSequenceNumber(AdditionalReferenceSection(additionalReferenceIndex), 1)
           .setValue(AdditionalReferenceTypePage(additionalReferenceIndex), additionalReferenceType)
@@ -116,17 +121,17 @@ class RemoveAdditionalReferenceYesNoControllerSpec extends SpecBase with AppWith
         verify(mockSessionRepository).set(userAnswersCaptor.capture())
         userAnswersCaptor.getValue.get(AdditionalReferenceSection(additionalReferenceIndex)).value mustEqual
           Json.parse("""
-              |{
-              |  "sequenceNumber" : 1,
-              |  "removed" : true
-              |}
-              |""".stripMargin)
+                       |{
+                       |  "sequenceNumber" : 1,
+                       |  "removed" : true
+                       |}
+                       |""".stripMargin)
       }
     }
 
     "when no submitted" - {
       "must redirect to add another Additional Reference and not remove AdditionalReference at specified index" in {
-        when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+        when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
         val userAnswers = emptyUserAnswers
           .setSequenceNumber(AdditionalReferenceSection(additionalReferenceIndex), 1)
@@ -149,15 +154,15 @@ class RemoveAdditionalReferenceYesNoControllerSpec extends SpecBase with AppWith
         verify(mockSessionRepository).set(userAnswersCaptor.capture())
         userAnswersCaptor.getValue.get(AdditionalReferenceSection(additionalReferenceIndex)).value mustEqual
           Json.parse("""
-              |{
-              |  "sequenceNumber" : 1,
-              |  "type" : {
-              |    "documentType" : "Y015",
-              |    "description" : "The rough diamonds are contained in ..."
-              |  },
-              |  "referenceNumber" : "addref-1"
-              |}
-              |""".stripMargin)
+                       |{
+                       |  "sequenceNumber" : 1,
+                       |  "type" : {
+                       |    "documentType" : "Y015",
+                       |    "description" : "The rough diamonds are contained in ..."
+                       |  },
+                       |  "referenceNumber" : "addref-1"
+                       |}
+                       |""".stripMargin)
       }
     }
 
@@ -168,7 +173,7 @@ class RemoveAdditionalReferenceYesNoControllerSpec extends SpecBase with AppWith
         .setValue(AdditionalReferenceNumberPage(additionalReferenceIndex), additionalReferenceNumber)
 
       setExistingUserAnswers(userAnswers)
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, removeAdditionalReferenceRoute)
         .withFormUrlEncodedBody(("value", "true"))
@@ -177,7 +182,9 @@ class RemoveAdditionalReferenceYesNoControllerSpec extends SpecBase with AppWith
 
       status(result) mustEqual SEE_OTHER
 
-      redirectLocation(result).value mustEqual controllers.additionalReference.index.routes.AddAnotherAdditionalReferenceController
+      redirectLocation(
+        result
+      ).value mustEqual controllers.additionalReference.index.routes.AddAnotherAdditionalReferenceController
         .onPageLoad(arrivalId, mode)
         .url
 
@@ -230,4 +237,5 @@ class RemoveAdditionalReferenceYesNoControllerSpec extends SpecBase with AppWith
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

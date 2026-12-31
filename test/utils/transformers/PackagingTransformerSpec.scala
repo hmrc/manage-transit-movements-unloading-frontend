@@ -42,27 +42,26 @@ class PackagingTransformerSpec extends SpecBase with ScalaCheckPropertyChecks wi
 
     val PackagingType01: Seq[PackagingType01] = arbitrary[Seq[PackagingType01]].sample.value
 
-    PackagingType01.map {
-      type0 =>
-        when(mockReferenceDataService.getPackageType(eqTo(type0.typeOfPackages))(any()))
-          .thenReturn(
-            Future.successful(PackageType(type0.typeOfPackages, "describe me"))
-          )
+    PackagingType01.map { type0 =>
+      when(mockReferenceDataService.getPackageType(eqTo(type0.typeOfPackages))(any()))
+        .thenReturn(
+          Future.successful(PackageType(type0.typeOfPackages, "describe me"))
+        )
     }
 
     val result = transformer.transform(PackagingType01, hcIndex, itemIndex).apply(emptyUserAnswers).futureValue
 
-    PackagingType01.zipWithIndex.map {
-      case (packagingType0, i) =>
-        val ind = Index(i)
+    PackagingType01.zipWithIndex.map { case (packagingType0, i) =>
+      val ind = Index(i)
 
-        result.getSequenceNumber(PackagingSection(hcIndex, itemIndex, ind)) mustEqual packagingType0.sequenceNumber
-        result.getValue(PackageTypePage(hcIndex, itemIndex, ind)).code mustEqual packagingType0.typeOfPackages
-        result.getValue(PackageTypePage(hcIndex, itemIndex, ind)).description mustEqual "describe me"
-        result.get(PackageShippingMarkPage(hcIndex, itemIndex, ind)) mustEqual packagingType0.shippingMarks
-        result.get(NumberOfPackagesPage(hcIndex, itemIndex, ind)) mustEqual packagingType0.numberOfPackages
+      result.getSequenceNumber(PackagingSection(hcIndex, itemIndex, ind)) mustEqual packagingType0.sequenceNumber
+      result.getValue(PackageTypePage(hcIndex, itemIndex, ind)).code mustEqual packagingType0.typeOfPackages
+      result.getValue(PackageTypePage(hcIndex, itemIndex, ind)).description mustEqual "describe me"
+      result.get(PackageShippingMarkPage(hcIndex, itemIndex, ind)) mustEqual packagingType0.shippingMarks
+      result.get(NumberOfPackagesPage(hcIndex, itemIndex, ind)) mustEqual packagingType0.numberOfPackages
 
     }
 
   }
+
 }

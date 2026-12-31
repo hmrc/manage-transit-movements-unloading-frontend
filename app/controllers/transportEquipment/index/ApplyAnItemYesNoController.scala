@@ -32,22 +32,22 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class ApplyAnItemYesNoController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigator: TransportEquipmentNavigator,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: ApplyAnItemYesNoView,
-  goodsReferenceService: GoodsReferenceService
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigator: TransportEquipmentNavigator,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: ApplyAnItemYesNoView,
+    goodsReferenceService: GoodsReferenceService
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
   private val form = formProvider("transportEquipment.index.applyAnItemYesNo")
 
-  def onPageLoad(arrivalId: ArrivalId, transportEquipmentIndex: Index, mode: Mode): Action[AnyContent] = actions.requireData(arrivalId) {
-    implicit request =>
+  def onPageLoad(arrivalId: ArrivalId, transportEquipmentIndex: Index, mode: Mode): Action[AnyContent] =
+    actions.requireData(arrivalId) { implicit request =>
       goodsReferenceService.getGoodsReferences(request.userAnswers, transportEquipmentIndex, None) match {
         case Nil =>
           Redirect(controllers.transportEquipment.routes.AddAnotherEquipmentController.onPageLoad(arrivalId, mode))
@@ -59,19 +59,24 @@ class ApplyAnItemYesNoController @Inject() (
 
           Ok(view(preparedForm, request.userAnswers.mrn, arrivalId, transportEquipmentIndex, mode))
       }
-  }
+    }
 
-  def onSubmit(arrivalId: ArrivalId, transportEquipmentIndex: Index, mode: Mode): Action[AnyContent] = actions.requireData(arrivalId).async {
-    implicit request =>
+  def onSubmit(arrivalId: ArrivalId, transportEquipmentIndex: Index, mode: Mode): Action[AnyContent] =
+    actions.requireData(arrivalId).async { implicit request =>
       form
         .bindFromRequest()
         .fold(
-          formWithErrors => Future.successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, transportEquipmentIndex, mode))),
+          formWithErrors =>
+            Future.successful(
+              BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, transportEquipmentIndex, mode))
+            ),
           value =>
             for {
-              updatedAnswers <- Future.fromTry(request.userAnswers.set(ApplyAnItemYesNoPage(transportEquipmentIndex), value))
-              _              <- sessionRepository.set(updatedAnswers)
+              updatedAnswers <- Future
+                .fromTry(request.userAnswers.set(ApplyAnItemYesNoPage(transportEquipmentIndex), value))
+              _ <- sessionRepository.set(updatedAnswers)
             } yield Redirect(navigator.nextPage(ApplyAnItemYesNoPage(transportEquipmentIndex), mode, updatedAnswers))
         )
-  }
+    }
+
 }

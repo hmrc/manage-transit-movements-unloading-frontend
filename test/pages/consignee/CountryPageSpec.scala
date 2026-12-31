@@ -29,4 +29,5 @@ class CountryPageSpec extends PageBehaviours {
 
     beRemovable[Country](CountryPage)
   }
+
 }

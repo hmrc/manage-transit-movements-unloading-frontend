@@ -30,4 +30,5 @@ class UnloadingTypePageSpec extends PageBehaviours {
     beRemovable[UnloadingType](UnloadingTypePage)
 
   }
+
 }

@@ -31,27 +31,29 @@ class GrossWeightViewSpec extends InputTextViewBehaviours[BigDecimal] {
   private val characterCount: Int = positiveInts.sample.value
   private val mode                = NormalMode
 
-  override def form: Form[BigDecimal] = app.injector.instanceOf[WeightFormProvider].apply(prefix, decimalPlace, characterCount, isZeroAllowed = false)
+  override def form: Form[BigDecimal] =
+    app.injector.instanceOf[WeightFormProvider].apply(prefix, decimalPlace, characterCount, isZeroAllowed = false)
 
   override def applyView(form: Form[BigDecimal]): HtmlFormat.Appendable =
     injector.instanceOf[GrossWeightView].apply(form, mrn, arrivalId, houseConsignmentIndex, mode)(fakeRequest, messages)
+
   override val prefix: String = s"houseConsignment.index.grossWeight.$mode"
 
-  implicit override val arbitraryT: Arbitrary[BigDecimal] = Arbitrary(positiveBigDecimals)
+  override implicit val arbitraryT: Arbitrary[BigDecimal] = Arbitrary(positiveBigDecimals)
 
-  behave like pageWithTitle(houseConsignmentIndex.display)
+  behave.like(pageWithTitle(houseConsignmentIndex.display))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading(houseConsignmentIndex.display)
+  behave.like(pageWithHeading(houseConsignmentIndex.display))
 
-  behave like pageWithContent("p", "This is the combined weight of the house consignment’s goods and packaging.")
+  behave.like(pageWithContent("p", "This is the combined weight of the house consignment’s goods and packaging."))
 
-  behave like pageWithHint("Enter the weight in kilograms (kg), up to 6 decimal places.")
+  behave.like(pageWithHint("Enter the weight in kilograms (kg), up to 6 decimal places."))
 
-  behave like pageWithInputText(inputFieldClassSize = Some(InputSize.Width10), suffix = Some("kg"))
+  behave.like(pageWithInputText(inputFieldClassSize = Some(InputSize.Width10), suffix = Some("kg")))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

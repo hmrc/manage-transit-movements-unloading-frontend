@@ -27,7 +27,11 @@ class HouseConsignmentDocumentNavigator(houseConsignmentMode: Mode) extends Navi
 
   override protected def normalRoutes: PartialFunction[Page, UserAnswers => Option[Call]] = {
     case TypePage(houseConsignmentIndex, documentIndex) =>
-      ua => Some(routes.ReferenceNumberController.onPageLoad(ua.id, houseConsignmentMode, NormalMode, houseConsignmentIndex, documentIndex))
+      ua =>
+        Some(
+          routes.ReferenceNumberController
+            .onPageLoad(ua.id, houseConsignmentMode, NormalMode, houseConsignmentIndex, documentIndex)
+        )
 
     case DocumentReferenceNumberPage(houseConsignmentIndex, documentIndex) =>
       ua => documentReferenceNumberNavigation(ua, houseConsignmentIndex, documentIndex, NormalMode)
@@ -49,24 +53,41 @@ class HouseConsignmentDocumentNavigator(houseConsignmentMode: Mode) extends Navi
       ua => Some(controllers.routes.HouseConsignmentController.onPageLoad(ua.id, houseConsignmentIndex))
   }
 
-  private def addAdditionalInformationYesNoRoute(ua: UserAnswers, houseConsignmentIndex: Index, documentIndex: Index, documentMode: Mode): Option[Call] =
+  private def addAdditionalInformationYesNoRoute(
+      ua: UserAnswers,
+      houseConsignmentIndex: Index,
+      documentIndex: Index,
+      documentMode: Mode
+  ): Option[Call] =
     ua.get(AddAdditionalInformationYesNoPage(houseConsignmentIndex, documentIndex)).map {
       case true =>
-        routes.AdditionalInformationController.onPageLoad(ua.id, houseConsignmentMode, documentMode, houseConsignmentIndex, documentIndex)
+        routes.AdditionalInformationController.onPageLoad(
+          ua.id,
+          houseConsignmentMode,
+          documentMode,
+          houseConsignmentIndex,
+          documentIndex
+        )
       case false =>
         routes.AddAnotherDocumentController.onPageLoad(ua.id, houseConsignmentIndex, houseConsignmentMode)
     }
 
   private def documentReferenceNumberNavigation(
-    ua: UserAnswers,
-    houseConsignmentIndex: Index,
-    documentIndex: Index,
-    documentMode: Mode
+      ua: UserAnswers,
+      houseConsignmentIndex: Index,
+      documentIndex: Index,
+      documentMode: Mode
   ): Option[Call] =
     ua.get(TypePage(houseConsignmentIndex, documentIndex)).map {
       _.`type` match {
         case DocType.Support =>
-          routes.AddAdditionalInformationYesNoController.onPageLoad(ua.id, houseConsignmentMode, documentMode, houseConsignmentIndex, documentIndex)
+          routes.AddAdditionalInformationYesNoController.onPageLoad(
+            ua.id,
+            houseConsignmentMode,
+            documentMode,
+            houseConsignmentIndex,
+            documentIndex
+          )
         case DocType.Transport =>
           routes.AddAnotherDocumentController.onPageLoad(ua.id, houseConsignmentIndex, houseConsignmentMode)
         case _ =>
@@ -74,10 +95,16 @@ class HouseConsignmentDocumentNavigator(houseConsignmentMode: Mode) extends Navi
       }
     }
 
-  private def fallback(ua: UserAnswers, houseConsignmentIndex: Index, documentIndex: Index, documentMode: Mode): Call = {
+  private def fallback(
+      ua: UserAnswers,
+      houseConsignmentIndex: Index,
+      documentIndex: Index,
+      documentMode: Mode
+  ): Call = {
     logger.warn(s"Previous document unexpectedly selected for house consignment level document type")
     routes.TypeController.onPageLoad(ua.id, houseConsignmentMode, documentMode, houseConsignmentIndex, documentIndex)
   }
+
 }
 
 object HouseConsignmentDocumentNavigator {
@@ -86,5 +113,7 @@ object HouseConsignmentDocumentNavigator {
 
     def apply(houseConsignmentMode: Mode): HouseConsignmentDocumentNavigator =
       new HouseConsignmentDocumentNavigator(houseConsignmentMode)
+
   }
+
 }

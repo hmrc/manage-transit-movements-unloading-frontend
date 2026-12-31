@@ -30,15 +30,13 @@ class GoodsMeasureTransformerSpec extends SpecBase with ScalaCheckPropertyChecks
   private val transformer = new GoodsMeasureTransformer()
 
   "must transform data" - {
-    "when goods measure defined" in {
-      forAll(arbitrary[CUSTOM_GoodsMeasureType05]) {
-        goodsMeasure =>
-          val result = transformer.transform(Some(goodsMeasure), hcIndex, itemIndex).apply(emptyUserAnswers).futureValue
+    "when goods measure defined" in
+      forAll(arbitrary[CUSTOM_GoodsMeasureType05]) { goodsMeasure =>
+        val result = transformer.transform(Some(goodsMeasure), hcIndex, itemIndex).apply(emptyUserAnswers).futureValue
 
-          result.get(GrossWeightPage(hcIndex, itemIndex)) mustEqual goodsMeasure.grossMass
-          result.get(NetWeightPage(hcIndex, itemIndex)) mustEqual goodsMeasure.netMass
+        result.get(GrossWeightPage(hcIndex, itemIndex)) mustEqual goodsMeasure.grossMass
+        result.get(NetWeightPage(hcIndex, itemIndex)) mustEqual goodsMeasure.netMass
       }
-    }
 
     "when goods measure undefined" in {
       val result = transformer.transform(None, hcIndex, itemIndex).apply(emptyUserAnswers).futureValue
@@ -47,4 +45,5 @@ class GoodsMeasureTransformerSpec extends SpecBase with ScalaCheckPropertyChecks
       result.get(NetWeightPage(hcIndex, itemIndex)) must not be defined
     }
   }
+
 }

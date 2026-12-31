@@ -43,18 +43,16 @@ case class SupportingTypePage(documentIndex: Index) extends BaseTypePage[Support
 
   override def valueInIE043(ie043: Seq[SupportingDocumentType02], sequenceNumber: Option[BigInt]): Option[String] =
     ie043
-      .find {
-        x => sequenceNumber.contains(x.sequenceNumber)
-      }
+      .find(x => sequenceNumber.contains(x.sequenceNumber))
       .map(_.typeValue)
+
 }
 
 case class TransportTypePage(documentIndex: Index) extends BaseTypePage[TransportDocumentType01] {
 
   override def valueInIE043(ie043: Seq[TransportDocumentType01], sequenceNumber: Option[BigInt]): Option[String] =
     ie043
-      .find {
-        x => sequenceNumber.contains(x.sequenceNumber)
-      }
+      .find(x => sequenceNumber.contains(x.sequenceNumber))
       .map(_.typeValue)
+
 }

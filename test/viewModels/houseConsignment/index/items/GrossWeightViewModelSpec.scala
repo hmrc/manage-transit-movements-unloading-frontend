@@ -23,7 +23,11 @@ import org.scalacheck.Arbitrary.arbitrary
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import viewModels.houseConsignment.index.items.GrossWeightViewModel.GrossWeightViewModelProvider
 
-class GrossWeightViewModelSpec extends SpecBase with ScalaCheckPropertyChecks with AppWithDefaultMockFixtures with Generators {
+class GrossWeightViewModelSpec
+    extends SpecBase
+    with ScalaCheckPropertyChecks
+    with AppWithDefaultMockFixtures
+    with Generators {
 
   private val houseConsignmentMode = arbitrary[Mode].sample.value
 
@@ -47,4 +51,5 @@ class GrossWeightViewModelSpec extends SpecBase with ScalaCheckPropertyChecks wi
       result.requiredError mustEqual "Enter the new gross weight of item 2 in house consignment 1"
     }
   }
+
 }

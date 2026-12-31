@@ -25,16 +25,16 @@ import javax.inject.Inject
 import controllers.houseConsignment.index.items.additionalReference.routes
 
 case class AdditionalReferenceNumberViewModel(
-  heading: String,
-  title: String,
-  requiredError: String,
-  arrivalId: ArrivalId,
-  houseConsignmentMode: Mode,
-  itemMode: Mode,
-  additionalReferenceMode: Mode,
-  houseConsignmentIndex: Index,
-  itemIndex: Index,
-  additionalReferenceIndex: Index
+    heading: String,
+    title: String,
+    requiredError: String,
+    arrivalId: ArrivalId,
+    houseConsignmentMode: Mode,
+    itemMode: Mode,
+    additionalReferenceMode: Mode,
+    houseConsignmentIndex: Index,
+    itemIndex: Index,
+    additionalReferenceIndex: Index
 ) {
 
   def onSubmit(): Call = routes.AdditionalReferenceNumberController.onSubmit(
@@ -46,6 +46,7 @@ case class AdditionalReferenceNumberViewModel(
     itemIndex,
     additionalReferenceIndex
   )
+
 }
 
 object AdditionalReferenceNumberViewModel {
@@ -55,16 +56,14 @@ object AdditionalReferenceNumberViewModel {
     override val prefix = "houseConsignment.index.items.additionalReference.additionalReferenceNumber"
 
     def apply(
-      arrivalId: ArrivalId,
-      houseConsignmentMode: Mode,
-      itemMode: Mode,
-      additionalReferenceMode: Mode,
-      houseConsignmentIndex: Index,
-      itemIndex: Index,
-      additionalReferenceIndex: Index
-    )(implicit
-      message: Messages
-    ): AdditionalReferenceNumberViewModel =
+        arrivalId: ArrivalId,
+        houseConsignmentMode: Mode,
+        itemMode: Mode,
+        additionalReferenceMode: Mode,
+        houseConsignmentIndex: Index,
+        itemIndex: Index,
+        additionalReferenceIndex: Index
+    )(implicit message: Messages): AdditionalReferenceNumberViewModel =
       new AdditionalReferenceNumberViewModel(
         heading(additionalReferenceMode, houseConsignmentIndex, itemIndex),
         title(additionalReferenceMode, houseConsignmentIndex, itemIndex),
@@ -79,4 +78,5 @@ object AdditionalReferenceNumberViewModel {
       )
 
   }
+
 }

@@ -36,97 +36,109 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class TypeController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: HouseConsignmentDocumentNavigatorProvider,
-  actions: Actions,
-  formProvider: DocumentTypeFormProvider,
-  service: DocumentsService,
-  val controllerComponents: MessagesControllerComponents,
-  view: TypeView,
-  viewModelProvider: TypeViewModelProvider
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: HouseConsignmentDocumentNavigatorProvider,
+    actions: Actions,
+    formProvider: DocumentTypeFormProvider,
+    service: DocumentsService,
+    val controllerComponents: MessagesControllerComponents,
+    view: TypeView,
+    viewModelProvider: TypeViewModelProvider
 )(implicit ec: ExecutionContext, config: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
 
   private val prefix: String = "houseConsignment.index.document.type"
 
-  private def houseConsignmentLevelDocuments(houseConsignmentIndex: Index, documentIndex: Index)(implicit
-    request: DataRequest[AnyContent]
+  private def houseConsignmentLevelDocuments(houseConsignmentIndex: Index, documentIndex: Index)(
+      implicit request: DataRequest[AnyContent]
   ): HouseConsignmentLevelDocuments =
     HouseConsignmentLevelDocuments(request.userAnswers, houseConsignmentIndex, documentIndex)
 
-  def onPageLoad(arrivalId: ArrivalId, houseConsignmentMode: Mode, documentMode: Mode, houseConsignmentIndex: Index, documentIndex: Index): Action[AnyContent] =
+  def onPageLoad(
+      arrivalId: ArrivalId,
+      houseConsignmentMode: Mode,
+      documentMode: Mode,
+      houseConsignmentIndex: Index,
+      documentIndex: Index
+  ): Action[AnyContent] =
     actions
       .requireData(arrivalId)
-      .async {
-        implicit request =>
-          service.getDocumentList(request.userAnswers, houseConsignmentIndex, documentIndex, documentMode).map {
-            documentList =>
-              val documents          = houseConsignmentLevelDocuments(houseConsignmentIndex, documentIndex)
-              val viewModel          = viewModelProvider.apply(documentMode, documents, houseConsignmentIndex)
-              val availableDocuments = documents.availableDocuments(documentList.values)
-              val form               = formProvider(documentMode, prefix, documentList, houseConsignmentIndex.display)
-              val preparedForm = request.userAnswers.get(TypePage(houseConsignmentIndex, documentIndex)) match {
-                case None        => form
-                case Some(value) => form.fill(value)
-              }
+      .async { implicit request =>
+        service.getDocumentList(request.userAnswers, houseConsignmentIndex, documentIndex, documentMode).map {
+          documentList =>
+            val documents          = houseConsignmentLevelDocuments(houseConsignmentIndex, documentIndex)
+            val viewModel          = viewModelProvider.apply(documentMode, documents, houseConsignmentIndex)
+            val availableDocuments = documents.availableDocuments(documentList.values)
+            val form               = formProvider(documentMode, prefix, documentList, houseConsignmentIndex.display)
+            val preparedForm = request.userAnswers.get(TypePage(houseConsignmentIndex, documentIndex)) match {
+              case None        => form
+              case Some(value) => form.fill(value)
+            }
 
-              Ok(
-                view(preparedForm,
-                     request.userAnswers.mrn,
-                     arrivalId,
-                     houseConsignmentMode,
-                     documentMode,
-                     availableDocuments,
-                     viewModel,
-                     houseConsignmentIndex,
-                     documentIndex
-                )
+            Ok(
+              view(
+                preparedForm,
+                request.userAnswers.mrn,
+                arrivalId,
+                houseConsignmentMode,
+                documentMode,
+                availableDocuments,
+                viewModel,
+                houseConsignmentIndex,
+                documentIndex
               )
-          }
+            )
+        }
       }
 
-  def onSubmit(arrivalId: ArrivalId, houseConsignmentMode: Mode, documentMode: Mode, houseConsignmentIndex: Index, documentIndex: Index): Action[AnyContent] =
+  def onSubmit(
+      arrivalId: ArrivalId,
+      houseConsignmentMode: Mode,
+      documentMode: Mode,
+      houseConsignmentIndex: Index,
+      documentIndex: Index
+  ): Action[AnyContent] =
     actions
       .requireData(arrivalId)
-      .async {
-        implicit request =>
-          service.getDocumentList(request.userAnswers, houseConsignmentIndex, documentIndex, documentMode).flatMap {
-            documentList =>
-              val documents          = houseConsignmentLevelDocuments(houseConsignmentIndex, documentIndex)
-              val viewModel          = viewModelProvider.apply(documentMode, documents, houseConsignmentIndex)
-              val availableDocuments = documents.availableDocuments(documentList.values)
-              val form               = formProvider(documentMode, prefix, documentList, houseConsignmentIndex.display)
-              form
-                .bindFromRequest()
-                .fold(
-                  formWithErrors =>
-                    Future.successful(
-                      BadRequest(
-                        view(formWithErrors,
-                             request.userAnswers.mrn,
-                             arrivalId,
-                             houseConsignmentMode,
-                             documentMode,
-                             availableDocuments,
-                             viewModel,
-                             houseConsignmentIndex,
-                             documentIndex
-                        )
+      .async { implicit request =>
+        service.getDocumentList(request.userAnswers, houseConsignmentIndex, documentIndex, documentMode).flatMap {
+          documentList =>
+            val documents          = houseConsignmentLevelDocuments(houseConsignmentIndex, documentIndex)
+            val viewModel          = viewModelProvider.apply(documentMode, documents, houseConsignmentIndex)
+            val availableDocuments = documents.availableDocuments(documentList.values)
+            val form               = formProvider(documentMode, prefix, documentList, houseConsignmentIndex.display)
+            form
+              .bindFromRequest()
+              .fold(
+                formWithErrors =>
+                  Future.successful(
+                    BadRequest(
+                      view(
+                        formWithErrors,
+                        request.userAnswers.mrn,
+                        arrivalId,
+                        houseConsignmentMode,
+                        documentMode,
+                        availableDocuments,
+                        viewModel,
+                        houseConsignmentIndex,
+                        documentIndex
                       )
-                    ),
-                  value => redirect(houseConsignmentMode, documentMode, value, houseConsignmentIndex, documentIndex)
-                )
-          }
+                    )
+                  ),
+                value => redirect(houseConsignmentMode, documentMode, value, houseConsignmentIndex, documentIndex)
+              )
+        }
       }
 
   private def redirect(
-    houseConsignmentMode: Mode,
-    documentMode: Mode,
-    value: DocumentType,
-    houseConsignmentIndex: Index,
-    documentIndex: Index
+      houseConsignmentMode: Mode,
+      documentMode: Mode,
+      value: DocumentType,
+      houseConsignmentIndex: Index,
+      documentIndex: Index
   )(implicit request: DataRequest[?]): Future[Result] =
     for {
       updatedAnswers <- Future.fromTry(request.userAnswers.set(TypePage(houseConsignmentIndex, documentIndex), value))
@@ -135,4 +147,5 @@ class TypeController @Inject() (
       val navigator = navigatorProvider.apply(houseConsignmentMode)
       Redirect(navigator.nextPage(TypePage(houseConsignmentIndex, documentIndex), documentMode, updatedAnswers))
     }
+
 }

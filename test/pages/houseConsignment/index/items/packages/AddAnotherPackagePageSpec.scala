@@ -28,4 +28,5 @@ class AddAnotherPackagePageSpec extends PageBehaviours {
 
     beRemovable[Boolean](AddAnotherPackagePage(houseConsignmentIndex, itemIndex))
   }
+
 }

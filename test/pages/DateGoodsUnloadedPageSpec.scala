@@ -30,4 +30,5 @@ class DateGoodsUnloadedPageSpec extends PageBehaviours {
 
     beRemovable[LocalDate](DateGoodsUnloadedPage)
   }
+
 }

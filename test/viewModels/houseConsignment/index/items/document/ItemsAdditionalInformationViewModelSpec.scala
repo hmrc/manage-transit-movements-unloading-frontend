@@ -22,7 +22,11 @@ import models.{CheckMode, NormalMode}
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import viewModels.houseConsignment.index.items.document.ItemsAdditionalInformationViewModel.ItemsAdditionalInformationViewModelProvider
 
-class ItemsAdditionalInformationViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class ItemsAdditionalInformationViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "must create view model" - {
     "when Normal mode" in {
@@ -41,4 +45,5 @@ class ItemsAdditionalInformationViewModelSpec extends SpecBase with AppWithDefau
       result.heading mustEqual s"Enter the new additional information for item ${itemIndex.display} in house consignment ${hcIndex.display}"
     }
   }
+
 }

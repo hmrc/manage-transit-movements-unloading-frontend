@@ -294,4 +294,5 @@ class ReferenceDataServiceSpec extends SpecBase with BeforeAndAfterEach {
       }
     }
   }
+
 }

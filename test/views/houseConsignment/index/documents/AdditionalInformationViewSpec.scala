@@ -50,15 +50,15 @@ class AdditionalInformationViewSpec extends CharacterCountViewBehaviours with Ge
     .sample
     .value
 
-  behave like pageWithTitle(text = viewModel.title)
+  behave.like(pageWithTitle(text = viewModel.title))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading(text = viewModel.heading)
+  behave.like(pageWithHeading(text = viewModel.heading))
 
-  behave like pageWithCharacterCount(maxDocumentsAdditionalInfoLength)
+  behave.like(pageWithCharacterCount(maxDocumentsAdditionalInfoLength))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

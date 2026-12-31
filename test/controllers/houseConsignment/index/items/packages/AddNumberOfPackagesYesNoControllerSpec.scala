@@ -45,7 +45,15 @@ class AddNumberOfPackagesYesNoControllerSpec extends SpecBase with AppWithDefaul
 
   private lazy val addNumberOfPackagesYesNoRoute =
     routes.AddNumberOfPackagesYesNoController
-      .onPageLoad(arrivalId, houseConsignmentMode, itemMode, packageMode, houseConsignmentIndex, itemIndex, packageIndex)
+      .onPageLoad(
+        arrivalId,
+        houseConsignmentMode,
+        itemMode,
+        packageMode,
+        houseConsignmentIndex,
+        itemIndex,
+        packageIndex
+      )
       .url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
@@ -73,9 +81,18 @@ class AddNumberOfPackagesYesNoControllerSpec extends SpecBase with AppWithDefaul
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, mrn, arrivalId, houseConsignmentIndex, itemIndex, packageIndex, packageType.toString, houseConsignmentMode, itemMode, packageMode)(request,
-                                                                                                                                                      messages
-        ).toString
+        view(
+          form,
+          mrn,
+          arrivalId,
+          houseConsignmentIndex,
+          itemIndex,
+          packageIndex,
+          packageType.toString,
+          houseConsignmentMode,
+          itemMode,
+          packageMode
+        )(request, messages).toString
     }
 
     "must populate the view correctly on a GET when the question has previously been answered" in {
@@ -96,7 +113,18 @@ class AddNumberOfPackagesYesNoControllerSpec extends SpecBase with AppWithDefaul
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(filledForm, mrn, arrivalId, houseConsignmentIndex, itemIndex, packageIndex, packageType.toString, houseConsignmentMode, itemMode, packageMode)(
+        view(
+          filledForm,
+          mrn,
+          arrivalId,
+          houseConsignmentIndex,
+          itemIndex,
+          packageIndex,
+          packageType.toString,
+          houseConsignmentMode,
+          itemMode,
+          packageMode
+        )(
           request,
           messages
         ).toString
@@ -109,7 +137,7 @@ class AddNumberOfPackagesYesNoControllerSpec extends SpecBase with AppWithDefaul
           .setValue(PackageTypePage(houseConsignmentIndex, itemIndex, packageIndex), packageType)
       )
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, addNumberOfPackagesYesNoRoute)
         .withFormUrlEncodedBody(("value", "true"))
@@ -139,7 +167,18 @@ class AddNumberOfPackagesYesNoControllerSpec extends SpecBase with AppWithDefaul
       val view = injector.instanceOf[AddNumberOfPackagesYesNoView]
 
       contentAsString(result) mustEqual
-        view(filledForm, mrn, arrivalId, houseConsignmentIndex, itemIndex, packageIndex, packageType.toString, houseConsignmentMode, itemMode, packageMode)(
+        view(
+          filledForm,
+          mrn,
+          arrivalId,
+          houseConsignmentIndex,
+          itemIndex,
+          packageIndex,
+          packageType.toString,
+          houseConsignmentMode,
+          itemMode,
+          packageMode
+        )(
           request,
           messages
         ).toString
@@ -172,4 +211,5 @@ class AddNumberOfPackagesYesNoControllerSpec extends SpecBase with AppWithDefaul
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

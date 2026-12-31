@@ -26,9 +26,9 @@ import play.api.mvc.Call
 import viewModels.{AddAnotherViewModel, ListItem}
 
 case class AddAnotherDepartureMeansOfTransportViewModel(
-  listItems: Seq[ListItem],
-  onSubmitCall: Call,
-  nextIndex: Index
+    listItems: Seq[ListItem],
+    onSubmitCall: Call,
+    nextIndex: Index
 ) extends AddAnotherViewModel {
   override val prefix: String = "departureMeansOfTransport.addAnotherDepartureMeansOfTransport"
 
@@ -41,20 +41,21 @@ object AddAnotherDepartureMeansOfTransportViewModel {
 
   class AddAnotherDepartureMeansOfTransportViewModelProvider() {
 
-    def apply(userAnswers: UserAnswers, arrivalId: ArrivalId, mode: Mode)(implicit messages: Messages): AddAnotherDepartureMeansOfTransportViewModel = {
+    def apply(userAnswers: UserAnswers, arrivalId: ArrivalId, mode: Mode)(
+        implicit messages: Messages
+    ): AddAnotherDepartureMeansOfTransportViewModel = {
 
       val array = userAnswers.get(TransportMeansListSection)
 
-      val listItems = array.flatMapWithIndex {
-        case (_, index) =>
-          TransportMeans(userAnswers, index).map {
-            transportMeans =>
-              ListItem(
-                name = transportMeans.forAddAnotherDisplay,
-                changeUrl = None,
-                removeUrl = Some(routes.RemoveDepartureMeansOfTransportYesNoController.onPageLoad(arrivalId, mode, index).url)
-              )
-          }
+      val listItems = array.flatMapWithIndex { case (_, index) =>
+        TransportMeans(userAnswers, index).map { transportMeans =>
+          ListItem(
+            name = transportMeans.forAddAnotherDisplay,
+            changeUrl = None,
+            removeUrl =
+              Some(routes.RemoveDepartureMeansOfTransportYesNoController.onPageLoad(arrivalId, mode, index).url)
+          )
+        }
       }
 
       new AddAnotherDepartureMeansOfTransportViewModel(
@@ -63,5 +64,7 @@ object AddAnotherDepartureMeansOfTransportViewModel {
         nextIndex = array.nextIndex
       )
     }
+
   }
+
 }

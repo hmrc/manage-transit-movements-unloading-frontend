@@ -29,7 +29,8 @@ import utils.answersHelpers.consignment.replacementMeansOfTransport.ReplacementM
 import viewModels.sections.Section
 import viewModels.sections.Section.AccordionSection
 
-class IncidentAnswersHelper(userAnswers: UserAnswers, incidentIndex: Index)(implicit messages: Messages) extends AnswersHelper(userAnswers) {
+class IncidentAnswersHelper(userAnswers: UserAnswers, incidentIndex: Index)(implicit messages: Messages)
+    extends AnswersHelper(userAnswers) {
 
   def incidentCountryRow: Option[SummaryListRow] = getAnswerAndBuildRow[Country](
     page = CountryPage(incidentIndex),
@@ -73,12 +74,11 @@ class IncidentAnswersHelper(userAnswers: UserAnswers, incidentIndex: Index)(impl
         .lift(incidentIndex.position)
         .flatMap(_.Endorsement.map(_.date))
     )
-    .map {
-      date =>
-        buildRowWithNoChangeLink(
-          prefix = "unloadingFindings.incident.endorsement.date",
-          answer = formatAsDate(date)
-        )
+    .map { date =>
+      buildRowWithNoChangeLink(
+        prefix = "unloadingFindings.incident.endorsement.date",
+        answer = formatAsDate(date)
+      )
     }
 
   def incidentEndorsementAuthorityRow: Option[SummaryListRow] = userAnswers.ie043Data.Consignment
@@ -87,12 +87,11 @@ class IncidentAnswersHelper(userAnswers: UserAnswers, incidentIndex: Index)(impl
         .lift(incidentIndex.position)
         .flatMap(_.Endorsement.map(_.authority))
     )
-    .map {
-      auth =>
-        buildRowWithNoChangeLink(
-          prefix = "unloadingFindings.incident.endorsement.authority",
-          answer = formatAsText(auth)
-        )
+    .map { auth =>
+      buildRowWithNoChangeLink(
+        prefix = "unloadingFindings.incident.endorsement.authority",
+        answer = formatAsText(auth)
+      )
     }
 
   def incidentEndorsementPlaceRow: Option[SummaryListRow] = userAnswers.ie043Data.Consignment
@@ -101,12 +100,11 @@ class IncidentAnswersHelper(userAnswers: UserAnswers, incidentIndex: Index)(impl
         .lift(incidentIndex.position)
         .flatMap(_.Endorsement.map(_.place))
     )
-    .map {
-      place =>
-        buildRowWithNoChangeLink(
-          prefix = "unloadingFindings.incident.endorsement.place",
-          answer = formatAsText(place)
-        )
+    .map { place =>
+      buildRowWithNoChangeLink(
+        prefix = "unloadingFindings.incident.endorsement.place",
+        answer = formatAsText(place)
+      )
     }
 
   def incidentEndorsementCountryRow: Option[SummaryListRow] = getAnswerAndBuildRow[Country](
@@ -141,17 +139,14 @@ class IncidentAnswersHelper(userAnswers: UserAnswers, incidentIndex: Index)(impl
       _.Incident
         .lift(incidentIndex.position)
         .flatMap(
-          _.Location.Address.map(
-            add => DynamicAddress(add.streetAndNumber, add.city, add.postcode)
-          )
+          _.Location.Address.map(add => DynamicAddress(add.streetAndNumber, add.city, add.postcode))
         )
     )
-    .map {
-      dynamicAddress =>
-        buildRowWithNoChangeLink(
-          prefix = "unloadingFindings.incident.location.address",
-          answer = formatAsHtmlContent(dynamicAddress)
-        )
+    .map { dynamicAddress =>
+      buildRowWithNoChangeLink(
+        prefix = "unloadingFindings.incident.location.address",
+        answer = formatAsHtmlContent(dynamicAddress)
+      )
     }
 
   def containerIndicator: Option[SummaryListRow] = buildRowWithNoChangeLink[Flag](
@@ -167,24 +162,24 @@ class IncidentAnswersHelper(userAnswers: UserAnswers, incidentIndex: Index)(impl
       .toSeq
       .flatten
       .zipWithIndex
-      .map {
-        case (transportEquipment, index) =>
-          val equipmentIndex = Index(index)
-          val helper         = new IncidentTransportEquipmentAnswersHelper(userAnswers, transportEquipment)
+      .map { case (transportEquipment, index) =>
+        val equipmentIndex = Index(index)
+        val helper         = new IncidentTransportEquipmentAnswersHelper(userAnswers, transportEquipment)
 
-          val rows = Seq(helper.containerIdentificationNumber).flatten
+        val rows = Seq(helper.containerIdentificationNumber).flatten
 
-          val children = Seq(
-            helper.transportEquipmentSeals,
-            helper.itemNumbers
-          )
+        val children = Seq(
+          helper.transportEquipmentSeals,
+          helper.itemNumbers
+        )
 
-          AccordionSection(
-            sectionTitle = Some(messages("unloadingFindings.incident.transportEquipment.heading", equipmentIndex.display)),
-            rows = rows,
-            children = children,
-            id = Some(s"incident-$incidentIndex-transport-equipment-$index")
-          )
+        AccordionSection(
+          sectionTitle =
+            Some(messages("unloadingFindings.incident.transportEquipment.heading", equipmentIndex.display)),
+          rows = rows,
+          children = children,
+          id = Some(s"incident-$incidentIndex-transport-equipment-$index")
+        )
       } match {
       case children =>
         AccordionSection(

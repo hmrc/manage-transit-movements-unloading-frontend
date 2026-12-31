@@ -24,8 +24,8 @@ import pages.sections.houseConsignment.index.items.documents.DocumentsSection
 import pages.sections.houseConsignment.index.documents.{DocumentsSection => HouseDocumentSection}
 
 case class HouseConsignmentLevelDocuments(
-  supporting: Int,
-  transport: Int
+    supporting: Int,
+    transport: Int
 ) {
 
   def canAdd(documentType: DocType)(implicit config: FrontendAppConfig): Boolean = documentType match {
@@ -39,22 +39,33 @@ case class HouseConsignmentLevelDocuments(
 
   def availableDocuments(documents: Seq[DocumentType])(implicit config: FrontendAppConfig): Seq[DocumentType] =
     documents
-      .filter(
-        doc => canAdd(doc.`type`)
-      )
+      .filter(doc => canAdd(doc.`type`))
+
 }
 
 object HouseConsignmentLevelDocuments {
 
   def apply(): HouseConsignmentLevelDocuments = HouseConsignmentLevelDocuments(0, 0)
 
-  private def apply(values: (Int, Int)): HouseConsignmentLevelDocuments = HouseConsignmentLevelDocuments(values._1, values._2)
+  private def apply(values: (Int, Int)): HouseConsignmentLevelDocuments =
+    HouseConsignmentLevelDocuments(values._1, values._2)
 
-  def apply(userAnswers: UserAnswers, houseConsignmentIndex: Index, itemIndex: Index, documentIndex: Index): HouseConsignmentLevelDocuments =
+  def apply(
+      userAnswers: UserAnswers,
+      houseConsignmentIndex: Index,
+      itemIndex: Index,
+      documentIndex: Index
+  ): HouseConsignmentLevelDocuments =
     HouseConsignmentLevelDocuments(userAnswers, houseConsignmentIndex, itemIndex, Some(documentIndex))
 
-  def apply(userAnswers: UserAnswers, houseConsignmentIndex: Index, itemIndex: Index, documentIndex: Option[Index]): HouseConsignmentLevelDocuments = {
-    val numberOfDocuments = userAnswers.get(DocumentsSection(houseConsignmentIndex, itemIndex)).map(_.value.size).getOrElse(0)
+  def apply(
+      userAnswers: UserAnswers,
+      houseConsignmentIndex: Index,
+      itemIndex: Index,
+      documentIndex: Option[Index]
+  ): HouseConsignmentLevelDocuments = {
+    val numberOfDocuments =
+      userAnswers.get(DocumentsSection(houseConsignmentIndex, itemIndex)).map(_.value.size).getOrElse(0)
 
     (0 until numberOfDocuments).map(Index(_)).foldLeft(HouseConsignmentLevelDocuments()) {
       case (HouseConsignmentLevelDocuments(supporting, transport), index) if !documentIndex.contains(index) =>
@@ -68,7 +79,11 @@ object HouseConsignmentLevelDocuments {
     }
   }
 
-  def apply(userAnswers: UserAnswers, houseConsignmentIndex: Index, documentIndex: Option[Index]): HouseConsignmentLevelDocuments = {
+  def apply(
+      userAnswers: UserAnswers,
+      houseConsignmentIndex: Index,
+      documentIndex: Option[Index]
+  ): HouseConsignmentLevelDocuments = {
     val numberOfDocuments = userAnswers.get(HouseDocumentSection(houseConsignmentIndex)).map(_.value.size).getOrElse(0)
 
     (0 until numberOfDocuments).map(Index(_)).foldLeft(HouseConsignmentLevelDocuments()) {
@@ -83,7 +98,11 @@ object HouseConsignmentLevelDocuments {
     }
   }
 
-  def apply(userAnswers: UserAnswers, houseConsignmentIndex: Index, documentIndex: Index): HouseConsignmentLevelDocuments = {
+  def apply(
+      userAnswers: UserAnswers,
+      houseConsignmentIndex: Index,
+      documentIndex: Index
+  ): HouseConsignmentLevelDocuments = {
 
     import pages.houseConsignment.index.documents.TypePage
     import pages.sections.houseConsignment.index.documents.DocumentsSection
@@ -101,4 +120,5 @@ object HouseConsignmentLevelDocuments {
       case (houseConsignmentLevelDocuments, _) => houseConsignmentLevelDocuments
     }
   }
+
 }

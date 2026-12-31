@@ -23,7 +23,10 @@ import org.scalacheck.Gen
 import pages.*
 import pages.houseConsignment.consignor.CountryPage
 import pages.houseConsignment.index.CountryOfDestinationPage
-import pages.houseConsignment.index.departureMeansOfTransport.{TransportMeansIdentificationPage, VehicleIdentificationNumberPage}
+import pages.houseConsignment.index.departureMeansOfTransport.{
+  TransportMeansIdentificationPage,
+  VehicleIdentificationNumberPage
+}
 import utils.answersHelpers.AnswersHelperSpecBase
 import viewModels.sections.Section.AccordionSection
 
@@ -101,19 +104,17 @@ class HouseConsignmentAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(Gen.alphaNumStr) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(Gen.alphaNumStr) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new HouseConsignmentAnswersHelper(answers, hcIndex)
-              val result = helper.consignorNameOnHouseConsignmentPage.value
+            val helper = new HouseConsignmentAnswersHelper(answers, hcIndex)
+            val result = helper.consignorNameOnHouseConsignmentPage.value
 
-              result.key.value mustEqual "Name"
-              result.value.value mustEqual value
-              result.actions must not be defined
+            result.key.value mustEqual "Name"
+            result.value.value mustEqual value
+            result.actions must not be defined
           }
-        }
       }
     }
 
@@ -127,19 +128,17 @@ class HouseConsignmentAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(Gen.alphaNumStr) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(Gen.alphaNumStr) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new HouseConsignmentAnswersHelper(answers, hcIndex)
-              val result = helper.consignorIdentificationOnHouseConsignmentPage.value
+            val helper = new HouseConsignmentAnswersHelper(answers, hcIndex)
+            val result = helper.consignorIdentificationOnHouseConsignmentPage.value
 
-              result.key.value mustEqual "EORI number or Trader Identification Number (TIN)"
-              result.value.value mustEqual value
-              result.actions must not be defined
+            result.key.value mustEqual "EORI number or Trader Identification Number (TIN)"
+            result.value.value mustEqual value
+            result.actions must not be defined
           }
-        }
       }
     }
 
@@ -153,19 +152,17 @@ class HouseConsignmentAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(Gen.alphaNumStr) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(Gen.alphaNumStr) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new HouseConsignmentAnswersHelper(answers, hcIndex)
-              val result = helper.consigneeName.value
+            val helper = new HouseConsignmentAnswersHelper(answers, hcIndex)
+            val result = helper.consigneeName.value
 
-              result.key.value mustEqual "Name"
-              result.value.value mustEqual value
-              result.actions must not be defined
+            result.key.value mustEqual "Name"
+            result.value.value mustEqual value
+            result.actions must not be defined
           }
-        }
       }
     }
 
@@ -179,19 +176,17 @@ class HouseConsignmentAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(row)" - {
-        "when address defined" in {
-          forAll(arbitrary[DynamicAddress]) {
-            address =>
-              val answers = emptyUserAnswers.setValue(page, address)
+        "when address defined" in
+          forAll(arbitrary[DynamicAddress]) { address =>
+            val answers = emptyUserAnswers.setValue(page, address)
 
-              val helper = new HouseConsignmentAnswersHelper(answers, hcIndex)
-              val result = helper.consignorAddress.value
+            val helper = new HouseConsignmentAnswersHelper(answers, hcIndex)
+            val result = helper.consignorAddress.value
 
-              result.key.value mustEqual "Address"
-              result.value.value mustEqual address.toString
-              result.actions must not be defined
+            result.key.value mustEqual "Address"
+            result.value.value mustEqual address.toString
+            result.actions must not be defined
           }
-        }
       }
     }
 
@@ -205,19 +200,17 @@ class HouseConsignmentAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(arbitrary[Country]) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(arbitrary[Country]) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new HouseConsignmentAnswersHelper(answers, houseConsignmentIndex)
-              val result = helper.consignorCountry.value
+            val helper = new HouseConsignmentAnswersHelper(answers, houseConsignmentIndex)
+            val result = helper.consignorCountry.value
 
-              result.key.value mustEqual "Country"
-              result.value.value mustEqual value.toString
-              result.actions must not be defined
+            result.key.value mustEqual "Country"
+            result.value.value mustEqual value.toString
+            result.actions must not be defined
           }
-        }
       }
     }
 
@@ -231,19 +224,17 @@ class HouseConsignmentAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(Gen.alphaNumStr) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(Gen.alphaNumStr) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new HouseConsignmentAnswersHelper(answers, hcIndex)
-              val result = helper.consigneeIdentification.value
+            val helper = new HouseConsignmentAnswersHelper(answers, hcIndex)
+            val result = helper.consigneeIdentification.value
 
-              result.key.value mustEqual "EORI number or Trader Identification Number (TIN)"
-              result.value.value mustEqual value
-              result.actions must not be defined
+            result.key.value mustEqual "EORI number or Trader Identification Number (TIN)"
+            result.value.value mustEqual value
+            result.actions must not be defined
           }
-        }
       }
     }
 
@@ -258,19 +249,17 @@ class HouseConsignmentAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(arbitrary[DynamicAddress]) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(arbitrary[DynamicAddress]) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new HouseConsignmentAnswersHelper(answers, hcIndex)
-              val result = helper.consigneeAddress.value
+            val helper = new HouseConsignmentAnswersHelper(answers, hcIndex)
+            val result = helper.consigneeAddress.value
 
-              result.key.value mustEqual "Address"
-              result.value.value mustEqual value.toString
-              result.actions must not be defined
+            result.key.value mustEqual "Address"
+            result.value.value mustEqual value.toString
+            result.actions must not be defined
           }
-        }
       }
     }
 
@@ -284,61 +273,59 @@ class HouseConsignmentAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(arbitrary[Country]) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(arbitrary[Country]) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new HouseConsignmentAnswersHelper(answers, hcIndex)
-              val result = helper.consigneeCountry.value
+            val helper = new HouseConsignmentAnswersHelper(answers, hcIndex)
+            val result = helper.consigneeCountry.value
 
-              result.key.value mustEqual "Country"
-              result.value.value mustEqual value.toString
-              result.actions must not be defined
+            result.key.value mustEqual "Country"
+            result.value.value mustEqual value.toString
+            result.actions must not be defined
           }
-        }
       }
     }
 
     "documentSections" - {
       import pages.houseConsignment.index.documents.{AdditionalInformationPage, DocumentReferenceNumberPage, TypePage}
-      "must generate accordion sections" in {
-        forAll(arbitrary[DocumentType], Gen.alphaNumStr, Gen.alphaNumStr) {
-          (docType, reference, additionalInfo) =>
-            val answers = emptyUserAnswers
-              .setValue(DocumentReferenceNumberPage(hcIndex, Index(0)), reference)
-              .setValue(AdditionalInformationPage(hcIndex, Index(0)), additionalInfo)
-              .setValue(TypePage(hcIndex, Index(0)), docType)
+      "must generate accordion sections" in
+        forAll(arbitrary[DocumentType], Gen.alphaNumStr, Gen.alphaNumStr) { (docType, reference, additionalInfo) =>
+          val answers = emptyUserAnswers
+            .setValue(DocumentReferenceNumberPage(hcIndex, Index(0)), reference)
+            .setValue(AdditionalInformationPage(hcIndex, Index(0)), additionalInfo)
+            .setValue(TypePage(hcIndex, Index(0)), docType)
 
-            val helper = new HouseConsignmentAnswersHelper(answers, hcIndex)
-            val result = helper.documentSection
+          val helper = new HouseConsignmentAnswersHelper(answers, hcIndex)
+          val result = helper.documentSection
 
-            result mustBe a[AccordionSection]
-            result.sectionTitle.value mustEqual "Documents"
-            result.children.size mustEqual 1
+          result mustBe a[AccordionSection]
+          result.sectionTitle.value mustEqual "Documents"
+          result.children.size mustEqual 1
 
-            result.viewLinks.size mustEqual 1
-            val addOrRemoveLink = result.viewLinks.head
-            addOrRemoveLink.id mustEqual "add-remove-document"
-            addOrRemoveLink.text mustEqual "Add or remove document"
-            addOrRemoveLink.href mustEqual
-              controllers.houseConsignment.index.documents.routes.AddAnotherDocumentController.onPageLoad(arrivalId, houseConsignmentIndex, CheckMode).url
+          result.viewLinks.size mustEqual 1
+          val addOrRemoveLink = result.viewLinks.head
+          addOrRemoveLink.id mustEqual "add-remove-document"
+          addOrRemoveLink.text mustEqual "Add or remove document"
+          addOrRemoveLink.href mustEqual
+            controllers.houseConsignment.index.documents.routes.AddAnotherDocumentController
+              .onPageLoad(arrivalId, houseConsignmentIndex, CheckMode)
+              .url
 
-            val doc1 = result.children.head
-            doc1 mustBe a[AccordionSection]
-            doc1.sectionTitle.value mustEqual "Document 1"
-            doc1.id.value mustEqual "document-1"
-            doc1.rows.size mustEqual 3
+          val doc1 = result.children.head
+          doc1 mustBe a[AccordionSection]
+          doc1.sectionTitle.value mustEqual "Document 1"
+          doc1.id.value mustEqual "document-1"
+          doc1.rows.size mustEqual 3
 
-            doc1.rows.head.value.value mustEqual docType.toString
-            doc1.rows(1).value.value mustEqual reference
-            doc1.rows(2).value.value mustEqual additionalInfo
+          doc1.rows.head.value.value mustEqual docType.toString
+          doc1.rows(1).value.value mustEqual reference
+          doc1.rows(2).value.value mustEqual additionalInfo
         }
-      }
     }
 
     "departureTransportMeansSections" - {
-      "must generate accordion sections" in {
+      "must generate accordion sections" in
         forAll(arbitrary[TransportMeansIdentification], Gen.alphaNumStr, arbitrary[Country]) {
           (`type`, number, country) =>
             val answers = emptyUserAnswers
@@ -372,74 +359,69 @@ class HouseConsignmentAnswersHelperSpec extends AnswersHelperSpecBase {
             dtm1.rows(1).value.value mustEqual number
             dtm1.rows(2).value.value mustEqual country.description
         }
-      }
     }
 
     "additionalInformationSections" - {
       import pages.houseConsignment.index.additionalinformation.*
 
-      "must generate accordion sections" in {
-        forAll(arbitrary[AdditionalInformationCode], nonEmptyString) {
-          (code, description) =>
-            val answers = emptyUserAnswers
-              .setValue(HouseConsignmentAdditionalInformationCodePage(hcIndex, additionalInformationIndex), code)
-              .setValue(HouseConsignmentAdditionalInformationTextPage(hcIndex, additionalInformationIndex), description)
+      "must generate accordion sections" in
+        forAll(arbitrary[AdditionalInformationCode], nonEmptyString) { (code, description) =>
+          val answers = emptyUserAnswers
+            .setValue(HouseConsignmentAdditionalInformationCodePage(hcIndex, additionalInformationIndex), code)
+            .setValue(HouseConsignmentAdditionalInformationTextPage(hcIndex, additionalInformationIndex), description)
 
-            val helper = new HouseConsignmentAnswersHelper(answers, hcIndex)
-            val result = helper.additionalInformationSection
+          val helper = new HouseConsignmentAnswersHelper(answers, hcIndex)
+          val result = helper.additionalInformationSection
 
-            result mustBe a[AccordionSection]
-            result.sectionTitle.value mustEqual "Additional information"
-            result.children.size mustEqual 1
+          result mustBe a[AccordionSection]
+          result.sectionTitle.value mustEqual "Additional information"
+          result.children.size mustEqual 1
 
-            val additionalInfo1 = result.children.head
-            additionalInfo1 mustBe a[AccordionSection]
-            additionalInfo1.sectionTitle.value mustEqual "Additional information 1"
-            additionalInfo1.id.value mustEqual "additionalInformation1"
-            additionalInfo1.rows.size mustEqual 2
+          val additionalInfo1 = result.children.head
+          additionalInfo1 mustBe a[AccordionSection]
+          additionalInfo1.sectionTitle.value mustEqual "Additional information 1"
+          additionalInfo1.id.value mustEqual "additionalInformation1"
+          additionalInfo1.rows.size mustEqual 2
 
-            additionalInfo1.rows.head.value.value mustEqual code.toString
-            additionalInfo1.rows(1).value.value mustEqual description
+          additionalInfo1.rows.head.value.value mustEqual code.toString
+          additionalInfo1.rows(1).value.value mustEqual description
         }
-      }
     }
 
     "additionalReferencesSections" - {
       import pages.houseConsignment.index.additionalReference.*
 
-      "must generate accordion sections" in {
-        forAll(arbitrary[AdditionalReferenceType], nonEmptyString) {
-          (code, description) =>
-            val answers = emptyUserAnswers
-              .setValue(HouseConsignmentAdditionalReferenceTypePage(hcIndex, additionalInformationIndex), code)
-              .setValue(HouseConsignmentAdditionalReferenceNumberPage(hcIndex, additionalInformationIndex), description)
+      "must generate accordion sections" in
+        forAll(arbitrary[AdditionalReferenceType], nonEmptyString) { (code, description) =>
+          val answers = emptyUserAnswers
+            .setValue(HouseConsignmentAdditionalReferenceTypePage(hcIndex, additionalInformationIndex), code)
+            .setValue(HouseConsignmentAdditionalReferenceNumberPage(hcIndex, additionalInformationIndex), description)
 
-            val helper = new HouseConsignmentAnswersHelper(answers, hcIndex)
-            val result = helper.additionalReferencesSection
+          val helper = new HouseConsignmentAnswersHelper(answers, hcIndex)
+          val result = helper.additionalReferencesSection
 
-            result mustBe a[AccordionSection]
-            result.sectionTitle.value mustEqual "Additional references"
-            result.children.size mustEqual 1
+          result mustBe a[AccordionSection]
+          result.sectionTitle.value mustEqual "Additional references"
+          result.children.size mustEqual 1
 
-            result.viewLinks.size mustEqual 1
-            val addOrRemoveLink = result.viewLinks.head
-            addOrRemoveLink.id mustEqual "add-remove-additional-reference"
-            addOrRemoveLink.text mustEqual "Add or remove additional reference"
-            addOrRemoveLink.visuallyHidden must not be defined
-            addOrRemoveLink.href mustEqual controllers.houseConsignment.index.additionalReference.routes.AddAnotherAdditionalReferenceController
-              .onSubmit(arrivalId, CheckMode, houseConsignmentIndex)
-              .url
+          result.viewLinks.size mustEqual 1
+          val addOrRemoveLink = result.viewLinks.head
+          addOrRemoveLink.id mustEqual "add-remove-additional-reference"
+          addOrRemoveLink.text mustEqual "Add or remove additional reference"
+          addOrRemoveLink.visuallyHidden must not be defined
+          addOrRemoveLink.href mustEqual controllers.houseConsignment.index.additionalReference.routes.AddAnotherAdditionalReferenceController
+            .onSubmit(arrivalId, CheckMode, houseConsignmentIndex)
+            .url
 
-            val additionalInfo1 = result.children.head
-            additionalInfo1 mustBe a[AccordionSection]
-            additionalInfo1.sectionTitle.value mustEqual "Additional reference 1"
-            additionalInfo1.id.value mustEqual "additionalReference1"
-            additionalInfo1.rows.size mustEqual 2
+          val additionalInfo1 = result.children.head
+          additionalInfo1 mustBe a[AccordionSection]
+          additionalInfo1.sectionTitle.value mustEqual "Additional reference 1"
+          additionalInfo1.id.value mustEqual "additionalReference1"
+          additionalInfo1.rows.size mustEqual 2
 
-            additionalInfo1.rows.head.value.value mustEqual code.toString
-            additionalInfo1.rows(1).value.value mustEqual description
+          additionalInfo1.rows.head.value.value mustEqual code.toString
+          additionalInfo1.rows(1).value.value mustEqual description
         }
-      }
     }
 
     "itemSections" - {
@@ -447,7 +429,11 @@ class HouseConsignmentAnswersHelperSpec extends AnswersHelperSpecBase {
       import pages.houseConsignment.index.items.additionalinformation.*
       import pages.houseConsignment.index.items.document.*
       import pages.houseConsignment.index.items.packages.*
-      import pages.houseConsignment.index.items.{ConsigneeIdentifierPage as ItemConsigneeIdentifierPage, ConsigneeNamePage as ItemConsigneeNamePage, *}
+      import pages.houseConsignment.index.items.{
+        ConsigneeIdentifierPage as ItemConsigneeIdentifierPage,
+        ConsigneeNamePage as ItemConsigneeNamePage,
+        *
+      }
 
       "must generate accordion sections" in {
         val description           = Gen.alphaNumStr.sample.value
@@ -474,7 +460,10 @@ class HouseConsignmentAnswersHelperSpec extends AnswersHelperSpecBase {
           .setValue(DocumentReferenceNumberPage(hcIndex, itemIndex, Index(0)), "doc 1 ref")
           .setValue(DocumentReferenceNumberPage(hcIndex, itemIndex, Index(1)), "doc 2 ref")
           .setValue(AdditionalReferenceTypePage(hcIndex, itemIndex, additionalReferenceIndex), additionalReference)
-          .setValue(HouseConsignmentItemAdditionalInformationCodePage(hcIndex, itemIndex, additionalInformationIndex), additionalInformation)
+          .setValue(
+            HouseConsignmentItemAdditionalInformationCodePage(hcIndex, itemIndex, additionalInformationIndex),
+            additionalInformation
+          )
           .setValue(ItemConsigneeNamePage(hcIndex, itemIndex), "John Smith")
           .setValue(ItemConsigneeIdentifierPage(hcIndex, itemIndex), "csgee1")
           .setValue(DangerousGoodsPage(hcIndex, itemIndex, Index(0)), "dg1")
@@ -595,4 +584,5 @@ class HouseConsignmentAnswersHelperSpec extends AnswersHelperSpecBase {
       }
     }
   }
+
 }

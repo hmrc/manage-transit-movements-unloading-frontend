@@ -19,9 +19,10 @@ package models.reference
 import cats.Order
 import models.{DynamicEnumerableType, Radioable}
 import play.api.libs.functional.syntax.*
-import play.api.libs.json.{__, Format, Json, Reads}
+import play.api.libs.json.{Format, Json, Reads, __}
 
-case class QualifierOfIdentification(qualifier: String, description: String) extends Radioable[QualifierOfIdentification] {
+case class QualifierOfIdentification(qualifier: String, description: String)
+    extends Radioable[QualifierOfIdentification] {
   override def toString: String         = description
   override val messageKeyPrefix: String = "qualifierOfIdentification"
   override val code: String             = qualifier
@@ -30,14 +31,12 @@ case class QualifierOfIdentification(qualifier: String, description: String) ext
 object QualifierOfIdentification extends DynamicEnumerableType[QualifierOfIdentification] {
 
   val reads: Reads[QualifierOfIdentification] =
-    (
-      (__ \ "key").read[String] and
-        (__ \ "value").read[String]
-    )(QualifierOfIdentification.apply)
+    (__ \ "key").read[String].and((__ \ "value").read[String])(QualifierOfIdentification.apply)
 
   implicit val format: Format[QualifierOfIdentification] = Json.format[QualifierOfIdentification]
 
-  implicit val order: Order[QualifierOfIdentification] = (x: QualifierOfIdentification, y: QualifierOfIdentification) => (x, y).compareBy(_.qualifier)
+  implicit val order: Order[QualifierOfIdentification] = (x: QualifierOfIdentification, y: QualifierOfIdentification) =>
+    (x, y).compareBy(_.qualifier)
 
   def queryParams(code: String): Seq[(String, String)] = Seq("keys" -> code)
 }

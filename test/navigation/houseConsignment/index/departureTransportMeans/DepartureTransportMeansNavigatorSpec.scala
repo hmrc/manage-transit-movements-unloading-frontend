@@ -40,13 +40,26 @@ class DepartureTransportMeansNavigatorSpec extends SpecBase with ScalaCheckPrope
       "must go from TransportMeansIdentificationPage to VehicleIdentificationNumberPage" in {
 
         val userAnswers =
-          emptyUserAnswers.setValue(TransportMeansIdentificationPage(houseConsignmentIndex, transportMeansIndex), TransportMeansIdentification("test", "test"))
+          emptyUserAnswers.setValue(
+            TransportMeansIdentificationPage(houseConsignmentIndex, transportMeansIndex),
+            TransportMeansIdentification("test", "test")
+          )
 
         navigator
-          .nextPage(TransportMeansIdentificationPage(houseConsignmentIndex, transportMeansIndex), transportMeansMode, userAnswers)
+          .nextPage(
+            TransportMeansIdentificationPage(houseConsignmentIndex, transportMeansIndex),
+            transportMeansMode,
+            userAnswers
+          )
           .mustEqual(
             controllers.houseConsignment.index.departureMeansOfTransport.routes.IdentificationNumberController
-              .onPageLoad(arrivalId, houseConsignmentIndex, transportMeansIndex, houseConsignmentMode, transportMeansMode)
+              .onPageLoad(
+                arrivalId,
+                houseConsignmentIndex,
+                transportMeansIndex,
+                houseConsignmentMode,
+                transportMeansMode
+              )
           )
       }
 
@@ -56,10 +69,20 @@ class DepartureTransportMeansNavigatorSpec extends SpecBase with ScalaCheckPrope
           emptyUserAnswers.setValue(VehicleIdentificationNumberPage(houseConsignmentIndex, transportMeansIndex), "test")
 
         navigator
-          .nextPage(VehicleIdentificationNumberPage(houseConsignmentIndex, transportMeansIndex), transportMeansMode, userAnswers)
+          .nextPage(
+            VehicleIdentificationNumberPage(houseConsignmentIndex, transportMeansIndex),
+            transportMeansMode,
+            userAnswers
+          )
           .mustEqual(
             controllers.houseConsignment.index.departureMeansOfTransport.routes.CountryController
-              .onPageLoad(arrivalId, houseConsignmentIndex, transportMeansIndex, houseConsignmentMode, transportMeansMode)
+              .onPageLoad(
+                arrivalId,
+                houseConsignmentIndex,
+                transportMeansIndex,
+                houseConsignmentMode,
+                transportMeansMode
+              )
           )
       }
 
@@ -86,7 +109,10 @@ class DepartureTransportMeansNavigatorSpec extends SpecBase with ScalaCheckPrope
       "must go from TransportMeansIdentificationPage to HouseConsignmentController" in {
 
         val userAnswers = emptyUserAnswers
-          .setValue(TransportMeansIdentificationPage(hcIndex, transportMeansIndex), TransportMeansIdentification("test", "test"))
+          .setValue(
+            TransportMeansIdentificationPage(hcIndex, transportMeansIndex),
+            TransportMeansIdentification("test", "test")
+          )
 
         navigator
           .nextPage(TransportMeansIdentificationPage(hcIndex, transportMeansIndex), transportMeansMode, userAnswers)
@@ -117,4 +143,5 @@ class DepartureTransportMeansNavigatorSpec extends SpecBase with ScalaCheckPrope
       }
     }
   }
+
 }

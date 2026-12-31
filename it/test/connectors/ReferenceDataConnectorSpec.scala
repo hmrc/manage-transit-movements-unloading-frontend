@@ -33,7 +33,11 @@ import play.api.inject.guice.GuiceApplicationBuilder
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
 
-class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler with ScalaCheckPropertyChecks with EitherValues {
+class ReferenceDataConnectorSpec
+    extends ItSpecBase
+    with WireMockServerHandler
+    with ScalaCheckPropertyChecks
+    with EitherValues {
 
   private val baseUrl = "customs-reference-data/test-only"
 
@@ -86,13 +90,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
 
       }
 
-      "should throw a NoReferenceDataFoundException for an empty response" in {
+      "should throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, connector.getCountries())
-      }
 
-      "should handle client and server errors" in {
+      "should handle client and server errors" in
         checkErrorResponse(url, connector.getCountries())
-      }
     }
 
     "getCountry" - {
@@ -124,13 +126,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
         connector.getCountry(code).futureValue.value mustEqual expectedResult
       }
 
-      "should throw a NoReferenceDataFoundException for an empty response" in {
+      "should throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, connector.getCountry(code))
-      }
 
-      "should handle client and server errors" in {
+      "should handle client and server errors" in
         checkErrorResponse(url, connector.getCountry(code))
-      }
     }
 
     "getSecurityType" - {
@@ -161,13 +161,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
         connector.getSecurityType(code).futureValue.value mustEqual expectedResult
       }
 
-      "should throw a NoReferenceDataFoundException for an empty response" in {
+      "should throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, connector.getSecurityType(code))
-      }
 
-      "should handle client and server errors" in {
+      "should handle client and server errors" in
         checkErrorResponse(url, connector.getSecurityType(code))
-      }
     }
 
     "getCustomsOffice" - {
@@ -204,13 +202,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
         connector.getCustomsOffice(code).futureValue.value mustEqual expectedResult
       }
 
-      "should throw a NoReferenceDataFoundException for an empty response" in {
+      "should throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, connector.getCustomsOffice(code))
-      }
 
-      "should handle client and server errors" in {
+      "should handle client and server errors" in
         checkErrorResponse(url, connector.getCustomsOffice(code))
-      }
     }
 
     "getCUSCode" - {
@@ -241,13 +237,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
         connector.getCUSCode(cusCode).futureValue.value mustEqual expectedResult
       }
 
-      "should throw a NoReferenceDataFoundException for an empty response" in {
+      "should throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, connector.getCUSCode(cusCode))
-      }
 
-      "should handle client and server errors" in {
+      "should handle client and server errors" in
         checkErrorResponse(url, connector.getCUSCode(cusCode))
-      }
     }
 
     "getHSCode" - {
@@ -278,13 +272,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
         connector.getHSCode(code).futureValue.value mustEqual expectedResult
       }
 
-      "should throw a NoReferenceDataFoundException for an empty response" in {
+      "should throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, connector.getHSCode(code))
-      }
 
-      "should handle client and server errors" in {
+      "should handle client and server errors" in
         checkErrorResponse(url, connector.getHSCode(code))
-      }
     }
 
     "getPackageTypes" - {
@@ -292,17 +284,17 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
 
       val packageListResponseJson: String =
         """
-            |[
-            |  {
-            |    "key":"1A",
-            |    "value":"Drum, aluminum"
-            |  },
-            |  {
-            |    "key":"1B",
-            |    "value":"Drum, plywood"
-            |  }
-            |]
-            |""".stripMargin
+          |[
+          |  {
+          |    "key":"1A",
+          |    "value":"Drum, aluminum"
+          |  },
+          |  {
+          |    "key":"1B",
+          |    "value":"Drum, plywood"
+          |  }
+          |]
+          |""".stripMargin
 
       "should handle a 200 response" in {
         server.stubFor(
@@ -319,13 +311,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
         connector.getPackageTypes.futureValue.value mustEqual expectedResult
       }
 
-      "should throw a NoReferenceDataFoundException for an empty response" in {
+      "should throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, connector.getPackageTypes)
-      }
 
-      "should handle client and server errors" in {
+      "should handle client and server errors" in
         checkErrorResponse(url, connector.getPackageTypes)
-      }
     }
 
     "getSupportingDocument" - {
@@ -335,13 +325,13 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
 
       val supportingDocumentResponseJson: String =
         """
-            |[
-            |  {
-            |    "key": "C641",
-            |    "value": "Dissostichus - catch document import"
-            |  }
-            |]
-            |""".stripMargin
+          |[
+          |  {
+          |    "key": "C641",
+          |    "value": "Dissostichus - catch document import"
+          |  }
+          |]
+          |""".stripMargin
 
       "must return supporting document when successful" in {
         server.stubFor(
@@ -357,13 +347,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
         connector.getSupportingDocument(typeValue).futureValue.value mustEqual expectedResult
       }
 
-      "must throw a NoReferenceDataFoundException for an empty response" in {
+      "must throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, connector.getSupportingDocument(typeValue))
-      }
 
-      "should handle client and server errors" in {
+      "should handle client and server errors" in
         checkErrorResponse(url, connector.getSupportingDocument(typeValue))
-      }
     }
 
     "getPreviousDocument" - {
@@ -373,13 +361,13 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
 
       val previousDocumentResponseJson: String =
         """
-            |[
-            |  {
-            |    "key": "C512",
-            |    "value": "SDE - Authorisation to use simplified declaration (Column 7a, Annex A of Delegated Regulation (EU) 2015/2446)"
-            |  }
-            |]
-            |""".stripMargin
+          |[
+          |  {
+          |    "key": "C512",
+          |    "value": "SDE - Authorisation to use simplified declaration (Column 7a, Annex A of Delegated Regulation (EU) 2015/2446)"
+          |  }
+          |]
+          |""".stripMargin
 
       "must return previous document when successful" in {
         server.stubFor(
@@ -389,20 +377,22 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
         )
 
         val expectedResult: DocumentType =
-          DocumentType(Previous, typeValue, "SDE - Authorisation to use simplified declaration (Column 7a, Annex A of Delegated Regulation (EU) 2015/2446)")
+          DocumentType(
+            Previous,
+            typeValue,
+            "SDE - Authorisation to use simplified declaration (Column 7a, Annex A of Delegated Regulation (EU) 2015/2446)"
+          )
 
         connector.getPreviousDocument(typeValue).futureValue.value mustEqual expectedResult
         server.resetMappings()
         connector.getPreviousDocument(typeValue).futureValue.value mustEqual expectedResult
       }
 
-      "must throw a NoReferenceDataFoundException for an empty response" in {
+      "must throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, connector.getPreviousDocument(typeValue))
-      }
 
-      "should handle client and server errors" in {
+      "should handle client and server errors" in
         checkErrorResponse(url, connector.getPreviousDocument(typeValue))
-      }
     }
 
     "getPreviousDocumentExport" - {
@@ -412,13 +402,13 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
 
       val previousDocumentResponseJson: String =
         """
-            |[
-            |  {
-            |    "key": "C512",
-            |    "value": "SDE - Authorisation to use simplified declaration (Column 7a, Annex A of Delegated Regulation (EU) 2015/2446)"
-            |  }
-            |]
-            |""".stripMargin
+          |[
+          |  {
+          |    "key": "C512",
+          |    "value": "SDE - Authorisation to use simplified declaration (Column 7a, Annex A of Delegated Regulation (EU) 2015/2446)"
+          |  }
+          |]
+          |""".stripMargin
 
       "must return previous document when successful" in {
         server.stubFor(
@@ -428,20 +418,22 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
         )
 
         val expectedResult: DocumentType =
-          DocumentType(Previous, typeValue, "SDE - Authorisation to use simplified declaration (Column 7a, Annex A of Delegated Regulation (EU) 2015/2446)")
+          DocumentType(
+            Previous,
+            typeValue,
+            "SDE - Authorisation to use simplified declaration (Column 7a, Annex A of Delegated Regulation (EU) 2015/2446)"
+          )
 
         connector.getPreviousDocumentExport(typeValue).futureValue.value mustEqual expectedResult
         server.resetMappings()
         connector.getPreviousDocumentExport(typeValue).futureValue.value mustEqual expectedResult
       }
 
-      "must throw a NoReferenceDataFoundException for an empty response" in {
+      "must throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, connector.getPreviousDocumentExport(typeValue))
-      }
 
-      "should handle client and server errors" in {
+      "should handle client and server errors" in
         checkErrorResponse(url, connector.getPreviousDocumentExport(typeValue))
-      }
     }
 
     "getAdditionalReferences" - {
@@ -449,17 +441,17 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
 
       val additionalReferenceJson: String =
         """
-            |[
-            |  {
-            |    "key": "documentType1",
-            |    "value": "desc1"
-            |  },
-            |  {
-            |    "key": "documentType2",
-            |    "value": "desc2"
-            |  }
-            |]
-            |""".stripMargin
+          |[
+          |  {
+          |    "key": "documentType1",
+          |    "value": "desc1"
+          |  },
+          |  {
+          |    "key": "documentType2",
+          |    "value": "desc2"
+          |  }
+          |]
+          |""".stripMargin
 
       "must return Seq of AdditionalReference when successful" in {
         server.stubFor(
@@ -476,13 +468,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
         connector.getAdditionalReferences().futureValue.value mustEqual expectedResult
       }
 
-      "must throw a NoReferenceDataFoundException for an empty response" in {
+      "must throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, connector.getAdditionalReferences())
-      }
 
-      "should handle client and server errors" in {
+      "should handle client and server errors" in
         checkErrorResponse(url, connector.getAdditionalReferences())
-      }
     }
 
     "getPackageType" - {
@@ -492,13 +482,13 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
 
       val packageTypeResponseJson: String =
         """
-            |[
-            |  {
-            |    "key": "1A",
-            |    "value": "Drum, steel"
-            |  }
-            |]
-            |""".stripMargin
+          |[
+          |  {
+          |    "key": "1A",
+          |    "value": "Drum, steel"
+          |  }
+          |]
+          |""".stripMargin
 
       "must return supporting document when successful" in {
         server.stubFor(
@@ -514,13 +504,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
         connector.getPackageType(documentType).futureValue.value mustEqual expectedResult
       }
 
-      "must throw a NoReferenceDataFoundException for an empty response" in {
+      "must throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, connector.getPackageType(documentType))
-      }
 
-      "should handle client and server errors" in {
+      "should handle client and server errors" in
         checkErrorResponse(url, connector.getPackageType(documentType))
-      }
     }
 
     "getIncidentType" - {
@@ -530,13 +518,13 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
 
       val incidentResponseJson: String =
         """
-            |[
-            |  {
-            |    "key": "1",
-            |    "value": "The carrier is obligated to deviate from the…"
-            |  }
-            |]
-            |""".stripMargin
+          |[
+          |  {
+          |    "key": "1",
+          |    "value": "The carrier is obligated to deviate from the…"
+          |  }
+          |]
+          |""".stripMargin
 
       "must return supporting document when successful" in {
         server.stubFor(
@@ -552,13 +540,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
         connector.getIncidentType(code).futureValue.value mustEqual expectedResult
       }
 
-      "must throw a NoReferenceDataFoundException for an empty response" in {
+      "must throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, connector.getIncidentType(code))
-      }
 
-      "should handle client and server errors" in {
+      "should handle client and server errors" in
         checkErrorResponse(url, connector.getIncidentType(code))
-      }
     }
 
     "getAdditionalReferenceType" - {
@@ -568,13 +554,13 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
 
       val additionalReferenceResponseJson: String =
         """
-            |[
-            |  {
-            |    "key": "Y023",
-            |    "value": "Consignee (AEO certificate number)"
-            |  }
-            |]
-            |""".stripMargin
+          |[
+          |  {
+          |    "key": "Y023",
+          |    "value": "Consignee (AEO certificate number)"
+          |  }
+          |]
+          |""".stripMargin
 
       "must return supporting document when successful" in {
         server.stubFor(
@@ -583,20 +569,19 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
             .willReturn(okJson(additionalReferenceResponseJson))
         )
 
-        val expectedResult: AdditionalReferenceType = AdditionalReferenceType(documentType, "Consignee (AEO certificate number)")
+        val expectedResult: AdditionalReferenceType =
+          AdditionalReferenceType(documentType, "Consignee (AEO certificate number)")
 
         connector.getAdditionalReference(documentType).futureValue.value mustEqual expectedResult
         server.resetMappings()
         connector.getAdditionalReference(documentType).futureValue.value mustEqual expectedResult
       }
 
-      "must throw a NoReferenceDataFoundException for an empty response" in {
+      "must throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, connector.getAdditionalReference(documentType))
-      }
 
-      "should handle client and server errors" in {
+      "should handle client and server errors" in
         checkErrorResponse(url, connector.getAdditionalReference(documentType))
-      }
     }
 
     "getAdditionalInformationType" - {
@@ -606,17 +591,17 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
 
       val additionalInformationJson: String =
         """
-            |[
-            |  {
-            |    "key": "20300",
-            |    "value": "Export"
-            |  },
-            |  {
-            |    "key": "30600",
-            |    "value": "In EXS, where negotiable bills of lading 'to order blank endorsed' are concerned and the consignee particulars are unknown."
-            |  }
-            |]
-            |""".stripMargin
+          |[
+          |  {
+          |    "key": "20300",
+          |    "value": "Export"
+          |  },
+          |  {
+          |    "key": "30600",
+          |    "value": "In EXS, where negotiable bills of lading 'to order blank endorsed' are concerned and the consignee particulars are unknown."
+          |  }
+          |]
+          |""".stripMargin
 
       "must return supporting document when successful" in {
         server.stubFor(
@@ -632,13 +617,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
         connector.getAdditionalInformationCode(code).futureValue.value mustEqual expectedResult
       }
 
-      "must throw a NoReferenceDataFoundException for an empty response" in {
+      "must throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, connector.getAdditionalInformationCode(code))
-      }
 
-      "should handle client and server errors" in {
+      "should handle client and server errors" in
         checkErrorResponse(url, connector.getAdditionalInformationCode(code))
-      }
     }
 
     "getQualifierOfIdentificationIncident" - {
@@ -670,13 +653,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
         connector.getQualifierOfIdentificationIncident(qualifier).futureValue.value mustEqual expectedResult
       }
 
-      "must throw a NoReferenceDataFoundException for an empty response" in {
+      "must throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, connector.getQualifierOfIdentificationIncident(qualifier))
-      }
 
-      "should handle client and server errors" in {
+      "should handle client and server errors" in
         checkErrorResponse(url, connector.getQualifierOfIdentificationIncident(qualifier))
-      }
     }
 
     "getTransportDocument" - {
@@ -708,30 +689,28 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
         connector.getTransportDocument(typeValue).futureValue.value mustEqual expectedResult
       }
 
-      "must throw a NoReferenceDataFoundException for an empty response" in {
+      "must throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, connector.getTransportDocument(typeValue))
-      }
 
-      "should handle client and server errors" in {
+      "should handle client and server errors" in
         checkErrorResponse(url, connector.getTransportDocument(typeValue))
-      }
     }
 
     "getTransportDocuments" - {
       val url = s"/$baseUrl/lists/TransportDocumentType"
 
       val documentsJson: String = s"""
-           |[
-           |  {
-           |    "key": "1",
-           |    "value": "Document 1"
-           |  },
-           |  {
-           |    "key": "4",
-           |    "value": "Document 2"
-           |  }
-           |]
-           |""".stripMargin
+                                     |[
+                                     |  {
+                                     |    "key": "1",
+                                     |    "value": "Document 1"
+                                     |  },
+                                     |  {
+                                     |    "key": "4",
+                                     |    "value": "Document 2"
+                                     |  }
+                                     |]
+                                     |""".stripMargin
 
       "must return list of documents when successful" in {
         server.stubFor(
@@ -748,13 +727,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
         connector.getTransportDocuments().futureValue.value mustEqual expectResult
       }
 
-      "must throw a NoReferenceDataFoundException for an empty response" in {
+      "must throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, connector.getTransportDocuments())
-      }
 
-      "should handle client and server errors" in {
+      "should handle client and server errors" in
         checkErrorResponse(url, connector.getTransportDocuments())
-      }
     }
 
     "getSupportingDocuments" - {
@@ -789,13 +766,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
         connector.getSupportingDocuments().futureValue.value mustEqual expectResult
       }
 
-      "must throw a NoReferenceDataFoundException for an empty response" in {
+      "must throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, connector.getSupportingDocuments())
-      }
 
-      "should handle client and server errors" in {
+      "should handle client and server errors" in
         checkErrorResponse(url, connector.getSupportingDocuments())
-      }
     }
 
     "getTransportModeCode" - {
@@ -831,13 +806,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
         connector.getTransportModeCode(code).futureValue.value mustEqual expectedResult
       }
 
-      "must throw a NoReferenceDataFoundException for an empty response" in {
+      "must throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, connector.getTransportModeCode(code))
-      }
 
-      "should handle client and server errors" in {
+      "should handle client and server errors" in
         checkErrorResponse(url, connector.getTransportModeCode(code))
-      }
     }
 
     "getPreviousDocuments" - {
@@ -872,13 +845,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
         connector.getPreviousDocuments().futureValue.value mustEqual expectResult
       }
 
-      "must throw a NoReferenceDataFoundException for an empty response" in {
+      "must throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, connector.getPreviousDocuments())
-      }
 
-      "should handle client and server errors" in {
+      "should handle client and server errors" in
         checkErrorResponse(url, connector.getPreviousDocuments())
-      }
     }
 
     "getDocumentTypeExcise" - {
@@ -914,13 +885,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
         connector.getDocumentTypeExcise(code).futureValue.value mustEqual expectedResult
       }
 
-      "must throw a NoReferenceDataFoundException for an empty response" in {
+      "must throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, connector.getDocumentTypeExcise(code))
-      }
 
-      "should handle client and server errors" in {
+      "should handle client and server errors" in
         checkErrorResponse(url, connector.getDocumentTypeExcise(code))
-      }
     }
   }
 
@@ -937,20 +906,20 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
   private def checkErrorResponse(url: String, result: => Future[Either[Exception, ?]]): Assertion = {
     val errorResponses: Gen[Int] = Gen.chooseNum(400: Int, 599: Int)
 
-    forAll(errorResponses) {
-      errorResponse =>
-        server.stubFor(
-          get(urlEqualTo(url))
-            .withHeader("Accept", equalTo("application/vnd.hmrc.2.0+json"))
-            .willReturn(
-              aResponse()
-                .withStatus(errorResponse)
-            )
-        )
+    forAll(errorResponses) { errorResponse =>
+      server.stubFor(
+        get(urlEqualTo(url))
+          .withHeader("Accept", equalTo("application/vnd.hmrc.2.0+json"))
+          .willReturn(
+            aResponse()
+              .withStatus(errorResponse)
+          )
+      )
 
-        result.futureValue.left.value mustBe an[Exception]
+      result.futureValue.left.value mustBe an[Exception]
     }
   }
+
 }
 
 object ReferenceDataConnectorSpec {
@@ -959,4 +928,5 @@ object ReferenceDataConnectorSpec {
     """
       |[]
       |""".stripMargin
+
 }

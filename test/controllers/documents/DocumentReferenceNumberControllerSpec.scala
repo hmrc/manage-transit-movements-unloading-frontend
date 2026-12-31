@@ -60,7 +60,8 @@ class DocumentReferenceNumberControllerSpec extends SpecBase with AppWithDefault
       .thenReturn(viewModel)
   }
 
-  private lazy val documentReferenceNumberRoute = routes.DocumentReferenceNumberController.onPageLoad(arrivalId, mode, documentIndex).url
+  private lazy val documentReferenceNumberRoute =
+    routes.DocumentReferenceNumberController.onPageLoad(arrivalId, mode, documentIndex).url
 
   "DocumentReferenceNumber Controller" - {
 
@@ -103,7 +104,7 @@ class DocumentReferenceNumberControllerSpec extends SpecBase with AppWithDefault
 
       setExistingUserAnswers(emptyUserAnswers)
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, documentReferenceNumberRoute)
         .withFormUrlEncodedBody(("value", "testString"))
@@ -161,4 +162,5 @@ class DocumentReferenceNumberControllerSpec extends SpecBase with AppWithDefault
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

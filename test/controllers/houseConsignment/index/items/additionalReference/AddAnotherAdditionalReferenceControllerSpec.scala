@@ -36,7 +36,11 @@ import viewModels.houseConsignment.index.items.additionalReference.AddAnotherAdd
 import viewModels.houseConsignment.index.items.additionalReference.AddAnotherAdditionalReferenceViewModel.AddAnotherAdditionalReferenceViewModelProvider
 import views.html.houseConsignment.index.items.additionalReference.AddAnotherAdditionalReferenceView
 
-class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar with Generators {
+class AddAnotherAdditionalReferenceControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with MockitoSugar
+    with Generators {
 
   private val formProvider = new AddAnotherFormProvider()
 
@@ -63,8 +67,8 @@ class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithD
     reset(mockViewModelProvider)
   }
 
-  private val listItem          = arbitrary[ListItem].sample.value
-  private val listItems         = Seq.fill(Gen.choose(1, frontendAppConfig.maxAdditionalReferences - 1).sample.value)(listItem)
+  private val listItem  = arbitrary[ListItem].sample.value
+  private val listItems = Seq.fill(Gen.choose(1, frontendAppConfig.maxAdditionalReferences - 1).sample.value)(listItem)
   private val maxedOutListItems = Seq.fill(frontendAppConfig.maxAdditionalReferences)(listItem)
 
   private val viewModel = arbitrary[AddAnotherAdditionalReferenceViewModel].sample.value
@@ -75,7 +79,16 @@ class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithD
   "AddAnotherAdditionalReferenceController" - {
     "must return OK and the correct view for a GET" - {
       "when max limit not reached" in {
-        when(mockViewModelProvider.apply(any(), any(), any(), any(), ArgumentMatchers.eq(houseConsignmentIndex), ArgumentMatchers.eq(itemIndex)))
+        when(
+          mockViewModelProvider.apply(
+            any(),
+            any(),
+            any(),
+            any(),
+            ArgumentMatchers.eq(houseConsignmentIndex),
+            ArgumentMatchers.eq(itemIndex)
+          )
+        )
           .thenReturn(notMaxedOutViewModel)
 
         setExistingUserAnswers(emptyUserAnswers)
@@ -89,11 +102,24 @@ class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithD
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(notMaxedOutViewModel), mrn, arrivalId, notMaxedOutViewModel)(request, messages, frontendAppConfig).toString
+          view(form(notMaxedOutViewModel), mrn, arrivalId, notMaxedOutViewModel)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
 
       "when max limit reached" in {
-        when(mockViewModelProvider.apply(any(), any(), any(), any(), ArgumentMatchers.eq(houseConsignmentIndex), ArgumentMatchers.eq(itemIndex)))
+        when(
+          mockViewModelProvider.apply(
+            any(),
+            any(),
+            any(),
+            any(),
+            ArgumentMatchers.eq(houseConsignmentIndex),
+            ArgumentMatchers.eq(itemIndex)
+          )
+        )
           .thenReturn(maxedOutViewModel)
 
         setExistingUserAnswers(emptyUserAnswers)
@@ -107,16 +133,31 @@ class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithD
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(maxedOutViewModel), mrn, arrivalId, maxedOutViewModel)(request, messages, frontendAppConfig).toString
+          view(form(maxedOutViewModel), mrn, arrivalId, maxedOutViewModel)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
     }
 
     "must populate the view correctly on a GET when the question has previously been answered" - {
       "when max limit not reached" in {
-        when(mockViewModelProvider.apply(any(), any(), any(), any(), ArgumentMatchers.eq(houseConsignmentIndex), ArgumentMatchers.eq(itemIndex)))
+        when(
+          mockViewModelProvider.apply(
+            any(),
+            any(),
+            any(),
+            any(),
+            ArgumentMatchers.eq(houseConsignmentIndex),
+            ArgumentMatchers.eq(itemIndex)
+          )
+        )
           .thenReturn(notMaxedOutViewModel)
 
-        setExistingUserAnswers(emptyUserAnswers.setValue(AddAnotherAdditionalReferencePage(houseConsignmentIndex, itemIndex), true))
+        setExistingUserAnswers(
+          emptyUserAnswers.setValue(AddAnotherAdditionalReferencePage(houseConsignmentIndex, itemIndex), true)
+        )
 
         val request = FakeRequest(GET, addAnotherAdditionalReferenceRoute)
 
@@ -133,7 +174,16 @@ class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithD
       }
 
       "when max limit reached" in {
-        when(mockViewModelProvider.apply(any(), any(), any(), any(), ArgumentMatchers.eq(houseConsignmentIndex), ArgumentMatchers.eq(itemIndex)))
+        when(
+          mockViewModelProvider.apply(
+            any(),
+            any(),
+            any(),
+            any(),
+            ArgumentMatchers.eq(houseConsignmentIndex),
+            ArgumentMatchers.eq(itemIndex)
+          )
+        )
           .thenReturn(maxedOutViewModel)
 
         setExistingUserAnswers(emptyUserAnswers)
@@ -156,7 +206,16 @@ class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithD
     "when max limit not reached" - {
       "when yes submitted" - {
         "must redirect to additional reference type page at next index" in {
-          when(mockViewModelProvider.apply(any(), any(), any(), any(), ArgumentMatchers.eq(houseConsignmentIndex), ArgumentMatchers.eq(itemIndex)))
+          when(
+            mockViewModelProvider.apply(
+              any(),
+              any(),
+              any(),
+              any(),
+              ArgumentMatchers.eq(houseConsignmentIndex),
+              ArgumentMatchers.eq(itemIndex)
+            )
+          )
             .thenReturn(notMaxedOutViewModel)
 
           setExistingUserAnswers(emptyUserAnswers)
@@ -169,12 +228,22 @@ class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithD
           status(result) mustEqual SEE_OTHER
 
           redirectLocation(result).value mustEqual routes.AdditionalReferenceTypeController
-            .onPageLoad(arrivalId, houseConsignmentMode, itemMode, NormalMode, houseConsignmentIndex, itemIndex, notMaxedOutViewModel.nextIndex)
+            .onPageLoad(
+              arrivalId,
+              houseConsignmentMode,
+              itemMode,
+              NormalMode,
+              houseConsignmentIndex,
+              itemIndex,
+              notMaxedOutViewModel.nextIndex
+            )
             .url
 
           val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
           verify(mockSessionRepository).set(userAnswersCaptor.capture())
-          userAnswersCaptor.getValue.getValue(AddAnotherAdditionalReferencePage(houseConsignmentIndex, itemIndex)) mustEqual true
+          userAnswersCaptor.getValue.getValue(
+            AddAnotherAdditionalReferencePage(houseConsignmentIndex, itemIndex)
+          ) mustEqual true
         }
       }
 
@@ -186,7 +255,16 @@ class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithD
                 .onPageLoad(arrivalId, CheckMode, CheckMode, houseConsignmentIndex, itemIndex)
                 .url
 
-            when(mockViewModelProvider.apply(any(), any(), any(), any(), ArgumentMatchers.eq(houseConsignmentIndex), ArgumentMatchers.eq(itemIndex)))
+            when(
+              mockViewModelProvider.apply(
+                any(),
+                any(),
+                any(),
+                any(),
+                ArgumentMatchers.eq(houseConsignmentIndex),
+                ArgumentMatchers.eq(itemIndex)
+              )
+            )
               .thenReturn(notMaxedOutViewModel)
 
             setExistingUserAnswers(emptyUserAnswers)
@@ -203,11 +281,22 @@ class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithD
 
             val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
             verify(mockSessionRepository).set(userAnswersCaptor.capture())
-            userAnswersCaptor.getValue.getValue(AddAnotherAdditionalReferencePage(houseConsignmentIndex, itemIndex)) mustEqual false
+            userAnswersCaptor.getValue.getValue(
+              AddAnotherAdditionalReferencePage(houseConsignmentIndex, itemIndex)
+            ) mustEqual false
           }
 
           "when check mode" in {
-            when(mockViewModelProvider.apply(any(), any(), any(), any(), ArgumentMatchers.eq(houseConsignmentIndex), ArgumentMatchers.eq(itemIndex)))
+            when(
+              mockViewModelProvider.apply(
+                any(),
+                any(),
+                any(),
+                any(),
+                ArgumentMatchers.eq(houseConsignmentIndex),
+                ArgumentMatchers.eq(itemIndex)
+              )
+            )
               .thenReturn(notMaxedOutViewModel)
 
             setExistingUserAnswers(emptyUserAnswers)
@@ -219,13 +308,17 @@ class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithD
 
             status(result) mustEqual SEE_OTHER
 
-            redirectLocation(result).value mustEqual controllers.houseConsignment.index.items.routes.AddPackagesYesNoController
+            redirectLocation(
+              result
+            ).value mustEqual controllers.houseConsignment.index.items.routes.AddPackagesYesNoController
               .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
               .url
 
             val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
             verify(mockSessionRepository).set(userAnswersCaptor.capture())
-            userAnswersCaptor.getValue.getValue(AddAnotherAdditionalReferencePage(houseConsignmentIndex, itemIndex)) mustEqual false
+            userAnswersCaptor.getValue.getValue(
+              AddAnotherAdditionalReferencePage(houseConsignmentIndex, itemIndex)
+            ) mustEqual false
           }
         }
       }
@@ -233,7 +326,16 @@ class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithD
 
     "when max limit reached" - {
       "must redirect to next page" in {
-        when(mockViewModelProvider.apply(any(), any(), any(), any(), ArgumentMatchers.eq(houseConsignmentIndex), ArgumentMatchers.eq(itemIndex)))
+        when(
+          mockViewModelProvider.apply(
+            any(),
+            any(),
+            any(),
+            any(),
+            ArgumentMatchers.eq(houseConsignmentIndex),
+            ArgumentMatchers.eq(itemIndex)
+          )
+        )
           .thenReturn(maxedOutViewModel)
 
         setExistingUserAnswers(emptyUserAnswers)
@@ -245,19 +347,32 @@ class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithD
 
         status(result) mustEqual SEE_OTHER
 
-        redirectLocation(result).value mustEqual controllers.houseConsignment.index.items.routes.AddPackagesYesNoController
+        redirectLocation(
+          result
+        ).value mustEqual controllers.houseConsignment.index.items.routes.AddPackagesYesNoController
           .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
           .url
 
         val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
         verify(mockSessionRepository).set(userAnswersCaptor.capture())
-        userAnswersCaptor.getValue.getValue(AddAnotherAdditionalReferencePage(houseConsignmentIndex, itemIndex)) mustEqual false
+        userAnswersCaptor.getValue.getValue(
+          AddAnotherAdditionalReferencePage(houseConsignmentIndex, itemIndex)
+        ) mustEqual false
       }
     }
 
     "must return a Bad Request and errors" - {
       "when invalid data is submitted and max limit not reached" in {
-        when(mockViewModelProvider.apply(any(), any(), any(), any(), ArgumentMatchers.eq(houseConsignmentIndex), ArgumentMatchers.eq(itemIndex)))
+        when(
+          mockViewModelProvider.apply(
+            any(),
+            any(),
+            any(),
+            any(),
+            ArgumentMatchers.eq(houseConsignmentIndex),
+            ArgumentMatchers.eq(itemIndex)
+          )
+        )
           .thenReturn(notMaxedOutViewModel)
 
         setExistingUserAnswers(emptyUserAnswers)
@@ -265,8 +380,9 @@ class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithD
         val request = FakeRequest(POST, addAnotherAdditionalReferenceRoute)
           .withFormUrlEncodedBody(("value", ""))
 
-        val boundForm = formProvider(notMaxedOutViewModel.prefix, notMaxedOutViewModel.allowMore, houseConsignmentIndex, itemIndex)
-          .bind(Map("value" -> ""))
+        val boundForm =
+          formProvider(notMaxedOutViewModel.prefix, notMaxedOutViewModel.allowMore, houseConsignmentIndex, itemIndex)
+            .bind(Map("value" -> ""))
 
         val result = route(app, request).value
 
@@ -304,4 +420,5 @@ class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithD
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

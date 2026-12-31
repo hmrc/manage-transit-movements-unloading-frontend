@@ -39,11 +39,13 @@ class CountryViewSpec extends InputSelectViewBehaviours[Country] with Generators
   private val viewModel: CountryViewModel = arbitrary[CountryViewModel].sample.value
 
   override def applyView(form: Form[Country]): HtmlFormat.Appendable =
-    injector.instanceOf[CountryView].apply(form, values, mrn, arrivalId, index, NormalMode, viewModel)(fakeRequest, messages)
+    injector
+      .instanceOf[CountryView]
+      .apply(form, values, mrn, arrivalId, index, NormalMode, viewModel)(fakeRequest, messages)
 
   override val prefix: String = "departureMeansOfTransport.country"
 
-  implicit override val arbitraryT: Arbitrary[Country] = arbitraryCountry
+  override implicit val arbitraryT: Arbitrary[Country] = arbitraryCountry
 
   val countrySeq: Seq[Country] = Seq(
     Country("UK", "United Kingdom"),
@@ -53,16 +55,16 @@ class CountryViewSpec extends InputSelectViewBehaviours[Country] with Generators
 
   val selectableListCountries: SelectableList[Country] = SelectableList(countrySeq)
 
-  behave like pageWithTitle(text = viewModel.title)
+  behave.like(pageWithTitle(text = viewModel.title))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithHeading(text = viewModel.heading)
+  behave.like(pageWithHeading(text = viewModel.heading))
 
-  behave like pageWithSelect()
+  behave.like(pageWithSelect())
 
-  behave like pageWithHint("Enter the country or code, like Austria or AT.")
+  behave.like(pageWithHint("Enter the country or code, like Austria or AT."))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 
 }

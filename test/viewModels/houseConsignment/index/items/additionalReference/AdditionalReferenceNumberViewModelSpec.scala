@@ -23,7 +23,11 @@ import org.scalacheck.Arbitrary.arbitrary
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import viewModels.houseConsignment.index.items.additionalReference.AdditionalReferenceNumberViewModel.AdditionalReferenceNumberViewModelProvider
 
-class AdditionalReferenceNumberViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class AdditionalReferenceNumberViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val houseConsignmentMode = arbitrary[Mode].sample.value
   private val itemMode             = arbitrary[Mode].sample.value
@@ -31,7 +35,15 @@ class AdditionalReferenceNumberViewModelSpec extends SpecBase with AppWithDefaul
   "must create view model" - {
     "when Normal mode" in {
       val viewModelProvider = new AdditionalReferenceNumberViewModelProvider()
-      val result = viewModelProvider.apply(arrivalId, houseConsignmentMode, itemMode, NormalMode, houseConsignmentIndex, itemIndex, additionalReferenceIndex)
+      val result = viewModelProvider.apply(
+        arrivalId,
+        houseConsignmentMode,
+        itemMode,
+        NormalMode,
+        houseConsignmentIndex,
+        itemIndex,
+        additionalReferenceIndex
+      )
 
       result.title mustEqual s"What is the additional reference number for item ${itemIndex.display} in house consignment ${houseConsignmentIndex.display}?"
       result.heading mustEqual s"What is the additional reference number for item ${itemIndex.display} in house consignment ${houseConsignmentIndex.display}?"
@@ -40,10 +52,19 @@ class AdditionalReferenceNumberViewModelSpec extends SpecBase with AppWithDefaul
     "when Check mode" in {
       val viewModelProvider = new AdditionalReferenceNumberViewModelProvider()
 
-      val result = viewModelProvider.apply(arrivalId, houseConsignmentMode, itemMode, CheckMode, houseConsignmentIndex, itemIndex, additionalReferenceIndex)
+      val result = viewModelProvider.apply(
+        arrivalId,
+        houseConsignmentMode,
+        itemMode,
+        CheckMode,
+        houseConsignmentIndex,
+        itemIndex,
+        additionalReferenceIndex
+      )
 
       result.title mustEqual s"What is the new additional reference number for item ${itemIndex.display} in house consignment ${houseConsignmentIndex.display}?"
       result.heading mustEqual s"What is the new additional reference number for item ${itemIndex.display} in house consignment ${houseConsignmentIndex.display}?"
     }
   }
+
 }

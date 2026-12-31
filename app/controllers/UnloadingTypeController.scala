@@ -32,13 +32,13 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class UnloadingTypeController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigator: Navigation,
-  actions: Actions,
-  formProvider: EnumerableFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: UnloadingTypeView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigator: Navigation,
+    actions: Actions,
+    formProvider: EnumerableFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: UnloadingTypeView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -46,28 +46,30 @@ class UnloadingTypeController @Inject() (
   private def form(mode: Mode) = formProvider[UnloadingType](mode, "unloadingType")
 
   def onPageLoad(arrivalId: ArrivalId, mode: Mode): Action[AnyContent] =
-    actions.requireData(arrivalId) {
-      implicit request =>
-        val preparedForm: Form[UnloadingType] = request.userAnswers.get(UnloadingTypePage) match {
-          case None        => form(mode)
-          case Some(value) => form(mode).fill(value)
-        }
+    actions.requireData(arrivalId) { implicit request =>
+      val preparedForm: Form[UnloadingType] = request.userAnswers.get(UnloadingTypePage) match {
+        case None        => form(mode)
+        case Some(value) => form(mode).fill(value)
+      }
 
-        Ok(view(preparedForm, request.userAnswers.mrn, UnloadingType.values, arrivalId, mode))
+      Ok(view(preparedForm, request.userAnswers.mrn, UnloadingType.values, arrivalId, mode))
     }
 
   def onSubmit(arrivalId: ArrivalId, mode: Mode): Action[AnyContent] =
-    actions.requireData(arrivalId).async {
-      implicit request =>
-        form(mode)
-          .bindFromRequest()
-          .fold(
-            formWithErrors => Future.successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, UnloadingType.values, arrivalId, mode))),
-            value =>
-              for {
-                updatedAnswers <- Future.fromTry(request.userAnswers.set(UnloadingTypePage, value))
-                _              <- sessionRepository.set(updatedAnswers)
-              } yield Redirect(navigator.nextPage(UnloadingTypePage, mode, updatedAnswers))
-          )
+    actions.requireData(arrivalId).async { implicit request =>
+      form(mode)
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future.successful(
+              BadRequest(view(formWithErrors, request.userAnswers.mrn, UnloadingType.values, arrivalId, mode))
+            ),
+          value =>
+            for {
+              updatedAnswers <- Future.fromTry(request.userAnswers.set(UnloadingTypePage, value))
+              _              <- sessionRepository.set(updatedAnswers)
+            } yield Redirect(navigator.nextPage(UnloadingTypePage, mode, updatedAnswers))
+        )
     }
+
 }

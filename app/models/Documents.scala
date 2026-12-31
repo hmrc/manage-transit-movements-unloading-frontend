@@ -19,9 +19,9 @@ package models
 import models.Document.*
 
 case class Documents(
-  supportingDocuments: Seq[SupportingDocument],
-  transportDocuments: Seq[TransportDocument],
-  previousDocuments: Seq[PreviousDocument]
+    supportingDocuments: Seq[SupportingDocument],
+    transportDocuments: Seq[TransportDocument],
+    previousDocuments: Seq[PreviousDocument]
 ) {
 
   val documents: Seq[Document] = supportingDocuments ++ transportDocuments ++ previousDocuments

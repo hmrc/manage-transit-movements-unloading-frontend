@@ -28,4 +28,5 @@ class HouseConsignmentAdditionalInformationTextPageSpec extends PageBehaviours {
 
     beRemovable[String](HouseConsignmentAdditionalInformationTextPage(hcIndex, index))
   }
+
 }

@@ -27,21 +27,24 @@ class AddAdditionalReferenceNumberYesNoViewSpec extends YesNoViewBehaviours {
   override def applyView(form: Form[Boolean]): HtmlFormat.Appendable =
     injector
       .instanceOf[AddAdditionalReferenceNumberYesNoView]
-      .apply(form, mrn, arrivalId, NormalMode, NormalMode, houseConsignmentIndex, additionalReferenceIndex)(fakeRequest, messages)
+      .apply(form, mrn, arrivalId, NormalMode, NormalMode, houseConsignmentIndex, additionalReferenceIndex)(
+        fakeRequest,
+        messages
+      )
 
   override val prefix: String = "houseConsignment.index.additionalReference.addAdditionalReferenceNumberYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithHint("Adding an additional reference number is optional.")
+  behave.like(pageWithHint("Adding an additional reference number is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

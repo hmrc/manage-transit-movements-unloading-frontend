@@ -25,53 +25,73 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AdditionalReferencesTransformer @Inject() (
-  referenceDataService: ReferenceDataService
+    referenceDataService: ReferenceDataService
 )(implicit ec: ExecutionContext)
     extends PageTransformer {
 
   def transform(
-    additionalReferences: Seq[AdditionalReferenceType02]
+      additionalReferences: Seq[AdditionalReferenceType02]
   )(implicit hc: HeaderCarrier): UserAnswers => Future[UserAnswers] = {
     import pages.additionalReference.{AdditionalReferenceNumberPage, AdditionalReferenceTypePage}
     import pages.sections.additionalReference.AdditionalReferenceSection
 
-    additionalReferences.mapWithSets {
-      (value, index) =>
-        setSequenceNumber(AdditionalReferenceSection(index), value.sequenceNumber) andThen
-          set(AdditionalReferenceTypePage(index), value.typeValue, referenceDataService.getAdditionalReference) andThen
-          set(AdditionalReferenceNumberPage(index), value.referenceNumber)
+    additionalReferences.mapWithSets { (value, index) =>
+      setSequenceNumber(AdditionalReferenceSection(index), value.sequenceNumber)
+        .andThen(set(AdditionalReferenceTypePage(index), value.typeValue, referenceDataService.getAdditionalReference))
+        .andThen(set(AdditionalReferenceNumberPage(index), value.referenceNumber))
     }
   }
 
   def transform(
-    additionalReferences: Seq[AdditionalReferenceType02],
-    hcIndex: Index
+      additionalReferences: Seq[AdditionalReferenceType02],
+      hcIndex: Index
   )(implicit hc: HeaderCarrier): UserAnswers => Future[UserAnswers] = {
     import pages.houseConsignment.index.additionalReference.*
     import pages.sections.houseConsignment.index.additionalReference.AdditionalReferenceSection
 
-    additionalReferences.mapWithSets {
-      (value, index) =>
-        setSequenceNumber(AdditionalReferenceSection(hcIndex, index), value.sequenceNumber) andThen
-          set(HouseConsignmentAdditionalReferenceTypePage(hcIndex, index), value.typeValue, referenceDataService.getAdditionalReference) andThen
-          set(HouseConsignmentAdditionalReferenceNumberPage(hcIndex, index), value.referenceNumber)
+    additionalReferences.mapWithSets { (value, index) =>
+      setSequenceNumber(AdditionalReferenceSection(hcIndex, index), value.sequenceNumber)
+        .andThen(
+          set(
+            HouseConsignmentAdditionalReferenceTypePage(hcIndex, index),
+            value.typeValue,
+            referenceDataService.getAdditionalReference
+          )
+        )
+        .andThen(set(HouseConsignmentAdditionalReferenceNumberPage(hcIndex, index), value.referenceNumber))
     }
   }
 
   def transform(
-    additionalReferences: Seq[AdditionalReferenceType01],
-    hcIndex: Index,
-    itemIndex: Index
+      additionalReferences: Seq[AdditionalReferenceType01],
+      hcIndex: Index,
+      itemIndex: Index
   )(implicit hc: HeaderCarrier): UserAnswers => Future[UserAnswers] = {
-    import pages.houseConsignment.index.items.additionalReference.{AdditionalReferenceInCL234Page, AdditionalReferenceNumberPage, AdditionalReferenceTypePage}
+    import pages.houseConsignment.index.items.additionalReference.{
+      AdditionalReferenceInCL234Page,
+      AdditionalReferenceNumberPage,
+      AdditionalReferenceTypePage
+    }
     import pages.sections.houseConsignment.index.items.additionalReference.AdditionalReferenceSection
 
-    additionalReferences.mapWithSets {
-      (value, index) =>
-        setSequenceNumber(AdditionalReferenceSection(hcIndex, itemIndex, index), value.sequenceNumber) andThen
-          set(AdditionalReferenceTypePage(hcIndex, itemIndex, index), value.typeValue, referenceDataService.getAdditionalReference) andThen
-          set(AdditionalReferenceInCL234Page(hcIndex, itemIndex, index), value.typeValue, referenceDataService.isDocumentTypeExcise) andThen
-          set(AdditionalReferenceNumberPage(hcIndex, itemIndex, index), value.referenceNumber)
+    additionalReferences.mapWithSets { (value, index) =>
+      setSequenceNumber(AdditionalReferenceSection(hcIndex, itemIndex, index), value.sequenceNumber)
+        .andThen(
+          set(
+            AdditionalReferenceTypePage(hcIndex, itemIndex, index),
+            value.typeValue,
+            referenceDataService.getAdditionalReference
+          )
+        )
+        .andThen(
+          set(
+            AdditionalReferenceInCL234Page(hcIndex, itemIndex, index),
+            value.typeValue,
+            referenceDataService.isDocumentTypeExcise
+          )
+        )
+        .andThen(set(AdditionalReferenceNumberPage(hcIndex, itemIndex, index), value.referenceNumber))
     }
   }
+
 }

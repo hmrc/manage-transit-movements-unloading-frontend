@@ -22,7 +22,11 @@ import models.{CheckMode, NormalMode}
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import viewModels.houseConsignment.index.departureTransportMeans.HouseConsignmentCountryViewModel.HouseConsignmentCountryViewModelProvider
 
-class HouseConsignmentCountryViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class HouseConsignmentCountryViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "must create view model" - {
     "when NormalMode" in {
@@ -42,4 +46,5 @@ class HouseConsignmentCountryViewModelSpec extends SpecBase with AppWithDefaultM
       result.heading mustEqual s"What country is the new vehicle registered to in house consignment ${houseConsignmentIndex.display}?"
     }
   }
+
 }

@@ -41,21 +41,20 @@ class CountriesOfRoutingTransformerSpec extends SpecBase with ScalaCheckProperty
   "must transform data" in {
     val countriesOfRouting = arbitrary[Seq[CountryOfRoutingOfConsignmentType02]].sample.value
 
-    countriesOfRouting.map {
-      countryOfRouting =>
-        when(mockReferenceDataService.getCountry(eqTo(countryOfRouting.country))(any()))
-          .thenReturn(
-            Future.successful(Country(code = countryOfRouting.country, description = "describe me"))
-          )
+    countriesOfRouting.map { countryOfRouting =>
+      when(mockReferenceDataService.getCountry(eqTo(countryOfRouting.country))(any()))
+        .thenReturn(
+          Future.successful(Country(code = countryOfRouting.country, description = "describe me"))
+        )
     }
 
     val result = transformer.transform(countriesOfRouting).apply(emptyUserAnswers).futureValue
 
-    countriesOfRouting.zipWithIndex.map {
-      case (countryOfRouting, i) =>
-        result.getSequenceNumber(CountryOfRoutingSection(Index(i))) mustBe countryOfRouting.sequenceNumber
-        result.getValue(CountryOfRoutingPage(Index(i))).code mustBe countryOfRouting.country
-        result.getValue(CountryOfRoutingPage(Index(i))).description mustBe "describe me"
+    countriesOfRouting.zipWithIndex.map { case (countryOfRouting, i) =>
+      result.getSequenceNumber(CountryOfRoutingSection(Index(i))) mustBe countryOfRouting.sequenceNumber
+      result.getValue(CountryOfRoutingPage(Index(i))).code mustBe countryOfRouting.country
+      result.getValue(CountryOfRoutingPage(Index(i))).description mustBe "describe me"
     }
   }
+
 }

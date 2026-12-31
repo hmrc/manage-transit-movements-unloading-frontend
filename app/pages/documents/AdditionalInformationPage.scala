@@ -22,7 +22,8 @@ import pages.DiscrepancyQuestionPage
 import pages.sections.documents.DocumentDetailsSection
 import play.api.libs.json.JsPath
 
-case class AdditionalInformationPage(documentIndex: Index) extends DiscrepancyQuestionPage[String, Seq[SupportingDocumentType02], String] {
+case class AdditionalInformationPage(documentIndex: Index)
+    extends DiscrepancyQuestionPage[String, Seq[SupportingDocumentType02], String] {
 
   override def path: JsPath = DocumentDetailsSection(documentIndex).path \ toString
 
@@ -30,8 +31,7 @@ case class AdditionalInformationPage(documentIndex: Index) extends DiscrepancyQu
 
   override def valueInIE043(ie043: Seq[SupportingDocumentType02], sequenceNumber: Option[BigInt]): Option[String] =
     ie043
-      .find {
-        x => sequenceNumber.contains(x.sequenceNumber)
-      }
+      .find(x => sequenceNumber.contains(x.sequenceNumber))
       .flatMap(_.complementOfInformation)
+
 }

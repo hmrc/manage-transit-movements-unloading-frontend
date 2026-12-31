@@ -49,7 +49,8 @@ class AddCombinedNomenclatureCodeYesNoControllerSpec extends SpecBase with AppWi
     super
       .guiceApplicationBuilder()
       .overrides(
-        bind[HouseConsignmentItemNavigatorProvider].toProvider(classOf[FakeHouseConsignmentItemNavigatorProviderProvider])
+        bind[HouseConsignmentItemNavigatorProvider]
+          .toProvider(classOf[FakeHouseConsignmentItemNavigatorProviderProvider])
       )
 
   "AddCombinedNomenclatureCodeYesNoController" - {
@@ -67,12 +68,16 @@ class AddCombinedNomenclatureCodeYesNoControllerSpec extends SpecBase with AppWi
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, mrn, arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)(request, messages).toString
+        view(form, mrn, arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)(
+          request,
+          messages
+        ).toString
     }
 
     "must populate the view correctly on a GET when the question has previously been answered" in {
 
-      val userAnswers = emptyUserAnswers.setValue(AddCombinedNomenclatureCodeYesNoPage(houseConsignmentIndex, itemIndex), true)
+      val userAnswers =
+        emptyUserAnswers.setValue(AddCombinedNomenclatureCodeYesNoPage(houseConsignmentIndex, itemIndex), true)
       setExistingUserAnswers(userAnswers)
 
       val request = FakeRequest(GET, addCombinedNomenclatureCodeYesNoRoute)
@@ -86,14 +91,17 @@ class AddCombinedNomenclatureCodeYesNoControllerSpec extends SpecBase with AppWi
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(filledForm, mrn, arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)(request, messages).toString
+        view(filledForm, mrn, arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)(
+          request,
+          messages
+        ).toString
     }
 
     "must redirect to the next page when valid data is submitted" in {
 
       setExistingUserAnswers(emptyUserAnswers)
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, addCombinedNomenclatureCodeYesNoRoute)
         .withFormUrlEncodedBody(("value", "true"))
@@ -121,7 +129,10 @@ class AddCombinedNomenclatureCodeYesNoControllerSpec extends SpecBase with AppWi
       val view = injector.instanceOf[AddCombinedNomenclatureCodeYesNoView]
 
       contentAsString(result) mustEqual
-        view(filledForm, mrn, arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)(request, messages).toString
+        view(filledForm, mrn, arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)(
+          request,
+          messages
+        ).toString
     }
 
     "must redirect to Session Expired for a GET if no existing data is found" in {
@@ -151,4 +162,5 @@ class AddCombinedNomenclatureCodeYesNoControllerSpec extends SpecBase with AppWi
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

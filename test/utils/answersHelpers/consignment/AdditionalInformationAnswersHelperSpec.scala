@@ -36,19 +36,17 @@ class AdditionalInformationAnswersHelperSpec extends AnswersHelperSpecBase {
         }
       }
 
-      "must return Some(Row)" in {
-        forAll(arbitrary[AdditionalInformationCode]) {
-          value =>
-            val answers = emptyUserAnswers.setValue(page, value)
+      "must return Some(Row)" in
+        forAll(arbitrary[AdditionalInformationCode]) { value =>
+          val answers = emptyUserAnswers.setValue(page, value)
 
-            val helper = new AdditionalInformationAnswersHelper(answers, index)
-            val result = helper.code.value
+          val helper = new AdditionalInformationAnswersHelper(answers, index)
+          val result = helper.code.value
 
-            result.key.value mustEqual "Type"
-            result.value.value mustEqual value.toString
-            result.actions must not be defined
+          result.key.value mustEqual "Type"
+          result.value.value mustEqual value.toString
+          result.actions must not be defined
         }
-      }
     }
 
     "description" - {
@@ -61,19 +59,18 @@ class AdditionalInformationAnswersHelperSpec extends AnswersHelperSpecBase {
         }
       }
 
-      "must return Some(Row)" in {
-        forAll(Gen.alphaNumStr) {
-          value =>
-            val answers = emptyUserAnswers.setValue(page, value)
+      "must return Some(Row)" in
+        forAll(Gen.alphaNumStr) { value =>
+          val answers = emptyUserAnswers.setValue(page, value)
 
-            val helper = new AdditionalInformationAnswersHelper(answers, index)
-            val result = helper.description.value
+          val helper = new AdditionalInformationAnswersHelper(answers, index)
+          val result = helper.description.value
 
-            result.key.value mustEqual "Description"
-            result.value.value mustEqual value
-            result.actions must not be defined
+          result.key.value mustEqual "Description"
+          result.value.value mustEqual value
+          result.actions must not be defined
         }
-      }
     }
   }
+
 }

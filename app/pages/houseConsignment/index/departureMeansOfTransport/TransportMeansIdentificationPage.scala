@@ -32,8 +32,7 @@ case class TransportMeansIdentificationPage(houseConsignmentIndex: Index, transp
 
   override def valueInIE043(ie043: Seq[DepartureTransportMeansType01], sequenceNumber: Option[BigInt]): Option[String] =
     ie043
-      .find {
-        x => sequenceNumber.contains(x.sequenceNumber)
-      }
+      .find(x => sequenceNumber.contains(x.sequenceNumber))
       .map(_.typeOfIdentification)
+
 }

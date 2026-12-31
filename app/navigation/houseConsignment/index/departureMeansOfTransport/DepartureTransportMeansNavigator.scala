@@ -55,6 +55,7 @@ class DepartureTransportMeansNavigator(houseConsignmentMode: Mode) extends Navig
       ua => Some(controllers.routes.HouseConsignmentController.onPageLoad(ua.id, houseConsignmentIndex))
 
   }
+
 }
 
 object DepartureTransportMeansNavigator {
@@ -63,5 +64,7 @@ object DepartureTransportMeansNavigator {
 
     def apply(houseConsignmentMode: Mode): DepartureTransportMeansNavigator =
       new DepartureTransportMeansNavigator(houseConsignmentMode)
+
   }
+
 }

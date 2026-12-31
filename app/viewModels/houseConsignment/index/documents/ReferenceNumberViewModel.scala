@@ -36,5 +36,7 @@ object ReferenceNumberViewModel {
         title(mode, houseConsignmentIndex),
         requiredError(mode, houseConsignmentIndex)
       )
+
   }
+
 }

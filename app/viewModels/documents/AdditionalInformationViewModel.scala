@@ -32,5 +32,7 @@ object AdditionalInformationViewModel {
 
     def apply(mode: Mode)(implicit messages: Messages): AdditionalInformationViewModel =
       new AdditionalInformationViewModel(heading(mode), title(mode), requiredError(mode))
+
   }
+
 }
