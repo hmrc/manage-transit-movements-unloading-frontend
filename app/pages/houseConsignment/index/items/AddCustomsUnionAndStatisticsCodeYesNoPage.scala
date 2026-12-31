@@ -23,7 +23,8 @@ import play.api.libs.json.JsPath
 
 import scala.util.Try
 
-case class AddCustomsUnionAndStatisticsCodeYesNoPage(houseConsignmentIndex: Index, itemIndex: Index) extends QuestionPage[Boolean] {
+case class AddCustomsUnionAndStatisticsCodeYesNoPage(houseConsignmentIndex: Index, itemIndex: Index)
+    extends QuestionPage[Boolean] {
 
   override def path: JsPath = CommoditySection(houseConsignmentIndex, itemIndex).path \ toString
 

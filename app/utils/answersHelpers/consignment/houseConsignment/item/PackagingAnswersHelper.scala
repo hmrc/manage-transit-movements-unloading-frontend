@@ -24,7 +24,12 @@ import play.api.i18n.Messages
 import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryListRow
 import utils.answersHelpers.AnswersHelper
 
-class PackagingAnswersHelper(userAnswers: UserAnswers, houseConsignmentIndex: Index, itemIndex: Index, packageIndex: Index)(implicit messages: Messages)
+class PackagingAnswersHelper(
+    userAnswers: UserAnswers,
+    houseConsignmentIndex: Index,
+    itemIndex: Index,
+    packageIndex: Index
+)(implicit messages: Messages)
     extends AnswersHelper(userAnswers) {
 
   private[houseConsignment] def packageTypeRow: Option[SummaryListRow] = getAnswerAndBuildRow[PackageType](
@@ -32,7 +37,10 @@ class PackagingAnswersHelper(userAnswers: UserAnswers, houseConsignmentIndex: In
     formatAnswer = formatAsPackage,
     prefix = "unloadingFindings.rowHeadings.item.packageType",
     id = Some(s"change-package-type-${itemIndex.display}-${packageIndex.display}"),
-    call = Some(routes.PackageTypeController.onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, packageIndex, CheckMode, CheckMode, CheckMode)),
+    call = Some(
+      routes.PackageTypeController
+        .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, packageIndex, CheckMode, CheckMode, CheckMode)
+    ),
     args = Seq(packageIndex.display, itemIndex.display)*
   )
 
@@ -41,7 +49,10 @@ class PackagingAnswersHelper(userAnswers: UserAnswers, houseConsignmentIndex: In
     formatAnswer = formatAsText,
     prefix = "unloadingFindings.rowHeadings.item.packageMarks",
     id = Some(s"change-package-mark-${itemIndex.display}-${packageIndex.display}"),
-    call = Some(routes.PackageShippingMarkController.onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, packageIndex, CheckMode, CheckMode, CheckMode)),
+    call = Some(
+      routes.PackageShippingMarkController
+        .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, packageIndex, CheckMode, CheckMode, CheckMode)
+    ),
     args = Seq(packageIndex.display, itemIndex.display)*
   )
 
@@ -50,7 +61,11 @@ class PackagingAnswersHelper(userAnswers: UserAnswers, houseConsignmentIndex: In
     formatAnswer = formatAsText,
     prefix = "unloadingFindings.rowHeadings.item.packageCount",
     id = Some(s"change-package-count-${itemIndex.display}-${packageIndex.display}"),
-    call = Some(routes.NumberOfPackagesController.onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, packageIndex, CheckMode, CheckMode, CheckMode)),
+    call = Some(
+      routes.NumberOfPackagesController
+        .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, packageIndex, CheckMode, CheckMode, CheckMode)
+    ),
     args = Seq(packageIndex.display, itemIndex.display)*
   )
+
 }

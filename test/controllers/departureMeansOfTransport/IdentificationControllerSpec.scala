@@ -41,7 +41,11 @@ import views.html.departureMeansOfTransport.IdentificationView
 
 import scala.concurrent.Future
 
-class IdentificationControllerSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class IdentificationControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val identificationType1   = TransportMeansIdentification("40", "IATA flight number")
   private val identificationType2   = TransportMeansIdentification("41", "Registration Number of the Aircraft")
@@ -72,8 +76,10 @@ class IdentificationControllerSpec extends SpecBase with AppWithDefaultMockFixtu
     super
       .guiceApplicationBuilder()
       .overrides(
-        bind(classOf[DepartureTransportMeansNavigator]).toInstance(FakeConsignmentNavigators.fakeDepartureTransportMeansNavigator),
-        bind(classOf[MeansOfTransportIdentificationTypesService]).toInstance(mockMeansOfTransportIdentificationTypesService),
+        bind(classOf[DepartureTransportMeansNavigator])
+          .toInstance(FakeConsignmentNavigators.fakeDepartureTransportMeansNavigator),
+        bind(classOf[MeansOfTransportIdentificationTypesService])
+          .toInstance(mockMeansOfTransportIdentificationTypesService),
         bind(classOf[IdentificationViewModelProvider]).toInstance(mockViewModelProvider)
       )
 
@@ -122,7 +128,7 @@ class IdentificationControllerSpec extends SpecBase with AppWithDefaultMockFixtu
     }
 
     "must redirect to the next page when valid data is submitted" in {
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
       when(mockMeansOfTransportIdentificationTypesService.getMeansOfTransportIdentificationTypes(any())(any()))
         .thenReturn(Future.successful(identificationTypes))
 
@@ -188,4 +194,5 @@ class IdentificationControllerSpec extends SpecBase with AppWithDefaultMockFixtu
     }
 
   }
+
 }

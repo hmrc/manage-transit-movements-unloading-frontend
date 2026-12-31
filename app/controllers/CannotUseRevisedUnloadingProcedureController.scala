@@ -26,27 +26,24 @@ import views.html.CannotUseRevisedUnloadingProcedureView
 import javax.inject.Inject
 
 class CannotUseRevisedUnloadingProcedureController @Inject() (
-  override val messagesApi: MessagesApi,
-  val controllerComponents: MessagesControllerComponents,
-  actions: Actions,
-  view: CannotUseRevisedUnloadingProcedureView
+    override val messagesApi: MessagesApi,
+    val controllerComponents: MessagesControllerComponents,
+    actions: Actions,
+    view: CannotUseRevisedUnloadingProcedureView
 ) extends FrontendBaseController
     with I18nSupport {
 
   def onPageLoad(arrivalId: ArrivalId): Action[AnyContent] =
     actions
-      .requireData(arrivalId) {
-        implicit request =>
-          Ok(view(request.userAnswers.mrn, arrivalId, NormalMode))
-      }
+      .requireData(arrivalId)(implicit request => Ok(view(request.userAnswers.mrn, arrivalId, NormalMode)))
 
   def onSubmit(arrivalId: ArrivalId): Action[AnyContent] =
-    actions.requireData(arrivalId) {
-      implicit request =>
-        if (request.userAnswers.ie043Data.sealsExist) {
-          Redirect(controllers.routes.CanSealsBeReadController.onPageLoad(arrivalId, NormalMode))
-        } else {
-          Redirect(controllers.routes.UnloadingFindingsController.onPageLoad(arrivalId))
-        }
+    actions.requireData(arrivalId) { implicit request =>
+      if (request.userAnswers.ie043Data.sealsExist) {
+        Redirect(controllers.routes.CanSealsBeReadController.onPageLoad(arrivalId, NormalMode))
+      } else {
+        Redirect(controllers.routes.UnloadingFindingsController.onPageLoad(arrivalId))
+      }
     }
+
 }

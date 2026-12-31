@@ -41,24 +41,22 @@ class ConsignmentItemAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(Gen.alphaNumStr) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(Gen.alphaNumStr) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new ConsignmentItemAnswersHelper(answers, hcIndex, itemIndex)
-              val result = helper.descriptionRow.value
-              result.value.value mustEqual value
-              val actions = result.actions.get.items
-              result.key.value mustEqual "Description"
-              val action = actions.head
-              action.href mustEqual controllers.houseConsignment.index.items.routes.DescriptionController
-                .onPageLoad(arrivalId, CheckMode, CheckMode, hcIndex, itemIndex)
-                .url
-              action.visuallyHiddenText.get mustEqual "description of item 1"
+            val helper = new ConsignmentItemAnswersHelper(answers, hcIndex, itemIndex)
+            val result = helper.descriptionRow.value
+            result.value.value mustEqual value
+            val actions = result.actions.get.items
+            result.key.value mustEqual "Description"
+            val action = actions.head
+            action.href mustEqual controllers.houseConsignment.index.items.routes.DescriptionController
+              .onPageLoad(arrivalId, CheckMode, CheckMode, hcIndex, itemIndex)
+              .url
+            action.visuallyHiddenText.get mustEqual "description of item 1"
 
           }
-        }
       }
     }
 
@@ -72,24 +70,22 @@ class ConsignmentItemAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(Gen.alphaNumStr) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(Gen.alphaNumStr) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new ConsignmentItemAnswersHelper(answers, hcIndex, itemIndex)
-              val result = helper.ucrRow.value
-              result.value.value mustEqual value
-              val actions = result.actions.get.items
-              result.key.value mustEqual "Reference Number UCR"
-              val action = actions.head
-              action.href mustEqual controllers.houseConsignment.index.items.routes.UniqueConsignmentReferenceController
-                .onPageLoad(arrivalId, CheckMode, CheckMode, hcIndex, itemIndex)
-                .url
-              action.visuallyHiddenText.get mustEqual "reference number UCR of item 1"
+            val helper = new ConsignmentItemAnswersHelper(answers, hcIndex, itemIndex)
+            val result = helper.ucrRow.value
+            result.value.value mustEqual value
+            val actions = result.actions.get.items
+            result.key.value mustEqual "Reference Number UCR"
+            val action = actions.head
+            action.href mustEqual controllers.houseConsignment.index.items.routes.UniqueConsignmentReferenceController
+              .onPageLoad(arrivalId, CheckMode, CheckMode, hcIndex, itemIndex)
+              .url
+            action.visuallyHiddenText.get mustEqual "reference number UCR of item 1"
 
           }
-        }
       }
     }
 
@@ -103,19 +99,17 @@ class ConsignmentItemAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(Gen.alphaNumStr) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(Gen.alphaNumStr) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new ConsignmentItemAnswersHelper(answers, hcIndex, itemIndex)
-              val result = helper.declarationType.value
+            val helper = new ConsignmentItemAnswersHelper(answers, hcIndex, itemIndex)
+            val result = helper.declarationType.value
 
-              result.key.value mustEqual "Declaration type"
-              result.value.value mustEqual value
-              result.actions must not be defined
+            result.key.value mustEqual "Declaration type"
+            result.value.value mustEqual value
+            result.actions must not be defined
           }
-        }
       }
     }
 
@@ -129,19 +123,17 @@ class ConsignmentItemAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(arbitrary[Country]) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(arbitrary[Country]) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new ConsignmentItemAnswersHelper(answers, hcIndex, itemIndex)
-              val result = helper.countryOfDestination.value
+            val helper = new ConsignmentItemAnswersHelper(answers, hcIndex, itemIndex)
+            val result = helper.countryOfDestination.value
 
-              result.key.value mustEqual "Country of destination"
-              result.value.value mustEqual value.description
-              result.actions must not be defined
+            result.key.value mustEqual "Country of destination"
+            result.value.value mustEqual value.description
+            result.actions must not be defined
           }
-        }
       }
     }
 
@@ -157,22 +149,20 @@ class ConsignmentItemAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(arbitrary[BigDecimal]) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(arbitrary[BigDecimal]) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new ConsignmentItemAnswersHelper(answers, hcIndex, itemIndex)
-              val result = helper.grossWeightRow
+            val helper = new ConsignmentItemAnswersHelper(answers, hcIndex, itemIndex)
+            val result = helper.grossWeightRow
 
-              result mustEqual
-                SummaryListRow(
-                  key = Key("Gross weight".toText),
-                  value = Value(s"${value}kg".toText),
-                  actions = grossWeightAction
-                )
+            result mustEqual
+              SummaryListRow(
+                key = Key("Gross weight".toText),
+                value = Value(s"${value}kg".toText),
+                actions = grossWeightAction
+              )
           }
-        }
       }
     }
 
@@ -188,32 +178,30 @@ class ConsignmentItemAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(arbitrary[BigDecimal]) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(arbitrary[BigDecimal]) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new ConsignmentItemAnswersHelper(answers, hcIndex, itemIndex)
-              val result = helper.netWeightRow
+            val helper = new ConsignmentItemAnswersHelper(answers, hcIndex, itemIndex)
+            val result = helper.netWeightRow
 
-              result.key.value mustEqual "Net weight"
-              result.value.value mustEqual s"${value}kg"
-              val action = result.actions.value.items.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual controllers.houseConsignment.index.items.routes.NetWeightController
-                .onPageLoad(arrivalId, hcIndex, itemIndex, CheckMode, CheckMode)
-                .url
-              action.visuallyHiddenText.value mustEqual "net weight of item 1"
-              action.id mustEqual "change-net-weight-1"
+            result.key.value mustEqual "Net weight"
+            result.value.value mustEqual s"${value}kg"
+            val action = result.actions.value.items.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual controllers.houseConsignment.index.items.routes.NetWeightController
+              .onPageLoad(arrivalId, hcIndex, itemIndex, CheckMode, CheckMode)
+              .url
+            action.visuallyHiddenText.value mustEqual "net weight of item 1"
+            action.id mustEqual "change-net-weight-1"
 
-              val action2 = result.actions.value.items(1)
-              action2.content.value mustEqual "Remove"
-              action2.visuallyHiddenText.value mustEqual "net weight of item 1"
-              action2.href mustEqual controllers.houseConsignment.index.items.routes.RemoveNetWeightYesNoController
-                .onPageLoad(arrivalId, NormalMode, hcIndex, itemIndex)
-                .url
+            val action2 = result.actions.value.items(1)
+            action2.content.value mustEqual "Remove"
+            action2.visuallyHiddenText.value mustEqual "net weight of item 1"
+            action2.href mustEqual controllers.houseConsignment.index.items.routes.RemoveNetWeightYesNoController
+              .onPageLoad(arrivalId, NormalMode, hcIndex, itemIndex)
+              .url
           }
-        }
       }
     }
 
@@ -313,7 +301,7 @@ class ConsignmentItemAnswersHelperSpec extends AnswersHelperSpecBase {
 
     "documentSections" - {
       import pages.houseConsignment.index.items.document._
-      "must generate accordion sections" in {
+      "must generate accordion sections" in
         forAll(arbitrary[DocumentType], Gen.alphaNumStr, Gen.alphaNumStr) {
           (documentType, referenceNumber, additionalInformation) =>
             val answers = emptyUserAnswers
@@ -357,112 +345,106 @@ class ConsignmentItemAnswersHelperSpec extends AnswersHelperSpecBase {
             result.children(2).id.value mustEqual "item-1-document-3"
             result.children(2).rows.size mustEqual 3
         }
-      }
     }
 
     "additionalReferencesSections" - {
       import pages.houseConsignment.index.items.additionalReference._
 
-      "must generate accordion sections" in {
-        forAll(arbitrary[AdditionalReferenceType], nonEmptyString) {
-          (`type`, number) =>
-            val answers = emptyUserAnswers
-              .setValue(AdditionalReferenceTypePage(additionalReferenceIndex, hcIndex, itemIndex), `type`)
-              .setValue(AdditionalReferenceNumberPage(additionalReferenceIndex, hcIndex, itemIndex), number)
+      "must generate accordion sections" in
+        forAll(arbitrary[AdditionalReferenceType], nonEmptyString) { (`type`, number) =>
+          val answers = emptyUserAnswers
+            .setValue(AdditionalReferenceTypePage(additionalReferenceIndex, hcIndex, itemIndex), `type`)
+            .setValue(AdditionalReferenceNumberPage(additionalReferenceIndex, hcIndex, itemIndex), number)
 
-            val helper = new ConsignmentItemAnswersHelper(answers, hcIndex, itemIndex);
-            val result = helper.additionalReferencesSection
+          val helper = new ConsignmentItemAnswersHelper(answers, hcIndex, itemIndex);
+          val result = helper.additionalReferencesSection
 
-            result mustBe a[AccordionSection]
-            result.sectionTitle.value mustEqual "Additional references"
-            result.children.size mustEqual 1
-            result.children.head.sectionTitle.value mustEqual "Additional reference 1"
-            result.children.head.rows.size mustEqual 2
-            result.children.head.rows.head.value.value mustEqual `type`.toString
-            result.children.head.rows(1).value.value mustEqual number
-            result.id.value mustEqual "item-1-additional-references"
+          result mustBe a[AccordionSection]
+          result.sectionTitle.value mustEqual "Additional references"
+          result.children.size mustEqual 1
+          result.children.head.sectionTitle.value mustEqual "Additional reference 1"
+          result.children.head.rows.size mustEqual 2
+          result.children.head.rows.head.value.value mustEqual `type`.toString
+          result.children.head.rows(1).value.value mustEqual number
+          result.id.value mustEqual "item-1-additional-references"
 
-            val addOrRemoveLink = result.viewLinks.head
-            addOrRemoveLink.id mustEqual "add-remove-item-1-additional-reference"
-            addOrRemoveLink.text mustEqual "Add or remove additional reference"
-            addOrRemoveLink.visuallyHidden.value mustEqual "from item 1"
-            addOrRemoveLink.href mustEqual "/manage-transit-movements/unloading/AB123/change-house-consignment/1/change-item/1/additional-references/add-another"
+          val addOrRemoveLink = result.viewLinks.head
+          addOrRemoveLink.id mustEqual "add-remove-item-1-additional-reference"
+          addOrRemoveLink.text mustEqual "Add or remove additional reference"
+          addOrRemoveLink.visuallyHidden.value mustEqual "from item 1"
+          addOrRemoveLink.href mustEqual "/manage-transit-movements/unloading/AB123/change-house-consignment/1/change-item/1/additional-references/add-another"
 
         }
-      }
     }
 
     "dangerousGoodsSection" - {
-      "must generate accordion section" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (value1, value2) =>
-            val answers = emptyUserAnswers
-              .setValue(DangerousGoodsPage(hcIndex, itemIndex, Index(0)), value1)
-              .setValue(DangerousGoodsPage(hcIndex, itemIndex, Index(1)), value2)
+      "must generate accordion section" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (value1, value2) =>
+          val answers = emptyUserAnswers
+            .setValue(DangerousGoodsPage(hcIndex, itemIndex, Index(0)), value1)
+            .setValue(DangerousGoodsPage(hcIndex, itemIndex, Index(1)), value2)
 
-            val helper = new ConsignmentItemAnswersHelper(answers, hcIndex, itemIndex)
-            val result = helper.dangerousGoodsSection
+          val helper = new ConsignmentItemAnswersHelper(answers, hcIndex, itemIndex)
+          val result = helper.dangerousGoodsSection
 
-            result mustBe a[AccordionSection]
-            result.sectionTitle.value mustEqual "UN numbers"
-            result.id.value mustEqual "item-1-dangerous-goods"
+          result mustBe a[AccordionSection]
+          result.sectionTitle.value mustEqual "UN numbers"
+          result.id.value mustEqual "item-1-dangerous-goods"
 
-            result.viewLinks mustBe empty
+          result.viewLinks mustBe empty
 
-            result.rows.size mustEqual 2
-            result.rows.head.value.value mustEqual value1
-            result.rows(1).value.value mustEqual value2
+          result.rows.size mustEqual 2
+          result.rows.head.value.value mustEqual value1
+          result.rows(1).value.value mustEqual value2
         }
-      }
     }
 
     "packagingSection" - {
       import pages.houseConsignment.index.items.packages._
-      "must generate accordion sections" in {
-        forAll(arbitrary[PackageType], arbitrary[BigInt], nonEmptyString) {
-          (packageType, quantity, shippingMark) =>
-            val answers = emptyUserAnswers
-              .setValue(PackageTypePage(hcIndex, itemIndex, Index(0)), packageType)
-              .setValue(NumberOfPackagesPage(hcIndex, itemIndex, Index(0)), quantity)
-              .setValue(PackageShippingMarkPage(hcIndex, itemIndex, Index(0)), shippingMark)
-              .setValue(PackageTypePage(hcIndex, itemIndex, Index(1)), packageType)
-              .setValue(NumberOfPackagesPage(hcIndex, itemIndex, Index(1)), quantity)
-              .setValue(PackageShippingMarkPage(hcIndex, itemIndex, Index(1)), shippingMark)
-              .setValue(PackageTypePage(hcIndex, itemIndex, Index(2)), packageType)
-              .setValue(NumberOfPackagesPage(hcIndex, itemIndex, Index(2)), quantity)
-              .setValue(PackageShippingMarkPage(hcIndex, itemIndex, Index(2)), shippingMark)
+      "must generate accordion sections" in
+        forAll(arbitrary[PackageType], arbitrary[BigInt], nonEmptyString) { (packageType, quantity, shippingMark) =>
+          val answers = emptyUserAnswers
+            .setValue(PackageTypePage(hcIndex, itemIndex, Index(0)), packageType)
+            .setValue(NumberOfPackagesPage(hcIndex, itemIndex, Index(0)), quantity)
+            .setValue(PackageShippingMarkPage(hcIndex, itemIndex, Index(0)), shippingMark)
+            .setValue(PackageTypePage(hcIndex, itemIndex, Index(1)), packageType)
+            .setValue(NumberOfPackagesPage(hcIndex, itemIndex, Index(1)), quantity)
+            .setValue(PackageShippingMarkPage(hcIndex, itemIndex, Index(1)), shippingMark)
+            .setValue(PackageTypePage(hcIndex, itemIndex, Index(2)), packageType)
+            .setValue(NumberOfPackagesPage(hcIndex, itemIndex, Index(2)), quantity)
+            .setValue(PackageShippingMarkPage(hcIndex, itemIndex, Index(2)), shippingMark)
 
-            val helper = new ConsignmentItemAnswersHelper(answers, hcIndex, itemIndex)
-            val result = helper.packageSection
+          val helper = new ConsignmentItemAnswersHelper(answers, hcIndex, itemIndex)
+          val result = helper.packageSection
 
-            result mustBe a[AccordionSection]
-            result.sectionTitle.value mustEqual "Packages"
-            result.id.value mustEqual "item-1-packages"
+          result mustBe a[AccordionSection]
+          result.sectionTitle.value mustEqual "Packages"
+          result.id.value mustEqual "item-1-packages"
 
-            val addOrRemove = result.viewLinks.head
-            addOrRemove.id mustEqual "add-remove-item-1-packaging"
-            addOrRemove.text mustEqual "Add or remove package"
-            addOrRemove.visuallyHidden.value mustEqual "from item 1"
-            addOrRemove.href mustEqual controllers.houseConsignment.index.items.packages.routes.AddAnotherPackageController
-              .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, CheckMode, CheckMode)
-              .url
+          val addOrRemove = result.viewLinks.head
+          addOrRemove.id mustEqual "add-remove-item-1-packaging"
+          addOrRemove.text mustEqual "Add or remove package"
+          addOrRemove.visuallyHidden.value mustEqual "from item 1"
+          addOrRemove.href mustEqual controllers.houseConsignment.index.items.packages.routes.AddAnotherPackageController
+            .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, CheckMode, CheckMode)
+            .url
 
-            result.children.head mustBe a[AccordionSection]
-            result.children.head.sectionTitle.value mustEqual "Package 1"
-            result.children.head.id.value mustEqual "item-1-package-1"
-            result.children.head.rows.size mustEqual 3
+          result.children.head mustBe a[AccordionSection]
+          result.children.head.sectionTitle.value mustEqual "Package 1"
+          result.children.head.id.value mustEqual "item-1-package-1"
+          result.children.head.rows.size mustEqual 3
 
-            result.children(1) mustBe a[AccordionSection]
-            result.children(1).sectionTitle.value mustEqual "Package 2"
-            result.children(1).id.value mustEqual "item-1-package-2"
-            result.children(1).rows.size mustEqual 3
+          result.children(1) mustBe a[AccordionSection]
+          result.children(1).sectionTitle.value mustEqual "Package 2"
+          result.children(1).id.value mustEqual "item-1-package-2"
+          result.children(1).rows.size mustEqual 3
 
-            result.children(2) mustBe a[AccordionSection]
-            result.children(2).sectionTitle.value mustEqual "Package 3"
-            result.children(2).id.value mustEqual "item-1-package-3"
-            result.children(2).rows.size mustEqual 3
+          result.children(2) mustBe a[AccordionSection]
+          result.children(2).sectionTitle.value mustEqual "Package 3"
+          result.children(2).id.value mustEqual "item-1-package-3"
+          result.children(2).rows.size mustEqual 3
         }
-      }
     }
   }
+
 }

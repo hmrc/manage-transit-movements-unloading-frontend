@@ -37,4 +37,5 @@ object StateOfSeals {
       case (Some(_), Some(_))        => StateOfSeals(Some(false))
       case _                         => StateOfSeals(None)
     }
+
 }

@@ -30,30 +30,27 @@ class AddCommodityCodeYesNoPageSpec extends PageBehaviours {
   }
 
   "cleanup" - {
-    "must remove commodity code when no selected" in {
-      forAll(nonEmptyString) {
-        value =>
-          val userAnswers = emptyUserAnswers
-            .setValue(AddCommodityCodeYesNoPage(houseConsignmentIndex, itemIndex), true)
-            .setValue(CommodityCodePage(houseConsignmentIndex, itemIndex), value)
+    "must remove commodity code when no selected" in
+      forAll(nonEmptyString) { value =>
+        val userAnswers = emptyUserAnswers
+          .setValue(AddCommodityCodeYesNoPage(houseConsignmentIndex, itemIndex), true)
+          .setValue(CommodityCodePage(houseConsignmentIndex, itemIndex), value)
 
-          val result = userAnswers.setValue(AddCommodityCodeYesNoPage(houseConsignmentIndex, itemIndex), false)
+        val result = userAnswers.setValue(AddCommodityCodeYesNoPage(houseConsignmentIndex, itemIndex), false)
 
-          result.get(CommodityCodePage(houseConsignmentIndex, itemIndex)) must not be defined
+        result.get(CommodityCodePage(houseConsignmentIndex, itemIndex)) must not be defined
       }
-    }
 
-    "must keep commodity code when yes selected" in {
-      forAll(nonEmptyString) {
-        value =>
-          val userAnswers = emptyUserAnswers
-            .setValue(AddCommodityCodeYesNoPage(houseConsignmentIndex, itemIndex), true)
-            .setValue(CommodityCodePage(houseConsignmentIndex, itemIndex), value)
+    "must keep commodity code when yes selected" in
+      forAll(nonEmptyString) { value =>
+        val userAnswers = emptyUserAnswers
+          .setValue(AddCommodityCodeYesNoPage(houseConsignmentIndex, itemIndex), true)
+          .setValue(CommodityCodePage(houseConsignmentIndex, itemIndex), value)
 
-          val result = userAnswers.setValue(AddCommodityCodeYesNoPage(houseConsignmentIndex, itemIndex), true)
+        val result = userAnswers.setValue(AddCommodityCodeYesNoPage(houseConsignmentIndex, itemIndex), true)
 
-          result.get(CommodityCodePage(houseConsignmentIndex, itemIndex)) mustBe defined
+        result.get(CommodityCodePage(houseConsignmentIndex, itemIndex)) mustBe defined
       }
-    }
   }
+
 }

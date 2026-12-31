@@ -30,31 +30,28 @@ class AddContainerIdentificationNumberYesNoPageSpec extends PageBehaviours {
     beRemovable[Boolean](AddContainerIdentificationNumberYesNoPage(index))
 
     "cleanup" - {
-      "must remove container identification number page when no selected" in {
-        forAll(nonEmptyString) {
-          containerIdentificationNumber =>
-            val userAnswers = emptyUserAnswers
-              .setValue(AddContainerIdentificationNumberYesNoPage(index), true)
-              .setValue(ContainerIdentificationNumberPage(index), containerIdentificationNumber)
+      "must remove container identification number page when no selected" in
+        forAll(nonEmptyString) { containerIdentificationNumber =>
+          val userAnswers = emptyUserAnswers
+            .setValue(AddContainerIdentificationNumberYesNoPage(index), true)
+            .setValue(ContainerIdentificationNumberPage(index), containerIdentificationNumber)
 
-            val result = userAnswers.setValue(AddContainerIdentificationNumberYesNoPage(index), false)
+          val result = userAnswers.setValue(AddContainerIdentificationNumberYesNoPage(index), false)
 
-            result.get(ContainerIdentificationNumberPage(index)) must not be defined
+          result.get(ContainerIdentificationNumberPage(index)) must not be defined
         }
-      }
 
-      "must keep container identification number when yes selected" in {
-        forAll(nonEmptyString) {
-          containerIdentificationNumber =>
-            val userAnswers = emptyUserAnswers
-              .setValue(AddContainerIdentificationNumberYesNoPage(index), true)
-              .setValue(ContainerIdentificationNumberPage(index), containerIdentificationNumber)
+      "must keep container identification number when yes selected" in
+        forAll(nonEmptyString) { containerIdentificationNumber =>
+          val userAnswers = emptyUserAnswers
+            .setValue(AddContainerIdentificationNumberYesNoPage(index), true)
+            .setValue(ContainerIdentificationNumberPage(index), containerIdentificationNumber)
 
-            val result = userAnswers.setValue(AddContainerIdentificationNumberYesNoPage(index), true)
+          val result = userAnswers.setValue(AddContainerIdentificationNumberYesNoPage(index), true)
 
-            result.get(ContainerIdentificationNumberPage(index)) mustBe defined
+          result.get(ContainerIdentificationNumberPage(index)) mustBe defined
         }
-      }
     }
   }
+
 }

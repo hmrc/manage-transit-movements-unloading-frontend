@@ -23,10 +23,10 @@ import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryListRow
 import utils.answersHelpers.AnswersHelper
 
 class DangerousGoodsAnswerHelper(
-  userAnswers: UserAnswers,
-  houseConsignmentIndex: Index,
-  itemIndex: Index,
-  dangerousGoodsIndex: Index
+    userAnswers: UserAnswers,
+    houseConsignmentIndex: Index,
+    itemIndex: Index,
+    dangerousGoodsIndex: Index
 )(implicit messages: Messages)
     extends AnswersHelper(userAnswers) {
 
@@ -39,4 +39,5 @@ class DangerousGoodsAnswerHelper(
       call = None,
       args = Seq(dangerousGoodsIndex.display, itemIndex.display)*
     )
+
 }

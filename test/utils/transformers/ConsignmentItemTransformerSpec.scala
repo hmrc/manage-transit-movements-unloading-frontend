@@ -25,7 +25,12 @@ import org.mockito.ArgumentMatchers.{any, eq as eqTo}
 import org.mockito.Mockito.when
 import org.scalacheck.Arbitrary.arbitrary
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
-import pages.houseConsignment.index.items.{CountryOfDestinationPage, DeclarationGoodsItemNumberPage, DeclarationTypePage, UniqueConsignmentReferencePage}
+import pages.houseConsignment.index.items.{
+  CountryOfDestinationPage,
+  DeclarationGoodsItemNumberPage,
+  DeclarationTypePage,
+  UniqueConsignmentReferencePage
+}
 import pages.sections.houseConsignment.index.items.CommoditySection
 import pages.sections.houseConsignment.index.items.additionalInformation.AdditionalInformationsSection
 import pages.sections.houseConsignment.index.items.additionalReference.AdditionalReferencesSection
@@ -59,65 +64,79 @@ class ConsignmentItemTransformerSpec extends SpecBase with ScalaCheckPropertyChe
     mockReferenceDataService
   )
 
-  "must transform data" in {
-    forAll(arbitrary[Seq[ConsignmentItemType04]]) {
-      consignmentItems =>
-        consignmentItems.zipWithIndex.map {
-          case (consignmentItem, i) =>
-            val itemIndex = Index(i)
+  "must transform data" in
+    forAll(arbitrary[Seq[ConsignmentItemType04]]) { consignmentItems =>
+      consignmentItems.zipWithIndex.map { case (consignmentItem, i) =>
+        val itemIndex = Index(i)
 
-            when(mockCommodityTransformer.transform(any(), any(), eqTo(itemIndex)))
-              .thenReturn {
-                ua => Future.successful(ua.setValue(CommoditySection(hcIndex, itemIndex), Json.obj("foo" -> i.toString)))
-              }
+        when(mockCommodityTransformer.transform(any(), any(), eqTo(itemIndex)))
+          .thenReturn { ua =>
+            Future.successful(ua.setValue(CommoditySection(hcIndex, itemIndex), Json.obj("foo" -> i.toString)))
+          }
 
-            when(mockPackagingTransformer.transform(any(), any(), eqTo(itemIndex))(any()))
-              .thenReturn {
-                ua => Future.successful(ua.setValue(PackagingListSection(hcIndex, itemIndex), JsArray(Seq(Json.obj("foo" -> i.toString)))))
-              }
+        when(mockPackagingTransformer.transform(any(), any(), eqTo(itemIndex))(any()))
+          .thenReturn { ua =>
+            Future.successful(
+              ua.setValue(PackagingListSection(hcIndex, itemIndex), JsArray(Seq(Json.obj("foo" -> i.toString))))
+            )
+          }
 
-            when(mockDocumentsTransformer.transform(any(), any(), any(), any(), eqTo(itemIndex))(any()))
-              .thenReturn {
-                ua => Future.successful(ua.setValue(DocumentsSection(hcIndex, itemIndex), JsArray(Seq(Json.obj("foo" -> i.toString)))))
-              }
+        when(mockDocumentsTransformer.transform(any(), any(), any(), any(), eqTo(itemIndex))(any()))
+          .thenReturn { ua =>
+            Future.successful(
+              ua.setValue(DocumentsSection(hcIndex, itemIndex), JsArray(Seq(Json.obj("foo" -> i.toString))))
+            )
+          }
 
-            when(mockAdditionalReferencesTransformer.transform(any(), any(), eqTo(itemIndex))(any()))
-              .thenReturn {
-                ua => Future.successful(ua.setValue(AdditionalReferencesSection(hcIndex, itemIndex), JsArray(Seq(Json.obj("foo" -> i.toString)))))
-              }
+        when(mockAdditionalReferencesTransformer.transform(any(), any(), eqTo(itemIndex))(any()))
+          .thenReturn { ua =>
+            Future.successful(
+              ua.setValue(AdditionalReferencesSection(hcIndex, itemIndex), JsArray(Seq(Json.obj("foo" -> i.toString))))
+            )
+          }
 
-            when(mockConsigneeTransformer.transform(any(), any(), eqTo(itemIndex))(any()))
-              .thenReturn {
-                ua => Future.successful(ua.setValue(ConsigneeSection(hcIndex, itemIndex), Json.obj("foo" -> i.toString)))
-              }
+        when(mockConsigneeTransformer.transform(any(), any(), eqTo(itemIndex))(any()))
+          .thenReturn { ua =>
+            Future.successful(ua.setValue(ConsigneeSection(hcIndex, itemIndex), Json.obj("foo" -> i.toString)))
+          }
 
-            when(mockAdditionalInformationTransformer.transform(any(), any(), eqTo(itemIndex))(any()))
-              .thenReturn {
-                ua => Future.successful(ua.setValue(AdditionalInformationsSection(hcIndex, itemIndex), JsArray(Seq(Json.obj("foo" -> i.toString)))))
-              }
+        when(mockAdditionalInformationTransformer.transform(any(), any(), eqTo(itemIndex))(any()))
+          .thenReturn { ua =>
+            Future.successful(
+              ua.setValue(
+                AdditionalInformationsSection(hcIndex, itemIndex),
+                JsArray(Seq(Json.obj("foo" -> i.toString)))
+              )
+            )
+          }
 
-            when(mockReferenceDataService.getCountry(eqTo(consignmentItem.countryOfDestination.value))(any()))
-              .thenReturn(Future.successful(Country("foo", i.toString)))
-        }
+        when(mockReferenceDataService.getCountry(eqTo(consignmentItem.countryOfDestination.value))(any()))
+          .thenReturn(Future.successful(Country("foo", i.toString)))
+      }
 
-        val result = transformer.transform(consignmentItems, hcIndex).apply(emptyUserAnswers).futureValue
+      val result = transformer.transform(consignmentItems, hcIndex).apply(emptyUserAnswers).futureValue
 
-        consignmentItems.zipWithIndex.map {
-          case (consignmentItem, i) =>
-            val itemIndex = Index(i)
+      consignmentItems.zipWithIndex.map { case (consignmentItem, i) =>
+        val itemIndex = Index(i)
 
-            result.getSequenceNumber(ItemSection(hcIndex, itemIndex)) mustEqual consignmentItem.goodsItemNumber
-            result.getValue(DeclarationGoodsItemNumberPage(hcIndex, itemIndex)) mustEqual consignmentItem.declarationGoodsItemNumber
-            result.get(DeclarationTypePage(hcIndex, itemIndex)) mustEqual consignmentItem.declarationType
-            result.getValue(CountryOfDestinationPage(hcIndex, itemIndex)) mustEqual Country("foo", i.toString)
-            result.get(UniqueConsignmentReferencePage(hcIndex, itemIndex)) mustEqual consignmentItem.referenceNumberUCR
-            result.getValue(CommoditySection(hcIndex, itemIndex)) mustEqual Json.obj("foo" -> i.toString)
-            result.getValue(ConsigneeSection(hcIndex, itemIndex)) mustEqual Json.obj("foo" -> i.toString)
-            result.getValue(PackagingListSection(hcIndex, itemIndex)) mustEqual JsArray(Seq(Json.obj("foo" -> i.toString)))
-            result.getValue(DocumentsSection(hcIndex, itemIndex)) mustEqual JsArray(Seq(Json.obj("foo" -> i.toString)))
-            result.getValue(AdditionalReferencesSection(hcIndex, itemIndex)) mustEqual JsArray(Seq(Json.obj("foo" -> i.toString)))
-            result.getValue(AdditionalInformationsSection(hcIndex, itemIndex)) mustEqual JsArray(Seq(Json.obj("foo" -> i.toString)))
-        }
+        result.getSequenceNumber(ItemSection(hcIndex, itemIndex)) mustEqual consignmentItem.goodsItemNumber
+        result.getValue(
+          DeclarationGoodsItemNumberPage(hcIndex, itemIndex)
+        ) mustEqual consignmentItem.declarationGoodsItemNumber
+        result.get(DeclarationTypePage(hcIndex, itemIndex)) mustEqual consignmentItem.declarationType
+        result.getValue(CountryOfDestinationPage(hcIndex, itemIndex)) mustEqual Country("foo", i.toString)
+        result.get(UniqueConsignmentReferencePage(hcIndex, itemIndex)) mustEqual consignmentItem.referenceNumberUCR
+        result.getValue(CommoditySection(hcIndex, itemIndex)) mustEqual Json.obj("foo" -> i.toString)
+        result.getValue(ConsigneeSection(hcIndex, itemIndex)) mustEqual Json.obj("foo" -> i.toString)
+        result.getValue(PackagingListSection(hcIndex, itemIndex)) mustEqual JsArray(Seq(Json.obj("foo" -> i.toString)))
+        result.getValue(DocumentsSection(hcIndex, itemIndex)) mustEqual JsArray(Seq(Json.obj("foo" -> i.toString)))
+        result.getValue(AdditionalReferencesSection(hcIndex, itemIndex)) mustEqual JsArray(
+          Seq(Json.obj("foo" -> i.toString))
+        )
+        result.getValue(AdditionalInformationsSection(hcIndex, itemIndex)) mustEqual JsArray(
+          Seq(Json.obj("foo" -> i.toString))
+        )
+      }
     }
-  }
+
 }

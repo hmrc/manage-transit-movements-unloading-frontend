@@ -47,7 +47,7 @@ class ConsignorTransformerSpec extends SpecBase with BeforeAndAfterEach with Sca
       import pages.consignor.*
 
       "when consignor defined" - {
-        "when address defined" in {
+        "when address defined" in
           forAll(arbitrary[ConsignorType04], arbitrary[AddressType14], arbitrary[Country]) {
             (consignor, address, country) =>
               beforeEach()
@@ -61,22 +61,19 @@ class ConsignorTransformerSpec extends SpecBase with BeforeAndAfterEach with Sca
 
               result.getValue(CountryPage) mustEqual country
           }
-        }
 
-        "when address undefined" in {
-          forAll(arbitrary[ConsignorType04]) {
-            consignor =>
-              beforeEach()
+        "when address undefined" in
+          forAll(arbitrary[ConsignorType04]) { consignor =>
+            beforeEach()
 
-              val input = consignor.copy(Address = None)
+            val input = consignor.copy(Address = None)
 
-              val result = transformer.transform(Some(input)).apply(emptyUserAnswers).futureValue
+            val result = transformer.transform(Some(input)).apply(emptyUserAnswers).futureValue
 
-              result.get(CountryPage) must not be defined
+            result.get(CountryPage) must not be defined
 
-              verifyNoInteractions(mockReferenceDataService)
+            verifyNoInteractions(mockReferenceDataService)
           }
-        }
       }
 
       "when consignee undefined" in {
@@ -91,7 +88,7 @@ class ConsignorTransformerSpec extends SpecBase with BeforeAndAfterEach with Sca
     "at house consignment level" - {
       import pages.{ConsignorAddressPage, ConsignorIdentifierPage, ConsignorNamePage}
 
-      "when consignor defined" in {
+      "when consignor defined" in
         forAll(arbitrary[ConsignorType05], arbitrary[AddressType14], arbitrary[Country]) {
           (consignor, address, country) =>
             beforeEach()
@@ -105,9 +102,12 @@ class ConsignorTransformerSpec extends SpecBase with BeforeAndAfterEach with Sca
 
             result.get(ConsignorIdentifierPage(hcIndex)) mustEqual consignor.identificationNumber
             result.get(ConsignorNamePage(hcIndex)) mustEqual consignor.name
-            result.get(ConsignorAddressPage(hcIndex)).value mustEqual DynamicAddress(address.streetAndNumber, address.city, address.postcode)
+            result.get(ConsignorAddressPage(hcIndex)).value mustEqual DynamicAddress(
+              address.streetAndNumber,
+              address.city,
+              address.postcode
+            )
         }
-      }
 
       "when consignee undefined" in {
         val result = transformer.transform(None, hcIndex).apply(emptyUserAnswers).futureValue
@@ -118,4 +118,5 @@ class ConsignorTransformerSpec extends SpecBase with BeforeAndAfterEach with Sca
       }
     }
   }
+
 }

@@ -23,7 +23,11 @@ import org.scalacheck.Arbitrary.arbitrary
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import viewModels.houseConsignment.index.items.UniqueConsignmentReferenceViewModel.UniqueConsignmentReferenceViewModelProvider
 
-class UniqueConsignmentReferenceViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class UniqueConsignmentReferenceViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val houseConsignmentMode = arbitrary[Mode].sample.value
 
@@ -47,4 +51,5 @@ class UniqueConsignmentReferenceViewModelSpec extends SpecBase with AppWithDefau
       result.requiredError mustBe "Enter the new Unique Consignment Reference (UCR) for item 2 in house consignment 1"
     }
   }
+
 }

@@ -27,6 +27,7 @@ package object services {
         case Right(value) => value
         case Left(ex)     => throw ex
       }
+
   }
 
   implicit class RichResponse[T](value: Response[T]) {
@@ -43,17 +44,21 @@ package object services {
         case Left(_: NoReferenceDataFoundException) => false
         case Left(ex)                               => throw ex
       }
+
   }
 
   implicit class RichSelectables[T <: models.reference.Selectable](value: NonEmptySet[T]) {
 
     def toSelectableList: SelectableList[T] =
       SelectableList(value.toSeq)
+
   }
 
   implicit class RichNonEmptySet[T](value: NonEmptySet[T]) {
 
     def toSeq: Seq[T] =
       value.toNonEmptyList.toList
+
   }
+
 }

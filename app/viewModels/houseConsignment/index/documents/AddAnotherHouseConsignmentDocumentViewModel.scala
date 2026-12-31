@@ -30,16 +30,17 @@ import viewModels.documents.Documents
 import viewModels.{AddAnotherViewModel, ListItem}
 
 case class AddAnotherHouseConsignmentDocumentViewModel(
-  listItems: Seq[ListItem],
-  onSubmitCall: Call,
-  nextIndex: Index,
-  documents: HouseConsignmentLevelDocuments,
-  allowMore: Boolean
+    listItems: Seq[ListItem],
+    onSubmitCall: Call,
+    nextIndex: Index,
+    documents: HouseConsignmentLevelDocuments,
+    allowMore: Boolean
 ) extends AddAnotherViewModel {
 
   override val prefix: String = "houseConsignment.index.document.addAnotherDocument"
 
-  override def maxCount(implicit config: FrontendAppConfig): Int = config.maxSupportingDocumentsHouseConsignment + config.maxTransportDocumentsHouseConsignment
+  override def maxCount(implicit config: FrontendAppConfig): Int =
+    config.maxSupportingDocumentsHouseConsignment + config.maxTransportDocumentsHouseConsignment
 
   def maxLimitLabel(houseConsignmentIndex: Index)(implicit messages: Messages): String =
     messages(s"$prefix.maxLimit.label", houseConsignmentIndex)
@@ -55,38 +56,42 @@ case class AddAnotherHouseConsignmentDocumentViewModel(
     case _ => messages(s"$prefix.plural.label", houseConsignmentIndex)
   }
 
-  def maxLimitLabelForType(houseConsignmentIndex: Index)(implicit config: FrontendAppConfig, messages: Messages): Option[String] =
+  def maxLimitLabelForType(
+      houseConsignmentIndex: Index
+  )(implicit config: FrontendAppConfig, messages: Messages): Option[String] =
     Documents.maxLimitLabelForType(documents, houseConsignmentIndex, prefix)
+
 }
 
 object AddAnotherHouseConsignmentDocumentViewModel {
 
   class AddAnotherHouseConsignmentDocumentViewModelProvider {
 
-    def apply(userAnswers: UserAnswers, arrivalId: ArrivalId, houseConsignmentIndex: Index, mode: Mode)(implicit
-      config: FrontendAppConfig
+    def apply(userAnswers: UserAnswers, arrivalId: ArrivalId, houseConsignmentIndex: Index, mode: Mode)(
+        implicit config: FrontendAppConfig
     ): AddAnotherHouseConsignmentDocumentViewModel = {
 
       val documents: Option[JsArray] = userAnswers.get(DocumentsSection(houseConsignmentIndex))
 
-      val listItems: Seq[ListItem] = documents.mapWithIndex {
-        case (_, index) =>
-          userAnswers.get(TypePage(houseConsignmentIndex, index)).map(_.`type`).flatMap {
-            case Previous =>
-              None
-            case _ =>
-              Document(userAnswers, houseConsignmentIndex, index).map {
-                document =>
-                  ListItem(
-                    name = document.forDisplay,
-                    changeUrl = None,
-                    removeUrl = Some(routes.RemoveDocumentYesNoController.onPageLoad(arrivalId, mode, houseConsignmentIndex, index).url)
-                  )
-              }
-          }
+      val listItems: Seq[ListItem] = documents.mapWithIndex { case (_, index) =>
+        userAnswers.get(TypePage(houseConsignmentIndex, index)).map(_.`type`).flatMap {
+          case Previous =>
+            None
+          case _ =>
+            Document(userAnswers, houseConsignmentIndex, index).map { document =>
+              ListItem(
+                name = document.forDisplay,
+                changeUrl = None,
+                removeUrl = Some(
+                  routes.RemoveDocumentYesNoController.onPageLoad(arrivalId, mode, houseConsignmentIndex, index).url
+                )
+              )
+            }
+        }
       }.flatten
 
-      val houseConsignmentLevelDocuments = HouseConsignmentLevelDocuments.apply(userAnswers, houseConsignmentIndex, None)
+      val houseConsignmentLevelDocuments =
+        HouseConsignmentLevelDocuments.apply(userAnswers, houseConsignmentIndex, None)
 
       new AddAnotherHouseConsignmentDocumentViewModel(
         listItems = listItems,
@@ -96,5 +101,7 @@ object AddAnotherHouseConsignmentDocumentViewModel {
         allowMore = houseConsignmentLevelDocuments.canAddMore
       )
     }
+
   }
+
 }

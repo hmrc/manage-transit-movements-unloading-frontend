@@ -23,10 +23,17 @@ class HouseConsignmentAdditionalReferenceTypePageSpec extends PageBehaviours {
 
   "HouseConsignmentAdditionalReferenceTypePage" - {
 
-    beRetrievable[AdditionalReferenceType](HouseConsignmentAdditionalReferenceTypePage(houseConsignmentIndex, additionalReferenceIndex))
+    beRetrievable[AdditionalReferenceType](
+      HouseConsignmentAdditionalReferenceTypePage(houseConsignmentIndex, additionalReferenceIndex)
+    )
 
-    beSettable[AdditionalReferenceType](HouseConsignmentAdditionalReferenceTypePage(houseConsignmentIndex, additionalReferenceIndex))
+    beSettable[AdditionalReferenceType](
+      HouseConsignmentAdditionalReferenceTypePage(houseConsignmentIndex, additionalReferenceIndex)
+    )
 
-    beRemovable[AdditionalReferenceType](HouseConsignmentAdditionalReferenceTypePage(houseConsignmentIndex, additionalReferenceIndex))
+    beRemovable[AdditionalReferenceType](
+      HouseConsignmentAdditionalReferenceTypePage(houseConsignmentIndex, additionalReferenceIndex)
+    )
   }
+
 }

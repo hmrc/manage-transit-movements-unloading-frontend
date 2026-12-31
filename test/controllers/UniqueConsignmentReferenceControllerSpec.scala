@@ -36,11 +36,14 @@ import scala.concurrent.Future
 
 class UniqueConsignmentReferenceControllerSpec extends SpecBase with AppWithDefaultMockFixtures with Generators {
 
-  private val formProvider                                   = new UniqueConsignmentReferenceFormProvider()
-  private val viewModel: UniqueConsignmentReferenceViewModel = arbitrary[UniqueConsignmentReferenceViewModel].sample.value
-  private val mockViewModelProvider                          = mock[UniqueConsignmentReferenceViewModelProvider]
-  private val form                                           = formProvider("uniqueConsignmentReference", viewModel.requiredError)
-  private val validAnswer                                    = "ucr123"
+  private val formProvider = new UniqueConsignmentReferenceFormProvider()
+
+  private val viewModel: UniqueConsignmentReferenceViewModel =
+    arbitrary[UniqueConsignmentReferenceViewModel].sample.value
+
+  private val mockViewModelProvider = mock[UniqueConsignmentReferenceViewModelProvider]
+  private val form                  = formProvider("uniqueConsignmentReference", viewModel.requiredError)
+  private val validAnswer           = "ucr123"
 
   lazy val ucrRoute: String = routes.UniqueConsignmentReferenceController.onPageLoad(arrivalId).url
 
@@ -96,7 +99,7 @@ class UniqueConsignmentReferenceControllerSpec extends SpecBase with AppWithDefa
 
     "must redirect to the next page when valid data is submitted" in {
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       setExistingUserAnswers(emptyUserAnswers)
 

@@ -28,48 +28,48 @@ import pages.sections.TransportMeansSection
 import viewModels.ListItem
 import viewModels.departureTransportMeans.AddAnotherDepartureMeansOfTransportViewModel.AddAnotherDepartureMeansOfTransportViewModelProvider
 
-class AddAnotherDepartureMeansOfTransportViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with Generators with ScalaCheckPropertyChecks {
+class AddAnotherDepartureMeansOfTransportViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with Generators
+    with ScalaCheckPropertyChecks {
 
   "AddAnotherDepartureMeansOfTransportViewModelSpec" - {
     "list items" - {
 
       "when empty user answers" - {
-        "must return empty list of list items" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val userAnswers = emptyUserAnswers
+        "must return empty list of list items" in
+          forAll(arbitrary[Mode]) { mode =>
+            val userAnswers = emptyUserAnswers
 
-              val result = new AddAnotherDepartureMeansOfTransportViewModelProvider().apply(userAnswers, arrivalId, mode)
-              result.listItems mustEqual Nil
-              result.title mustEqual "You have added 0 departure means of transport"
-              result.heading mustEqual "You have added 0 departure means of transport"
-              result.legend mustEqual "Do you want to add a departure means of transport?"
-              result.maxLimitLabel mustEqual "You cannot add another departure means of transport. To add another, you need to remove one first."
-              result.nextIndex mustEqual Index(0)
+            val result = new AddAnotherDepartureMeansOfTransportViewModelProvider().apply(userAnswers, arrivalId, mode)
+            result.listItems mustEqual Nil
+            result.title mustEqual "You have added 0 departure means of transport"
+            result.heading mustEqual "You have added 0 departure means of transport"
+            result.legend mustEqual "Do you want to add a departure means of transport?"
+            result.maxLimitLabel mustEqual "You cannot add another departure means of transport. To add another, you need to remove one first."
+            result.nextIndex mustEqual Index(0)
           }
-        }
       }
 
       "must get list items" - {
 
-        "when there is one departure means of transport" in {
-          forAll(arbitrary[Mode], arbitrary[TransportMeansIdentification]) {
-            (mode, identification) =>
-              val userAnswers = emptyUserAnswers
-                .setValue(TransportMeansIdentificationPage(Index(0)), identification)
+        "when there is one departure means of transport" in
+          forAll(arbitrary[Mode], arbitrary[TransportMeansIdentification]) { (mode, identification) =>
+            val userAnswers = emptyUserAnswers
+              .setValue(TransportMeansIdentificationPage(Index(0)), identification)
 
-              val result = new AddAnotherDepartureMeansOfTransportViewModelProvider().apply(userAnswers, arrivalId, mode)
+            val result = new AddAnotherDepartureMeansOfTransportViewModelProvider().apply(userAnswers, arrivalId, mode)
 
-              result.listItems.length mustEqual 1
-              result.title mustEqual "You have added 1 departure means of transport"
-              result.heading mustEqual "You have added 1 departure means of transport"
-              result.legend mustEqual "Do you want to add another departure means of transport?"
-              result.maxLimitLabel mustEqual "You cannot add another departure means of transport. To add another, you need to remove one first."
-              result.nextIndex mustEqual Index(1)
+            result.listItems.length mustEqual 1
+            result.title mustEqual "You have added 1 departure means of transport"
+            result.heading mustEqual "You have added 1 departure means of transport"
+            result.legend mustEqual "Do you want to add another departure means of transport?"
+            result.maxLimitLabel mustEqual "You cannot add another departure means of transport. To add another, you need to remove one first."
+            result.nextIndex mustEqual Index(1)
           }
-        }
 
-        "when there are multiple departure means of transport" in {
+        "when there are multiple departure means of transport" in
           forAll(arbitrary[Mode], arbitrary[TransportMeansIdentification], Gen.alphaStr, arbitrary[Country]) {
             (mode, identification, identificationNumber, country) =>
               val userAnswers = emptyUserAnswers
@@ -91,7 +91,8 @@ class AddAnotherDepartureMeansOfTransportViewModelSpec extends SpecBase with App
                 .setValue(AddIdentificationNumberYesNoPage(Index(3)), false)
                 .setValue(AddNationalityYesNoPage(Index(3)), false)
 
-              val result = new AddAnotherDepartureMeansOfTransportViewModelProvider().apply(userAnswers, arrivalId, mode)
+              val result =
+                new AddAnotherDepartureMeansOfTransportViewModelProvider().apply(userAnswers, arrivalId, mode)
               result.listItems.length mustEqual 4
               result.title mustEqual s"You have added 4 departure means of transport"
               result.heading mustEqual s"You have added 4 departure means of transport"
@@ -99,9 +100,8 @@ class AddAnotherDepartureMeansOfTransportViewModelSpec extends SpecBase with App
               result.maxLimitLabel mustEqual "You cannot add another departure means of transport. To add another, you need to remove one first."
               result.nextIndex mustEqual Index(4)
           }
-        }
 
-        "when one has been removed" in {
+        "when one has been removed" in
           forAll(arbitrary[Mode], arbitrary[TransportMeansIdentification], Gen.alphaStr, arbitrary[Country]) {
             (mode, identification, identificationNumber, country) =>
               val userAnswers = emptyUserAnswers
@@ -119,7 +119,8 @@ class AddAnotherDepartureMeansOfTransportViewModelSpec extends SpecBase with App
                 .setValue(AddIdentificationNumberYesNoPage(Index(3)), false)
                 .setValue(AddNationalityYesNoPage(Index(3)), false)
 
-              val result = new AddAnotherDepartureMeansOfTransportViewModelProvider().apply(userAnswers, arrivalId, mode)
+              val result =
+                new AddAnotherDepartureMeansOfTransportViewModelProvider().apply(userAnswers, arrivalId, mode)
               result.listItems.length mustEqual 3
               result.title mustEqual s"You have added 3 departure means of transport"
               result.heading mustEqual s"You have added 3 departure means of transport"
@@ -127,9 +128,8 @@ class AddAnotherDepartureMeansOfTransportViewModelSpec extends SpecBase with App
               result.maxLimitLabel mustEqual "You cannot add another departure means of transport. To add another, you need to remove one first."
               result.nextIndex mustEqual Index(4)
           }
-        }
 
-        "and show change and remove links" in {
+        "and show change and remove links" in
           forAll(arbitrary[Mode], arbitrary[TransportMeansIdentification], Gen.alphaStr, arbitrary[Country]) {
             (mode, identification, identificationNumber, country) =>
               val userAnswers = emptyUserAnswers
@@ -143,7 +143,8 @@ class AddAnotherDepartureMeansOfTransportViewModelSpec extends SpecBase with App
                 .setValue(AddIdentificationNumberYesNoPage(Index(1)), false)
                 .setValue(AddNationalityYesNoPage(Index(1)), false)
 
-              val result = new AddAnotherDepartureMeansOfTransportViewModelProvider().apply(userAnswers, arrivalId, mode)
+              val result =
+                new AddAnotherDepartureMeansOfTransportViewModelProvider().apply(userAnswers, arrivalId, mode)
 
               result.listItems mustEqual Seq(
                 ListItem(
@@ -168,8 +169,8 @@ class AddAnotherDepartureMeansOfTransportViewModelSpec extends SpecBase with App
 
               result.nextIndex mustEqual Index(2)
           }
-        }
       }
     }
   }
+
 }

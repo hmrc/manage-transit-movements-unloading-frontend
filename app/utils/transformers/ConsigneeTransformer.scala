@@ -25,66 +25,65 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class ConsigneeTransformer @Inject() (
-  referenceDataService: ReferenceDataService
+    referenceDataService: ReferenceDataService
 )(implicit ec: ExecutionContext)
     extends PageTransformer {
 
   def transform(consignee: Option[ConsigneeType05])(implicit hc: HeaderCarrier): UserAnswers => Future[UserAnswers] =
-    consignee.mapWithSets {
-      case ConsigneeType05(_, _, address) =>
-        transformAddress(address)
+    consignee.mapWithSets { case ConsigneeType05(_, _, address) =>
+      transformAddress(address)
     }
 
-  private def transformAddress(address: Option[AddressType14])(implicit hc: HeaderCarrier): UserAnswers => Future[UserAnswers] = {
+  private def transformAddress(
+      address: Option[AddressType14]
+  )(implicit hc: HeaderCarrier): UserAnswers => Future[UserAnswers] = {
     import pages.consignee.CountryPage
-    address.mapWithSets {
-      case AddressType14(_, _, _, country) =>
-        set(CountryPage, country, referenceDataService.getCountry)
+    address.mapWithSets { case AddressType14(_, _, _, country) =>
+      set(CountryPage, country, referenceDataService.getCountry)
     }
   }
 
-  def transform(consignee: Option[ConsigneeType05], hcIndex: Index)(implicit
-    hc: HeaderCarrier
+  def transform(consignee: Option[ConsigneeType05], hcIndex: Index)(
+      implicit hc: HeaderCarrier
   ): UserAnswers => Future[UserAnswers] = {
     import pages.{ConsigneeIdentifierPage, ConsigneeNamePage}
-    consignee.mapWithSets {
-      case ConsigneeType05(identificationNumber, name, address) =>
-        set(ConsigneeIdentifierPage(hcIndex), identificationNumber) andThen
-          set(ConsigneeNamePage(hcIndex), name) andThen
-          transformAddress(address, hcIndex)
+    consignee.mapWithSets { case ConsigneeType05(identificationNumber, name, address) =>
+      set(ConsigneeIdentifierPage(hcIndex), identificationNumber)
+        .andThen(set(ConsigneeNamePage(hcIndex), name))
+        .andThen(transformAddress(address, hcIndex))
     }
   }
 
-  private def transformAddress(address: Option[AddressType14], hcIndex: Index)(implicit
-    hc: HeaderCarrier
+  private def transformAddress(address: Option[AddressType14], hcIndex: Index)(
+      implicit hc: HeaderCarrier
   ): UserAnswers => Future[UserAnswers] = {
     import pages.{ConsigneeAddressPage, ConsigneeCountryPage}
-    address.mapWithSets {
-      case AddressType14(streetAndNumber, postcode, city, country) =>
-        set(ConsigneeCountryPage(hcIndex), country, referenceDataService.getCountry) andThen
-          set(ConsigneeAddressPage(hcIndex), DynamicAddress(streetAndNumber, city, postcode))
+    address.mapWithSets { case AddressType14(streetAndNumber, postcode, city, country) =>
+      set(ConsigneeCountryPage(hcIndex), country, referenceDataService.getCountry).andThen(
+        set(ConsigneeAddressPage(hcIndex), DynamicAddress(streetAndNumber, city, postcode))
+      )
     }
   }
 
-  def transform(consignee: Option[ConsigneeType01], hcIndex: Index, itemIndex: Index)(implicit
-    hc: HeaderCarrier
+  def transform(consignee: Option[ConsigneeType01], hcIndex: Index, itemIndex: Index)(
+      implicit hc: HeaderCarrier
   ): UserAnswers => Future[UserAnswers] = {
     import pages.houseConsignment.index.items.*
-    consignee.mapWithSets {
-      case ConsigneeType01(identificationNumber, name, address) =>
-        set(ConsigneeIdentifierPage(hcIndex, itemIndex), identificationNumber) andThen
-          set(ConsigneeNamePage(hcIndex, itemIndex), name) andThen
-          transformAddress(address, hcIndex, itemIndex)
+    consignee.mapWithSets { case ConsigneeType01(identificationNumber, name, address) =>
+      set(ConsigneeIdentifierPage(hcIndex, itemIndex), identificationNumber)
+        .andThen(set(ConsigneeNamePage(hcIndex, itemIndex), name))
+        .andThen(transformAddress(address, hcIndex, itemIndex))
     }
   }
 
-  private def transformAddress(address: Option[AddressType01], hcIndex: Index, itemIndex: Index)(implicit
-    hc: HeaderCarrier
+  private def transformAddress(address: Option[AddressType01], hcIndex: Index, itemIndex: Index)(
+      implicit hc: HeaderCarrier
   ): UserAnswers => Future[UserAnswers] =
     import pages.houseConsignment.index.items.*
-    address.mapWithSets {
-      case AddressType01(streetAndNumber, postcode, city, country) =>
-        set(ConsigneeCountryPage(hcIndex, itemIndex), country, referenceDataService.getCountry) andThen
-          set(ConsigneeAddressPage(hcIndex, itemIndex), DynamicAddress(streetAndNumber, city, postcode))
+    address.mapWithSets { case AddressType01(streetAndNumber, postcode, city, country) =>
+      set(ConsigneeCountryPage(hcIndex, itemIndex), country, referenceDataService.getCountry).andThen(
+        set(ConsigneeAddressPage(hcIndex, itemIndex), DynamicAddress(streetAndNumber, city, postcode))
+      )
     }
+
 }

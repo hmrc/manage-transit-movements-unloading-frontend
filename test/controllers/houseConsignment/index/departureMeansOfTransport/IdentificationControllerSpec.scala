@@ -40,7 +40,11 @@ import views.html.houseConsignment.index.departureMeansOfTransport.Identificatio
 
 import scala.concurrent.Future
 
-class IdentificationControllerSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class IdentificationControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val identificationType1   = TransportMeansIdentification("40", "IATA flight number")
   private val identificationType2   = TransportMeansIdentification("41", "Registration Number of the Aircraft")
@@ -73,8 +77,10 @@ class IdentificationControllerSpec extends SpecBase with AppWithDefaultMockFixtu
     super
       .guiceApplicationBuilder()
       .overrides(
-        bind(classOf[DepartureTransportMeansNavigatorProvider]).toInstance(FakeHouseConsignmentNavigators.fakeDepartureTransportMeansNavigatorProvider),
-        bind(classOf[MeansOfTransportIdentificationTypesService]).toInstance(mockMeansOfTransportIdentificationTypesService),
+        bind(classOf[DepartureTransportMeansNavigatorProvider])
+          .toInstance(FakeHouseConsignmentNavigators.fakeDepartureTransportMeansNavigatorProvider),
+        bind(classOf[MeansOfTransportIdentificationTypesService])
+          .toInstance(mockMeansOfTransportIdentificationTypesService),
         bind(classOf[IdentificationViewModelProvider]).toInstance(mockViewModelProvider)
       )
 
@@ -96,7 +102,17 @@ class IdentificationControllerSpec extends SpecBase with AppWithDefaultMockFixtu
       val view = injector.instanceOf[IdentificationView]
 
       contentAsString(result) mustEqual
-        view(form, mrn, arrivalId, hcIndex, index, identificationTypes, houseConsignmentMode, transportMeansMode, viewModel)(request, messages).toString
+        view(
+          form,
+          mrn,
+          arrivalId,
+          hcIndex,
+          index,
+          identificationTypes,
+          houseConsignmentMode,
+          transportMeansMode,
+          viewModel
+        )(request, messages).toString
     }
 
     "must populate the view correctly on a GET when the question has previously been answered" in {
@@ -119,11 +135,21 @@ class IdentificationControllerSpec extends SpecBase with AppWithDefaultMockFixtu
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(filledForm, mrn, arrivalId, hcIndex, index, identificationTypes, houseConsignmentMode, transportMeansMode, viewModel)(request, messages).toString
+        view(
+          filledForm,
+          mrn,
+          arrivalId,
+          hcIndex,
+          index,
+          identificationTypes,
+          houseConsignmentMode,
+          transportMeansMode,
+          viewModel
+        )(request, messages).toString
     }
 
     "must redirect to the next page when valid data is submitted" in {
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
       when(mockMeansOfTransportIdentificationTypesService.getMeansOfTransportIdentificationTypes(any())(any()))
         .thenReturn(Future.successful(identificationTypes))
 
@@ -159,7 +185,17 @@ class IdentificationControllerSpec extends SpecBase with AppWithDefaultMockFixtu
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, mrn, arrivalId, hcIndex, index, identificationTypes, houseConsignmentMode, transportMeansMode, viewModel)(request, messages).toString
+        view(
+          boundForm,
+          mrn,
+          arrivalId,
+          hcIndex,
+          index,
+          identificationTypes,
+          houseConsignmentMode,
+          transportMeansMode,
+          viewModel
+        )(request, messages).toString
     }
 
     "must redirect to Session Expired for a GET if no existing data is found" in {
@@ -189,4 +225,5 @@ class IdentificationControllerSpec extends SpecBase with AppWithDefaultMockFixtu
     }
 
   }
+
 }

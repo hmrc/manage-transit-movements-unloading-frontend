@@ -46,7 +46,8 @@ class AddAnotherSealControllerSpec extends SpecBase with AppWithDefaultMockFixtu
 
   private val equipmentMode = NormalMode
 
-  private lazy val addAnotherSealRoute = routes.AddAnotherSealController.onPageLoad(arrivalId, equipmentMode, equipmentIndex).url
+  private lazy val addAnotherSealRoute =
+    routes.AddAnotherSealController.onPageLoad(arrivalId, equipmentMode, equipmentIndex).url
 
   private val mockViewModelProvider = mock[AddAnotherSealViewModelProvider]
 
@@ -88,7 +89,11 @@ class AddAnotherSealControllerSpec extends SpecBase with AppWithDefaultMockFixtu
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(emptyViewModel, equipmentIndex), mrn, arrivalId, emptyViewModel)(request, messages, frontendAppConfig).toString
+          view(form(emptyViewModel, equipmentIndex), mrn, arrivalId, emptyViewModel)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
 
       "when max limit not reached" in {
@@ -106,7 +111,11 @@ class AddAnotherSealControllerSpec extends SpecBase with AppWithDefaultMockFixtu
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(notMaxedOutViewModel, equipmentIndex), mrn, arrivalId, notMaxedOutViewModel)(request, messages, frontendAppConfig).toString
+          view(form(notMaxedOutViewModel, equipmentIndex), mrn, arrivalId, notMaxedOutViewModel)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
 
       "when max limit reached" in {
@@ -124,7 +133,11 @@ class AddAnotherSealControllerSpec extends SpecBase with AppWithDefaultMockFixtu
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(maxedOutViewModel, equipmentIndex), mrn, arrivalId, maxedOutViewModel)(request, messages, frontendAppConfig).toString
+          view(form(maxedOutViewModel, equipmentIndex), mrn, arrivalId, maxedOutViewModel)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
     }
 
@@ -172,40 +185,42 @@ class AddAnotherSealControllerSpec extends SpecBase with AppWithDefaultMockFixtu
 
     "when max limit not reached" - {
       "when yes submitted" - {
-        "must redirect to seal id number page at next index" in {
-          forAll(arbitrary[Mode]) {
-            equipmentMode =>
-              beforeEach()
+        "must redirect to seal id number page at next index" in
+          forAll(arbitrary[Mode]) { equipmentMode =>
+            beforeEach()
 
-              lazy val addAnotherSealRoute = routes.AddAnotherSealController.onPageLoad(arrivalId, equipmentMode, equipmentIndex).url
+            lazy val addAnotherSealRoute =
+              routes.AddAnotherSealController.onPageLoad(arrivalId, equipmentMode, equipmentIndex).url
 
-              when(mockViewModelProvider.apply(any(), any(), any(), any()))
-                .thenReturn(notMaxedOutViewModel)
+            when(mockViewModelProvider.apply(any(), any(), any(), any()))
+              .thenReturn(notMaxedOutViewModel)
 
-              setExistingUserAnswers(emptyUserAnswers)
+            setExistingUserAnswers(emptyUserAnswers)
 
-              val request = FakeRequest(POST, addAnotherSealRoute)
-                .withFormUrlEncodedBody(("value", "true"))
+            val request = FakeRequest(POST, addAnotherSealRoute)
+              .withFormUrlEncodedBody(("value", "true"))
 
-              val result = route(app, request).value
+            val result = route(app, request).value
 
-              status(result) mustEqual SEE_OTHER
+            status(result) mustEqual SEE_OTHER
 
-              redirectLocation(result).value mustEqual controllers.transportEquipment.index.seals.routes.SealIdentificationNumberController
-                .onPageLoad(arrivalId, equipmentMode, NormalMode, equipmentIndex, notMaxedOutViewModel.nextIndex)
-                .url
+            redirectLocation(
+              result
+            ).value mustEqual controllers.transportEquipment.index.seals.routes.SealIdentificationNumberController
+              .onPageLoad(arrivalId, equipmentMode, NormalMode, equipmentIndex, notMaxedOutViewModel.nextIndex)
+              .url
 
-              val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-              verify(mockSessionRepository).set(userAnswersCaptor.capture())
-              userAnswersCaptor.getValue.get(AddAnotherSealPage(equipmentIndex)).value mustEqual true
+            val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
+            verify(mockSessionRepository).set(userAnswersCaptor.capture())
+            userAnswersCaptor.getValue.get(AddAnotherSealPage(equipmentIndex)).value mustEqual true
           }
-        }
       }
 
       "when no submitted" - {
         "must redirect to next page" - {
           "when equipment mode is CheckMode" in {
-            lazy val addAnotherSealRoute = routes.AddAnotherSealController.onPageLoad(arrivalId, CheckMode, equipmentIndex).url
+            lazy val addAnotherSealRoute =
+              routes.AddAnotherSealController.onPageLoad(arrivalId, CheckMode, equipmentIndex).url
 
             when(mockViewModelProvider.apply(any(), any(), any(), any()))
               .thenReturn(notMaxedOutViewModel)
@@ -228,7 +243,8 @@ class AddAnotherSealControllerSpec extends SpecBase with AppWithDefaultMockFixtu
           }
 
           "when equipment mode is NormalMode" in {
-            lazy val addAnotherSealRoute = routes.AddAnotherSealController.onPageLoad(arrivalId, NormalMode, equipmentIndex).url
+            lazy val addAnotherSealRoute =
+              routes.AddAnotherSealController.onPageLoad(arrivalId, NormalMode, equipmentIndex).url
 
             when(mockViewModelProvider.apply(any(), any(), any(), any()))
               .thenReturn(notMaxedOutViewModel)
@@ -243,7 +259,9 @@ class AddAnotherSealControllerSpec extends SpecBase with AppWithDefaultMockFixtu
             status(result) mustEqual SEE_OTHER
 
             redirectLocation(result).value mustEqual
-              controllers.transportEquipment.index.routes.ApplyAnItemYesNoController.onPageLoad(arrivalId, equipmentIndex, NormalMode).url
+              controllers.transportEquipment.index.routes.ApplyAnItemYesNoController
+                .onPageLoad(arrivalId, equipmentIndex, NormalMode)
+                .url
 
             val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
             verify(mockSessionRepository).set(userAnswersCaptor.capture())
@@ -268,7 +286,9 @@ class AddAnotherSealControllerSpec extends SpecBase with AppWithDefaultMockFixtu
         status(result) mustEqual SEE_OTHER
 
         redirectLocation(result).value mustEqual
-          controllers.transportEquipment.index.routes.ApplyAnItemYesNoController.onPageLoad(arrivalId, equipmentIndex, equipmentMode).url
+          controllers.transportEquipment.index.routes.ApplyAnItemYesNoController
+            .onPageLoad(arrivalId, equipmentIndex, equipmentMode)
+            .url
 
         val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
         verify(mockSessionRepository).set(userAnswersCaptor.capture())
@@ -324,4 +344,5 @@ class AddAnotherSealControllerSpec extends SpecBase with AppWithDefaultMockFixtu
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

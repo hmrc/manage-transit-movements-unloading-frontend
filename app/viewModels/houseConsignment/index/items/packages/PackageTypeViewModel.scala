@@ -30,11 +30,15 @@ object PackageTypeViewModel {
 
     override val prefix = "houseConsignment.index.item.packageType"
 
-    def apply(houseConsignmentIndex: Index, itemIndex: Index, mode: Mode)(implicit message: Messages): PackageTypeViewModel =
+    def apply(houseConsignmentIndex: Index, itemIndex: Index, mode: Mode)(
+        implicit message: Messages
+    ): PackageTypeViewModel =
       new PackageTypeViewModel(
         heading(mode, houseConsignmentIndex, itemIndex),
         title(mode, houseConsignmentIndex, itemIndex),
         requiredError(mode, houseConsignmentIndex, itemIndex)
       )
+
   }
+
 }

@@ -25,7 +25,12 @@ import org.mockito.ArgumentMatchers.{any, eq as eqTo}
 import org.mockito.Mockito.when
 import org.scalacheck.Arbitrary.arbitrary
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
-import pages.houseConsignment.index.{CountryOfDestinationPage, GrossWeightPage, SecurityIndicatorFromExportDeclarationPage, UniqueConsignmentReferencePage}
+import pages.houseConsignment.index.{
+  CountryOfDestinationPage,
+  GrossWeightPage,
+  SecurityIndicatorFromExportDeclarationPage,
+  UniqueConsignmentReferencePage
+}
 import pages.sections.houseConsignment.index.*
 import pages.sections.houseConsignment.index.additionalInformation.AdditionalInformationListSection
 import pages.sections.houseConsignment.index.additionalReference.AdditionalReferenceListSection
@@ -63,75 +68,78 @@ class HouseConsignmentsTransformerSpec extends SpecBase with ScalaCheckPropertyC
 
   "must transform data" in {
     val country = Country("GB", "country")
-    forAll(arbitrary[Seq[HouseConsignmentType04]]) {
-      houseConsignments =>
-        houseConsignments.zipWithIndex.map {
-          case (_, i) =>
-            val hcIndex = Index(i)
+    forAll(arbitrary[Seq[HouseConsignmentType04]]) { houseConsignments =>
+      houseConsignments.zipWithIndex.map { case (_, i) =>
+        val hcIndex = Index(i)
 
-            when(mockConsigneeTransformer.transform(any(), eqTo(hcIndex))(any()))
-              .thenReturn {
-                ua => Future.successful(ua.setValue(ConsigneeSection(hcIndex), Json.obj("foo" -> i.toString)))
-              }
+        when(mockConsigneeTransformer.transform(any(), eqTo(hcIndex))(any()))
+          .thenReturn(ua => Future.successful(ua.setValue(ConsigneeSection(hcIndex), Json.obj("foo" -> i.toString))))
 
-            when(mockConsignorTransformer.transform(any(), eqTo(hcIndex))(any()))
-              .thenReturn {
-                ua => Future.successful(ua.setValue(ConsignorSection(hcIndex), Json.obj("foo" -> i.toString)))
-              }
+        when(mockConsignorTransformer.transform(any(), eqTo(hcIndex))(any()))
+          .thenReturn(ua => Future.successful(ua.setValue(ConsignorSection(hcIndex), Json.obj("foo" -> i.toString))))
 
-            when(mockDepartureTransportMeansTransformer.transform(any(), eqTo(hcIndex))(any()))
-              .thenReturn {
-                ua => Future.successful(ua.setValue(TransportMeansListSection(hcIndex), JsArray(Seq(Json.obj("foo" -> i.toString)))))
-              }
+        when(mockDepartureTransportMeansTransformer.transform(any(), eqTo(hcIndex))(any()))
+          .thenReturn { ua =>
+            Future.successful(
+              ua.setValue(TransportMeansListSection(hcIndex), JsArray(Seq(Json.obj("foo" -> i.toString))))
+            )
+          }
 
-            when(mockDocumentsTransformer.transform(any(), any(), any(), eqTo(hcIndex))(any()))
-              .thenReturn {
-                ua => Future.successful(ua.setValue(DocumentsSection(hcIndex), JsArray(Seq(Json.obj("foo" -> i.toString)))))
-              }
+        when(mockDocumentsTransformer.transform(any(), any(), any(), eqTo(hcIndex))(any()))
+          .thenReturn { ua =>
+            Future.successful(ua.setValue(DocumentsSection(hcIndex), JsArray(Seq(Json.obj("foo" -> i.toString)))))
+          }
 
-            when(mockAdditionalReferenceTransformer.transform(any(), eqTo(hcIndex))(any()))
-              .thenReturn {
-                ua => Future.successful(ua.setValue(AdditionalReferenceListSection(hcIndex), JsArray(Seq(Json.obj("foo" -> i.toString)))))
-              }
+        when(mockAdditionalReferenceTransformer.transform(any(), eqTo(hcIndex))(any()))
+          .thenReturn { ua =>
+            Future.successful(
+              ua.setValue(AdditionalReferenceListSection(hcIndex), JsArray(Seq(Json.obj("foo" -> i.toString))))
+            )
+          }
 
-            when(mockAdditionalInformationTransformer.transform(any(), eqTo(hcIndex))(any()))
-              .thenReturn {
-                ua => Future.successful(ua.setValue(AdditionalInformationListSection(hcIndex), JsArray(Seq(Json.obj("foo" -> i.toString)))))
-              }
+        when(mockAdditionalInformationTransformer.transform(any(), eqTo(hcIndex))(any()))
+          .thenReturn { ua =>
+            Future.successful(
+              ua.setValue(AdditionalInformationListSection(hcIndex), JsArray(Seq(Json.obj("foo" -> i.toString))))
+            )
+          }
 
-            when(mockConsignmentItemTransformer.transform(any(), eqTo(hcIndex))(any()))
-              .thenReturn {
-                ua => Future.successful(ua.setValue(ItemsSection(hcIndex), JsArray(Seq(Json.obj("foo" -> i.toString)))))
-              }
+        when(mockConsignmentItemTransformer.transform(any(), eqTo(hcIndex))(any()))
+          .thenReturn { ua =>
+            Future.successful(ua.setValue(ItemsSection(hcIndex), JsArray(Seq(Json.obj("foo" -> i.toString)))))
+          }
 
-            when(mockReferenceDataService.getSecurityType(any())(any()))
-              .thenReturn {
-                Future.successful(SecurityType("code", "description"))
-              }
+        when(mockReferenceDataService.getSecurityType(any())(any()))
+          .thenReturn {
+            Future.successful(SecurityType("code", "description"))
+          }
 
-            when(mockReferenceDataService.getCountry(any())(any()))
-              .thenReturn(Future.successful(country))
-        }
+        when(mockReferenceDataService.getCountry(any())(any()))
+          .thenReturn(Future.successful(country))
+      }
 
-        val result = transformer.transform(houseConsignments).apply(emptyUserAnswers).futureValue
+      val result = transformer.transform(houseConsignments).apply(emptyUserAnswers).futureValue
 
-        houseConsignments.zipWithIndex.map {
-          case (hc, i) =>
-            val hcIndex = Index(i)
+      houseConsignments.zipWithIndex.map { case (hc, i) =>
+        val hcIndex = Index(i)
 
-            result.getSequenceNumber(HouseConsignmentSection(hcIndex)) mustEqual hc.sequenceNumber
-            result.getValue(GrossWeightPage(hcIndex)) mustEqual hc.grossMass
-            result.get(UniqueConsignmentReferencePage(hcIndex)) mustEqual hc.referenceNumberUCR
-            result.getValue(SecurityIndicatorFromExportDeclarationPage(hcIndex)) mustEqual SecurityType("code", "description")
-            result.getValue(ConsigneeSection(hcIndex)) mustEqual Json.obj("foo" -> i.toString)
-            result.getValue(ConsignorSection(hcIndex)) mustEqual Json.obj("foo" -> i.toString)
-            result.getValue(TransportMeansListSection(hcIndex)) mustEqual JsArray(Seq(Json.obj("foo" -> i.toString)))
-            result.getValue(DocumentsSection(hcIndex)) mustEqual JsArray(Seq(Json.obj("foo" -> i.toString)))
-            result.getValue(AdditionalReferenceListSection(hcIndex)) mustEqual JsArray(Seq(Json.obj("foo" -> i.toString)))
-            result.getValue(AdditionalInformationListSection(hcIndex)) mustEqual JsArray(Seq(Json.obj("foo" -> i.toString)))
-            result.getValue(ItemsSection(hcIndex)) mustEqual JsArray(Seq(Json.obj("foo" -> i.toString)))
-            result.getValue(CountryOfDestinationPage(hcIndex)) mustEqual country
-        }
+        result.getSequenceNumber(HouseConsignmentSection(hcIndex)) mustEqual hc.sequenceNumber
+        result.getValue(GrossWeightPage(hcIndex)) mustEqual hc.grossMass
+        result.get(UniqueConsignmentReferencePage(hcIndex)) mustEqual hc.referenceNumberUCR
+        result.getValue(SecurityIndicatorFromExportDeclarationPage(hcIndex)) mustEqual SecurityType(
+          "code",
+          "description"
+        )
+        result.getValue(ConsigneeSection(hcIndex)) mustEqual Json.obj("foo" -> i.toString)
+        result.getValue(ConsignorSection(hcIndex)) mustEqual Json.obj("foo" -> i.toString)
+        result.getValue(TransportMeansListSection(hcIndex)) mustEqual JsArray(Seq(Json.obj("foo" -> i.toString)))
+        result.getValue(DocumentsSection(hcIndex)) mustEqual JsArray(Seq(Json.obj("foo" -> i.toString)))
+        result.getValue(AdditionalReferenceListSection(hcIndex)) mustEqual JsArray(Seq(Json.obj("foo" -> i.toString)))
+        result.getValue(AdditionalInformationListSection(hcIndex)) mustEqual JsArray(Seq(Json.obj("foo" -> i.toString)))
+        result.getValue(ItemsSection(hcIndex)) mustEqual JsArray(Seq(Json.obj("foo" -> i.toString)))
+        result.getValue(CountryOfDestinationPage(hcIndex)) mustEqual country
+      }
     }
   }
+
 }

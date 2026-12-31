@@ -55,7 +55,8 @@ class CombinedNomenclatureCodeControllerSpec extends SpecBase with AppWithDefaul
     super
       .guiceApplicationBuilder()
       .overrides(
-        bind[HouseConsignmentItemNavigatorProvider].toProvider(classOf[FakeHouseConsignmentItemNavigatorProviderProvider]),
+        bind[HouseConsignmentItemNavigatorProvider]
+          .toProvider(classOf[FakeHouseConsignmentItemNavigatorProviderProvider]),
         bind(classOf[CombinedNomenclatureCodeViewModelProvider]).toInstance(mockViewModelProvider)
       )
 
@@ -102,7 +103,7 @@ class CombinedNomenclatureCodeControllerSpec extends SpecBase with AppWithDefaul
     }
 
     "must redirect to the next page when valid data is submitted" in {
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       setExistingUserAnswers(emptyUserAnswers)
 
@@ -159,4 +160,5 @@ class CombinedNomenclatureCodeControllerSpec extends SpecBase with AppWithDefaul
     }
 
   }
+
 }

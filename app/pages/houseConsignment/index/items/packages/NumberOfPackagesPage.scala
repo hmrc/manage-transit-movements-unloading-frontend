@@ -31,8 +31,7 @@ case class NumberOfPackagesPage(houseConsignmentIndex: Index, itemIndex: Index, 
 
   override def valueInIE043(ie043: Seq[PackagingType01], sequenceNumber: Option[BigInt]): Option[BigInt] =
     ie043
-      .find {
-        x => sequenceNumber.contains(x.sequenceNumber)
-      }
+      .find(x => sequenceNumber.contains(x.sequenceNumber))
       .flatMap(_.numberOfPackages)
+
 }

@@ -29,17 +29,17 @@ class AddNationalityYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "departureMeansOfTransport.addNationalityYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithHint("Adding the registered country is optional.")
+  behave.like(pageWithHint("Adding the registered country is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

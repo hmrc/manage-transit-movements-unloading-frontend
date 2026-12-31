@@ -25,8 +25,8 @@ import viewModels.sections.Section
 import viewModels.sections.Section.AccordionSection
 
 class IncidentTransportEquipmentAnswersHelper(
-  userAnswers: UserAnswers,
-  transportEquipmentType7: TransportEquipmentType06
+    userAnswers: UserAnswers,
+    transportEquipmentType7: TransportEquipmentType06
 )(implicit messages: Messages)
     extends AnswersHelper(userAnswers) {
 
@@ -37,15 +37,14 @@ class IncidentTransportEquipmentAnswersHelper(
   )
 
   def transportEquipmentSeals: Section =
-    transportEquipmentType7.Seal.zipWithIndex.flatMap {
-      case (seal, i) =>
-        val sealIndex = Index(i)
-        buildRowWithNoChangeLink[String](
-          data = Option(seal.identifier),
-          formatAnswer = formatAsText,
-          prefix = "unloadingFindings.rowHeadings.sealIdentifier",
-          args = sealIndex.display
-        )
+    transportEquipmentType7.Seal.zipWithIndex.flatMap { case (seal, i) =>
+      val sealIndex = Index(i)
+      buildRowWithNoChangeLink[String](
+        data = Option(seal.identifier),
+        formatAnswer = formatAsText,
+        prefix = "unloadingFindings.rowHeadings.sealIdentifier",
+        args = sealIndex.display
+      )
     } match {
       case rows =>
         AccordionSection(
@@ -55,15 +54,14 @@ class IncidentTransportEquipmentAnswersHelper(
     }
 
   def itemNumbers: Section =
-    transportEquipmentType7.GoodsReference.zipWithIndex.flatMap {
-      case (goodsReference, i) =>
-        val itemIndex = Index(i)
-        buildRowWithNoChangeLink[String](
-          data = Option(goodsReference.declarationGoodsItemNumber.toString()),
-          formatAnswer = formatAsText,
-          prefix = "unloadingFindings.rowHeadings.incident.item",
-          args = itemIndex.display
-        )
+    transportEquipmentType7.GoodsReference.zipWithIndex.flatMap { case (goodsReference, i) =>
+      val itemIndex = Index(i)
+      buildRowWithNoChangeLink[String](
+        data = Option(goodsReference.declarationGoodsItemNumber.toString()),
+        formatAnswer = formatAsText,
+        prefix = "unloadingFindings.rowHeadings.incident.item",
+        args = itemIndex.display
+      )
     } match {
       case rows =>
         AccordionSection(
@@ -71,4 +69,5 @@ class IncidentTransportEquipmentAnswersHelper(
           rows = rows
         )
     }
+
 }

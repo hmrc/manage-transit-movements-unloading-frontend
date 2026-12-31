@@ -38,23 +38,23 @@ class AdditionalReferencesAnswersHelperSpec extends AnswersHelperSpecBase {
         }
       }
 
-      "must return Some(Row)" in {
-        forAll(arbitrary[AdditionalReferenceType]) {
-          value =>
-            val answers = emptyUserAnswers.setValue(page, value)
+      "must return Some(Row)" in
+        forAll(arbitrary[AdditionalReferenceType]) { value =>
+          val answers = emptyUserAnswers.setValue(page, value)
 
-            val helper = new AdditionalReferencesAnswerHelper(answers, hcIndex, itemIndex, index)
-            val result = helper.code.value
+          val helper = new AdditionalReferencesAnswerHelper(answers, hcIndex, itemIndex, index)
+          val result = helper.code.value
 
-            result.key.value mustEqual "Type"
-            result.value.value mustEqual value.toString
-            val action = result.actions.value.items.head
-            action.content.value mustEqual "Change"
-            action.href mustEqual routes.AdditionalReferenceTypeController.onPageLoad(arrivalId, CheckMode, CheckMode, CheckMode, hcIndex, itemIndex, index).url
-            action.visuallyHiddenText.value mustEqual "type for additional reference 1 in item 1"
-            action.id mustEqual "change-additional-reference-type-1-1"
+          result.key.value mustEqual "Type"
+          result.value.value mustEqual value.toString
+          val action = result.actions.value.items.head
+          action.content.value mustEqual "Change"
+          action.href mustEqual routes.AdditionalReferenceTypeController
+            .onPageLoad(arrivalId, CheckMode, CheckMode, CheckMode, hcIndex, itemIndex, index)
+            .url
+          action.visuallyHiddenText.value mustEqual "type for additional reference 1 in item 1"
+          action.id mustEqual "change-additional-reference-type-1-1"
         }
-      }
     }
 
     "referenceNumber" - {
@@ -67,25 +67,24 @@ class AdditionalReferencesAnswersHelperSpec extends AnswersHelperSpecBase {
         }
       }
 
-      "must return Some(Row)" in {
-        forAll(Gen.alphaNumStr) {
-          value =>
-            val answers = emptyUserAnswers.setValue(page, value)
+      "must return Some(Row)" in
+        forAll(Gen.alphaNumStr) { value =>
+          val answers = emptyUserAnswers.setValue(page, value)
 
-            val helper = new AdditionalReferencesAnswerHelper(answers, hcIndex, itemIndex, index)
-            val result = helper.referenceNumber.value
+          val helper = new AdditionalReferencesAnswerHelper(answers, hcIndex, itemIndex, index)
+          val result = helper.referenceNumber.value
 
-            result.key.value mustEqual "Reference number"
-            result.value.value mustEqual value
-            val action = result.actions.value.items.head
-            action.content.value mustEqual "Change"
-            action.href mustEqual routes.AdditionalReferenceNumberController
-              .onPageLoad(arrivalId, CheckMode, CheckMode, CheckMode, hcIndex, itemIndex, index)
-              .url
-            action.visuallyHiddenText.value mustEqual "reference number for additional reference 1 in item 1"
-            action.id mustEqual "change-additional-reference-number-1-1"
+          result.key.value mustEqual "Reference number"
+          result.value.value mustEqual value
+          val action = result.actions.value.items.head
+          action.content.value mustEqual "Change"
+          action.href mustEqual routes.AdditionalReferenceNumberController
+            .onPageLoad(arrivalId, CheckMode, CheckMode, CheckMode, hcIndex, itemIndex, index)
+            .url
+          action.visuallyHiddenText.value mustEqual "reference number for additional reference 1 in item 1"
+          action.id mustEqual "change-additional-reference-number-1-1"
         }
-      }
     }
   }
+
 }

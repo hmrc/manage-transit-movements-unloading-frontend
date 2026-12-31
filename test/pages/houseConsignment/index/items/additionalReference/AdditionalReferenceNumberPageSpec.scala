@@ -28,4 +28,5 @@ class AdditionalReferenceNumberPageSpec extends PageBehaviours {
 
     beRemovable[String](AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex))
   }
+
 }

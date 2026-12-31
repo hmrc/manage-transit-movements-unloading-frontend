@@ -45,95 +45,162 @@ class PackagesNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with 
       val packageMode = NormalMode
       val navigator   = navigatorProvider.apply(houseConsignmentMode, itemMode)
 
-      "must go from PackageTypePage to AddNumberOfPackagesYesNoPage" in {
+      "must go from PackageTypePage to AddNumberOfPackagesYesNoPage" in
+        forAll(arbitrary[PackageType]) { packageType =>
+          val userAnswers =
+            emptyUserAnswers.setValue(PackageTypePage(houseConsignmentIndex, itemIndex, packageIndex), packageType)
 
-        forAll(arbitrary[PackageType]) {
-          packageType =>
-            val userAnswers = emptyUserAnswers.setValue(PackageTypePage(houseConsignmentIndex, itemIndex, packageIndex), packageType)
-
-            navigator
-              .nextPage(PackageTypePage(houseConsignmentIndex, itemIndex, packageIndex), packageMode, userAnswers)
-              .mustEqual(
-                routes.AddNumberOfPackagesYesNoController
-                  .onPageLoad(arrivalId, houseConsignmentMode, itemMode, packageMode, houseConsignmentIndex, itemIndex, packageIndex)
-              )
+          navigator
+            .nextPage(PackageTypePage(houseConsignmentIndex, itemIndex, packageIndex), packageMode, userAnswers)
+            .mustEqual(
+              routes.AddNumberOfPackagesYesNoController
+                .onPageLoad(
+                  arrivalId,
+                  houseConsignmentMode,
+                  itemMode,
+                  packageMode,
+                  houseConsignmentIndex,
+                  itemIndex,
+                  packageIndex
+                )
+            )
         }
-      }
 
       "must go from AddNumberOfPackagesYesNoPage page" - {
         "when user answers Yes to NumberOfPackages page" in {
-          val userAnswers = emptyUserAnswers.setValue(AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), true)
+          val userAnswers = emptyUserAnswers.setValue(
+            AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex),
+            true
+          )
 
           navigator
-            .nextPage(AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), packageMode, userAnswers)
+            .nextPage(
+              AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex),
+              packageMode,
+              userAnswers
+            )
             .mustEqual(
               routes.NumberOfPackagesController
-                .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, packageIndex, houseConsignmentMode, itemMode, packageMode)
+                .onPageLoad(
+                  arrivalId,
+                  houseConsignmentIndex,
+                  itemIndex,
+                  packageIndex,
+                  houseConsignmentMode,
+                  itemMode,
+                  packageMode
+                )
             )
         }
 
         "when user answers No to AddPackageShippingMarkYesNo page" in {
-          val userAnswers = emptyUserAnswers.setValue(AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), false)
+          val userAnswers = emptyUserAnswers.setValue(
+            AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex),
+            false
+          )
 
           navigator
-            .nextPage(AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), packageMode, userAnswers)
+            .nextPage(
+              AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex),
+              packageMode,
+              userAnswers
+            )
             .mustEqual(
               routes.AddPackageShippingMarkYesNoController
-                .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, packageIndex, houseConsignmentMode, itemMode, packageMode)
+                .onPageLoad(
+                  arrivalId,
+                  houseConsignmentIndex,
+                  itemIndex,
+                  packageIndex,
+                  houseConsignmentMode,
+                  itemMode,
+                  packageMode
+                )
             )
         }
       }
 
-      "must go from NumberOfPackages to AddPackageShippingMarkYesNo page" in {
-        forAll(arbitrary[BigInt]) {
-          quantity =>
-            val userAnswers = emptyUserAnswers.setValue(NumberOfPackagesPage(houseConsignmentIndex, itemIndex, packageIndex), quantity)
+      "must go from NumberOfPackages to AddPackageShippingMarkYesNo page" in
+        forAll(arbitrary[BigInt]) { quantity =>
+          val userAnswers =
+            emptyUserAnswers.setValue(NumberOfPackagesPage(houseConsignmentIndex, itemIndex, packageIndex), quantity)
 
-            navigator
-              .nextPage(NumberOfPackagesPage(houseConsignmentIndex, itemIndex, packageIndex), packageMode, userAnswers)
-              .mustEqual(
-                routes.AddPackageShippingMarkYesNoController
-                  .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, packageIndex, houseConsignmentMode, itemMode, packageMode)
-              )
+          navigator
+            .nextPage(NumberOfPackagesPage(houseConsignmentIndex, itemIndex, packageIndex), packageMode, userAnswers)
+            .mustEqual(
+              routes.AddPackageShippingMarkYesNoController
+                .onPageLoad(
+                  arrivalId,
+                  houseConsignmentIndex,
+                  itemIndex,
+                  packageIndex,
+                  houseConsignmentMode,
+                  itemMode,
+                  packageMode
+                )
+            )
         }
-      }
 
       "must go from AddPackageShippingMarkYesNo page" - {
         "when user answers Yes to PackageShippingMark page" in {
-          val userAnswers = emptyUserAnswers.setValue(AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), true)
+          val userAnswers = emptyUserAnswers.setValue(
+            AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex),
+            true
+          )
 
           navigator
-            .nextPage(AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), packageMode, userAnswers)
+            .nextPage(
+              AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex),
+              packageMode,
+              userAnswers
+            )
             .mustEqual(
               routes.PackageShippingMarkController
-                .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, packageIndex, houseConsignmentMode, itemMode, packageMode)
+                .onPageLoad(
+                  arrivalId,
+                  houseConsignmentIndex,
+                  itemIndex,
+                  packageIndex,
+                  houseConsignmentMode,
+                  itemMode,
+                  packageMode
+                )
             )
         }
 
         "when user answers No to AddAnotherPackage Page" in {
-          val userAnswers = emptyUserAnswers.setValue(AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), false)
+          val userAnswers = emptyUserAnswers.setValue(
+            AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex),
+            false
+          )
 
           navigator
-            .nextPage(AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), packageMode, userAnswers)
+            .nextPage(
+              AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex),
+              packageMode,
+              userAnswers
+            )
             .mustEqual(
-              routes.AddAnotherPackageController.onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
+              routes.AddAnotherPackageController
+                .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
             )
         }
       }
 
-      "must go from PackageShippingMark to AddAnotherPackage page" in {
-        forAll(nonEmptyString) {
-          shippingMark =>
-            val userAnswers = emptyUserAnswers.setValue(PackageShippingMarkPage(houseConsignmentIndex, itemIndex, packageIndex), shippingMark)
+      "must go from PackageShippingMark to AddAnotherPackage page" in
+        forAll(nonEmptyString) { shippingMark =>
+          val userAnswers = emptyUserAnswers.setValue(
+            PackageShippingMarkPage(houseConsignmentIndex, itemIndex, packageIndex),
+            shippingMark
+          )
 
-            navigator
-              .nextPage(PackageShippingMarkPage(houseConsignmentIndex, itemIndex, packageIndex), packageMode, userAnswers)
-              .mustEqual(
-                routes.AddAnotherPackageController
-                  .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
-              )
+          navigator
+            .nextPage(PackageShippingMarkPage(houseConsignmentIndex, itemIndex, packageIndex), packageMode, userAnswers)
+            .mustEqual(
+              routes.AddAnotherPackageController
+                .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
+            )
         }
-      }
 
       "must go from AddNumberOfPackagesYesNoPage to NumberOfPackages page when answer is true" in {
 
@@ -141,10 +208,22 @@ class PackagesNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with 
           .setValue(AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), true)
 
         navigator
-          .nextPage(AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), packageMode, userAnswers)
+          .nextPage(
+            AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex),
+            packageMode,
+            userAnswers
+          )
           .mustEqual(
             controllers.houseConsignment.index.items.packages.routes.NumberOfPackagesController
-              .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, packageIndex, houseConsignmentMode, itemMode, packageMode)
+              .onPageLoad(
+                arrivalId,
+                houseConsignmentIndex,
+                itemIndex,
+                packageIndex,
+                houseConsignmentMode,
+                itemMode,
+                packageMode
+              )
           )
       }
 
@@ -154,10 +233,22 @@ class PackagesNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with 
           .setValue(AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), false)
 
         navigator
-          .nextPage(AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), packageMode, userAnswers)
+          .nextPage(
+            AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex),
+            packageMode,
+            userAnswers
+          )
           .mustEqual(
             controllers.houseConsignment.index.items.packages.routes.AddPackageShippingMarkYesNoController
-              .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, packageIndex, houseConsignmentMode, itemMode, packageMode)
+              .onPageLoad(
+                arrivalId,
+                houseConsignmentIndex,
+                itemIndex,
+                packageIndex,
+                houseConsignmentMode,
+                itemMode,
+                packageMode
+              )
           )
       }
 
@@ -169,7 +260,15 @@ class PackagesNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with 
           .nextPage(NumberOfPackagesPage(houseConsignmentIndex, itemIndex, packageIndex), packageMode, userAnswers)
           .mustEqual(
             controllers.houseConsignment.index.items.packages.routes.AddPackageShippingMarkYesNoController
-              .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, packageIndex, houseConsignmentMode, itemMode, packageMode)
+              .onPageLoad(
+                arrivalId,
+                houseConsignmentIndex,
+                itemIndex,
+                packageIndex,
+                houseConsignmentMode,
+                itemMode,
+                packageMode
+              )
           )
       }
 
@@ -178,10 +277,22 @@ class PackagesNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with 
           .setValue(AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), true)
 
         navigator
-          .nextPage(AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), packageMode, userAnswers)
+          .nextPage(
+            AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex),
+            packageMode,
+            userAnswers
+          )
           .mustEqual(
             controllers.houseConsignment.index.items.packages.routes.PackageShippingMarkController
-              .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, packageIndex, houseConsignmentMode, itemMode, packageMode)
+              .onPageLoad(
+                arrivalId,
+                houseConsignmentIndex,
+                itemIndex,
+                packageIndex,
+                houseConsignmentMode,
+                itemMode,
+                packageMode
+              )
           )
       }
 
@@ -190,7 +301,11 @@ class PackagesNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with 
           .setValue(AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), false)
 
         navigator
-          .nextPage(AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), packageMode, userAnswers)
+          .nextPage(
+            AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex),
+            packageMode,
+            userAnswers
+          )
           .mustEqual(
             controllers.houseConsignment.index.items.packages.routes.AddAnotherPackageController
               .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
@@ -217,81 +332,123 @@ class PackagesNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with 
       val packageMode          = CheckMode
       val navigator            = navigatorProvider.apply(houseConsignmentMode, itemMode)
 
-      "must go from PackageTypePage to cross-check page" in {
+      "must go from PackageTypePage to cross-check page" in
+        forAll(arbitrary[PackageType]) { packageType =>
+          val userAnswers =
+            emptyUserAnswers.setValue(PackageTypePage(houseConsignmentIndex, itemIndex, packageIndex), packageType)
 
-        forAll(arbitrary[PackageType]) {
-          packageType =>
-            val userAnswers = emptyUserAnswers.setValue(PackageTypePage(houseConsignmentIndex, itemIndex, packageIndex), packageType)
-
-            navigator
-              .nextPage(PackageTypePage(houseConsignmentIndex, itemIndex, packageIndex), packageMode, userAnswers)
-              .mustEqual(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, houseConsignmentIndex))
+          navigator
+            .nextPage(PackageTypePage(houseConsignmentIndex, itemIndex, packageIndex), packageMode, userAnswers)
+            .mustEqual(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, houseConsignmentIndex))
         }
-      }
 
       "must go from AddNumberOfPackagesYesNoPage page" - {
         "when user answers Yes to NumberOfPackages page" in {
-          val userAnswers = emptyUserAnswers.setValue(AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), true)
+          val userAnswers = emptyUserAnswers.setValue(
+            AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex),
+            true
+          )
 
           navigator
-            .nextPage(AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), packageMode, userAnswers)
+            .nextPage(
+              AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex),
+              packageMode,
+              userAnswers
+            )
             .mustEqual(
               routes.NumberOfPackagesController
-                .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, packageIndex, houseConsignmentMode, itemMode, packageMode)
+                .onPageLoad(
+                  arrivalId,
+                  houseConsignmentIndex,
+                  itemIndex,
+                  packageIndex,
+                  houseConsignmentMode,
+                  itemMode,
+                  packageMode
+                )
             )
         }
 
         "when user answers No to cross-check page" in {
-          val userAnswers = emptyUserAnswers.setValue(AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), false)
+          val userAnswers = emptyUserAnswers.setValue(
+            AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex),
+            false
+          )
 
           navigator
-            .nextPage(AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), packageMode, userAnswers)
+            .nextPage(
+              AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex),
+              packageMode,
+              userAnswers
+            )
             .mustEqual(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, houseConsignmentIndex))
         }
       }
 
-      "must go from NumberOfPackages to cross-check page" in {
-        forAll(arbitrary[BigInt]) {
-          quantity =>
-            val userAnswers = emptyUserAnswers.setValue(NumberOfPackagesPage(houseConsignmentIndex, itemIndex, packageIndex), quantity)
+      "must go from NumberOfPackages to cross-check page" in
+        forAll(arbitrary[BigInt]) { quantity =>
+          val userAnswers =
+            emptyUserAnswers.setValue(NumberOfPackagesPage(houseConsignmentIndex, itemIndex, packageIndex), quantity)
 
-            navigator
-              .nextPage(NumberOfPackagesPage(houseConsignmentIndex, itemIndex, packageIndex), packageMode, userAnswers)
-              .mustEqual(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, houseConsignmentIndex))
+          navigator
+            .nextPage(NumberOfPackagesPage(houseConsignmentIndex, itemIndex, packageIndex), packageMode, userAnswers)
+            .mustEqual(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, houseConsignmentIndex))
         }
-      }
 
       "must go from AddPackageShippingMarkYesNo page" - {
         "when user answers Yes to PackageShippingMark page" in {
-          val userAnswers = emptyUserAnswers.setValue(AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), true)
+          val userAnswers = emptyUserAnswers.setValue(
+            AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex),
+            true
+          )
 
           navigator
-            .nextPage(AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), packageMode, userAnswers)
+            .nextPage(
+              AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex),
+              packageMode,
+              userAnswers
+            )
             .mustEqual(
               routes.PackageShippingMarkController
-                .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, packageIndex, houseConsignmentMode, itemMode, packageMode)
+                .onPageLoad(
+                  arrivalId,
+                  houseConsignmentIndex,
+                  itemIndex,
+                  packageIndex,
+                  houseConsignmentMode,
+                  itemMode,
+                  packageMode
+                )
             )
         }
 
         "when user answers No to cross-check Page" in {
-          val userAnswers = emptyUserAnswers.setValue(AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), false)
+          val userAnswers = emptyUserAnswers.setValue(
+            AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex),
+            false
+          )
 
           navigator
-            .nextPage(AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), packageMode, userAnswers)
+            .nextPage(
+              AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex),
+              packageMode,
+              userAnswers
+            )
             .mustEqual(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, houseConsignmentIndex))
         }
       }
 
-      "must go from PackageShippingMark to cross-check page" in {
-        forAll(nonEmptyString) {
-          shippingMark =>
-            val userAnswers = emptyUserAnswers.setValue(PackageShippingMarkPage(houseConsignmentIndex, itemIndex, packageIndex), shippingMark)
+      "must go from PackageShippingMark to cross-check page" in
+        forAll(nonEmptyString) { shippingMark =>
+          val userAnswers = emptyUserAnswers.setValue(
+            PackageShippingMarkPage(houseConsignmentIndex, itemIndex, packageIndex),
+            shippingMark
+          )
 
-            navigator
-              .nextPage(PackageShippingMarkPage(houseConsignmentIndex, itemIndex, packageIndex), packageMode, userAnswers)
-              .mustEqual(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, houseConsignmentIndex))
+          navigator
+            .nextPage(PackageShippingMarkPage(houseConsignmentIndex, itemIndex, packageIndex), packageMode, userAnswers)
+            .mustEqual(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, houseConsignmentIndex))
         }
-      }
 
       "must go from AddNumberOfPackagesYesNoPage to NumberOfPackages page when answer is true" in {
 
@@ -299,10 +456,22 @@ class PackagesNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with 
           .setValue(AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), true)
 
         navigator
-          .nextPage(AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), packageMode, userAnswers)
+          .nextPage(
+            AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex),
+            packageMode,
+            userAnswers
+          )
           .mustEqual(
             controllers.houseConsignment.index.items.packages.routes.NumberOfPackagesController
-              .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, packageIndex, houseConsignmentMode, itemMode, packageMode)
+              .onPageLoad(
+                arrivalId,
+                houseConsignmentIndex,
+                itemIndex,
+                packageIndex,
+                houseConsignmentMode,
+                itemMode,
+                packageMode
+              )
           )
       }
 
@@ -312,7 +481,11 @@ class PackagesNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with 
           .setValue(AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), false)
 
         navigator
-          .nextPage(AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), packageMode, userAnswers)
+          .nextPage(
+            AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex),
+            packageMode,
+            userAnswers
+          )
           .mustEqual(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, houseConsignmentIndex))
       }
 
@@ -330,10 +503,22 @@ class PackagesNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with 
           .setValue(AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), true)
 
         navigator
-          .nextPage(AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), packageMode, userAnswers)
+          .nextPage(
+            AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex),
+            packageMode,
+            userAnswers
+          )
           .mustEqual(
             controllers.houseConsignment.index.items.packages.routes.PackageShippingMarkController
-              .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, packageIndex, houseConsignmentMode, itemMode, packageMode)
+              .onPageLoad(
+                arrivalId,
+                houseConsignmentIndex,
+                itemIndex,
+                packageIndex,
+                houseConsignmentMode,
+                itemMode,
+                packageMode
+              )
           )
       }
 
@@ -342,7 +527,11 @@ class PackagesNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with 
           .setValue(AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), false)
 
         navigator
-          .nextPage(AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), packageMode, userAnswers)
+          .nextPage(
+            AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex),
+            packageMode,
+            userAnswers
+          )
           .mustEqual(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, houseConsignmentIndex))
       }
 
@@ -356,4 +545,5 @@ class PackagesNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with 
       }
     }
   }
+
 }

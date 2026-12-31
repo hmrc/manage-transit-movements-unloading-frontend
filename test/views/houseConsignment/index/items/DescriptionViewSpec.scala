@@ -46,17 +46,22 @@ class DescriptionViewSpec extends CharacterCountViewBehaviours with Generators {
     .sample
     .value
 
-  behave like pageWithTitle(viewModel.title)
+  behave.like(pageWithTitle(viewModel.title))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading(viewModel.heading)
+  behave.like(pageWithHeading(viewModel.heading))
 
-  behave like pageWithContent("p", "This should be clear and detailed enough for anyone involved in the transit movement to understand its contents.")
+  behave.like(
+    pageWithContent(
+      "p",
+      "This should be clear and detailed enough for anyone involved in the transit movement to understand its contents."
+    )
+  )
 
-  behave like pageWithCharacterCount(maxItemDescriptionLength)
+  behave.like(pageWithCharacterCount(maxItemDescriptionLength))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

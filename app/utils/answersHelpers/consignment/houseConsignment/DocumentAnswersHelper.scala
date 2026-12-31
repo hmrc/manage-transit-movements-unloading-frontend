@@ -25,9 +25,9 @@ import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryListRow
 import utils.answersHelpers.AnswersHelper
 
 class DocumentAnswersHelper(
-  userAnswers: UserAnswers,
-  houseConsignmentIndex: Index,
-  documentIndex: Index
+    userAnswers: UserAnswers,
+    houseConsignmentIndex: Index,
+    documentIndex: Index
 )(implicit messages: Messages)
     extends AnswersHelper(userAnswers) {
 
@@ -45,7 +45,9 @@ class DocumentAnswersHelper(
         prefix = "unloadingFindings.document.type",
         args = Seq(documentIndex.display),
         id = Some(s"change-document-type-${documentIndex.display}"),
-        call = Some(routes.TypeController.onPageLoad(userAnswers.id, CheckMode, CheckMode, houseConsignmentIndex, documentIndex))
+        call = Some(
+          routes.TypeController.onPageLoad(userAnswers.id, CheckMode, CheckMode, houseConsignmentIndex, documentIndex)
+        )
       )
     }
 
@@ -63,7 +65,10 @@ class DocumentAnswersHelper(
         prefix = "unloadingFindings.document.referenceNumber",
         args = Seq(documentIndex.display),
         id = Some(s"change-document-reference-number-${documentIndex.display}"),
-        call = Some(routes.ReferenceNumberController.onPageLoad(userAnswers.id, CheckMode, CheckMode, houseConsignmentIndex, documentIndex))
+        call = Some(
+          routes.ReferenceNumberController
+            .onPageLoad(userAnswers.id, CheckMode, CheckMode, houseConsignmentIndex, documentIndex)
+        )
       )
     }
 
@@ -81,7 +86,11 @@ class DocumentAnswersHelper(
         prefix = "unloadingFindings.document.additionalInformation",
         args = Seq(documentIndex.display),
         id = Some(s"change-document-additional-information-${documentIndex.display}"),
-        call = Some(routes.AdditionalInformationController.onPageLoad(userAnswers.id, CheckMode, CheckMode, houseConsignmentIndex, documentIndex))
+        call = Some(
+          routes.AdditionalInformationController
+            .onPageLoad(userAnswers.id, CheckMode, CheckMode, houseConsignmentIndex, documentIndex)
+        )
       )
     }
+
 }

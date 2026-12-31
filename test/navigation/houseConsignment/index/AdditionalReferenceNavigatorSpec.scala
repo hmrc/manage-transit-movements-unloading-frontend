@@ -44,19 +44,33 @@ class AdditionalReferenceNavigatorSpec extends SpecBase with ScalaCheckPropertyC
       "must go from AdditionalReferenceTypePage to HouseConsignmentController page" in {
 
         val userAnswers =
-          emptyUserAnswers.setValue(HouseConsignmentAdditionalReferenceTypePage(hcIndex, additionalReferenceIndex), AdditionalReferenceType("test", "test"))
+          emptyUserAnswers.setValue(
+            HouseConsignmentAdditionalReferenceTypePage(hcIndex, additionalReferenceIndex),
+            AdditionalReferenceType("test", "test")
+          )
 
         navigator
-          .nextPage(HouseConsignmentAdditionalReferenceTypePage(hcIndex, additionalReferenceIndex), additionalReferenceMode, userAnswers)
+          .nextPage(
+            HouseConsignmentAdditionalReferenceTypePage(hcIndex, additionalReferenceIndex),
+            additionalReferenceMode,
+            userAnswers
+          )
           .mustEqual(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, hcIndex))
       }
 
       "must go from AdditionalReferenceNumberPage to HouseConsignmentController page" in {
 
-        val userAnswers = emptyUserAnswers.setValue(HouseConsignmentAdditionalReferenceNumberPage(hcIndex, additionalReferenceIndex), "test")
+        val userAnswers = emptyUserAnswers.setValue(
+          HouseConsignmentAdditionalReferenceNumberPage(hcIndex, additionalReferenceIndex),
+          "test"
+        )
 
         navigator
-          .nextPage(HouseConsignmentAdditionalReferenceNumberPage(hcIndex, additionalReferenceIndex), additionalReferenceMode, userAnswers)
+          .nextPage(
+            HouseConsignmentAdditionalReferenceNumberPage(hcIndex, additionalReferenceIndex),
+            additionalReferenceMode,
+            userAnswers
+          )
           .mustEqual(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, hcIndex))
       }
     }
@@ -70,10 +84,17 @@ class AdditionalReferenceNavigatorSpec extends SpecBase with ScalaCheckPropertyC
       "must go from HouseConsignmentAdditionalReferenceTypePage to AddHouseConsignmentAdditionalReferenceNumberYesNoPage page" in {
 
         val userAnswers =
-          emptyUserAnswers.setValue(HouseConsignmentAdditionalReferenceTypePage(hcIndex, additionalReferenceIndex), AdditionalReferenceType("test", "test"))
+          emptyUserAnswers.setValue(
+            HouseConsignmentAdditionalReferenceTypePage(hcIndex, additionalReferenceIndex),
+            AdditionalReferenceType("test", "test")
+          )
 
         navigator
-          .nextPage(HouseConsignmentAdditionalReferenceTypePage(hcIndex, additionalReferenceIndex), additionalReferenceMode, userAnswers)
+          .nextPage(
+            HouseConsignmentAdditionalReferenceTypePage(hcIndex, additionalReferenceIndex),
+            additionalReferenceMode,
+            userAnswers
+          )
           .mustEqual(
             controllers.houseConsignment.index.additionalReference.routes.AddAdditionalReferenceNumberYesNoController
               .onPageLoad(arrivalId, houseConsignmentMode, additionalReferenceMode, hcIndex, additionalReferenceIndex)
@@ -82,10 +103,17 @@ class AdditionalReferenceNavigatorSpec extends SpecBase with ScalaCheckPropertyC
 
       "must go from AddHouseConsignmentAdditionalReferenceNumberYesNoPage to HouseConsignmentAdditionalReferenceNumberPage page" in {
 
-        val userAnswers = emptyUserAnswers.setValue(AddHouseConsignmentAdditionalReferenceNumberYesNoPage(hcIndex, additionalReferenceIndex), true)
+        val userAnswers = emptyUserAnswers.setValue(
+          AddHouseConsignmentAdditionalReferenceNumberYesNoPage(hcIndex, additionalReferenceIndex),
+          true
+        )
 
         navigator
-          .nextPage(AddHouseConsignmentAdditionalReferenceNumberYesNoPage(hcIndex, additionalReferenceIndex), additionalReferenceMode, userAnswers)
+          .nextPage(
+            AddHouseConsignmentAdditionalReferenceNumberYesNoPage(hcIndex, additionalReferenceIndex),
+            additionalReferenceMode,
+            userAnswers
+          )
           .mustEqual(
             controllers.houseConsignment.index.additionalReference.routes.AdditionalReferenceNumberController
               .onPageLoad(arrivalId, houseConsignmentMode, additionalReferenceMode, hcIndex, additionalReferenceIndex)
@@ -94,10 +122,17 @@ class AdditionalReferenceNavigatorSpec extends SpecBase with ScalaCheckPropertyC
 
       "must go from AdditionalReferenceNumberYesNoPage to AddAnotherAdditionalReference page when Yes is selected" in {
 
-        val userAnswers = emptyUserAnswers.setValue(AddHouseConsignmentAdditionalReferenceNumberYesNoPage(hcIndex, additionalReferenceIndex), true)
+        val userAnswers = emptyUserAnswers.setValue(
+          AddHouseConsignmentAdditionalReferenceNumberYesNoPage(hcIndex, additionalReferenceIndex),
+          true
+        )
 
         navigator
-          .nextPage(AddHouseConsignmentAdditionalReferenceNumberYesNoPage(hcIndex, additionalReferenceIndex), additionalReferenceMode, userAnswers)
+          .nextPage(
+            AddHouseConsignmentAdditionalReferenceNumberYesNoPage(hcIndex, additionalReferenceIndex),
+            additionalReferenceMode,
+            userAnswers
+          )
           .mustEqual(
             controllers.houseConsignment.index.additionalReference.routes.AdditionalReferenceNumberController
               .onPageLoad(arrivalId, houseConsignmentMode, additionalReferenceMode, hcIndex, additionalReferenceIndex)
@@ -106,10 +141,17 @@ class AdditionalReferenceNavigatorSpec extends SpecBase with ScalaCheckPropertyC
 
       "must go from AdditionalReferenceNumberYesNoPage to AddAnotherAdditionalReference page when No is selected" in {
 
-        val userAnswers = emptyUserAnswers.setValue(AddHouseConsignmentAdditionalReferenceNumberYesNoPage(hcIndex, additionalReferenceIndex), false)
+        val userAnswers = emptyUserAnswers.setValue(
+          AddHouseConsignmentAdditionalReferenceNumberYesNoPage(hcIndex, additionalReferenceIndex),
+          false
+        )
 
         navigator
-          .nextPage(AddHouseConsignmentAdditionalReferenceNumberYesNoPage(hcIndex, additionalReferenceIndex), additionalReferenceMode, userAnswers)
+          .nextPage(
+            AddHouseConsignmentAdditionalReferenceNumberYesNoPage(hcIndex, additionalReferenceIndex),
+            additionalReferenceMode,
+            userAnswers
+          )
           .mustEqual(
             controllers.houseConsignment.index.additionalReference.routes.AddAnotherAdditionalReferenceController
               .onPageLoad(arrivalId, houseConsignmentMode, hcIndex)
@@ -118,4 +160,5 @@ class AdditionalReferenceNavigatorSpec extends SpecBase with ScalaCheckPropertyC
 
     }
   }
+
 }

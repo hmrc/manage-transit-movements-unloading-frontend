@@ -24,7 +24,8 @@ import pages.sections.additionalReference.AdditionalReferencesSection
 import play.api.mvc.Call
 import viewModels.{AddAnotherViewModel, ListItem}
 
-case class AddAnotherAdditionalReferenceViewModel(listItems: Seq[ListItem], onSubmitCall: Call, nextIndex: Index) extends AddAnotherViewModel {
+case class AddAnotherAdditionalReferenceViewModel(listItems: Seq[ListItem], onSubmitCall: Call, nextIndex: Index)
+    extends AddAnotherViewModel {
   override val prefix: String = "additionalReference.index.addAnotherAdditionalReference"
 
   override def maxCount(implicit config: FrontendAppConfig): Int = config.maxAdditionalReferences
@@ -39,16 +40,18 @@ object AddAnotherAdditionalReferenceViewModel {
       val array = userAnswers.get(AdditionalReferencesSection)
 
       val listItems = array
-        .flatMapWithIndex {
-          case (_, additionalReferenceIndex) =>
-            AdditionalReference(userAnswers, additionalReferenceIndex).map {
-              additionalReference =>
-                ListItem(
-                  name = additionalReference.forAddAnotherDisplay,
-                  changeUrl = None,
-                  removeUrl = Some(routes.RemoveAdditionalReferenceYesNoController.onPageLoad(arrivalId, additionalReferenceIndex, mode).url)
-                )
-            }
+        .flatMapWithIndex { case (_, additionalReferenceIndex) =>
+          AdditionalReference(userAnswers, additionalReferenceIndex).map { additionalReference =>
+            ListItem(
+              name = additionalReference.forAddAnotherDisplay,
+              changeUrl = None,
+              removeUrl = Some(
+                routes.RemoveAdditionalReferenceYesNoController
+                  .onPageLoad(arrivalId, additionalReferenceIndex, mode)
+                  .url
+              )
+            )
+          }
         }
 
       new AddAnotherAdditionalReferenceViewModel(
@@ -57,5 +60,7 @@ object AddAnotherAdditionalReferenceViewModel {
         nextIndex = array.nextIndex
       )
     }
+
   }
+
 }

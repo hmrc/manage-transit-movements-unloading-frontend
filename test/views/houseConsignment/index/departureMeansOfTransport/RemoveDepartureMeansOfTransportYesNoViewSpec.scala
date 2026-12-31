@@ -32,23 +32,26 @@ class RemoveDepartureMeansOfTransportYesNoViewSpec extends YesNoViewBehaviours {
   override def applyView(form: Form[Boolean]): HtmlFormat.Appendable =
     injector
       .instanceOf[RemoveDepartureMeansOfTransportYesNoView]
-      .apply(form, mrn, arrivalId, mode, houseConsignmentIndex, transportMeansIndex, Some(insetText))(fakeRequest, messages)
+      .apply(form, mrn, arrivalId, mode, houseConsignmentIndex, transportMeansIndex, Some(insetText))(
+        fakeRequest,
+        messages
+      )
 
   override val prefix: String = "houseConsignment.index.departureMeansOfTransport.removeDepartureMeansOfTransportYesNo"
 
-  behave like pageWithTitle(transportMeansIndex.display)
+  behave.like(pageWithTitle(transportMeansIndex.display))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: $mrn")
+  behave.like(pageWithCaption(s"This notification is MRN: $mrn"))
 
-  behave like pageWithHeading(transportMeansIndex.display)
+  behave.like(pageWithHeading(transportMeansIndex.display))
 
-  behave like pageWithRadioItems(args = Seq(transportMeansIndex.display))
+  behave.like(pageWithRadioItems(args = Seq(transportMeansIndex.display)))
 
-  behave like pageWithInsetText(insetText)
+  behave.like(pageWithInsetText(insetText))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 
   "when inset text undefined" - {
     val view = injector
@@ -56,6 +59,7 @@ class RemoveDepartureMeansOfTransportYesNoViewSpec extends YesNoViewBehaviours {
       .apply(form, mrn, arrivalId, mode, houseConsignmentIndex, transportMeansIndex, None)(fakeRequest, messages)
     val doc = parseView(view)
 
-    behave like pageWithoutInsetText(doc)
+    behave.like(pageWithoutInsetText(doc))
   }
+
 }

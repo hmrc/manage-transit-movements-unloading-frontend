@@ -29,4 +29,5 @@ class IncidentCodePageSpec extends PageBehaviours {
 
     beRemovable[Incident](IncidentCodePage(index))
   }
+
 }

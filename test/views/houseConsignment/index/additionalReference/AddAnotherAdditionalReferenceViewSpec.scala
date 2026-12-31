@@ -51,30 +51,51 @@ class AddAnotherAdditionalReferenceViewSpec extends ListWithActionsViewBehaviour
   override def applyMaxedOutView: HtmlFormat.Appendable =
     injector
       .instanceOf[AddAnotherAdditionalReferenceView]
-      .apply(formProvider(maxedOutViewModel), mrn, arrivalId, maxedOutViewModel)(fakeRequest, messages, frontendAppConfig)
+      .apply(formProvider(maxedOutViewModel), mrn, arrivalId, maxedOutViewModel)(
+        fakeRequest,
+        messages,
+        frontendAppConfig
+      )
 
   override val prefix: String = "houseConsignment.index.additionalReference.addAnotherAdditionalReference"
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithContent("p", messages(s"$prefix.paragraph", houseConsignmentIndex))
+  behave.like(pageWithContent("p", messages(s"$prefix.paragraph", houseConsignmentIndex)))
 
-  behave like pageWithMoreItemsAllowed(notMaxedOutViewModel.count, houseConsignmentIndex)(notMaxedOutViewModel.count, houseConsignmentIndex)
+  behave.like(
+    pageWithMoreItemsAllowed(notMaxedOutViewModel.count, houseConsignmentIndex)(
+      notMaxedOutViewModel.count,
+      houseConsignmentIndex
+    )
+  )
 
-  behave like pageWithItemsMaxedOut(maxedOutViewModel.count, houseConsignmentIndex)(maxedOutViewModel.count, houseConsignmentIndex)
+  behave.like(
+    pageWithItemsMaxedOut(maxedOutViewModel.count, houseConsignmentIndex)(
+      maxedOutViewModel.count,
+      houseConsignmentIndex
+    )
+  )
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 
   "page with no items" - {
 
     val doc = parseView(applyNoItemsView)
 
-    behave like pageWithTitle(doc, s"$prefix.empty", noItemsViewModel.count, houseConsignmentIndex)
+    behave.like(pageWithTitle(doc, s"$prefix.empty", noItemsViewModel.count, houseConsignmentIndex))
 
-    behave like pageWithHeading(doc, s"$prefix.empty", noItemsViewModel.count, houseConsignmentIndex)
+    behave.like(pageWithHeading(doc, s"$prefix.empty", noItemsViewModel.count, houseConsignmentIndex))
 
-    behave like pageWithRadioItems(document = doc, legendIsHeading = false, args = Seq(noItemsViewModel.count, houseConsignmentIndex))
+    behave.like(
+      pageWithRadioItems(
+        document = doc,
+        legendIsHeading = false,
+        args = Seq(noItemsViewModel.count, houseConsignmentIndex)
+      )
+    )
   }
+
 }

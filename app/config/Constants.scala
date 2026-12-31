@@ -30,4 +30,5 @@ object Constants {
   object MeansOfTransportIdentification {
     val UnknownIdentification = "99"
   }
+
 }

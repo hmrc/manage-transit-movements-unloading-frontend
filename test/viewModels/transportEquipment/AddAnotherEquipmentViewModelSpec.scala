@@ -28,142 +28,135 @@ import pages.transportEquipment.index.AddContainerIdentificationNumberYesNoPage
 import viewModels.ListItem
 import viewModels.transportEquipment.AddAnotherEquipmentViewModel.AddAnotherEquipmentViewModelProvider
 
-class AddAnotherEquipmentViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with Generators with ScalaCheckPropertyChecks {
+class AddAnotherEquipmentViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with Generators
+    with ScalaCheckPropertyChecks {
 
   "AddAnotherEquipmentViewModelSpec" - {
     "list items" - {
 
       "when empty user answers" - {
-        "must return empty list of list items" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val userAnswers = emptyUserAnswers
+        "must return empty list of list items" in
+          forAll(arbitrary[Mode]) { mode =>
+            val userAnswers = emptyUserAnswers
 
-              val result = new AddAnotherEquipmentViewModelProvider().apply(userAnswers, arrivalId, mode)
-              result.listItems mustEqual Nil
-              result.title mustEqual "You have added 0 transport equipment"
-              result.heading mustEqual "You have added 0 transport equipment"
-              result.legend mustEqual "Do you want to add any transport equipment?"
-              result.maxLimitLabel mustEqual "You cannot add any more transport equipment. To add another, you need to remove one first."
-              result.nextIndex mustEqual Index(0)
+            val result = new AddAnotherEquipmentViewModelProvider().apply(userAnswers, arrivalId, mode)
+            result.listItems mustEqual Nil
+            result.title mustEqual "You have added 0 transport equipment"
+            result.heading mustEqual "You have added 0 transport equipment"
+            result.legend mustEqual "Do you want to add any transport equipment?"
+            result.maxLimitLabel mustEqual "You cannot add any more transport equipment. To add another, you need to remove one first."
+            result.nextIndex mustEqual Index(0)
           }
-        }
       }
 
       "must get list items" - {
 
-        "when there is one transport equipment - with container id" in {
-          forAll(arbitrary[Mode], Gen.alphaNumStr) {
-            (mode, containerId) =>
-              val userAnswers = emptyUserAnswers
-                .setValue(ContainerIdentificationNumberPage(Index(0)), containerId)
-                .setValue(AddContainerIdentificationNumberYesNoPage(Index(0)), true)
+        "when there is one transport equipment - with container id" in
+          forAll(arbitrary[Mode], Gen.alphaNumStr) { (mode, containerId) =>
+            val userAnswers = emptyUserAnswers
+              .setValue(ContainerIdentificationNumberPage(Index(0)), containerId)
+              .setValue(AddContainerIdentificationNumberYesNoPage(Index(0)), true)
 
-              val result = new AddAnotherEquipmentViewModelProvider().apply(userAnswers, arrivalId, mode)
+            val result = new AddAnotherEquipmentViewModelProvider().apply(userAnswers, arrivalId, mode)
 
-              result.listItems.length mustEqual 1
-              result.listItems.head.name mustEqual s"Transport Equipment 1 - Container $containerId"
-              result.title mustEqual "You have added 1 transport equipment"
-              result.heading mustEqual "You have added 1 transport equipment"
-              result.legend mustEqual "Do you want to add any other transport equipment?"
-              result.maxLimitLabel mustEqual "You cannot add any more transport equipment. To add another, you need to remove one first."
-              result.nextIndex mustEqual Index(1)
+            result.listItems.length mustEqual 1
+            result.listItems.head.name mustEqual s"Transport Equipment 1 - Container $containerId"
+            result.title mustEqual "You have added 1 transport equipment"
+            result.heading mustEqual "You have added 1 transport equipment"
+            result.legend mustEqual "Do you want to add any other transport equipment?"
+            result.maxLimitLabel mustEqual "You cannot add any more transport equipment. To add another, you need to remove one first."
+            result.nextIndex mustEqual Index(1)
           }
-        }
 
-        "when there is one transport equipment - without container id" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AddContainerIdentificationNumberYesNoPage(Index(0)), false)
+        "when there is one transport equipment - without container id" in
+          forAll(arbitrary[Mode]) { mode =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AddContainerIdentificationNumberYesNoPage(Index(0)), false)
 
-              val result = new AddAnotherEquipmentViewModelProvider().apply(userAnswers, arrivalId, mode)
+            val result = new AddAnotherEquipmentViewModelProvider().apply(userAnswers, arrivalId, mode)
 
-              result.listItems.length mustEqual 1
-              result.listItems.head.name mustEqual s"Transport Equipment 1"
-              result.title mustEqual "You have added 1 transport equipment"
-              result.heading mustEqual "You have added 1 transport equipment"
-              result.legend mustEqual "Do you want to add any other transport equipment?"
-              result.maxLimitLabel mustEqual "You cannot add any more transport equipment. To add another, you need to remove one first."
-              result.nextIndex mustEqual Index(1)
+            result.listItems.length mustEqual 1
+            result.listItems.head.name mustEqual s"Transport Equipment 1"
+            result.title mustEqual "You have added 1 transport equipment"
+            result.heading mustEqual "You have added 1 transport equipment"
+            result.legend mustEqual "Do you want to add any other transport equipment?"
+            result.maxLimitLabel mustEqual "You cannot add any more transport equipment. To add another, you need to remove one first."
+            result.nextIndex mustEqual Index(1)
           }
-        }
 
-        "when there are multiple transport equipment" in {
-          forAll(arbitrary[Mode], Gen.alphaNumStr) {
-            (mode, containerId) =>
-              val userAnswers = emptyUserAnswers
-                .setValue(ContainerIdentificationNumberPage(Index(0)), containerId)
-                .setValue(AddContainerIdentificationNumberYesNoPage(Index(0)), true)
-                .setValue(ContainerIdentificationNumberPage(Index(1)), containerId)
-                .setValue(AddContainerIdentificationNumberYesNoPage(Index(1)), true)
+        "when there are multiple transport equipment" in
+          forAll(arbitrary[Mode], Gen.alphaNumStr) { (mode, containerId) =>
+            val userAnswers = emptyUserAnswers
+              .setValue(ContainerIdentificationNumberPage(Index(0)), containerId)
+              .setValue(AddContainerIdentificationNumberYesNoPage(Index(0)), true)
+              .setValue(ContainerIdentificationNumberPage(Index(1)), containerId)
+              .setValue(AddContainerIdentificationNumberYesNoPage(Index(1)), true)
 
-              val result = new AddAnotherEquipmentViewModelProvider().apply(userAnswers, arrivalId, mode)
-              result.listItems.length mustEqual 2
-              result.title mustEqual s"You have added 2 transport equipment"
-              result.heading mustEqual s"You have added 2 transport equipment"
-              result.legend mustEqual "Do you want to add any other transport equipment?"
-              result.maxLimitLabel mustEqual "You cannot add any more transport equipment. To add another, you need to remove one first."
-              result.nextIndex mustEqual Index(2)
+            val result = new AddAnotherEquipmentViewModelProvider().apply(userAnswers, arrivalId, mode)
+            result.listItems.length mustEqual 2
+            result.title mustEqual s"You have added 2 transport equipment"
+            result.heading mustEqual s"You have added 2 transport equipment"
+            result.legend mustEqual "Do you want to add any other transport equipment?"
+            result.maxLimitLabel mustEqual "You cannot add any more transport equipment. To add another, you need to remove one first."
+            result.nextIndex mustEqual Index(2)
           }
-        }
 
-        "when one has been removed" in {
-          forAll(arbitrary[Mode], Gen.alphaNumStr) {
-            (mode, containerId) =>
-              val userAnswers = emptyUserAnswers
-                .setValue(ContainerIdentificationNumberPage(Index(0)), containerId)
-                .setValue(AddContainerIdentificationNumberYesNoPage(Index(0)), true)
-                .setRemoved(TransportEquipmentSection(Index(1)))
-                .setValue(ContainerIdentificationNumberPage(Index(2)), containerId)
-                .setValue(AddContainerIdentificationNumberYesNoPage(Index(2)), true)
+        "when one has been removed" in
+          forAll(arbitrary[Mode], Gen.alphaNumStr) { (mode, containerId) =>
+            val userAnswers = emptyUserAnswers
+              .setValue(ContainerIdentificationNumberPage(Index(0)), containerId)
+              .setValue(AddContainerIdentificationNumberYesNoPage(Index(0)), true)
+              .setRemoved(TransportEquipmentSection(Index(1)))
+              .setValue(ContainerIdentificationNumberPage(Index(2)), containerId)
+              .setValue(AddContainerIdentificationNumberYesNoPage(Index(2)), true)
 
-              val result = new AddAnotherEquipmentViewModelProvider().apply(userAnswers, arrivalId, mode)
-              result.listItems.length mustEqual 2
-              result.title mustEqual s"You have added 2 transport equipment"
-              result.heading mustEqual s"You have added 2 transport equipment"
-              result.legend mustEqual "Do you want to add any other transport equipment?"
-              result.maxLimitLabel mustEqual "You cannot add any more transport equipment. To add another, you need to remove one first."
-              result.nextIndex mustEqual Index(3) // take 'removed item' into account when calculating the next index
+            val result = new AddAnotherEquipmentViewModelProvider().apply(userAnswers, arrivalId, mode)
+            result.listItems.length mustEqual 2
+            result.title mustEqual s"You have added 2 transport equipment"
+            result.heading mustEqual s"You have added 2 transport equipment"
+            result.legend mustEqual "Do you want to add any other transport equipment?"
+            result.maxLimitLabel mustEqual "You cannot add any more transport equipment. To add another, you need to remove one first."
+            result.nextIndex mustEqual Index(3) // take 'removed item' into account when calculating the next index
           }
-        }
 
-        "and show change and remove links" in {
-          forAll(arbitrary[Mode], Gen.alphaNumStr) {
-            (mode, containerId) =>
-              val userAnswers = emptyUserAnswers
-                .setValue(ContainerIdentificationNumberPage(Index(0)), containerId)
-                .setValue(AddContainerIdentificationNumberYesNoPage(Index(0)), true)
-                .setValue(ContainerIdentificationNumberPage(Index(1)), containerId)
-                .setValue(AddContainerIdentificationNumberYesNoPage(Index(1)), true)
+        "and show change and remove links" in
+          forAll(arbitrary[Mode], Gen.alphaNumStr) { (mode, containerId) =>
+            val userAnswers = emptyUserAnswers
+              .setValue(ContainerIdentificationNumberPage(Index(0)), containerId)
+              .setValue(AddContainerIdentificationNumberYesNoPage(Index(0)), true)
+              .setValue(ContainerIdentificationNumberPage(Index(1)), containerId)
+              .setValue(AddContainerIdentificationNumberYesNoPage(Index(1)), true)
 
-              val result = new AddAnotherEquipmentViewModelProvider().apply(userAnswers, arrivalId, mode)
+            val result = new AddAnotherEquipmentViewModelProvider().apply(userAnswers, arrivalId, mode)
 
-              result.listItems mustEqual Seq(
-                ListItem(
-                  name = s"Transport Equipment 1 - Container $containerId",
-                  changeUrl = None,
-                  removeUrl = Some(
-                    controllers.transportEquipment.index.routes.RemoveTransportEquipmentYesNoController
-                      .onPageLoad(arrivalId, mode, Index(0))
-                      .url
-                  )
-                ),
-                ListItem(
-                  name = s"Transport Equipment 2 - Container $containerId",
-                  changeUrl = None,
-                  removeUrl = Some(
-                    controllers.transportEquipment.index.routes.RemoveTransportEquipmentYesNoController
-                      .onPageLoad(arrivalId, mode, Index(1))
-                      .url
-                  )
+            result.listItems mustEqual Seq(
+              ListItem(
+                name = s"Transport Equipment 1 - Container $containerId",
+                changeUrl = None,
+                removeUrl = Some(
+                  controllers.transportEquipment.index.routes.RemoveTransportEquipmentYesNoController
+                    .onPageLoad(arrivalId, mode, Index(0))
+                    .url
+                )
+              ),
+              ListItem(
+                name = s"Transport Equipment 2 - Container $containerId",
+                changeUrl = None,
+                removeUrl = Some(
+                  controllers.transportEquipment.index.routes.RemoveTransportEquipmentYesNoController
+                    .onPageLoad(arrivalId, mode, Index(1))
+                    .url
                 )
               )
+            )
 
-              result.nextIndex mustEqual Index(2)
+            result.nextIndex mustEqual Index(2)
           }
-        }
       }
     }
   }
+
 }

@@ -28,20 +28,23 @@ import play.api.mvc.Call
 import viewModels.{AddAnotherViewModel, ListItem}
 
 case class AddAnotherDocumentViewModel(
-  listItems: Seq[ListItem],
-  onSubmitCall: Call,
-  nextIndex: Index,
-  documents: ConsignmentLevelDocuments,
-  allowMore: Boolean
+    listItems: Seq[ListItem],
+    onSubmitCall: Call,
+    nextIndex: Index,
+    documents: ConsignmentLevelDocuments,
+    allowMore: Boolean
 ) extends AddAnotherViewModel {
 
   override val prefix: String = "document.addAnotherDocument"
 
-  override def maxCount(implicit config: FrontendAppConfig): Int = config.maxSupportingDocumentsConsignment + config.maxTransportDocumentsConsignment
+  override def maxCount(implicit config: FrontendAppConfig): Int =
+    config.maxSupportingDocumentsConsignment + config.maxTransportDocumentsConsignment
 
   override def maxLimitLabel(implicit messages: Messages): String = messages(s"$prefix.maxLimit.label")
 
-  def maxLimitLabelForType(implicit config: FrontendAppConfig, messages: Messages): Option[String] = Documents.maxLimitLabelForType(documents, prefix)
+  def maxLimitLabelForType(implicit config: FrontendAppConfig, messages: Messages): Option[String] =
+    Documents.maxLimitLabelForType(documents, prefix)
+
 }
 
 object AddAnotherDocumentViewModel {
@@ -49,28 +52,26 @@ object AddAnotherDocumentViewModel {
   class AddAnotherDocumentViewModelProvider {
 
     def apply(
-      userAnswers: UserAnswers,
-      arrivalId: ArrivalId,
-      mode: Mode
+        userAnswers: UserAnswers,
+        arrivalId: ArrivalId,
+        mode: Mode
     )(implicit config: FrontendAppConfig): AddAnotherDocumentViewModel = {
 
       val documents = userAnswers.get(DocumentsSection)
 
-      val listItems = documents.mapWithIndex {
-        case (_, index) =>
-          userAnswers.get(TypePage(index)).map(_.`type`).flatMap {
-            case Previous =>
-              None
-            case _ =>
-              Document(userAnswers, index).map {
-                document =>
-                  ListItem(
-                    name = document.forDisplay,
-                    changeUrl = None,
-                    removeUrl = Some(routes.RemoveDocumentYesNoController.onPageLoad(arrivalId, mode, index).url)
-                  )
-              }
-          }
+      val listItems = documents.mapWithIndex { case (_, index) =>
+        userAnswers.get(TypePage(index)).map(_.`type`).flatMap {
+          case Previous =>
+            None
+          case _ =>
+            Document(userAnswers, index).map { document =>
+              ListItem(
+                name = document.forDisplay,
+                changeUrl = None,
+                removeUrl = Some(routes.RemoveDocumentYesNoController.onPageLoad(arrivalId, mode, index).url)
+              )
+            }
+        }
       }.flatten
 
       val consignmentLevelDocuments = ConsignmentLevelDocuments(userAnswers)
@@ -83,5 +84,7 @@ object AddAnotherDocumentViewModel {
         allowMore = consignmentLevelDocuments.canAddMore
       )
     }
+
   }
+
 }

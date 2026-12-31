@@ -30,7 +30,9 @@ import scala.concurrent.{ExecutionContext, Future}
 
 class UnloadingPermissionMessageService @Inject() (arrivalMovementConnector: ArrivalMovementConnector) {
 
-  private def getMessages(arrivalId: ArrivalId)(implicit ec: ExecutionContext, hc: HeaderCarrier): Future[List[MessageMetaData]] =
+  private def getMessages(
+      arrivalId: ArrivalId
+  )(implicit ec: ExecutionContext, hc: HeaderCarrier): Future[List[MessageMetaData]] =
     arrivalMovementConnector
       .getMessageMetaData(arrivalId)
       .map {
@@ -40,12 +42,14 @@ class UnloadingPermissionMessageService @Inject() (arrivalMovementConnector: Arr
       }
 
   private def getMessageMetaData(
-    arrivalId: ArrivalId,
-    messageType: ArrivalMessageType
+      arrivalId: ArrivalId,
+      messageType: ArrivalMessageType
   )(implicit ec: ExecutionContext, hc: HeaderCarrier): Future[Option[MessageMetaData]] =
     getMessages(arrivalId).map(_.find(_.messageType == messageType))
 
-  def canSubmitUnloadingRemarks(arrivalId: ArrivalId)(implicit ec: ExecutionContext, hc: HeaderCarrier): Future[Boolean] =
+  def canSubmitUnloadingRemarks(
+      arrivalId: ArrivalId
+  )(implicit ec: ExecutionContext, hc: HeaderCarrier): Future[Boolean] =
     getMessages(arrivalId).map {
       _.map(_.messageType) match {
         case UnloadingPermission :: _                                  => true
@@ -61,19 +65,20 @@ class UnloadingPermissionMessageService @Inject() (arrivalMovementConnector: Arr
     getMessage[CC044CType](arrivalId, UnloadingRemarks)
 
   def getMessageId(
-    arrivalId: ArrivalId,
-    messageType: ArrivalMessageType
+      arrivalId: ArrivalId,
+      messageType: ArrivalMessageType
   )(implicit ec: ExecutionContext, hc: HeaderCarrier): Future[Option[String]] =
     getMessageMetaData(arrivalId, messageType).map(_.map(_.id))
 
   private def getMessage[T](
-    arrivalId: ArrivalId,
-    messageType: ArrivalMessageType
+      arrivalId: ArrivalId,
+      messageType: ArrivalMessageType
   )(implicit ec: ExecutionContext, hc: HeaderCarrier, format: XMLFormat[T]): Future[Option[T]] =
     (
       for {
         messageMetaData <- OptionT(getMessageMetaData(arrivalId, messageType))
-        message         <- OptionT.liftF(arrivalMovementConnector.getMessage(arrivalId, messageMetaData.id).map(fromXML[T](_)))
+        message <- OptionT.liftF(arrivalMovementConnector.getMessage(arrivalId, messageMetaData.id).map(fromXML[T](_)))
       } yield message
     ).value
+
 }

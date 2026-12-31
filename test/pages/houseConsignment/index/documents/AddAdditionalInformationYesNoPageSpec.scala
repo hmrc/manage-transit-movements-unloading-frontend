@@ -31,30 +31,28 @@ class AddAdditionalInformationYesNoPageSpec extends PageBehaviours {
   }
 
   "cleanup" - {
-    "must remove additional information when no selected" in {
-      forAll(Gen.alphaNumStr) {
-        value =>
-          val userAnswers = emptyUserAnswers
-            .setValue(AddAdditionalInformationYesNoPage(houseConsignmentIndex, documentIndex), true)
-            .setValue(AdditionalInformationPage(houseConsignmentIndex, documentIndex), value)
+    "must remove additional information when no selected" in
+      forAll(Gen.alphaNumStr) { value =>
+        val userAnswers = emptyUserAnswers
+          .setValue(AddAdditionalInformationYesNoPage(houseConsignmentIndex, documentIndex), true)
+          .setValue(AdditionalInformationPage(houseConsignmentIndex, documentIndex), value)
 
-          val result = userAnswers.setValue(AddAdditionalInformationYesNoPage(houseConsignmentIndex, documentIndex), false)
+        val result =
+          userAnswers.setValue(AddAdditionalInformationYesNoPage(houseConsignmentIndex, documentIndex), false)
 
-          result.get(AdditionalInformationPage(houseConsignmentIndex, documentIndex)) must not be defined
+        result.get(AdditionalInformationPage(houseConsignmentIndex, documentIndex)) must not be defined
       }
-    }
 
-    "must keep additional information when yes selected" in {
-      forAll(Gen.alphaNumStr) {
-        value =>
-          val userAnswers = emptyUserAnswers
-            .setValue(AddAdditionalInformationYesNoPage(houseConsignmentIndex, documentIndex), true)
-            .setValue(AdditionalInformationPage(houseConsignmentIndex, documentIndex), value)
+    "must keep additional information when yes selected" in
+      forAll(Gen.alphaNumStr) { value =>
+        val userAnswers = emptyUserAnswers
+          .setValue(AddAdditionalInformationYesNoPage(houseConsignmentIndex, documentIndex), true)
+          .setValue(AdditionalInformationPage(houseConsignmentIndex, documentIndex), value)
 
-          val result = userAnswers.setValue(AddAdditionalInformationYesNoPage(houseConsignmentIndex, documentIndex), true)
+        val result = userAnswers.setValue(AddAdditionalInformationYesNoPage(houseConsignmentIndex, documentIndex), true)
 
-          result.get(AdditionalInformationPage(houseConsignmentIndex, documentIndex)) mustBe defined
+        result.get(AdditionalInformationPage(houseConsignmentIndex, documentIndex)) mustBe defined
       }
-    }
   }
+
 }

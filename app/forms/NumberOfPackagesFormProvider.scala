@@ -26,7 +26,12 @@ class NumberOfPackagesFormProvider @Inject() extends Mappings {
 
   def apply(prefix: String, minimum: BigInt = 0, args: Seq[String] = Seq.empty): Form[BigInt] =
     Form(
-      "value" -> bigInt(s"$prefix.error.required", s"$prefix.error.wholeNumber", s"$prefix.error.nonNumeric", args = args)
+      "value" -> bigInt(
+        s"$prefix.error.required",
+        s"$prefix.error.wholeNumber",
+        s"$prefix.error.nonNumeric",
+        args = args
+      )
         .verifying(
           StopOnFirstFail[BigInt](
             minimumValue(minimum, s"$prefix.error.negative"),
@@ -34,4 +39,5 @@ class NumberOfPackagesFormProvider @Inject() extends Mappings {
           )
         )
     )
+
 }

@@ -27,44 +27,58 @@ class CannotSendUnloadingRemarksViewSpec extends FeedbackViewBehaviours {
   override def view: HtmlFormat.Appendable =
     injector
       .instanceOf[CannotSendUnloadingRemarksView]
-      .apply(mrn, arrivalId, CannotSendUnloadingRemarksViewModel(CustomsOffice("id", "name", "countryId", None), "GB000060"))(fakeRequest, messages)
+      .apply(
+        mrn,
+        arrivalId,
+        CannotSendUnloadingRemarksViewModel(CustomsOffice("id", "name", "countryId", None), "GB000060")
+      )(fakeRequest, messages)
 
   override val prefix: String = "cannotSendUnloadingRemarks"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithoutHint()
+  behave.like(pageWithoutHint())
 
-  behave like pageWithContent(
-    "p",
-    s"This may be because the unloading remarks have already been sent or the office of destination has rejected the notification."
+  behave.like(
+    pageWithContent(
+      "p",
+      s"This may be because the unloading remarks have already been sent or the office of destination has rejected the notification."
+    )
   )
 
-  behave like pageWithLink(
-    id = "viewStatus",
-    expectedText = "View the status of this notification",
-    expectedHref = "http://localhost:9485/manage-transit-movements/view-arrival-notifications"
+  behave.like(
+    pageWithLink(
+      id = "viewStatus",
+      expectedText = "View the status of this notification",
+      expectedHref = "http://localhost:9485/manage-transit-movements/view-arrival-notifications"
+    )
   )
 
-  behave like pageWithFeedback()
+  behave.like(pageWithFeedback())
 
   "Customs office with a name and no telephone" - {
     val view = injector
       .instanceOf[CannotSendUnloadingRemarksView]
-      .apply(mrn, arrivalId, CannotSendUnloadingRemarksViewModel(CustomsOffice("id", "OfficeName", "countryId", None), "GB000060"))(fakeRequest, messages)
+      .apply(
+        mrn,
+        arrivalId,
+        CannotSendUnloadingRemarksViewModel(CustomsOffice("id", "OfficeName", "countryId", None), "GB000060")
+      )(fakeRequest, messages)
 
     val doc = parseView(view)
 
-    behave like pageWithContent(
-      doc,
-      "p",
-      s"If you have any questions, contact Customs at OfficeName."
+    behave.like(
+      pageWithContent(
+        doc,
+        "p",
+        s"If you have any questions, contact Customs at OfficeName."
+      )
     )
 
   }
@@ -72,14 +86,20 @@ class CannotSendUnloadingRemarksViewSpec extends FeedbackViewBehaviours {
   "Customs office with no name and a telephone" - {
     val view = injector
       .instanceOf[CannotSendUnloadingRemarksView]
-      .apply(mrn, arrivalId, CannotSendUnloadingRemarksViewModel(CustomsOffice("id", "", "countryId", Some("12234")), "GB000060"))(fakeRequest, messages)
+      .apply(
+        mrn,
+        arrivalId,
+        CannotSendUnloadingRemarksViewModel(CustomsOffice("id", "", "countryId", Some("12234")), "GB000060")
+      )(fakeRequest, messages)
 
     val doc = parseView(view)
 
-    behave like pageWithContent(
-      doc,
-      "p",
-      s"If you have any questions, contact Customs office id on 12234."
+    behave.like(
+      pageWithContent(
+        doc,
+        "p",
+        s"If you have any questions, contact Customs office id on 12234."
+      )
     )
 
   }
@@ -87,14 +107,20 @@ class CannotSendUnloadingRemarksViewSpec extends FeedbackViewBehaviours {
   "Customs office with no name and no telephone" - {
     val view = injector
       .instanceOf[CannotSendUnloadingRemarksView]
-      .apply(mrn, arrivalId, CannotSendUnloadingRemarksViewModel(CustomsOffice("id", "", "countryId", None), "GB000060"))(fakeRequest, messages)
+      .apply(
+        mrn,
+        arrivalId,
+        CannotSendUnloadingRemarksViewModel(CustomsOffice("id", "", "countryId", None), "GB000060")
+      )(fakeRequest, messages)
 
     val doc = parseView(view)
 
-    behave like pageWithContent(
-      doc,
-      "p",
-      s"If you have any questions, contact Customs office GB000060."
+    behave.like(
+      pageWithContent(
+        doc,
+        "p",
+        s"If you have any questions, contact Customs office GB000060."
+      )
     )
 
   }

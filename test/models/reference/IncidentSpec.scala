@@ -29,66 +29,57 @@ class IncidentSpec extends SpecBase with ScalaCheckPropertyChecks with Generator
 
   "Incident" - {
 
-    "must serialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val value = Incident(code, description)
-          Json.toJson(value) mustEqual Json.parse(s"""
-              |{
-              |  "code": "$code",
-              |  "description": "$description"
-              |}
-              |""".stripMargin)
+    "must serialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val value = Incident(code, description)
+        Json.toJson(value) mustEqual Json.parse(s"""
+                                                   |{
+                                                   |  "code": "$code",
+                                                   |  "description": "$description"
+                                                   |}
+                                                   |""".stripMargin)
       }
-    }
 
     "must deserialise" - {
-      "when reading from mongo" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (code, description) =>
-            val value = Incident(code, description)
-            Json
-              .parse(s"""
-                   |{
-                   |  "code": "$code",
-                   |  "description": "$description"
-                   |}
-                   |""".stripMargin)
-              .as[Incident] mustEqual value
-        }
-      }
-
-      "when reading from reference data" in {
-
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (code, description) =>
-            val value = Incident(code, description)
-            Json
-              .parse(s"""
-                         |{
-                         |  "key": "$code",
-                         |  "value": "$description"
-                         |}
-                         |""".stripMargin)
-              .as[Incident](Incident.reads) mustEqual value
+      "when reading from mongo" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+          val value = Incident(code, description)
+          Json
+            .parse(s"""
+                      |{
+                      |  "code": "$code",
+                      |  "description": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[Incident] mustEqual value
         }
 
-      }
+      "when reading from reference data" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+          val value = Incident(code, description)
+          Json
+            .parse(s"""
+                      |{
+                      |  "key": "$code",
+                      |  "value": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[Incident](Incident.reads) mustEqual value
+        }
+
     }
 
-    "must convert to select item" in {
-      forAll(arbitrary[Incident], arbitrary[Boolean]) {
-        (value, selected) =>
-          value.toSelectItem(selected) mustEqual SelectItem(Some(value.code), s"${value.code} - ${value.description}", selected)
+    "must convert to select item" in
+      forAll(arbitrary[Incident], arbitrary[Boolean]) { (value, selected) =>
+        value.toSelectItem(selected) mustEqual SelectItem(
+          Some(value.code),
+          s"${value.code} - ${value.description}",
+          selected
+        )
       }
-    }
 
-    "must format as string" in {
-      forAll(arbitrary[Incident]) {
-        value =>
-          value.toString mustEqual s"${value.code} - ${value.description}"
-      }
-    }
+    "must format as string" in
+      forAll(arbitrary[Incident])(value => value.toString mustEqual s"${value.code} - ${value.description}")
 
     "must order" in {
       val value1 = Incident("RS", "Serbia")

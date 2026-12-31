@@ -30,17 +30,27 @@ class PhotographExternalSealViewSpec extends ViewBehaviours {
 
   override val prefix: String = "photographExternalSeal"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This is for evidence that the seal on the outside of the container or freight vehicle has been checked.")
+  behave.like(
+    pageWithContent(
+      "p",
+      "This is for evidence that the seal on the outside of the container or freight vehicle has been checked."
+    )
+  )
 
-  behave like pageWithContent("p", s"You must keep the photograph in your records until at least 1 January ${expiryYear.toString}.")
+  behave.like(
+    pageWithContent(
+      "p",
+      s"You must keep the photograph in your records until at least 1 January ${expiryYear.toString}."
+    )
+  )
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

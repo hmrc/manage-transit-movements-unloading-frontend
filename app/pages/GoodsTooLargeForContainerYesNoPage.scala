@@ -39,4 +39,5 @@ case object GoodsTooLargeForContainerYesNoPage extends QuestionPage[Boolean] {
       case None =>
         super.cleanup(value, userAnswers)
     }
+
 }

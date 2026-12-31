@@ -34,16 +34,16 @@ class RemoveHouseConsignmentYesNoViewSpec extends YesNoViewBehaviours with Gener
 
   override val prefix: String = "houseConsignment.index.removeHouseConsignmentYesNo"
 
-  behave like pageWithTitle(houseConsignmentIndex.display)
+  behave.like(pageWithTitle(houseConsignmentIndex.display))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading(houseConsignmentIndex.display)
+  behave.like(pageWithHeading(houseConsignmentIndex.display))
 
-  behave like pageWithRadioItems(args = Seq(houseConsignmentIndex.display))
+  behave.like(pageWithRadioItems(args = Seq(houseConsignmentIndex.display)))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 
 }

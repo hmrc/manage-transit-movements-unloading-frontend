@@ -41,7 +41,14 @@ class GrossWeightControllerSpec extends SpecBase with AppWithDefaultMockFixtures
   private val mode           = NormalMode
 
   private val form =
-    formProvider(s"houseConsignment.index.grossWeight.$mode", decimalPlace, characterCount, isZeroAllowed = false, houseConsignmentIndex.display)
+    formProvider(
+      s"houseConsignment.index.grossWeight.$mode",
+      decimalPlace,
+      characterCount,
+      isZeroAllowed = false,
+      houseConsignmentIndex.display
+    )
+
   private val validAnswer = BigDecimal(123.45)
 
   private lazy val grossWeightAmountRoute =
@@ -90,7 +97,7 @@ class GrossWeightControllerSpec extends SpecBase with AppWithDefaultMockFixtures
     }
 
     "must redirect to the next page when valid data is submitted" in {
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       setExistingUserAnswers(emptyUserAnswers)
 
@@ -160,4 +167,5 @@ class GrossWeightControllerSpec extends SpecBase with AppWithDefaultMockFixtures
       redirectLocation(result).value mustEqual routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

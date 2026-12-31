@@ -33,9 +33,13 @@ import views.html.UnloadingGuidanceView
 
 import scala.concurrent.Future
 
-class UnloadingGuidanceControllerSpec extends SpecBase with Generators with AppWithDefaultMockFixtures with JsonMatchers {
+class UnloadingGuidanceControllerSpec
+    extends SpecBase
+    with Generators
+    with AppWithDefaultMockFixtures
+    with JsonMatchers {
 
-  lazy val unloadingGuidanceRoute: String                       = routes.UnloadingGuidanceController.onPageLoad(arrivalId).url
+  lazy val unloadingGuidanceRoute: String = routes.UnloadingGuidanceController.onPageLoad(arrivalId).url
   val mockViewModelProvider: UnloadingGuidanceViewModelProvider = mock[UnloadingGuidanceViewModelProvider]
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
@@ -46,7 +50,8 @@ class UnloadingGuidanceControllerSpec extends SpecBase with Generators with AppW
   "UnloadingGuidance Controller" - {
     "return OK and the correct view for a GET when message is Unloading Permission(IE043)" in {
 
-      when(mockUnloadingPermissionMessageService.getMessageId(any(), any())(any(), any())).thenReturn(Future.successful(Some(messageId)))
+      when(mockUnloadingPermissionMessageService.getMessageId(any(), any())(any(), any()))
+        .thenReturn(Future.successful(Some(messageId)))
 
       setExistingUserAnswers(
         emptyUserAnswers
@@ -189,4 +194,5 @@ class UnloadingGuidanceControllerSpec extends SpecBase with Generators with AppW
       redirectLocation(result).value mustEqual routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

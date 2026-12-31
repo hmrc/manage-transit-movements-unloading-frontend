@@ -30,10 +30,20 @@ class ItemsAdditionalReferenceNumberFormProvider @Inject() extends Mappings {
       "value" -> text(requiredError)
         .verifying(
           forms.StopOnFirstFail[String](
-            regexp(stringFieldRegexComma, "houseConsignment.index.items.additionalReference.additionalReferenceNumber.error.invalidCharacters"),
-            maxLength(maxAdditionalReferenceNumLength, "houseConsignment.index.items.additionalReference.additionalReferenceNumber.error.length"),
-            cl234Constraint(isDocumentInCL234, "houseConsignment.index.items.additionalReference.additionalReferenceNumber.error.cl234Constraint")
+            regexp(
+              stringFieldRegexComma,
+              "houseConsignment.index.items.additionalReference.additionalReferenceNumber.error.invalidCharacters"
+            ),
+            maxLength(
+              maxAdditionalReferenceNumLength,
+              "houseConsignment.index.items.additionalReference.additionalReferenceNumber.error.length"
+            ),
+            cl234Constraint(
+              isDocumentInCL234,
+              "houseConsignment.index.items.additionalReference.additionalReferenceNumber.error.cl234Constraint"
+            )
           )
         )
     )
+
 }

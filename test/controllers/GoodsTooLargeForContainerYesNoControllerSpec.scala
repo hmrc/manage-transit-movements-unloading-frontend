@@ -98,36 +98,36 @@ class GoodsTooLargeForContainerYesNoControllerSpec extends SpecBase with AppWith
     "must redirect to the next page when no is submitted and answer has changed" in {
       val jsonBeforeEverything = Json
         .parse(s"""
-             |{
-             |  "otherQuestions" : {
-             |    "newAuthYesNo" : true,
-             |    "revisedUnloadingProcedureConditionsYesNo" : true,
-             |    "foo" : "bar",
-             |    "otherThingsToReport" : "other things"
-             |  },
-             |  "someDummyTransformedData" : {
-             |    "foo" : "bar"
-             |  },
-             |  "someDummyDiscrepancies" : {
-             |    "foo" : "bar"
-             |  }
-             |}
-             |""".stripMargin)
+                  |{
+                  |  "otherQuestions" : {
+                  |    "newAuthYesNo" : true,
+                  |    "revisedUnloadingProcedureConditionsYesNo" : true,
+                  |    "foo" : "bar",
+                  |    "otherThingsToReport" : "other things"
+                  |  },
+                  |  "someDummyTransformedData" : {
+                  |    "foo" : "bar"
+                  |  },
+                  |  "someDummyDiscrepancies" : {
+                  |    "foo" : "bar"
+                  |  }
+                  |}
+                  |""".stripMargin)
         .as[JsObject]
 
       val jsonAfterTransformation = Json
         .parse(s"""
-             |{
-             |  "someDummyTransformedData" : {
-             |    "foo" : "bar"
-             |  },
-             |  "otherQuestions" : {
-             |    "newAuthYesNo" : true,
-             |    "revisedUnloadingProcedureConditionsYesNo" : true,
-             |    "goodsTooLargeForContainerYesNo" : false
-             |  }
-             |}
-             |""".stripMargin)
+                  |{
+                  |  "someDummyTransformedData" : {
+                  |    "foo" : "bar"
+                  |  },
+                  |  "otherQuestions" : {
+                  |    "newAuthYesNo" : true,
+                  |    "revisedUnloadingProcedureConditionsYesNo" : true,
+                  |    "goodsTooLargeForContainerYesNo" : false
+                  |  }
+                  |}
+                  |""".stripMargin)
         .as[JsObject]
 
       val userAnswers                    = emptyUserAnswers
@@ -139,7 +139,7 @@ class GoodsTooLargeForContainerYesNoControllerSpec extends SpecBase with AppWith
       when(mockUserAnswersService.retainAndTransform(any(), any())(any(), any()))
         .thenReturn(Future.successful(userAnswersAfterTransformation))
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, goodsTooLargeForContainerYesNoRoute)
         .withFormUrlEncodedBody(("value", "false"))
@@ -255,4 +255,5 @@ class GoodsTooLargeForContainerYesNoControllerSpec extends SpecBase with AppWith
       redirectLocation(result).value mustEqual routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

@@ -97,4 +97,5 @@ class OtherThingsToReportViewModelSpec extends SpecBase with AppWithDefaultMockF
       result.onSubmitCall.url mustEqual controllers.routes.OtherThingsToReportController.onSubmit(arrivalId, mode).url
     }
   }
+
 }

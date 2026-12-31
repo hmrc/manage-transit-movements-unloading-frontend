@@ -22,7 +22,11 @@ import models.{CheckMode, NormalMode}
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import viewModels.departureTransportMeans.IdentificationViewModel.IdentificationViewModelProvider
 
-class IdentificationModelSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class IdentificationModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "must create view model" - {
     "when NormalMode" in {
@@ -42,4 +46,5 @@ class IdentificationModelSpec extends SpecBase with AppWithDefaultMockFixtures w
       result.heading mustEqual "Which identification do you want to use for the new departure means of transport?"
     }
   }
+
 }

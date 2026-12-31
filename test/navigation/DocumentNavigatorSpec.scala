@@ -40,7 +40,9 @@ class DocumentNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with 
 
         navigator
           .nextPage(TypePage(documentIndex), mode, userAnswers)
-          .mustEqual(controllers.documents.routes.DocumentReferenceNumberController.onPageLoad(arrivalId, mode, documentIndex))
+          .mustEqual(
+            controllers.documents.routes.DocumentReferenceNumberController.onPageLoad(arrivalId, mode, documentIndex)
+          )
       }
 
       "must go from DocumentReferenceNumberPage to AddAdditionalInformationYesNoPage when Document Type is Support" in {
@@ -53,7 +55,10 @@ class DocumentNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with 
 
         navigator
           .nextPage(DocumentReferenceNumberPage(documentIndex), mode, userAnswers)
-          .mustEqual(controllers.documents.routes.AddAdditionalInformationYesNoController.onPageLoad(arrivalId, mode, documentIndex))
+          .mustEqual(
+            controllers.documents.routes.AddAdditionalInformationYesNoController
+              .onPageLoad(arrivalId, mode, documentIndex)
+          )
       }
 
       "must go from DocumentReferenceNumberPage to AddAnotherDocumentPage when Document Type is Transport" in {
@@ -92,7 +97,9 @@ class DocumentNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with 
 
         navigator
           .nextPage(AddAdditionalInformationYesNoPage(documentIndex), mode, userAnswers)
-          .mustEqual(controllers.documents.routes.AdditionalInformationController.onPageLoad(arrivalId, mode, documentIndex))
+          .mustEqual(
+            controllers.documents.routes.AdditionalInformationController.onPageLoad(arrivalId, mode, documentIndex)
+          )
       }
 
       "must go from AddAdditionalInformationYesNoPage to AddAnotherDocumentPage when answer is false" in {
@@ -143,4 +150,5 @@ class DocumentNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with 
       }
     }
   }
+
 }

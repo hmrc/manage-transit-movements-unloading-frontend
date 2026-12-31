@@ -29,12 +29,12 @@ import java.time.Instant
 import scala.util.{Failure, Success, Try}
 
 final case class UserAnswers(
-  id: ArrivalId,
-  mrn: MovementReferenceNumber,
-  eoriNumber: EoriNumber,
-  ie043Data: CC043CType,
-  data: JsObject,
-  lastUpdated: Instant
+    id: ArrivalId,
+    mrn: MovementReferenceNumber,
+    eoriNumber: EoriNumber,
+    ie043Data: CC043CType,
+    data: JsObject,
+    lastUpdated: Instant
 ) {
 
   def getAndCopyTo(path: JsPath, to: UserAnswers): UserAnswers =
@@ -59,9 +59,7 @@ final case class UserAnswers(
 
   def set[A](page: QuestionPage[A], value: A)(implicit writes: Writes[A], reads: Reads[A]): Try[UserAnswers] =
     if (hasAnswerChanged(page, value)) {
-      set(page.path, value).flatMap {
-        userAnswers => page.cleanup(Some(value), userAnswers)
-      }
+      set(page.path, value).flatMap(userAnswers => page.cleanup(Some(value), userAnswers))
     } else {
       Success(this)
     }
@@ -80,10 +78,7 @@ final case class UserAnswers(
         Failure(JsResultException(errors))
     }
 
-    updatedData.map {
-      d =>
-        copy(data = d)
-    }
+    updatedData.map(d => copy(data = d))
   }
 
   def remove[A](page: QuestionPage[A]): Try[UserAnswers] = {
@@ -95,10 +90,9 @@ final case class UserAnswers(
         Success(data)
     }
 
-    updatedData.flatMap {
-      d =>
-        val updatedAnswers = copy(data = d)
-        page.cleanup(None, updatedAnswers)
+    updatedData.flatMap { d =>
+      val updatedAnswers = copy(data = d)
+      page.cleanup(None, updatedAnswers)
     }
   }
 
@@ -125,21 +119,21 @@ final case class UserAnswers(
           errors => Failure(JsResultException(errors)),
           Success(_)
         )
-      objWithPathsRetained = paths.foldLeft(Json.obj()) {
-        case (acc, path) =>
-          (
-            for {
-              pick <- obj.transform(path.json.pick)
-              put  <- acc.transform(__.json.update(path.json.put(pick)))
-            } yield put
-          ).getOrElse(acc)
+      objWithPathsRetained = paths.foldLeft(Json.obj()) { case (acc, path) =>
+        (
+          for {
+            pick <- obj.transform(path.json.pick)
+            put  <- acc.transform(__.json.update(path.json.put(pick)))
+          } yield put
+        ).getOrElse(acc)
       }
       userAnswers <- objWithPathsRetained.fields match {
         case Nil                                                  => remove(section)
         case values if !values.map(_._1).contains(SequenceNumber) => remove(section)
-        case values                                               => set(section.path, JsObject(values :+ (Removed -> JsBoolean(true))))
+        case values => set(section.path, JsObject(values :+ (Removed -> JsBoolean(true))))
       }
     } yield userAnswers
+
 }
 
 object UserAnswers {
@@ -147,14 +141,13 @@ object UserAnswers {
   import play.api.libs.functional.syntax.*
 
   implicit def reads(implicit sensitiveFormats: SensitiveFormats): Reads[UserAnswers] =
-    (
-      (__ \ "_id").read[ArrivalId] and
-        (__ \ "mrn").read[MovementReferenceNumber] and
-        (__ \ "eoriNumber").read[EoriNumber] and
-        (__ \ "ie043Data").read[CC043CType](sensitiveFormats.cc043cReads) and
-        (__ \ "data").read[JsObject](sensitiveFormats.jsObjectReads) and
-        (__ \ "lastUpdated").read(MongoJavatimeFormats.instantReads)
-    )(UserAnswers.apply)
+    (__ \ "_id")
+      .read[ArrivalId]
+      .and((__ \ "mrn").read[MovementReferenceNumber])
+      .and((__ \ "eoriNumber").read[EoriNumber])
+      .and((__ \ "ie043Data").read[CC043CType](sensitiveFormats.cc043cReads))
+      .and((__ \ "data").read[JsObject](sensitiveFormats.jsObjectReads))
+      .and((__ \ "lastUpdated").read(MongoJavatimeFormats.instantReads))(UserAnswers.apply)
 
   implicit def writes(implicit sensitiveFormats: SensitiveFormats): OWrites[UserAnswers] =
     writes(SensitiveWrites(sensitiveFormats))
@@ -163,17 +156,15 @@ object UserAnswers {
     writes(SensitiveWrites())
 
   private def writes(sensitiveWrites: SensitiveWrites): OWrites[UserAnswers] =
-    (
-      (__ \ "_id").write[ArrivalId] and
-        (__ \ "mrn").write[MovementReferenceNumber] and
-        (__ \ "eoriNumber").write[EoriNumber] and
-        (__ \ "ie043Data").write[CC043CType](sensitiveWrites.cc043cTypeWrites) and
-        (__ \ "data").write[JsObject](sensitiveWrites.jsObjectWrites) and
-        (__ \ "lastUpdated").write(MongoJavatimeFormats.instantWrites)
-    )(
-      ua => Tuple.fromProductTyped(ua)
-    )
+    (__ \ "_id")
+      .write[ArrivalId]
+      .and((__ \ "mrn").write[MovementReferenceNumber])
+      .and((__ \ "eoriNumber").write[EoriNumber])
+      .and((__ \ "ie043Data").write[CC043CType](sensitiveWrites.cc043cTypeWrites))
+      .and((__ \ "data").write[JsObject](sensitiveWrites.jsObjectWrites))
+      .and((__ \ "lastUpdated").write(MongoJavatimeFormats.instantWrites))(ua => Tuple.fromProductTyped(ua))
 
   implicit def format(implicit sensitiveFormats: SensitiveFormats): Format[UserAnswers] =
     Format(reads, writes)
+
 }

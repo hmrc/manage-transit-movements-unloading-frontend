@@ -37,7 +37,11 @@ import viewModels.transportEquipment.AddAnotherEquipmentViewModel
 import viewModels.transportEquipment.AddAnotherEquipmentViewModel.AddAnotherEquipmentViewModelProvider
 import views.html.transportEquipment.AddAnotherEquipmentView
 
-class AddAnotherEquipmentControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar with Generators {
+class AddAnotherEquipmentControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with MockitoSugar
+    with Generators {
 
   private val formProvider = new AddAnotherFormProvider()
 
@@ -46,7 +50,8 @@ class AddAnotherEquipmentControllerSpec extends SpecBase with AppWithDefaultMock
 
   private val mode = NormalMode
 
-  private lazy val addAnotherEquipmentRoute = controllers.transportEquipment.routes.AddAnotherEquipmentController.onPageLoad(arrivalId, mode).url
+  private lazy val addAnotherEquipmentRoute =
+    controllers.transportEquipment.routes.AddAnotherEquipmentController.onPageLoad(arrivalId, mode).url
 
   private val mockViewModelProvider = mock[AddAnotherEquipmentViewModelProvider]
 
@@ -60,8 +65,8 @@ class AddAnotherEquipmentControllerSpec extends SpecBase with AppWithDefaultMock
     reset(mockViewModelProvider)
   }
 
-  private val listItem          = arbitrary[ListItem].sample.value
-  private val listItems         = Seq.fill(Gen.choose(1, frontendAppConfig.maxTransportEquipment - 1).sample.value)(listItem)
+  private val listItem  = arbitrary[ListItem].sample.value
+  private val listItems = Seq.fill(Gen.choose(1, frontendAppConfig.maxTransportEquipment - 1).sample.value)(listItem)
   private val maxedOutListItems = Seq.fill(frontendAppConfig.maxTransportEquipment)(listItem)
 
   private val viewModel = arbitrary[AddAnotherEquipmentViewModel].sample.value
@@ -86,7 +91,11 @@ class AddAnotherEquipmentControllerSpec extends SpecBase with AppWithDefaultMock
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(notMaxedOutViewModel), mrn, arrivalId, notMaxedOutViewModel)(request, messages, frontendAppConfig).toString
+          view(form(notMaxedOutViewModel), mrn, arrivalId, notMaxedOutViewModel)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
 
       "when max limit reached" in {
@@ -104,7 +113,11 @@ class AddAnotherEquipmentControllerSpec extends SpecBase with AppWithDefaultMock
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(maxedOutViewModel), mrn, arrivalId, maxedOutViewModel)(request, messages, frontendAppConfig).toString
+          view(form(maxedOutViewModel), mrn, arrivalId, maxedOutViewModel)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
     }
 
@@ -165,7 +178,9 @@ class AddAnotherEquipmentControllerSpec extends SpecBase with AppWithDefaultMock
 
           status(result) mustEqual SEE_OTHER
 
-          redirectLocation(result).value mustEqual controllers.transportEquipment.index.routes.AddContainerIdentificationNumberYesNoController
+          redirectLocation(
+            result
+          ).value mustEqual controllers.transportEquipment.index.routes.AddContainerIdentificationNumberYesNoController
             .onPageLoad(arrivalId, mode, notMaxedOutViewModel.nextIndex)
             .url
 
@@ -189,7 +204,9 @@ class AddAnotherEquipmentControllerSpec extends SpecBase with AppWithDefaultMock
 
           status(result) mustEqual SEE_OTHER
 
-          redirectLocation(result).value mustEqual controllers.routes.UnloadingFindingsController.onPageLoad(arrivalId).url
+          redirectLocation(result).value mustEqual controllers.routes.UnloadingFindingsController
+            .onPageLoad(arrivalId)
+            .url
 
           val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
           verify(mockSessionRepository).set(userAnswersCaptor.capture())
@@ -212,7 +229,9 @@ class AddAnotherEquipmentControllerSpec extends SpecBase with AppWithDefaultMock
 
         status(result) mustEqual SEE_OTHER
 
-        redirectLocation(result).value mustEqual controllers.routes.UnloadingFindingsController.onPageLoad(arrivalId).url
+        redirectLocation(result).value mustEqual controllers.routes.UnloadingFindingsController
+          .onPageLoad(arrivalId)
+          .url
 
         val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
         verify(mockSessionRepository).set(userAnswersCaptor.capture())
@@ -268,4 +287,5 @@ class AddAnotherEquipmentControllerSpec extends SpecBase with AppWithDefaultMock
       redirectLocation(result).value mustEqual routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

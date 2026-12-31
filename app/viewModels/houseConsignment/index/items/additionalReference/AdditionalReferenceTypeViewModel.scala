@@ -25,16 +25,16 @@ import viewModels.ModeViewModelProvider
 import javax.inject.Inject
 
 case class AdditionalReferenceTypeViewModel(
-  heading: String,
-  title: String,
-  requiredError: String,
-  arrivalId: ArrivalId,
-  houseConsignmentMode: Mode,
-  itemMode: Mode,
-  additionalReferenceMode: Mode,
-  houseConsignmentIndex: Index,
-  itemIndex: Index,
-  additionalReferenceIndex: Index
+    heading: String,
+    title: String,
+    requiredError: String,
+    arrivalId: ArrivalId,
+    houseConsignmentMode: Mode,
+    itemMode: Mode,
+    additionalReferenceMode: Mode,
+    houseConsignmentIndex: Index,
+    itemIndex: Index,
+    additionalReferenceIndex: Index
 ) {
 
   def onSubmit(): Call = routes.AdditionalReferenceTypeController.onSubmit(
@@ -56,16 +56,14 @@ object AdditionalReferenceTypeViewModel {
     override val prefix = "houseConsignment.index.items.additionalReference.additionalReferenceType"
 
     def apply(
-      arrivalId: ArrivalId,
-      houseConsignmentMode: Mode,
-      itemMode: Mode,
-      additionalReferenceMode: Mode,
-      houseConsignmentIndex: Index,
-      itemIndex: Index,
-      additionalReferenceIndex: Index
-    )(implicit
-      message: Messages
-    ): AdditionalReferenceTypeViewModel =
+        arrivalId: ArrivalId,
+        houseConsignmentMode: Mode,
+        itemMode: Mode,
+        additionalReferenceMode: Mode,
+        houseConsignmentIndex: Index,
+        itemIndex: Index,
+        additionalReferenceIndex: Index
+    )(implicit message: Messages): AdditionalReferenceTypeViewModel =
       new AdditionalReferenceTypeViewModel(
         heading(additionalReferenceMode, houseConsignmentIndex, itemIndex),
         title(additionalReferenceMode, houseConsignmentIndex, itemIndex),
@@ -78,5 +76,7 @@ object AdditionalReferenceTypeViewModel {
         itemIndex,
         additionalReferenceIndex
       )
+
   }
+
 }

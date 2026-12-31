@@ -22,39 +22,58 @@ class RemoveAdditionalReferenceNumberYesNoPageSpec extends PageBehaviours {
 
   "RemoveAdditionalIdentificationNumberYesNoPage" - {
 
-    beRetrievable[Boolean](RemoveAdditionalReferenceNumberYesNoPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex))
+    beRetrievable[Boolean](
+      RemoveAdditionalReferenceNumberYesNoPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex)
+    )
 
-    beSettable[Boolean](RemoveAdditionalReferenceNumberYesNoPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex))
+    beSettable[Boolean](
+      RemoveAdditionalReferenceNumberYesNoPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex)
+    )
 
-    beRemovable[Boolean](RemoveAdditionalReferenceNumberYesNoPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex))
+    beRemovable[Boolean](
+      RemoveAdditionalReferenceNumberYesNoPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex)
+    )
 
     "cleanup" - {
-      "must remove additional reference number when no selected" in {
-        forAll(nonEmptyString) {
-          value =>
-            val userAnswers = emptyUserAnswers
-              .setValue(RemoveAdditionalReferenceNumberYesNoPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex), true)
-              .setValue(AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex), value)
+      "must remove additional reference number when no selected" in
+        forAll(nonEmptyString) { value =>
+          val userAnswers = emptyUserAnswers
+            .setValue(
+              RemoveAdditionalReferenceNumberYesNoPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex),
+              true
+            )
+            .setValue(AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex), value)
 
-            val result = userAnswers.setValue(RemoveAdditionalReferenceNumberYesNoPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex), false)
+          val result = userAnswers.setValue(
+            RemoveAdditionalReferenceNumberYesNoPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex),
+            false
+          )
 
-            result.get(AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex)) must not be defined
+          result.get(
+            AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex)
+          ) must not be defined
 
         }
-      }
 
-      "must keep additional reference number when yes selected" in {
-        forAll(nonEmptyString) {
-          value =>
-            val userAnswers = emptyUserAnswers
-              .setValue(RemoveAdditionalReferenceNumberYesNoPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex), true)
-              .setValue(AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex), value)
+      "must keep additional reference number when yes selected" in
+        forAll(nonEmptyString) { value =>
+          val userAnswers = emptyUserAnswers
+            .setValue(
+              RemoveAdditionalReferenceNumberYesNoPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex),
+              true
+            )
+            .setValue(AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex), value)
 
-            val result = userAnswers.setValue(RemoveAdditionalReferenceNumberYesNoPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex), true)
+          val result = userAnswers.setValue(
+            RemoveAdditionalReferenceNumberYesNoPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex),
+            true
+          )
 
-            result.get(AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex)) mustBe defined
+          result.get(
+            AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex)
+          ) mustBe defined
         }
-      }
     }
   }
+
 }

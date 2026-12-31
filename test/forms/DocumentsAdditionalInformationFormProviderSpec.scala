@@ -22,7 +22,10 @@ import forms.behaviours.StringFieldBehaviours
 import models.messages.UnloadingRemarksRequest.stringFieldRegexComma
 import play.api.data.FormError
 
-class DocumentsAdditionalInformationFormProviderSpec extends StringFieldBehaviours with SpecBase with AppWithDefaultMockFixtures {
+class DocumentsAdditionalInformationFormProviderSpec
+    extends StringFieldBehaviours
+    with SpecBase
+    with AppWithDefaultMockFixtures {
 
   private val prefix      = "houseConsignment.index.documents.additionalInformation"
   private val requiredKey = s"$prefix.error.required"
@@ -35,30 +38,39 @@ class DocumentsAdditionalInformationFormProviderSpec extends StringFieldBehaviou
 
     val fieldName = "value"
 
-    behave like fieldThatBindsValidData(
-      form = form,
-      fieldName = fieldName,
-      validDataGenerator = stringsWithMaxLength(maxDocumentsAdditionalInfoLength)
+    behave.like(
+      fieldThatBindsValidData(
+        form = form,
+        fieldName = fieldName,
+        validDataGenerator = stringsWithMaxLength(maxDocumentsAdditionalInfoLength)
+      )
     )
 
-    behave like mandatoryField(
-      form = form,
-      fieldName = fieldName,
-      requiredError = FormError(fieldName, requiredKey)
+    behave.like(
+      mandatoryField(
+        form = form,
+        fieldName = fieldName,
+        requiredError = FormError(fieldName, requiredKey)
+      )
     )
 
-    behave like fieldWithMaxLength(
-      form = form,
-      fieldName = fieldName,
-      maxLength = maxDocumentsAdditionalInfoLength,
-      lengthError = FormError(fieldName, lengthKey, Seq(maxDocumentsAdditionalInfoLength))
+    behave.like(
+      fieldWithMaxLength(
+        form = form,
+        fieldName = fieldName,
+        maxLength = maxDocumentsAdditionalInfoLength,
+        lengthError = FormError(fieldName, lengthKey, Seq(maxDocumentsAdditionalInfoLength))
+      )
     )
 
-    behave like fieldWithInvalidCharacters(
-      form = form,
-      fieldName = fieldName,
-      error = FormError(fieldName, invalidKey, Seq(stringFieldRegexComma.regex)),
-      length = maxDocumentsAdditionalInfoLength
+    behave.like(
+      fieldWithInvalidCharacters(
+        form = form,
+        fieldName = fieldName,
+        error = FormError(fieldName, invalidKey, Seq(stringFieldRegexComma.regex)),
+        length = maxDocumentsAdditionalInfoLength
+      )
     )
   }
+
 }

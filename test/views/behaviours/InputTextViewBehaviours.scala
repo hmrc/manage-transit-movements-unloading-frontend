@@ -28,21 +28,19 @@ trait InputTextViewBehaviours[T] extends QuestionViewBehaviours[T] with Generato
 
   // scalastyle:off method.length
   def pageWithInputText(
-    inputFieldClassSize: Option[InputSize] = None,
-    inputMode: Option[String] = None,
-    pattern: Option[String] = None,
-    suffix: Option[String] = None
+      inputFieldClassSize: Option[InputSize] = None,
+      inputMode: Option[String] = None,
+      pattern: Option[String] = None,
+      suffix: Option[String] = None
   ): Unit =
     "page with an input text field" - {
       "when rendered" - {
 
-        "must contain an input field" in {
+        "must contain an input field" in
           assert(getElementsByTag(doc, "input").size > 0)
-        }
 
-        "must have the correct class govuk-input" in {
+        "must have the correct class govuk-input" in
           assert(getElementById(doc, "value").hasClass("govuk-input"))
-        }
 
         "must have the correct classes" in {
           inputFieldClassSize match {
@@ -51,29 +49,24 @@ trait InputTextViewBehaviours[T] extends QuestionViewBehaviours[T] with Generato
           }
         }
 
-        inputMode.foreach {
-          x =>
-            "must have the correct input mode" in {
-              assert(getElementByTag(doc, "input").attr("inputmode") == x)
-            }
+        inputMode.foreach { x =>
+          "must have the correct input mode" in
+            assert(getElementByTag(doc, "input").attr("inputmode") == x)
         }
 
-        pattern.foreach {
-          x =>
-            "must have the correct pattern" in {
-              assert(getElementByTag(doc, "input").attr("pattern") == x)
-            }
+        pattern.foreach { x =>
+          "must have the correct pattern" in
+            assert(getElementByTag(doc, "input").attr("pattern") == x)
         }
 
-        suffix.foreach {
-          x =>
-            "must have the correct suffix" in {
-              val suffixElement = getElementByClass(doc, "govuk-input__suffix")
-              assertElementContainsText(suffixElement, x)
-            }
+        suffix.foreach { x =>
+          "must have the correct suffix" in {
+            val suffixElement = getElementByClass(doc, "govuk-input__suffix")
+            assertElementContainsText(suffixElement, x)
+          }
         }
 
-        behave like pageWithoutErrorSummary()
+        behave.like(pageWithoutErrorSummary())
       }
 
       "when rendered with a valid value" - {
@@ -83,10 +76,11 @@ trait InputTextViewBehaviours[T] extends QuestionViewBehaviours[T] with Generato
           docWithFilledForm.getElementById("value").attr("value") mustEqual validValue.toString
         }
 
-        behave like pageWithoutErrorSummary(docWithFilledForm)
+        behave.like(pageWithoutErrorSummary(docWithFilledForm))
       }
 
-      behave like pageWithErrorSummary()
+      behave.like(pageWithErrorSummary())
     }
   // scalastyle:on method.length
+
 }

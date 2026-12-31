@@ -35,7 +35,9 @@ class GrossWeightViewSpec extends InputTextViewBehaviours[BigDecimal] with Gener
   private val characterCount: Int = positiveInts.sample.value
 
   override def form: Form[BigDecimal] =
-    app.injector.instanceOf[WeightFormProvider].apply(prefix, viewModel.requiredError, decimalPlace, characterCount, isZeroAllowed = true)
+    app.injector
+      .instanceOf[WeightFormProvider]
+      .apply(prefix, viewModel.requiredError, decimalPlace, characterCount, isZeroAllowed = true)
 
   override def applyView(form: Form[BigDecimal]): HtmlFormat.Appendable =
     injector.instanceOf[GrossWeightView].apply(form, mrn, viewModel)(fakeRequest, messages)
@@ -48,21 +50,21 @@ class GrossWeightViewSpec extends InputTextViewBehaviours[BigDecimal] with Gener
     .sample
     .value
 
-  implicit override val arbitraryT: Arbitrary[BigDecimal] = Arbitrary(positiveBigDecimals)
+  override implicit val arbitraryT: Arbitrary[BigDecimal] = Arbitrary(positiveBigDecimals)
 
-  behave like pageWithTitle(viewModel.title)
+  behave.like(pageWithTitle(viewModel.title))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading(viewModel.heading)
+  behave.like(pageWithHeading(viewModel.heading))
 
-  behave like pageWithContent("p", "This is the combined weight of the item’s goods and packaging.")
+  behave.like(pageWithContent("p", "This is the combined weight of the item’s goods and packaging."))
 
-  behave like pageWithHint("Enter the weight in kilograms (kg), up to 6 decimal places.")
+  behave.like(pageWithHint("Enter the weight in kilograms (kg), up to 6 decimal places."))
 
-  behave like pageWithInputText(inputFieldClassSize = Some(InputSize.Width10), suffix = Some("kg"))
+  behave.like(pageWithInputText(inputFieldClassSize = Some(InputSize.Width10), suffix = Some("kg")))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

@@ -17,7 +17,13 @@
 package utils.transformers
 
 import base.SpecBase
-import generated.{PreviousDocumentType03, PreviousDocumentType05, PreviousDocumentType06, SupportingDocumentType02, TransportDocumentType01}
+import generated.{
+  PreviousDocumentType03,
+  PreviousDocumentType05,
+  PreviousDocumentType06,
+  SupportingDocumentType02,
+  TransportDocumentType01
+}
 import generators.Generators
 import models.DocType.{Previous, Support, Transport}
 import models.Index
@@ -102,7 +108,10 @@ class DocumentsTransformerSpec extends SpecBase with ScalaCheckPropertyChecks wi
       when(mockReferenceDataService.getPreviousDocument(eqTo("pd2 tv"))(any()))
         .thenReturn(Future.successful(DocumentType(Previous, "pd2 tv", "pd2 d")))
 
-      val result = transformer.transform(supportingDocuments, transportDocuments, previousDocuments).apply(emptyUserAnswers).futureValue
+      val result = transformer
+        .transform(supportingDocuments, transportDocuments, previousDocuments)
+        .apply(emptyUserAnswers)
+        .futureValue
 
       result.getSequenceNumber(DocumentSection(Index(0))) mustEqual 1
       result.getValue(TypePage(Index(0))).toString mustEqual "Supporting - (sd1 tv) sd1 d"
@@ -200,7 +209,10 @@ class DocumentsTransformerSpec extends SpecBase with ScalaCheckPropertyChecks wi
       when(mockReferenceDataService.getPreviousDocument(eqTo("pd2 tv"))(any()))
         .thenReturn(Future.successful(DocumentType(Previous, "pd2 tv", "pd2 d")))
 
-      val result = transformer.transform(supportingDocuments, transportDocuments, previousDocuments, hcIndex, itemIndex).apply(emptyUserAnswers).futureValue
+      val result = transformer
+        .transform(supportingDocuments, transportDocuments, previousDocuments, hcIndex, itemIndex)
+        .apply(emptyUserAnswers)
+        .futureValue
 
       result.getSequenceNumber(DocumentSection(hcIndex, itemIndex, Index(0))) mustEqual 1
       result.getValue(DocumentReferenceNumberPage(hcIndex, itemIndex, Index(0))) mustEqual "sd1 rn"
@@ -296,7 +308,10 @@ class DocumentsTransformerSpec extends SpecBase with ScalaCheckPropertyChecks wi
       when(mockReferenceDataService.getPreviousDocumentExport(eqTo("pd2 tv"))(any()))
         .thenReturn(Future.successful(DocumentType(Previous, "pd2 tv", "pd2 d")))
 
-      val result = transformer.transform(supportingDocuments, transportDocuments, previousDocuments, hcIndex).apply(emptyUserAnswers).futureValue
+      val result = transformer
+        .transform(supportingDocuments, transportDocuments, previousDocuments, hcIndex)
+        .apply(emptyUserAnswers)
+        .futureValue
 
       result.getSequenceNumber(DocumentSection(hcIndex, Index(0))) mustEqual 1
       result.getValue(DocumentReferenceNumberPage(hcIndex, Index(0))) mustEqual "sd1 rn"
@@ -327,4 +342,5 @@ class DocumentsTransformerSpec extends SpecBase with ScalaCheckPropertyChecks wi
       result.getValue(TypePage(hcIndex, Index(5))).toString mustEqual "Previous - (pd2 tv) pd2 d"
     }
   }
+
 }

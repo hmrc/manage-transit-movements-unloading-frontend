@@ -36,7 +36,11 @@ import viewModels.countriesOfRouting.AddAnotherCountryViewModel
 import viewModels.countriesOfRouting.AddAnotherCountryViewModel.AddAnotherCountryViewModelProvider
 import views.html.countriesOfRouting.AddAnotherCountryView
 
-class AddAnotherCountryControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar with Generators {
+class AddAnotherCountryControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with MockitoSugar
+    with Generators {
 
   private val formProvider = new AddAnotherFormProvider()
 
@@ -60,8 +64,8 @@ class AddAnotherCountryControllerSpec extends SpecBase with AppWithDefaultMockFi
     reset(mockViewModelProvider)
   }
 
-  private val listItem          = arbitrary[ListItem].sample.value
-  private val listItems         = Seq.fill(Gen.choose(1, frontendAppConfig.maxCountriesOfRouting - 1).sample.value)(listItem)
+  private val listItem  = arbitrary[ListItem].sample.value
+  private val listItems = Seq.fill(Gen.choose(1, frontendAppConfig.maxCountriesOfRouting - 1).sample.value)(listItem)
   private val maxedOutListItems = Seq.fill(frontendAppConfig.maxCountriesOfRouting)(listItem)
 
   private val viewModel = arbitrary[AddAnotherCountryViewModel].sample.value
@@ -86,7 +90,11 @@ class AddAnotherCountryControllerSpec extends SpecBase with AppWithDefaultMockFi
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(notMaxedOutViewModel), mrn, arrivalId, notMaxedOutViewModel)(request, messages, frontendAppConfig).toString
+          view(form(notMaxedOutViewModel), mrn, arrivalId, notMaxedOutViewModel)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
 
       "when max limit reached" in {
@@ -104,7 +112,11 @@ class AddAnotherCountryControllerSpec extends SpecBase with AppWithDefaultMockFi
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(maxedOutViewModel), mrn, arrivalId, maxedOutViewModel)(request, messages, frontendAppConfig).toString
+          view(form(maxedOutViewModel), mrn, arrivalId, maxedOutViewModel)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
     }
 
@@ -188,7 +200,9 @@ class AddAnotherCountryControllerSpec extends SpecBase with AppWithDefaultMockFi
 
           status(result) mustEqual SEE_OTHER
 
-          redirectLocation(result).value mustEqual controllers.routes.UnloadingFindingsController.onPageLoad(arrivalId).url
+          redirectLocation(result).value mustEqual controllers.routes.UnloadingFindingsController
+            .onPageLoad(arrivalId)
+            .url
 
           val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
           verify(mockSessionRepository).set(userAnswersCaptor.capture())
@@ -211,7 +225,9 @@ class AddAnotherCountryControllerSpec extends SpecBase with AppWithDefaultMockFi
 
         status(result) mustEqual SEE_OTHER
 
-        redirectLocation(result).value mustEqual controllers.routes.UnloadingFindingsController.onPageLoad(arrivalId).url
+        redirectLocation(result).value mustEqual controllers.routes.UnloadingFindingsController
+          .onPageLoad(arrivalId)
+          .url
 
         val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
         verify(mockSessionRepository).set(userAnswersCaptor.capture())
@@ -267,4 +283,5 @@ class AddAnotherCountryControllerSpec extends SpecBase with AppWithDefaultMockFi
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

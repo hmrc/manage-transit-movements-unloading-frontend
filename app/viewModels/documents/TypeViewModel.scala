@@ -25,7 +25,10 @@ import viewModels.documents.TypeViewModel.typePrefix
 import javax.inject.Inject
 
 case class TypeViewModel(heading: String, title: String, requiredError: String, documents: ConsignmentLevelDocuments) {
-  def maxLimitLabelForType(implicit config: FrontendAppConfig, messages: Messages): Option[String] = Documents.maxLimitLabelForType(documents, typePrefix)
+
+  def maxLimitLabelForType(implicit config: FrontendAppConfig, messages: Messages): Option[String] =
+    Documents.maxLimitLabelForType(documents, typePrefix)
+
 }
 
 object TypeViewModel {
@@ -38,5 +41,7 @@ object TypeViewModel {
 
     def apply(mode: Mode, documents: ConsignmentLevelDocuments)(implicit messages: Messages): TypeViewModel =
       new TypeViewModel(heading(mode), title(mode), requiredError(mode), documents)
+
   }
+
 }

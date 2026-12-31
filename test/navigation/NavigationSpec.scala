@@ -282,11 +282,10 @@ class NavigationSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
         }
 
         "when no existing answers found" - {
-          "to session expired controller" in {
+          "to session expired controller" in
             navigator
               .nextPage(AddTransitUnloadingPermissionDiscrepanciesYesNoPage, mode, emptyUserAnswers)
               .mustEqual(routes.SessionExpiredController.onPageLoad())
-          }
         }
       }
 
@@ -327,11 +326,10 @@ class NavigationSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
 
         case object UnknownPage extends Page
 
-        forAll(arbitrary[UserAnswers]) {
-          answers =>
-            navigator
-              .nextPage(UnknownPage, mode, answers)
-              .mustEqual(routes.ErrorController.technicalDifficulties())
+        forAll(arbitrary[UserAnswers]) { answers =>
+          navigator
+            .nextPage(UnknownPage, mode, answers)
+            .mustEqual(routes.ErrorController.technicalDifficulties())
         }
       }
 
@@ -392,18 +390,16 @@ class NavigationSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
 
         "when answer is No" - {
           "and unloading type is answered" - {
-            "to CYA" in {
-              forAll(arbitrary[UnloadingType]) {
-                bool =>
-                  val userAnswers = emptyUserAnswers
-                    .setValue(UnloadingTypePage, bool)
-                    .setValue(NewAuthYesNoPage, false)
+            "to CYA" in
+              forAll(arbitrary[UnloadingType]) { bool =>
+                val userAnswers = emptyUserAnswers
+                  .setValue(UnloadingTypePage, bool)
+                  .setValue(NewAuthYesNoPage, false)
 
-                  navigator
-                    .nextPage(NewAuthYesNoPage, mode, userAnswers)
-                    .mustEqual(routes.CheckYourAnswersController.onPageLoad(userAnswers.id))
+                navigator
+                  .nextPage(NewAuthYesNoPage, mode, userAnswers)
+                  .mustEqual(routes.CheckYourAnswersController.onPageLoad(userAnswers.id))
               }
-            }
           }
 
           "and unloading type is unanswered" - {
@@ -510,7 +506,9 @@ class NavigationSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
 
               navigator
                 .nextPage(CanSealsBeReadPage, mode, userAnswers)
-                .mustEqual(routes.AddTransitUnloadingPermissionDiscrepanciesYesNoController.onPageLoad(userAnswers.id, CheckMode))
+                .mustEqual(
+                  routes.AddTransitUnloadingPermissionDiscrepanciesYesNoController.onPageLoad(userAnswers.id, CheckMode)
+                )
             }
           }
         }
@@ -566,7 +564,9 @@ class NavigationSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
 
               navigator
                 .nextPage(AreAnySealsBrokenPage, mode, userAnswers)
-                .mustEqual(routes.AddTransitUnloadingPermissionDiscrepanciesYesNoController.onPageLoad(userAnswers.id, CheckMode))
+                .mustEqual(
+                  routes.AddTransitUnloadingPermissionDiscrepanciesYesNoController.onPageLoad(userAnswers.id, CheckMode)
+                )
             }
           }
 
@@ -652,7 +652,9 @@ class NavigationSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
 
                 navigator
                   .nextPage(AddTransitUnloadingPermissionDiscrepanciesYesNoPage, mode, userAnswers)
-                  .mustEqual(controllers.routes.DoYouHaveAnythingElseToReportYesNoController.onPageLoad(userAnswers.id, mode))
+                  .mustEqual(
+                    controllers.routes.DoYouHaveAnythingElseToReportYesNoController.onPageLoad(userAnswers.id, mode)
+                  )
               }
             }
 
@@ -756,27 +758,24 @@ class NavigationSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
 
         case object UnknownPage extends Page
 
-        forAll(arbitrary[UserAnswers]) {
-          answers =>
-            navigator
-              .nextPage(UnknownPage, mode, answers)
-              .mustEqual(controllers.routes.CheckYourAnswersController.onPageLoad(arrivalId))
+        forAll(arbitrary[UserAnswers]) { answers =>
+          navigator
+            .nextPage(UnknownPage, mode, answers)
+            .mustEqual(controllers.routes.CheckYourAnswersController.onPageLoad(arrivalId))
         }
       }
 
       "must go from SealsReplacedByCustomsAuthorityYesNoPage" - {
         "to CYA" - {
-          "when OtherThingsToReportPage is answered" in {
-            forAll(nonEmptyString) {
-              otherThingsToReport =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(OtherThingsToReportPage, otherThingsToReport)
+          "when OtherThingsToReportPage is answered" in
+            forAll(nonEmptyString) { otherThingsToReport =>
+              val userAnswers = emptyUserAnswers
+                .setValue(OtherThingsToReportPage, otherThingsToReport)
 
-                navigator
-                  .nextPage(SealsReplacedByCustomsAuthorityYesNoPage, mode, userAnswers)
-                  .mustEqual(routes.CheckYourAnswersController.onPageLoad(userAnswers.id))
+              navigator
+                .nextPage(SealsReplacedByCustomsAuthorityYesNoPage, mode, userAnswers)
+                .mustEqual(routes.CheckYourAnswersController.onPageLoad(userAnswers.id))
             }
-          }
         }
 
         "to other things to report in NormalMode" - {
@@ -793,18 +792,16 @@ class NavigationSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
       "must go from GoodsTooLargeForContainerYesNoPage" - {
         "when Yes is submitted" - {
           "and AddTransitUnloadingPermissionDiscrepanciesYesNoPage is answered" - {
-            "to CYA" in {
-              forAll(arbitrary[Boolean]) {
-                bool =>
-                  val userAnswers = emptyUserAnswers
-                    .setValue(AddTransitUnloadingPermissionDiscrepanciesYesNoPage, bool)
-                    .setValue(GoodsTooLargeForContainerYesNoPage, true)
+            "to CYA" in
+              forAll(arbitrary[Boolean]) { bool =>
+                val userAnswers = emptyUserAnswers
+                  .setValue(AddTransitUnloadingPermissionDiscrepanciesYesNoPage, bool)
+                  .setValue(GoodsTooLargeForContainerYesNoPage, true)
 
-                  navigator
-                    .nextPage(GoodsTooLargeForContainerYesNoPage, mode, userAnswers)
-                    .mustEqual(routes.CheckYourAnswersController.onPageLoad(userAnswers.id))
+                navigator
+                  .nextPage(GoodsTooLargeForContainerYesNoPage, mode, userAnswers)
+                  .mustEqual(routes.CheckYourAnswersController.onPageLoad(userAnswers.id))
               }
-            }
           }
 
           "and AddTransitUnloadingPermissionDiscrepanciesYesNoPage is unanswered" - {
@@ -821,18 +818,16 @@ class NavigationSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
 
         "when No is submitted" - {
           "and SealsReplacedByCustomsAuthorityYesNoPage is answered" - {
-            "to CYA" in {
-              forAll(arbitrary[Boolean]) {
-                bool =>
-                  val userAnswers = emptyUserAnswers
-                    .setValue(SealsReplacedByCustomsAuthorityYesNoPage, bool)
-                    .setValue(GoodsTooLargeForContainerYesNoPage, false)
+            "to CYA" in
+              forAll(arbitrary[Boolean]) { bool =>
+                val userAnswers = emptyUserAnswers
+                  .setValue(SealsReplacedByCustomsAuthorityYesNoPage, bool)
+                  .setValue(GoodsTooLargeForContainerYesNoPage, false)
 
-                  navigator
-                    .nextPage(GoodsTooLargeForContainerYesNoPage, mode, userAnswers)
-                    .mustEqual(routes.CheckYourAnswersController.onPageLoad(userAnswers.id))
+                navigator
+                  .nextPage(GoodsTooLargeForContainerYesNoPage, mode, userAnswers)
+                  .mustEqual(routes.CheckYourAnswersController.onPageLoad(userAnswers.id))
               }
-            }
           }
 
           "and SealsReplacedByCustomsAuthorityYesNoPage is unanswered" - {
@@ -849,4 +844,5 @@ class NavigationSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
       }
     }
   }
+
 }

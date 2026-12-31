@@ -57,7 +57,9 @@ class CountryControllerSpec extends SpecBase with AppWithDefaultMockFixtures wit
   val mockReferenceDataService: ReferenceDataService = mock[ReferenceDataService]
 
   lazy val DepartureMeansOfTransportCountryRoute: String =
-    routes.CountryController.onPageLoad(arrivalId, houseConsignmentIndex, dtmIndex, houseConsignmentMode, transportMeansMode).url
+    routes.CountryController
+      .onPageLoad(arrivalId, houseConsignmentIndex, dtmIndex, houseConsignmentMode, transportMeansMode)
+      .url
 
   override def beforeEach(): Unit = {
     super.beforeEach()
@@ -70,7 +72,8 @@ class CountryControllerSpec extends SpecBase with AppWithDefaultMockFixtures wit
     super
       .guiceApplicationBuilder()
       .overrides(
-        bind(classOf[DepartureTransportMeansNavigatorProvider]).toInstance(FakeHouseConsignmentNavigators.fakeDepartureTransportMeansNavigatorProvider),
+        bind(classOf[DepartureTransportMeansNavigatorProvider])
+          .toInstance(FakeHouseConsignmentNavigators.fakeDepartureTransportMeansNavigatorProvider),
         bind[ReferenceDataService].toInstance(mockReferenceDataService),
         bind[HouseConsignmentCountryViewModelProvider].toInstance(mockViewModelProvider)
       )
@@ -92,9 +95,17 @@ class CountryControllerSpec extends SpecBase with AppWithDefaultMockFixtures wit
 
       status(result) mustEqual OK
       contentAsString(result) mustEqual
-        view(form, countryList.values, mrn, arrivalId, houseConsignmentIndex, dtmIndex, houseConsignmentMode, transportMeansMode, viewModel)(request,
-                                                                                                                                             messages
-        ).toString
+        view(
+          form,
+          countryList.values,
+          mrn,
+          arrivalId,
+          houseConsignmentIndex,
+          dtmIndex,
+          houseConsignmentMode,
+          transportMeansMode,
+          viewModel
+        )(request, messages).toString
     }
 
     "must populate the view correctly on a GET when the question has previously been answered" in {
@@ -115,14 +126,22 @@ class CountryControllerSpec extends SpecBase with AppWithDefaultMockFixtures wit
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(filledForm, countries, mrn, arrivalId, houseConsignmentIndex, dtmIndex, houseConsignmentMode, transportMeansMode, viewModel)(request,
-                                                                                                                                          messages
-        ).toString
+        view(
+          filledForm,
+          countries,
+          mrn,
+          arrivalId,
+          houseConsignmentIndex,
+          dtmIndex,
+          houseConsignmentMode,
+          transportMeansMode,
+          viewModel
+        )(request, messages).toString
     }
 
     "must redirect to the next page when valid data is submitted" in {
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
       when(mockReferenceDataService.getCountries()(any())).thenReturn(Future.successful(countries))
 
       setExistingUserAnswers(emptyUserAnswers)
@@ -152,9 +171,17 @@ class CountryControllerSpec extends SpecBase with AppWithDefaultMockFixtures wit
       val view = injector.instanceOf[CountryView]
 
       contentAsString(result) mustEqual
-        view(boundForm, countries, mrn, arrivalId, houseConsignmentIndex, dtmIndex, houseConsignmentMode, transportMeansMode, viewModel)(request,
-                                                                                                                                         messages
-        ).toString
+        view(
+          boundForm,
+          countries,
+          mrn,
+          arrivalId,
+          houseConsignmentIndex,
+          dtmIndex,
+          houseConsignmentMode,
+          transportMeansMode,
+          viewModel
+        )(request, messages).toString
     }
 
     "must redirect to Session Expired for a GET if no existing data is found" in {
@@ -184,4 +211,5 @@ class CountryControllerSpec extends SpecBase with AppWithDefaultMockFixtures wit
     }
 
   }
+
 }

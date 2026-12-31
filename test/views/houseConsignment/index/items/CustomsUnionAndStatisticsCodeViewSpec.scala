@@ -45,19 +45,23 @@ class CustomsUnionAndStatisticsCodeViewSpec extends InputTextViewBehaviours[Stri
       .instanceOf[CustomsUnionAndStatisticsCodeView]
       .apply(form, mrn, viewModel)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
+  override implicit val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
 
-  behave like pageWithTitle(viewModel.title)
+  behave.like(pageWithTitle(viewModel.title))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading(viewModel.heading)
+  behave.like(pageWithHeading(viewModel.heading))
 
-  behave like pageWithHint("This will be 9 characters long and can include letters, numbers and a hyphen. For example, 1234567-1.")
+  behave.like(
+    pageWithHint(
+      "This will be 9 characters long and can include letters, numbers and a hyphen. For example, 1234567-1."
+    )
+  )
 
-  behave like pageWithInputText(Some(InputSize.Width20))
+  behave.like(pageWithInputText(Some(InputSize.Width20)))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

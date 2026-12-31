@@ -28,46 +28,78 @@ class DepartureTransportMeansNavigator extends Navigator {
   override def normalRoutes: PartialFunction[Page, UserAnswers => Option[Call]] = {
     case AddIdentificationYesNoPage(transportIndex) => ua => addIdentificationYesNoNavigation(ua.id, ua, transportIndex)
     case TransportMeansIdentificationPage(transportIndex) =>
-      ua => Some(controllers.departureMeansOfTransport.routes.AddIdentificationNumberYesNoController.onPageLoad(ua.id, transportIndex, NormalMode))
-    case AddIdentificationNumberYesNoPage(transportIndex) => ua => addIdentificationNumberYesNoNavigation(ua.id, ua, transportIndex)
+      ua =>
+        Some(
+          controllers.departureMeansOfTransport.routes.AddIdentificationNumberYesNoController
+            .onPageLoad(ua.id, transportIndex, NormalMode)
+        )
+    case AddIdentificationNumberYesNoPage(transportIndex) =>
+      ua => addIdentificationNumberYesNoNavigation(ua.id, ua, transportIndex)
     case VehicleIdentificationNumberPage(transportIndex) =>
-      ua => Some(controllers.departureMeansOfTransport.routes.AddNationalityYesNoController.onPageLoad(ua.id, transportIndex, NormalMode))
+      ua =>
+        Some(
+          controllers.departureMeansOfTransport.routes.AddNationalityYesNoController
+            .onPageLoad(ua.id, transportIndex, NormalMode)
+        )
     case AddNationalityYesNoPage(transportIndex) => ua => addNationalityYesNoNavigation(ua.id, ua, transportIndex)
     case CountryPage(_) =>
-      ua => Some(controllers.departureMeansOfTransport.routes.AddAnotherDepartureMeansOfTransportController.onPageLoad(ua.id, NormalMode))
+      ua =>
+        Some(
+          controllers.departureMeansOfTransport.routes.AddAnotherDepartureMeansOfTransportController
+            .onPageLoad(ua.id, NormalMode)
+        )
 
   }
 
   override def checkRoutes: PartialFunction[Page, UserAnswers => Option[Call]] = {
 
-    case TransportMeansIdentificationPage(_) => ua => Some(controllers.routes.UnloadingFindingsController.onPageLoad(ua.id))
-    case CountryPage(_)                      => ua => Some(controllers.routes.UnloadingFindingsController.onPageLoad(ua.id))
-    case VehicleIdentificationNumberPage(_)  => ua => Some(controllers.routes.UnloadingFindingsController.onPageLoad(ua.id))
+    case TransportMeansIdentificationPage(_) =>
+      ua => Some(controllers.routes.UnloadingFindingsController.onPageLoad(ua.id))
+    case CountryPage(_) => ua => Some(controllers.routes.UnloadingFindingsController.onPageLoad(ua.id))
+    case VehicleIdentificationNumberPage(_) =>
+      ua => Some(controllers.routes.UnloadingFindingsController.onPageLoad(ua.id))
 
   }
 
-  private def addIdentificationYesNoNavigation(arrivalId: ArrivalId, ua: UserAnswers, transportIndex: Index): Option[Call] =
+  private def addIdentificationYesNoNavigation(
+      arrivalId: ArrivalId,
+      ua: UserAnswers,
+      transportIndex: Index
+  ): Option[Call] =
     ua.get(AddIdentificationYesNoPage(transportIndex)).map {
       case true =>
-        controllers.departureMeansOfTransport.routes.IdentificationController.onPageLoad(arrivalId, transportIndex, NormalMode)
+        controllers.departureMeansOfTransport.routes.IdentificationController
+          .onPageLoad(arrivalId, transportIndex, NormalMode)
       case false =>
-        controllers.departureMeansOfTransport.routes.AddIdentificationNumberYesNoController.onPageLoad(arrivalId, transportIndex, NormalMode)
+        controllers.departureMeansOfTransport.routes.AddIdentificationNumberYesNoController
+          .onPageLoad(arrivalId, transportIndex, NormalMode)
     }
 
-  private def addIdentificationNumberYesNoNavigation(arrivalId: ArrivalId, ua: UserAnswers, transportIndex: Index): Option[Call] =
+  private def addIdentificationNumberYesNoNavigation(
+      arrivalId: ArrivalId,
+      ua: UserAnswers,
+      transportIndex: Index
+  ): Option[Call] =
     ua.get(AddIdentificationNumberYesNoPage(transportIndex)).map {
       case true =>
-        controllers.departureMeansOfTransport.routes.IdentificationNumberController.onPageLoad(arrivalId, transportIndex, NormalMode)
+        controllers.departureMeansOfTransport.routes.IdentificationNumberController
+          .onPageLoad(arrivalId, transportIndex, NormalMode)
       case false =>
-        controllers.departureMeansOfTransport.routes.AddNationalityYesNoController.onPageLoad(arrivalId, transportIndex, NormalMode)
+        controllers.departureMeansOfTransport.routes.AddNationalityYesNoController
+          .onPageLoad(arrivalId, transportIndex, NormalMode)
     }
 
-  private def addNationalityYesNoNavigation(arrivalId: ArrivalId, ua: UserAnswers, transportIndex: Index): Option[Call] =
+  private def addNationalityYesNoNavigation(
+      arrivalId: ArrivalId,
+      ua: UserAnswers,
+      transportIndex: Index
+  ): Option[Call] =
     ua.get(AddNationalityYesNoPage(transportIndex)).map {
       case true =>
         controllers.departureMeansOfTransport.routes.CountryController.onPageLoad(arrivalId, transportIndex, NormalMode)
       case false =>
-        controllers.departureMeansOfTransport.routes.AddAnotherDepartureMeansOfTransportController.onPageLoad(arrivalId, NormalMode)
+        controllers.departureMeansOfTransport.routes.AddAnotherDepartureMeansOfTransportController
+          .onPageLoad(arrivalId, NormalMode)
     }
 
 }

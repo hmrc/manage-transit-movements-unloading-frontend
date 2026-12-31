@@ -29,8 +29,8 @@ import scala.concurrent.{ExecutionContext, Future}
 import scala.xml.{Node, NodeSeq, XML}
 
 class ArrivalMovementConnector @Inject() (
-  config: FrontendAppConfig,
-  http: HttpClientV2
+    config: FrontendAppConfig,
+    http: HttpClientV2
 )(implicit ec: ExecutionContext) {
 
   private val version = 3.0
@@ -44,7 +44,8 @@ class ArrivalMovementConnector @Inject() (
   }
 
   def getMessage(arrivalId: ArrivalId, messageId: String)(implicit hc: HeaderCarrier): Future[Node] = {
-    val url = url"${config.commonTransitConventionTradersUrl}movements/arrivals/${arrivalId.value}/messages/$messageId/body"
+    val url =
+      url"${config.commonTransitConventionTradersUrl}movements/arrivals/${arrivalId.value}/messages/$messageId/body"
     http
       .get(url)
       .setHeader(ACCEPT -> s"application/vnd.hmrc.$version+xml")
@@ -64,4 +65,5 @@ class ArrivalMovementConnector @Inject() (
       .withBody(xml)
       .execute[HttpResponse]
   }
+
 }

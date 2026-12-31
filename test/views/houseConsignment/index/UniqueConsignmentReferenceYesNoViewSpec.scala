@@ -30,17 +30,17 @@ class UniqueConsignmentReferenceYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "houseConsignment.index.uniqueConsignmentReferenceYesNo"
 
-  behave like pageWithTitle(hcIndex)
+  behave.like(pageWithTitle(hcIndex))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading(hcIndex)
+  behave.like(pageWithHeading(hcIndex))
 
-  behave like pageWithHint("Adding a Unique Consignment Reference (UCR) is optional.")
+  behave.like(pageWithHint("Adding a Unique Consignment Reference (UCR) is optional."))
 
-  behave like pageWithRadioItems(args = Seq(hcIndex.display))
+  behave.like(pageWithRadioItems(args = Seq(hcIndex.display)))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

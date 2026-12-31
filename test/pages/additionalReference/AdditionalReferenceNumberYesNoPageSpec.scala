@@ -29,32 +29,29 @@ class AdditionalReferenceNumberYesNoPageSpec extends PageBehaviours {
     beRemovable[Boolean](AdditionalReferenceNumberYesNoPage(index))
 
     "cleanup" - {
-      "must remove additional reference number when no selected" in {
-        forAll(nonEmptyString) {
-          value =>
-            val userAnswers = emptyUserAnswers
-              .setValue(AdditionalReferenceNumberYesNoPage(index), true)
-              .setValue(AdditionalReferenceNumberPage(index), value)
+      "must remove additional reference number when no selected" in
+        forAll(nonEmptyString) { value =>
+          val userAnswers = emptyUserAnswers
+            .setValue(AdditionalReferenceNumberYesNoPage(index), true)
+            .setValue(AdditionalReferenceNumberPage(index), value)
 
-            val result = userAnswers.setValue(AdditionalReferenceNumberYesNoPage(index), false)
+          val result = userAnswers.setValue(AdditionalReferenceNumberYesNoPage(index), false)
 
-            result.get(AdditionalReferenceNumberPage(index)) must not be defined
+          result.get(AdditionalReferenceNumberPage(index)) must not be defined
 
         }
-      }
 
-      "must keep additional reference number when yes selected" in {
-        forAll(nonEmptyString) {
-          value =>
-            val userAnswers = emptyUserAnswers
-              .setValue(AdditionalReferenceNumberYesNoPage(index), true)
-              .setValue(AdditionalReferenceNumberPage(index), value)
+      "must keep additional reference number when yes selected" in
+        forAll(nonEmptyString) { value =>
+          val userAnswers = emptyUserAnswers
+            .setValue(AdditionalReferenceNumberYesNoPage(index), true)
+            .setValue(AdditionalReferenceNumberPage(index), value)
 
-            val result = userAnswers.setValue(AdditionalReferenceNumberYesNoPage(index), true)
+          val result = userAnswers.setValue(AdditionalReferenceNumberYesNoPage(index), true)
 
-            result.get(AdditionalReferenceNumberPage(index)) mustBe defined
+          result.get(AdditionalReferenceNumberPage(index)) mustBe defined
         }
-      }
     }
   }
+
 }

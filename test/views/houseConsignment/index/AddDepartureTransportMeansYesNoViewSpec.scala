@@ -25,21 +25,25 @@ import views.html.houseConsignment.index.AddDepartureTransportMeansYesNoView
 class AddDepartureTransportMeansYesNoViewSpec extends YesNoViewBehaviours {
 
   override def applyView(form: Form[Boolean]): HtmlFormat.Appendable =
-    injector.instanceOf[AddDepartureTransportMeansYesNoView].apply(form, mrn, arrivalId, houseConsignmentIndex, NormalMode)(fakeRequest, messages)
+    injector
+      .instanceOf[AddDepartureTransportMeansYesNoView]
+      .apply(form, mrn, arrivalId, houseConsignmentIndex, NormalMode)(fakeRequest, messages)
 
   override val prefix: String = "houseConsignment.index.addDepartureTransportMeansYesNo"
 
-  behave like pageWithTitle(houseConsignmentIndex.display)
+  behave.like(pageWithTitle(houseConsignmentIndex.display))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading(houseConsignmentIndex.display)
+  behave.like(pageWithHeading(houseConsignmentIndex.display))
 
-  behave like pageWithContent("p", "This is the means of transport used from the UK office of departure to a UK port or airport.")
+  behave.like(
+    pageWithContent("p", "This is the means of transport used from the UK office of departure to a UK port or airport.")
+  )
 
-  behave like pageWithRadioItems(args = Seq(houseConsignmentIndex.display))
+  behave.like(pageWithRadioItems(args = Seq(houseConsignmentIndex.display)))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

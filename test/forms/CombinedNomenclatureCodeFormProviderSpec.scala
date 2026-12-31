@@ -33,23 +33,29 @@ class CombinedNomenclatureCodeFormProviderSpec extends StringFieldBehaviours {
 
   ".value" - {
 
-    behave like fieldThatBindsValidData(
-      form,
-      fieldName,
-      stringsWithMaxLength(combinedNomenclatureCodeLength)
+    behave.like(
+      fieldThatBindsValidData(
+        form,
+        fieldName,
+        stringsWithMaxLength(combinedNomenclatureCodeLength)
+      )
     )
 
-    behave like fieldWithExactLength(
-      form,
-      fieldName,
-      exactLength = combinedNomenclatureCodeLength,
-      lengthError = FormError(fieldName, lengthKey, Seq(combinedNomenclatureCodeLength))
+    behave.like(
+      fieldWithExactLength(
+        form,
+        fieldName,
+        exactLength = combinedNomenclatureCodeLength,
+        lengthError = FormError(fieldName, lengthKey, Seq(combinedNomenclatureCodeLength))
+      )
     )
 
-    behave like mandatoryField(
-      form,
-      fieldName,
-      requiredError = FormError(fieldName, requiredKey)
+    behave.like(
+      mandatoryField(
+        form,
+        fieldName,
+        requiredError = FormError(fieldName, requiredKey)
+      )
     )
 
     "must not bind strings that do not match regex" in {
@@ -57,11 +63,11 @@ class CombinedNomenclatureCodeFormProviderSpec extends StringFieldBehaviours {
       val expectedError          = FormError(fieldName, invalidKey)
       val generator: Gen[String] = RegexpGen.from(s"[!£^*(){}_+=:;|`~,±üçñèé@]{2}")
 
-      forAll(generator) {
-        invalidString =>
-          val result: Field = form.bind(Map(fieldName -> invalidString)).apply(fieldName)
-          result.errors must contain(expectedError)
+      forAll(generator) { invalidString =>
+        val result: Field = form.bind(Map(fieldName -> invalidString)).apply(fieldName)
+        result.errors must contain(expectedError)
       }
     }
   }
+
 }

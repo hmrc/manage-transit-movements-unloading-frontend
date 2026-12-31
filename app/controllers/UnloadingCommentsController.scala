@@ -32,13 +32,13 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class UnloadingCommentsController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigator: Navigation,
-  actions: Actions,
-  formProvider: UnloadingCommentsFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: UnloadingCommentsView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigator: Navigation,
+    actions: Actions,
+    formProvider: UnloadingCommentsFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: UnloadingCommentsView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -46,28 +46,30 @@ class UnloadingCommentsController @Inject() (
   private val form = formProvider()
 
   def onPageLoad(arrivalId: ArrivalId, mode: Mode): Action[AnyContent] =
-    actions.requireData(arrivalId) {
-      implicit request =>
-        val preparedForm = request.userAnswers.get(UnloadingCommentsPage) match {
-          case None        => form
-          case Some(value) => form.fill(value)
-        }
+    actions.requireData(arrivalId) { implicit request =>
+      val preparedForm = request.userAnswers.get(UnloadingCommentsPage) match {
+        case None        => form
+        case Some(value) => form.fill(value)
+      }
 
-        Ok(view(preparedForm, request.userAnswers.mrn, arrivalId, unloadingCommentsLength, mode))
+      Ok(view(preparedForm, request.userAnswers.mrn, arrivalId, unloadingCommentsLength, mode))
     }
 
   def onSubmit(arrivalId: ArrivalId, mode: Mode): Action[AnyContent] =
-    actions.requireData(arrivalId).async {
-      implicit request =>
-        form
-          .bindFromRequest()
-          .fold(
-            formWithErrors => Future.successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, unloadingCommentsLength, mode))),
-            value =>
-              for {
-                updatedAnswers <- Future.fromTry(request.userAnswers.set(UnloadingCommentsPage, value))
-                _              <- sessionRepository.set(updatedAnswers)
-              } yield Redirect(navigator.nextPage(UnloadingCommentsPage, mode, updatedAnswers))
-          )
+    actions.requireData(arrivalId).async { implicit request =>
+      form
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future.successful(
+              BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, unloadingCommentsLength, mode))
+            ),
+          value =>
+            for {
+              updatedAnswers <- Future.fromTry(request.userAnswers.set(UnloadingCommentsPage, value))
+              _              <- sessionRepository.set(updatedAnswers)
+            } yield Redirect(navigator.nextPage(UnloadingCommentsPage, mode, updatedAnswers))
+        )
     }
+
 }

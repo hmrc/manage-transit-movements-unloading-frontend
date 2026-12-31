@@ -26,10 +26,10 @@ import play.api.mvc.Call
 import viewModels.{AddAnotherViewModel, ListItem}
 
 case class AddAnotherDepartureMeansOfTransportViewModel(
-  listItems: Seq[ListItem],
-  onSubmitCall: Call,
-  nextIndex: Index,
-  houseConsignmentIndex: Index
+    listItems: Seq[ListItem],
+    onSubmitCall: Call,
+    nextIndex: Index,
+    houseConsignmentIndex: Index
 ) extends AddAnotherViewModel {
   override val prefix: String = "houseConsignment.index.departureMeansOfTransport.addAnotherDepartureMeansOfTransport"
 
@@ -54,31 +54,35 @@ object AddAnotherDepartureMeansOfTransportViewModel {
 
   class AddAnotherDepartureMeansOfTransportViewModelProvider() {
 
-    def apply(userAnswers: UserAnswers, arrivalId: ArrivalId, houseConsignmentIndex: Index, mode: Mode)(implicit
-      messages: Messages
+    def apply(userAnswers: UserAnswers, arrivalId: ArrivalId, houseConsignmentIndex: Index, mode: Mode)(
+        implicit messages: Messages
     ): AddAnotherDepartureMeansOfTransportViewModel = {
 
       val array = userAnswers.get(TransportMeansListSection(houseConsignmentIndex))
 
-      val listItems = array.flatMapWithIndex {
-        case (_, transportMeansIndex) =>
-          TransportMeans(userAnswers, houseConsignmentIndex, transportMeansIndex).map {
-            transportMeans =>
-              ListItem(
-                name = transportMeans.forAddAnotherDisplay,
-                changeUrl = None,
-                removeUrl =
-                  Some(routes.RemoveDepartureMeansOfTransportYesNoController.onPageLoad(arrivalId, houseConsignmentIndex, transportMeansIndex, mode).url)
-              )
-          }
+      val listItems = array.flatMapWithIndex { case (_, transportMeansIndex) =>
+        TransportMeans(userAnswers, houseConsignmentIndex, transportMeansIndex).map { transportMeans =>
+          ListItem(
+            name = transportMeans.forAddAnotherDisplay,
+            changeUrl = None,
+            removeUrl = Some(
+              routes.RemoveDepartureMeansOfTransportYesNoController
+                .onPageLoad(arrivalId, houseConsignmentIndex, transportMeansIndex, mode)
+                .url
+            )
+          )
+        }
       }
 
       new AddAnotherDepartureMeansOfTransportViewModel(
         listItems,
-        onSubmitCall = routes.AddAnotherDepartureMeansOfTransportController.onSubmit(arrivalId, houseConsignmentIndex, mode),
+        onSubmitCall =
+          routes.AddAnotherDepartureMeansOfTransportController.onSubmit(arrivalId, houseConsignmentIndex, mode),
         nextIndex = array.nextIndex,
         houseConsignmentIndex
       )
     }
+
   }
+
 }

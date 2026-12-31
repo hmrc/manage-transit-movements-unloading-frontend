@@ -38,18 +38,29 @@ import scala.concurrent.Future
 
 class UniqueConsignmentReferenceControllerSpec extends SpecBase with AppWithDefaultMockFixtures with Generators {
 
-  private val formProvider                                   = new UniqueConsignmentReferenceFormProvider()
-  private val viewModel: UniqueConsignmentReferenceViewModel = arbitrary[UniqueConsignmentReferenceViewModel].sample.value
-  private val mockViewModelProvider                          = mock[UniqueConsignmentReferenceViewModelProvider]
+  private val formProvider = new UniqueConsignmentReferenceFormProvider()
+
+  private val viewModel: UniqueConsignmentReferenceViewModel =
+    arbitrary[UniqueConsignmentReferenceViewModel].sample.value
+
+  private val mockViewModelProvider = mock[UniqueConsignmentReferenceViewModelProvider]
 
   private val houseConsignmentMode = NormalMode
   private val itemMode             = NormalMode
 
-  private val form        = formProvider("houseConsignment.uniqueConsignmentReference", viewModel.requiredError, houseConsignmentIndex, itemIndex)
+  private val form = formProvider(
+    "houseConsignment.uniqueConsignmentReference",
+    viewModel.requiredError,
+    houseConsignmentIndex,
+    itemIndex
+  )
+
   private val validAnswer = "ucr123"
 
   lazy val ucrRoute: String =
-    routes.UniqueConsignmentReferenceController.onPageLoad(arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex).url
+    routes.UniqueConsignmentReferenceController
+      .onPageLoad(arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex)
+      .url
 
   override def beforeEach(): Unit = {
     super.beforeEach()
@@ -61,7 +72,8 @@ class UniqueConsignmentReferenceControllerSpec extends SpecBase with AppWithDefa
     super
       .guiceApplicationBuilder()
       .overrides(
-        bind[HouseConsignmentItemNavigatorProvider].toProvider(classOf[FakeHouseConsignmentItemNavigatorProviderProvider]),
+        bind[HouseConsignmentItemNavigatorProvider]
+          .toProvider(classOf[FakeHouseConsignmentItemNavigatorProviderProvider]),
         bind[UniqueConsignmentReferenceViewModelProvider].toInstance(mockViewModelProvider)
       )
 
@@ -84,7 +96,8 @@ class UniqueConsignmentReferenceControllerSpec extends SpecBase with AppWithDefa
 
     "must populate the view correctly on a GET when the question has previously been answered" in {
 
-      val userAnswers = emptyUserAnswers.setValue(UniqueConsignmentReferencePage(houseConsignmentIndex, itemIndex), validAnswer)
+      val userAnswers =
+        emptyUserAnswers.setValue(UniqueConsignmentReferencePage(houseConsignmentIndex, itemIndex), validAnswer)
       setExistingUserAnswers(userAnswers)
 
       val request = FakeRequest(GET, ucrRoute)
@@ -103,7 +116,7 @@ class UniqueConsignmentReferenceControllerSpec extends SpecBase with AppWithDefa
 
     "must redirect to the next page when valid data is submitted" in {
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       setExistingUserAnswers(emptyUserAnswers)
 
@@ -159,4 +172,5 @@ class UniqueConsignmentReferenceControllerSpec extends SpecBase with AppWithDefa
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

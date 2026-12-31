@@ -23,7 +23,11 @@ import org.scalacheck.Arbitrary.arbitrary
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import viewModels.houseConsignment.index.items.CommodityCodeViewModel.CommodityCodeViewModelProvider
 
-class CommodityCodeViewModelSpec extends SpecBase with ScalaCheckPropertyChecks with AppWithDefaultMockFixtures with Generators {
+class CommodityCodeViewModelSpec
+    extends SpecBase
+    with ScalaCheckPropertyChecks
+    with AppWithDefaultMockFixtures
+    with Generators {
 
   private val houseConsignmentMode = arbitrary[Mode].sample.value
 
@@ -49,4 +53,5 @@ class CommodityCodeViewModelSpec extends SpecBase with ScalaCheckPropertyChecks 
       result.invalidError mustEqual "houseConsignment.commodityCode.error.not.exists"
     }
   }
+
 }

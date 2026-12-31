@@ -25,7 +25,7 @@ import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryListRow
 import utils.answersHelpers.AnswersHelper
 
 class ConsigneeAnswersHelper(
-  userAnswers: UserAnswers
+    userAnswers: UserAnswers
 )(implicit messages: Messages)
     extends AnswersHelper(userAnswers) {
 
@@ -57,4 +57,5 @@ class ConsigneeAnswersHelper(
       formatAnswer = formatAsHtmlContent,
       prefix = "unloadingFindings.consignee.address"
     )
+
 }

@@ -31,43 +31,43 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class DateGoodsUnloadedController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  navigator: Navigation,
-  formProvider: DateGoodsUnloadedFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: DateGoodsUnloadedView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    navigator: Navigation,
+    formProvider: DateGoodsUnloadedFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: DateGoodsUnloadedView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
   def onPageLoad(arrivalId: ArrivalId, mode: Mode): Action[AnyContent] = actions
-    .requireData(arrivalId) {
-      implicit request =>
-        val form = formProvider(request.userAnswers.ie043Data.preparationDateAndTime)
+    .requireData(arrivalId) { implicit request =>
+      val form = formProvider(request.userAnswers.ie043Data.preparationDateAndTime)
 
-        val preparedForm = request.userAnswers.get(DateGoodsUnloadedPage) match {
-          case Some(value) => form.fill(value)
-          case None        => form
-        }
+      val preparedForm = request.userAnswers.get(DateGoodsUnloadedPage) match {
+        case Some(value) => form.fill(value)
+        case None        => form
+      }
 
-        Ok(view(request.userAnswers.mrn, arrivalId, mode, preparedForm))
+      Ok(view(request.userAnswers.mrn, arrivalId, mode, preparedForm))
     }
 
   def onSubmit(arrivalId: ArrivalId, mode: Mode): Action[AnyContent] = actions
     .requireData(arrivalId)
-    .async {
-      implicit request =>
-        formProvider(request.userAnswers.ie043Data.preparationDateAndTime)
-          .bindFromRequest()
-          .fold(
-            formWithErrors => Future.successful(BadRequest(view(request.userAnswers.mrn, arrivalId, mode, formWithErrors))),
-            value =>
-              for {
-                updatedAnswers <- Future.fromTry(request.userAnswers.set(DateGoodsUnloadedPage, value))
-                _              <- sessionRepository.set(updatedAnswers)
-              } yield Redirect(navigator.nextPage(DateGoodsUnloadedPage, mode, updatedAnswers))
-          )
+    .async { implicit request =>
+      formProvider(request.userAnswers.ie043Data.preparationDateAndTime)
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future.successful(BadRequest(view(request.userAnswers.mrn, arrivalId, mode, formWithErrors))),
+          value =>
+            for {
+              updatedAnswers <- Future.fromTry(request.userAnswers.set(DateGoodsUnloadedPage, value))
+              _              <- sessionRepository.set(updatedAnswers)
+            } yield Redirect(navigator.nextPage(DateGoodsUnloadedPage, mode, updatedAnswers))
+        )
     }
+
 }

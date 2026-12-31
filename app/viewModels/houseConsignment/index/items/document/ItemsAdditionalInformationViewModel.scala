@@ -30,11 +30,15 @@ object ItemsAdditionalInformationViewModel {
 
     override val prefix = "houseConsignment.index.items.document.additionalInformation"
 
-    def apply(mode: Mode, houseConsignmentIndex: Index, itemIndex: Index)(implicit messages: Messages): ItemsAdditionalInformationViewModel =
+    def apply(mode: Mode, houseConsignmentIndex: Index, itemIndex: Index)(
+        implicit messages: Messages
+    ): ItemsAdditionalInformationViewModel =
       new ItemsAdditionalInformationViewModel(
         heading(mode, houseConsignmentIndex, itemIndex),
         title(mode, houseConsignmentIndex, itemIndex),
         requiredError(mode, houseConsignmentIndex, itemIndex)
       )
+
   }
+
 }

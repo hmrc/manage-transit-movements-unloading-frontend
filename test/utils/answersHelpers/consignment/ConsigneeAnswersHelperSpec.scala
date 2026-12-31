@@ -37,17 +37,15 @@ class ConsigneeAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(row)" - {
-        "when identification number defined" in {
-          forAll(Gen.alphaNumStr) {
-            identificationNumber =>
-              val helper = new ConsigneeAnswersHelper(emptyUserAnswers)
-              val result = helper.identificationNumber(Some(identificationNumber)).value
+        "when identification number defined" in
+          forAll(Gen.alphaNumStr) { identificationNumber =>
+            val helper = new ConsigneeAnswersHelper(emptyUserAnswers)
+            val result = helper.identificationNumber(Some(identificationNumber)).value
 
-              result.key.value mustEqual "EORI number or Trader Identification Number (TIN)"
-              result.value.value mustEqual identificationNumber
-              result.actions must not be defined
+            result.key.value mustEqual "EORI number or Trader Identification Number (TIN)"
+            result.value.value mustEqual identificationNumber
+            result.actions must not be defined
           }
-        }
       }
     }
 
@@ -60,17 +58,15 @@ class ConsigneeAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(row)" - {
-        "when name defined" in {
-          forAll(Gen.alphaNumStr) {
-            name =>
-              val helper = new ConsigneeAnswersHelper(emptyUserAnswers)
-              val result = helper.name(Some(name)).value
+        "when name defined" in
+          forAll(Gen.alphaNumStr) { name =>
+            val helper = new ConsigneeAnswersHelper(emptyUserAnswers)
+            val result = helper.name(Some(name)).value
 
-              result.key.value mustEqual "Name"
-              result.value.value mustEqual name
-              result.actions must not be defined
+            result.key.value mustEqual "Name"
+            result.value.value mustEqual name
+            result.actions must not be defined
           }
-        }
       }
     }
 
@@ -84,19 +80,17 @@ class ConsigneeAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(arbitrary[Country]) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(arbitrary[Country]) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new ConsigneeAnswersHelper(answers)
-              val result = helper.country.value
+            val helper = new ConsigneeAnswersHelper(answers)
+            val result = helper.country.value
 
-              result.key.value mustEqual "Country"
-              result.value.value mustEqual value.toString
-              result.actions must not be defined
+            result.key.value mustEqual "Country"
+            result.value.value mustEqual value.toString
+            result.actions must not be defined
           }
-        }
       }
     }
 
@@ -109,18 +103,17 @@ class ConsigneeAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(row)" - {
-        "when address defined" in {
-          forAll(arbitrary[AddressType14]) {
-            address =>
-              val helper = new ConsigneeAnswersHelper(emptyUserAnswers)
-              val result = helper.address(Some(address)).value
+        "when address defined" in
+          forAll(arbitrary[AddressType14]) { address =>
+            val helper = new ConsigneeAnswersHelper(emptyUserAnswers)
+            val result = helper.address(Some(address)).value
 
-              result.key.value mustEqual "Address"
-              result.value.value mustEqual DynamicAddress(address).toString
-              result.actions must not be defined
+            result.key.value mustEqual "Address"
+            result.value.value mustEqual DynamicAddress(address).toString
+            result.actions must not be defined
           }
-        }
       }
     }
   }
+
 }

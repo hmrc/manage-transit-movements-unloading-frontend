@@ -99,7 +99,18 @@ trait RowActions {
     )
 
   def additionalReferenceAction(index: Int): Some[Actions] = Some(
-    Actions("", List(ActionItem("#", Text("Change"), Some(s"additional reference $index"), "", Map("id" -> s"change-additional-reference-$index"))))
+    Actions(
+      "",
+      List(
+        ActionItem(
+          "#",
+          Text("Change"),
+          Some(s"additional reference $index"),
+          "",
+          Map("id" -> s"change-additional-reference-$index")
+        )
+      )
+    )
   )
 
   val grossWeightAction: Some[Actions] = Some(
@@ -125,15 +136,24 @@ trait RowActions {
   )
 
   val grossWeightItemAction: Some[Actions] = Some(
-    Actions("", List(ActionItem("#", Text("Change"), Some("gross weight of item 1"), "", Map("id" -> "change-gross-weight-1"))))
+    Actions(
+      "",
+      List(ActionItem("#", Text("Change"), Some("gross weight of item 1"), "", Map("id" -> "change-gross-weight-1")))
+    )
   )
 
   val netWeightAction: Some[Actions] = Some(
-    Actions("", List(ActionItem("#", Text("Change"), Some("Change Net weight"), "", Map("id" -> "change-net-weight-1"))))
+    Actions(
+      "",
+      List(ActionItem("#", Text("Change"), Some("Change Net weight"), "", Map("id" -> "change-net-weight-1")))
+    )
   )
 
   val netWeightItemAction: Some[Actions] = Some(
-    Actions("", List(ActionItem("#", Text("Change"), Some("net weight of item 1"), "", Map("id" -> "change-net-weight-1"))))
+    Actions(
+      "",
+      List(ActionItem("#", Text("Change"), Some("net weight of item 1"), "", Map("id" -> "change-net-weight-1")))
+    )
   )
 
   val cusCodeItemAction: Some[Actions] = Some(
@@ -194,4 +214,5 @@ trait RowActions {
       )
     )
   )
+
 }

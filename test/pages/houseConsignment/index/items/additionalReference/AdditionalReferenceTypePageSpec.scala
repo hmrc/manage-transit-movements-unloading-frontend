@@ -23,11 +23,17 @@ class AdditionalReferenceTypePageSpec extends PageBehaviours {
 
   "AdditionalReferencePage" - {
 
-    beRetrievable[AdditionalReferenceType](AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, additionalReferenceIndex))
+    beRetrievable[AdditionalReferenceType](
+      AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, additionalReferenceIndex)
+    )
 
-    beSettable[AdditionalReferenceType](AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, additionalReferenceIndex))
+    beSettable[AdditionalReferenceType](
+      AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, additionalReferenceIndex)
+    )
 
-    beRemovable[AdditionalReferenceType](AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, additionalReferenceIndex))
+    beRemovable[AdditionalReferenceType](
+      AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, additionalReferenceIndex)
+    )
   }
 
   "AdditionalReferenceInCL234Page" - {
@@ -37,37 +43,55 @@ class AdditionalReferenceTypePageSpec extends PageBehaviours {
           val userAnswers = emptyUserAnswers
             .setValue(AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex), "0")
 
-          val result = userAnswers.setValue(AdditionalReferenceInCL234Page(houseConsignmentIndex, itemIndex, additionalReferenceIndex), true)
+          val result = userAnswers.setValue(
+            AdditionalReferenceInCL234Page(houseConsignmentIndex, itemIndex, additionalReferenceIndex),
+            true
+          )
 
-          result.get(AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex)) must not be defined
+          result.get(
+            AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex)
+          ) must not be defined
         }
       }
 
       "must not cleanup" - {
-        "when true and additional reference number is not 0" in {
-          forAll(nonEmptyString.retryUntil(_ != "0")) {
-            referenceNumber =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex), referenceNumber)
+        "when true and additional reference number is not 0" in
+          forAll(nonEmptyString.retryUntil(_ != "0")) { referenceNumber =>
+            val userAnswers = emptyUserAnswers
+              .setValue(
+                AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex),
+                referenceNumber
+              )
 
-              val result = userAnswers.setValue(AdditionalReferenceInCL234Page(houseConsignmentIndex, itemIndex, additionalReferenceIndex), true)
+            val result = userAnswers.setValue(
+              AdditionalReferenceInCL234Page(houseConsignmentIndex, itemIndex, additionalReferenceIndex),
+              true
+            )
 
-              result.get(AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex)) mustBe defined
+            result.get(
+              AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex)
+            ) mustBe defined
           }
-        }
 
-        "when false and additional reference number is not 0" in {
-          forAll(nonEmptyString.retryUntil(_ != "0")) {
-            referenceNumber =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex), referenceNumber)
+        "when false and additional reference number is not 0" in
+          forAll(nonEmptyString.retryUntil(_ != "0")) { referenceNumber =>
+            val userAnswers = emptyUserAnswers
+              .setValue(
+                AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex),
+                referenceNumber
+              )
 
-              val result = userAnswers.setValue(AdditionalReferenceInCL234Page(houseConsignmentIndex, itemIndex, additionalReferenceIndex), false)
+            val result = userAnswers.setValue(
+              AdditionalReferenceInCL234Page(houseConsignmentIndex, itemIndex, additionalReferenceIndex),
+              false
+            )
 
-              result.get(AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex)) mustBe defined
+            result.get(
+              AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex)
+            ) mustBe defined
           }
-        }
       }
     }
   }
+
 }

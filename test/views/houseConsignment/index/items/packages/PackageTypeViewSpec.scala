@@ -41,9 +41,21 @@ class PackageTypeViewSpec extends InputSelectViewBehaviours[PackageType] {
   override def applyView(form: Form[PackageType]): HtmlFormat.Appendable =
     injector
       .instanceOf[PackageTypeView]
-      .apply(viewModel, form, mrn, arrivalId, values, NormalMode, NormalMode, NormalMode, houseConsignmentIndex, itemIndex, packageIndex)(fakeRequest, messages)
+      .apply(
+        viewModel,
+        form,
+        mrn,
+        arrivalId,
+        values,
+        NormalMode,
+        NormalMode,
+        NormalMode,
+        houseConsignmentIndex,
+        itemIndex,
+        packageIndex
+      )(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[PackageType] = arbitraryPackageType
+  override implicit val arbitraryT: Arbitrary[PackageType] = arbitraryPackageType
 
   override val prefix: String = Gen
     .oneOf(
@@ -55,22 +67,22 @@ class PackageTypeViewSpec extends InputSelectViewBehaviours[PackageType] {
 
   private val paragraph = "This means the packaging used to store and protect the item during transit."
 
-  behave like pageWithTitle(text = viewModel.title)
+  behave.like(pageWithTitle(text = viewModel.title))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithHeading(text = viewModel.heading)
+  behave.like(pageWithHeading(text = viewModel.heading))
 
-  behave like pageWithHint("Enter the package or code, like cylinder or CY.")
+  behave.like(pageWithHint("Enter the package or code, like cylinder or CY."))
 
-  behave like pageWithSelect()
+  behave.like(pageWithSelect())
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 
   "when package in NormalMode" - {
     val doc =
       parseView(applyView(form))
-    behave like pageWithoutContent(doc, "p", paragraph)
+    behave.like(pageWithoutContent(doc, "p", paragraph))
   }
 
   "when package in CheckMode" - {
@@ -78,10 +90,21 @@ class PackageTypeViewSpec extends InputSelectViewBehaviours[PackageType] {
     val doc =
       parseView(
         view
-          .apply(viewModel, form, mrn, arrivalId, values, CheckMode, CheckMode, CheckMode, houseConsignmentIndex, itemIndex, packageIndex)(fakeRequest,
-                                                                                                                                           messages
-          )
+          .apply(
+            viewModel,
+            form,
+            mrn,
+            arrivalId,
+            values,
+            CheckMode,
+            CheckMode,
+            CheckMode,
+            houseConsignmentIndex,
+            itemIndex,
+            packageIndex
+          )(fakeRequest, messages)
       )
-    behave like pageWithContent(doc, "p", paragraph)
+    behave.like(pageWithContent(doc, "p", paragraph))
   }
+
 }

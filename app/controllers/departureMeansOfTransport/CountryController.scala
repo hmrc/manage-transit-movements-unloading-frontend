@@ -33,15 +33,15 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class CountryController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: CountryFormProvider,
-  referenceDataService: ReferenceDataService,
-  val controllerComponents: MessagesControllerComponents,
-  view: CountryView,
-  navigator: DepartureTransportMeansNavigator,
-  countryViewModelProvider: CountryViewModelProvider
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: CountryFormProvider,
+    referenceDataService: ReferenceDataService,
+    val controllerComponents: MessagesControllerComponents,
+    view: CountryView,
+    navigator: DepartureTransportMeansNavigator,
+    countryViewModelProvider: CountryViewModelProvider
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -49,48 +49,65 @@ class CountryController @Inject() (
   private val prefix = "departureMeansOfTransport.country"
 
   def onPageLoad(arrivalId: ArrivalId, transportMeansIndex: Index, mode: Mode): Action[AnyContent] =
-    actions.requireData(arrivalId).async {
-      implicit request =>
-        referenceDataService
-          .getCountries()
-          .map(
-            country => SelectableList(country.toSeq)
-          ) map {
-          countries =>
-            val viewModel = countryViewModelProvider.apply(mode)
-            val form      = formProvider(mode, prefix, countries, transportMeansIndex)
-            val preparedForm = request.userAnswers.get(CountryPage(transportMeansIndex)) match {
-              case None        => form
-              case Some(value) => form.fill(value)
-            }
-            Ok(view(preparedForm, countries.values, request.userAnswers.mrn, arrivalId, transportMeansIndex, mode, viewModel))
+    actions.requireData(arrivalId).async { implicit request =>
+      referenceDataService
+        .getCountries()
+        .map(country => SelectableList(country.toSeq))
+        .map { countries =>
+          val viewModel = countryViewModelProvider.apply(mode)
+          val form      = formProvider(mode, prefix, countries, transportMeansIndex)
+          val preparedForm = request.userAnswers.get(CountryPage(transportMeansIndex)) match {
+            case None        => form
+            case Some(value) => form.fill(value)
+          }
+          Ok(
+            view(
+              preparedForm,
+              countries.values,
+              request.userAnswers.mrn,
+              arrivalId,
+              transportMeansIndex,
+              mode,
+              viewModel
+            )
+          )
         }
     }
 
   def onSubmit(arrivalId: ArrivalId, transportMeansIndex: Index, mode: Mode): Action[AnyContent] =
-    actions.requireData(arrivalId).async {
-      implicit request =>
-        referenceDataService
-          .getCountries()
-          .map(
-            country => SelectableList(country.toSeq)
-          ) flatMap {
-          countries =>
-            val viewModel = countryViewModelProvider.apply(mode)
-            val form      = formProvider(mode, prefix, countries, transportMeansIndex)
-            form
-              .bindFromRequest()
-              .fold(
-                formWithErrors =>
-                  Future
-                    .successful(BadRequest(view(formWithErrors, countries.values, request.userAnswers.mrn, arrivalId, transportMeansIndex, mode, viewModel))),
-                value =>
-                  for {
-                    updatedAnswers <- Future
-                      .fromTry(request.userAnswers.set(CountryPage(transportMeansIndex), value))
-                    _ <- sessionRepository.set(updatedAnswers)
-                  } yield Redirect(navigator.nextPage(CountryPage(transportMeansIndex), mode, request.userAnswers))
-              )
+    actions.requireData(arrivalId).async { implicit request =>
+      referenceDataService
+        .getCountries()
+        .map(country => SelectableList(country.toSeq))
+        .flatMap { countries =>
+          val viewModel = countryViewModelProvider.apply(mode)
+          val form      = formProvider(mode, prefix, countries, transportMeansIndex)
+          form
+            .bindFromRequest()
+            .fold(
+              formWithErrors =>
+                Future
+                  .successful(
+                    BadRequest(
+                      view(
+                        formWithErrors,
+                        countries.values,
+                        request.userAnswers.mrn,
+                        arrivalId,
+                        transportMeansIndex,
+                        mode,
+                        viewModel
+                      )
+                    )
+                  ),
+              value =>
+                for {
+                  updatedAnswers <- Future
+                    .fromTry(request.userAnswers.set(CountryPage(transportMeansIndex), value))
+                  _ <- sessionRepository.set(updatedAnswers)
+                } yield Redirect(navigator.nextPage(CountryPage(transportMeansIndex), mode, request.userAnswers))
+            )
         }
     }
+
 }

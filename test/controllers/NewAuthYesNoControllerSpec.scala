@@ -97,32 +97,32 @@ class NewAuthYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixture
     "must redirect to the next page when yes is submitted and answer has changed" in {
       val jsonBeforeEverything = Json
         .parse(s"""
-             |{
-             |  "otherQuestions" : {
-             |    "foo" : "bar",
-             |    "otherThingsToReport" : "other things"
-             |  },
-             |  "someDummyTransformedData" : {
-             |    "foo" : "bar"
-             |  },
-             |  "someDummyDiscrepancies" : {
-             |    "foo" : "bar"
-             |  }
-             |}
-             |""".stripMargin)
+                  |{
+                  |  "otherQuestions" : {
+                  |    "foo" : "bar",
+                  |    "otherThingsToReport" : "other things"
+                  |  },
+                  |  "someDummyTransformedData" : {
+                  |    "foo" : "bar"
+                  |  },
+                  |  "someDummyDiscrepancies" : {
+                  |    "foo" : "bar"
+                  |  }
+                  |}
+                  |""".stripMargin)
         .as[JsObject]
 
       val jsonAfterTransformation = Json
         .parse(s"""
-             |{
-             |  "someDummyTransformedData" : {
-             |    "foo" : "bar"
-             |  },
-             |  "otherQuestions" : {
-             |    "newAuthYesNo" : true
-             |  }
-             |}
-             |""".stripMargin)
+                  |{
+                  |  "someDummyTransformedData" : {
+                  |    "foo" : "bar"
+                  |  },
+                  |  "otherQuestions" : {
+                  |    "newAuthYesNo" : true
+                  |  }
+                  |}
+                  |""".stripMargin)
         .as[JsObject]
 
       val userAnswers                    = emptyUserAnswers
@@ -134,7 +134,7 @@ class NewAuthYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixture
       when(mockUserAnswersService.retainAndTransform(any(), any())(any(), any()))
         .thenReturn(Future.successful(userAnswersAfterTransformation))
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, newAuthYesNoRoute)
         .withFormUrlEncodedBody(("value", "true"))
@@ -250,4 +250,5 @@ class NewAuthYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixture
       redirectLocation(result).value mustEqual routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

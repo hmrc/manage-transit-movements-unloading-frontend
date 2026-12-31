@@ -36,7 +36,11 @@ class HouseConsignmentNavigator @Inject() extends Navigator {
     case UniqueConsignmentReferenceYesNoPage(houseConsignmentIndex) =>
       ua => addUniqueConsignmentReferenceYesNoRoute(ua, houseConsignmentIndex, NormalMode)
     case UniqueConsignmentReferencePage(houseConsignmentIndex) =>
-      ua => Some(controllers.houseConsignment.index.routes.AddDepartureTransportMeansYesNoController.onPageLoad(ua.id, houseConsignmentIndex, NormalMode))
+      ua =>
+        Some(
+          controllers.houseConsignment.index.routes.AddDepartureTransportMeansYesNoController
+            .onPageLoad(ua.id, houseConsignmentIndex, NormalMode)
+        )
     case AddDepartureTransportMeansYesNoPage(houseConsignmentIndex) =>
       ua => addDepartureTransportMeansYesNoRoute(ua, houseConsignmentIndex, NormalMode)
     case AddDocumentYesNoPage(houseConsignmentIndex) =>
@@ -63,13 +67,19 @@ class HouseConsignmentNavigator @Inject() extends Navigator {
   }
 
   private def addDepartureTransportMeansYesNoRoute(
-    ua: UserAnswers,
-    houseConsignmentIndex: Index,
-    houseConsignmentMode: Mode
+      ua: UserAnswers,
+      houseConsignmentIndex: Index,
+      houseConsignmentMode: Mode
   ): Option[Call] =
     ua.get(AddDepartureTransportMeansYesNoPage(houseConsignmentIndex)).map {
       case true =>
-        departureMeansOfTransport.routes.IdentificationController.onPageLoad(ua.id, houseConsignmentIndex, Index(0), houseConsignmentMode, NormalMode)
+        departureMeansOfTransport.routes.IdentificationController.onPageLoad(
+          ua.id,
+          houseConsignmentIndex,
+          Index(0),
+          houseConsignmentMode,
+          NormalMode
+        )
       case false =>
         houseConsignmentMode match {
           case NormalMode =>
@@ -80,13 +90,19 @@ class HouseConsignmentNavigator @Inject() extends Navigator {
     }
 
   private def addDocumentsYesNoRoute(
-    ua: UserAnswers,
-    houseConsignmentIndex: Index,
-    houseConsignmentMode: Mode
+      ua: UserAnswers,
+      houseConsignmentIndex: Index,
+      houseConsignmentMode: Mode
   ): Option[Call] =
     ua.get(AddDocumentYesNoPage(houseConsignmentIndex)).map {
       case true =>
-        documents.routes.TypeController.onPageLoad(ua.id, houseConsignmentMode, NormalMode, houseConsignmentIndex, Index(0))
+        documents.routes.TypeController.onPageLoad(
+          ua.id,
+          houseConsignmentMode,
+          NormalMode,
+          houseConsignmentIndex,
+          Index(0)
+        )
       case false =>
         houseConsignmentMode match {
           case NormalMode =>
@@ -97,13 +113,19 @@ class HouseConsignmentNavigator @Inject() extends Navigator {
     }
 
   private def addAdditionalReferencesYesNoRoute(
-    ua: UserAnswers,
-    houseConsignmentIndex: Index,
-    houseConsignmentMode: Mode
+      ua: UserAnswers,
+      houseConsignmentIndex: Index,
+      houseConsignmentMode: Mode
   ): Option[Call] =
     ua.get(AddAdditionalReferenceYesNoPage(houseConsignmentIndex)).map {
       case true =>
-        additionalReference.routes.AdditionalReferenceTypeController.onPageLoad(ua.id, houseConsignmentMode, NormalMode, houseConsignmentIndex, Index(0))
+        additionalReference.routes.AdditionalReferenceTypeController.onPageLoad(
+          ua.id,
+          houseConsignmentMode,
+          NormalMode,
+          houseConsignmentIndex,
+          Index(0)
+        )
       case false =>
         houseConsignmentMode match {
           case NormalMode =>
@@ -114,13 +136,19 @@ class HouseConsignmentNavigator @Inject() extends Navigator {
     }
 
   private def addItemsYesNoRoute(
-    ua: UserAnswers,
-    houseConsignmentIndex: Index,
-    houseConsignmentMode: Mode
+      ua: UserAnswers,
+      houseConsignmentIndex: Index,
+      houseConsignmentMode: Mode
   ): Option[Call] =
     ua.get(AddItemYesNoPage(houseConsignmentIndex)).map {
       case true =>
-        items.routes.DescriptionController.onPageLoad(ua.id, houseConsignmentMode, NormalMode, houseConsignmentIndex, Index(0))
+        items.routes.DescriptionController.onPageLoad(
+          ua.id,
+          houseConsignmentMode,
+          NormalMode,
+          houseConsignmentIndex,
+          Index(0)
+        )
       case false =>
         houseConsignmentMode match {
           case NormalMode =>
@@ -131,18 +159,21 @@ class HouseConsignmentNavigator @Inject() extends Navigator {
     }
 
   private def addUniqueConsignmentReferenceYesNoRoute(
-    ua: UserAnswers,
-    houseConsignmentIndex: Index,
-    houseConsignmentMode: Mode
+      ua: UserAnswers,
+      houseConsignmentIndex: Index,
+      houseConsignmentMode: Mode
   ): Option[Call] =
     ua.get(UniqueConsignmentReferenceYesNoPage(houseConsignmentIndex)).map {
       case true =>
-        controllers.houseConsignment.index.routes.UniqueConsignmentReferenceController.onPageLoad(ua.id, houseConsignmentIndex, houseConsignmentMode)
+        controllers.houseConsignment.index.routes.UniqueConsignmentReferenceController
+          .onPageLoad(ua.id, houseConsignmentIndex, houseConsignmentMode)
       case false =>
-        controllers.houseConsignment.index.routes.AddDepartureTransportMeansYesNoController.onPageLoad(ua.id, houseConsignmentIndex, houseConsignmentMode)
+        controllers.houseConsignment.index.routes.AddDepartureTransportMeansYesNoController
+          .onPageLoad(ua.id, houseConsignmentIndex, houseConsignmentMode)
 
     }
 
   private def grossWeightPageRoute(ua: UserAnswers, houseConsignmentIndex: Index): Option[Call] =
     Some(routes.UniqueConsignmentReferenceYesNoController.onPageLoad(ua.id, houseConsignmentIndex))
+
 }

@@ -24,19 +24,22 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class CommodityTransformer @Inject() (
-  goodsMeasureTransformer: GoodsMeasureTransformer,
-  dangerousGoodsTransformer: DangerousGoodsTransformer
+    goodsMeasureTransformer: GoodsMeasureTransformer,
+    dangerousGoodsTransformer: DangerousGoodsTransformer
 )(implicit ec: ExecutionContext)
     extends PageTransformer {
 
   def transform(commodity: CommodityType09, hcIndex: Index, itemIndex: Index): UserAnswers => Future[UserAnswers] =
     commodity match {
       case CommodityType09(descriptionOfGoods, cusCode, commodityCode, dangerousGoods, goodsMeasure) =>
-        set(ItemDescriptionPage(hcIndex, itemIndex), descriptionOfGoods) andThen
-          set(CustomsUnionAndStatisticsCodePage(hcIndex, itemIndex), cusCode) andThen
-          set(CommodityCodePage(hcIndex, itemIndex), commodityCode.map(_.harmonizedSystemSubHeadingCode)) andThen
-          set(CombinedNomenclatureCodePage(hcIndex, itemIndex), commodityCode.flatMap(_.combinedNomenclatureCode)) andThen
-          dangerousGoodsTransformer.transform(dangerousGoods, hcIndex, itemIndex) andThen
-          goodsMeasureTransformer.transform(goodsMeasure, hcIndex, itemIndex)
+        set(ItemDescriptionPage(hcIndex, itemIndex), descriptionOfGoods)
+          .andThen(set(CustomsUnionAndStatisticsCodePage(hcIndex, itemIndex), cusCode))
+          .andThen(set(CommodityCodePage(hcIndex, itemIndex), commodityCode.map(_.harmonizedSystemSubHeadingCode)))
+          .andThen(
+            set(CombinedNomenclatureCodePage(hcIndex, itemIndex), commodityCode.flatMap(_.combinedNomenclatureCode))
+          )
+          .andThen(dangerousGoodsTransformer.transform(dangerousGoods, hcIndex, itemIndex))
+          .andThen(goodsMeasureTransformer.transform(goodsMeasure, hcIndex, itemIndex))
     }
+
 }

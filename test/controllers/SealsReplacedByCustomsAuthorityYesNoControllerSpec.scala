@@ -35,6 +35,7 @@ class SealsReplacedByCustomsAuthorityYesNoControllerSpec extends SpecBase with A
 
   private lazy val sealsReplacedByCustomsAuthorityYesNoRoute =
     controllers.routes.SealsReplacedByCustomsAuthorityYesNoController.onPageLoad(arrivalId, mode).url
+
   private val formProvider = new YesNoFormProvider()
   private val form         = formProvider("sealsReplacedByCustomsAuthorityYesNo")
   private val mode         = NormalMode
@@ -87,7 +88,7 @@ class SealsReplacedByCustomsAuthorityYesNoControllerSpec extends SpecBase with A
 
       setExistingUserAnswers(emptyUserAnswers)
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, sealsReplacedByCustomsAuthorityYesNoRoute)
         .withFormUrlEncodedBody(("value", "true"))
@@ -105,7 +106,7 @@ class SealsReplacedByCustomsAuthorityYesNoControllerSpec extends SpecBase with A
 
       val invalidAnswer = ""
 
-      val request    = FakeRequest(POST, sealsReplacedByCustomsAuthorityYesNoRoute).withFormUrlEncodedBody(("value", ""))
+      val request = FakeRequest(POST, sealsReplacedByCustomsAuthorityYesNoRoute).withFormUrlEncodedBody(("value", ""))
       val filledForm = form.bind(Map("value" -> invalidAnswer))
 
       val result = route(app, request).value
@@ -145,4 +146,5 @@ class SealsReplacedByCustomsAuthorityYesNoControllerSpec extends SpecBase with A
       redirectLocation(result).value mustEqual routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

@@ -35,70 +35,91 @@ class UnloadingRemarksSentViewSpec extends PanelViewBehaviours with FeedbackView
   override def view: HtmlFormat.Appendable =
     injector
       .instanceOf[UnloadingRemarksSentView]
-      .apply(mrn.value, viewModel = UnloadingRemarksSentViewModel(officeOfDestination, "GB000060"))(fakeRequest, messages)
+      .apply(mrn.value, viewModel = UnloadingRemarksSentViewModel(officeOfDestination, "GB000060"))(
+        fakeRequest,
+        messages
+      )
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithoutBackLink()
+  behave.like(pageWithoutBackLink())
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithPanel(
-    body = s"for Movement Reference Number (MRN) $mrn"
+  behave.like(
+    pageWithPanel(
+      body = s"for Movement Reference Number (MRN) $mrn"
+    )
   )
 
-  behave like pageWithContent("h2", "What happens next")
+  behave.like(pageWithContent("h2", "What happens next"))
 
-  behave like pageWithLink(
-    id = "viewArrivalId",
-    expectedText = "Check the status of arrival notifications",
-    expectedHref = "http://localhost:9485/manage-transit-movements/view-arrival-notifications"
+  behave.like(
+    pageWithLink(
+      id = "viewArrivalId",
+      expectedText = "Check the status of arrival notifications",
+      expectedHref = "http://localhost:9485/manage-transit-movements/view-arrival-notifications"
+    )
   )
 
-  behave like pageWithLink(
-    id = "createArrivalId",
-    expectedText = "Make another arrival notification",
-    expectedHref = frontendAppConfig.arrivalsFrontendUrl
+  behave.like(
+    pageWithLink(
+      id = "createArrivalId",
+      expectedText = "Make another arrival notification",
+      expectedHref = frontendAppConfig.arrivalsFrontendUrl
+    )
   )
 
-  behave like pageWithFeedback()
+  behave.like(pageWithFeedback())
 
   "Customs office with a name and no telephone" - {
-    val view = injector.instanceOf[UnloadingRemarksSentView].apply(mrn.value, UnloadingRemarksSentViewModel(noTelephone, "GB000060"))(fakeRequest, messages)
+    val view = injector
+      .instanceOf[UnloadingRemarksSentView]
+      .apply(mrn.value, UnloadingRemarksSentViewModel(noTelephone, "GB000060"))(fakeRequest, messages)
 
     val doc = parseView(view)
 
-    behave like pageWithContent(
-      doc,
-      "p",
-      s"If the goods are not released when expected or you have another problem, contact Customs at Test."
+    behave.like(
+      pageWithContent(
+        doc,
+        "p",
+        s"If the goods are not released when expected or you have another problem, contact Customs at Test."
+      )
     )
 
   }
 
   "Customs office with no name and a telephone" - {
-    val view = injector.instanceOf[UnloadingRemarksSentView].apply(mrn.value, UnloadingRemarksSentViewModel(noName, "GB000060"))(fakeRequest, messages)
+    val view = injector
+      .instanceOf[UnloadingRemarksSentView]
+      .apply(mrn.value, UnloadingRemarksSentViewModel(noName, "GB000060"))(fakeRequest, messages)
 
     val doc = parseView(view)
 
-    behave like pageWithContent(
-      doc,
-      "p",
-      s"If the goods are not released when expected or you have another problem, contact Customs office ABC12345 on +44 7760663422."
+    behave.like(
+      pageWithContent(
+        doc,
+        "p",
+        s"If the goods are not released when expected or you have another problem, contact Customs office ABC12345 on +44 7760663422."
+      )
     )
 
   }
 
   "Customs office with no name and no telephone" - {
     val view =
-      injector.instanceOf[UnloadingRemarksSentView].apply(mrn.value, UnloadingRemarksSentViewModel(noNameNoTelephone, "GB000060"))(fakeRequest, messages)
+      injector
+        .instanceOf[UnloadingRemarksSentView]
+        .apply(mrn.value, UnloadingRemarksSentViewModel(noNameNoTelephone, "GB000060"))(fakeRequest, messages)
 
     val doc = parseView(view)
 
-    behave like pageWithContent(
-      doc,
-      "p",
-      s"If the goods are not released when expected or you have another problem, contact Customs office GB000060."
+    behave.like(
+      pageWithContent(
+        doc,
+        "p",
+        s"If the goods are not released when expected or you have another problem, contact Customs office GB000060."
+      )
     )
 
   }

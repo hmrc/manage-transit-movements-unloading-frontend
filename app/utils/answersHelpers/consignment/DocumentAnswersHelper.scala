@@ -24,8 +24,8 @@ import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryListRow
 import utils.answersHelpers.AnswersHelper
 
 class DocumentAnswersHelper(
-  userAnswers: UserAnswers,
-  documentIndex: Index
+    userAnswers: UserAnswers,
+    documentIndex: Index
 )(implicit messages: Messages)
     extends AnswersHelper(userAnswers) {
 
@@ -61,7 +61,9 @@ class DocumentAnswersHelper(
         prefix = "unloadingFindings.document.referenceNumber",
         args = documentIndex.display,
         id = Some(s"change-document-reference-number-${documentIndex.display}"),
-        call = Some(controllers.documents.routes.DocumentReferenceNumberController.onPageLoad(arrivalId, CheckMode, documentIndex))
+        call = Some(
+          controllers.documents.routes.DocumentReferenceNumberController.onPageLoad(arrivalId, CheckMode, documentIndex)
+        )
       )
     }
 
@@ -79,7 +81,10 @@ class DocumentAnswersHelper(
         prefix = "unloadingFindings.document.additionalInformation",
         args = documentIndex.display,
         id = Some(s"change-document-additional-information-${documentIndex.display}"),
-        call = Some(controllers.documents.routes.AdditionalInformationController.onPageLoad(arrivalId, CheckMode, documentIndex))
+        call = Some(
+          controllers.documents.routes.AdditionalInformationController.onPageLoad(arrivalId, CheckMode, documentIndex)
+        )
       )
     }
+
 }

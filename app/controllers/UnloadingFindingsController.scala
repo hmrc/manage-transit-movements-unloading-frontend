@@ -28,20 +28,19 @@ import views.html.UnloadingFindingsView
 import scala.concurrent.ExecutionContext
 
 class UnloadingFindingsController @Inject() (
-  override val messagesApi: MessagesApi,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: UnloadingFindingsView,
-  viewModelProvider: UnloadingFindingsViewModelProvider
+    override val messagesApi: MessagesApi,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: UnloadingFindingsView,
+    viewModelProvider: UnloadingFindingsViewModelProvider
 )(implicit val executionContext: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
   def onPageLoad(arrivalId: ArrivalId): Action[AnyContent] =
-    actions.requireData(arrivalId) {
-      implicit request =>
-        val viewModel = viewModelProvider.apply(request.userAnswers)
-        Ok(view(request.userAnswers.mrn, arrivalId, viewModel))
+    actions.requireData(arrivalId) { implicit request =>
+      val viewModel = viewModelProvider.apply(request.userAnswers)
+      Ok(view(request.userAnswers.mrn, arrivalId, viewModel))
     }
 
   def onSubmit(arrivalId: ArrivalId): Action[AnyContent] =
@@ -50,4 +49,5 @@ class UnloadingFindingsController @Inject() (
         controllers.routes.UnloadingCommentsController.onPageLoad(arrivalId, NormalMode)
       )
     }
+
 }

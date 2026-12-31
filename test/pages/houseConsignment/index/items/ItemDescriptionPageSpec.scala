@@ -28,4 +28,5 @@ class ItemDescriptionPageSpec extends PageBehaviours {
 
     beRemovable[String](ItemDescriptionPage(houseConsignmentIndex, itemIndex))
   }
+
 }

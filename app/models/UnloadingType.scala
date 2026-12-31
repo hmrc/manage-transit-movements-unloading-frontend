@@ -36,4 +36,5 @@ object UnloadingType extends EnumerableType[UnloadingType] {
     Fully,
     Partially
   )
+
 }

@@ -27,21 +27,25 @@ class AddIdentificationYesNoViewSpec extends YesNoViewBehaviours {
   override val prefix: String = "departureMeansOfTransport.addIdentificationYesNo"
 
   override def applyView(form: Form[Boolean]): HtmlFormat.Appendable =
-    injector.instanceOf[AddIdentificationYesNoView].apply(form, mrn, arrivalId, index, NormalMode)(fakeRequest, messages)
+    injector
+      .instanceOf[AddIdentificationYesNoView]
+      .apply(form, mrn, arrivalId, index, NormalMode)(fakeRequest, messages)
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This is the means of transport used from the UK office of departure to a UK port or airport.")
+  behave.like(
+    pageWithContent("p", "This is the means of transport used from the UK office of departure to a UK port or airport.")
+  )
 
-  behave like pageWithHint("Adding the type of identification is optional.")
+  behave.like(pageWithHint("Adding the type of identification is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

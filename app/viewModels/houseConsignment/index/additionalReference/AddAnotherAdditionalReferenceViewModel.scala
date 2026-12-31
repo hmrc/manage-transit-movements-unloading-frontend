@@ -26,10 +26,10 @@ import play.api.mvc.Call
 import viewModels.{AddAnotherViewModel, ListItem}
 
 case class AddAnotherAdditionalReferenceViewModel(
-  listItems: Seq[ListItem],
-  onSubmitCall: Call,
-  nextIndex: Index,
-  houseConsignmentIndex: Index
+    listItems: Seq[ListItem],
+    onSubmitCall: Call,
+    nextIndex: Index,
+    houseConsignmentIndex: Index
 ) extends AddAnotherViewModel {
   override val prefix: String = "houseConsignment.index.additionalReference.addAnotherAdditionalReference"
 
@@ -55,25 +55,26 @@ object AddAnotherAdditionalReferenceViewModel {
   class AddAnotherAdditionalReferenceViewModelProvider {
 
     def apply(
-      userAnswers: UserAnswers,
-      arrivalId: ArrivalId,
-      mode: Mode,
-      houseConsignmentIndex: Index
+        userAnswers: UserAnswers,
+        arrivalId: ArrivalId,
+        mode: Mode,
+        houseConsignmentIndex: Index
     ): AddAnotherAdditionalReferenceViewModel = {
 
       val array = userAnswers.get(AdditionalReferenceListSection(houseConsignmentIndex))
 
-      val listItems = array.flatMapWithIndex {
-        case (_, additionalReferenceIndex) =>
-          AdditionalReference(userAnswers, houseConsignmentIndex, additionalReferenceIndex).map {
-            additionalReference =>
-              ListItem(
-                name = additionalReference.forAddAnotherDisplay,
-                changeUrl = None,
-                removeUrl =
-                  Some(routes.RemoveAdditionalReferenceYesNoController.onPageLoad(arrivalId, mode, houseConsignmentIndex, additionalReferenceIndex).url)
-              )
-          }
+      val listItems = array.flatMapWithIndex { case (_, additionalReferenceIndex) =>
+        AdditionalReference(userAnswers, houseConsignmentIndex, additionalReferenceIndex).map { additionalReference =>
+          ListItem(
+            name = additionalReference.forAddAnotherDisplay,
+            changeUrl = None,
+            removeUrl = Some(
+              routes.RemoveAdditionalReferenceYesNoController
+                .onPageLoad(arrivalId, mode, houseConsignmentIndex, additionalReferenceIndex)
+                .url
+            )
+          )
+        }
       }
 
       new AddAnotherAdditionalReferenceViewModel(
@@ -83,5 +84,7 @@ object AddAnotherAdditionalReferenceViewModel {
         houseConsignmentIndex
       )
     }
+
   }
+
 }

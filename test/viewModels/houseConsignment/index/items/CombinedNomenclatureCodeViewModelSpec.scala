@@ -46,4 +46,5 @@ class CombinedNomenclatureCodeViewModelSpec extends SpecBase with AppWithDefault
       result.requiredError mustEqual "Enter the new combined nomenclature code for item 2 in house consignment 1"
     }
   }
+
 }

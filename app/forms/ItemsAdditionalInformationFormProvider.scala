@@ -30,9 +30,16 @@ class ItemsAdditionalInformationFormProvider @Inject() extends Mappings {
       "value" -> text(requiredError)
         .verifying(
           forms.StopOnFirstFail[String](
-            regexp(stringFieldRegexComma, "houseConsignment.index.items.document.additionalInformation.error.invalidCharacters"),
-            maxLength(maxAdditionalInfoLength, "houseConsignment.index.items.document.additionalInformation.error.length")
+            regexp(
+              stringFieldRegexComma,
+              "houseConsignment.index.items.document.additionalInformation.error.invalidCharacters"
+            ),
+            maxLength(
+              maxAdditionalInfoLength,
+              "houseConsignment.index.items.document.additionalInformation.error.length"
+            )
           )
         )
     )
+
 }

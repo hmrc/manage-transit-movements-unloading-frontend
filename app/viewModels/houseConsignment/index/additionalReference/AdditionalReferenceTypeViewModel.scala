@@ -23,14 +23,14 @@ import viewModels.ModeViewModelProvider
 import javax.inject.Inject
 
 case class AdditionalReferenceTypeViewModel(
-  heading: String,
-  title: String,
-  requiredError: String,
-  arrivalId: ArrivalId,
-  houseConsignmentMode: Mode,
-  additionalReferenceMode: Mode,
-  houseConsignmentIndex: Index,
-  additionalReferenceIndex: Index
+    heading: String,
+    title: String,
+    requiredError: String,
+    arrivalId: ArrivalId,
+    houseConsignmentMode: Mode,
+    additionalReferenceMode: Mode,
+    houseConsignmentIndex: Index,
+    additionalReferenceIndex: Index
 )
 
 object AdditionalReferenceTypeViewModel {
@@ -40,11 +40,11 @@ object AdditionalReferenceTypeViewModel {
     override val prefix = "houseConsignment.index.additionalReference.additionalReferenceType"
 
     def apply(
-      arrivalId: ArrivalId,
-      houseConsignmentMode: Mode,
-      additionalReferenceMode: Mode,
-      houseConsignmentIndex: Index,
-      additionalReferenceIndex: Index
+        arrivalId: ArrivalId,
+        houseConsignmentMode: Mode,
+        additionalReferenceMode: Mode,
+        houseConsignmentIndex: Index,
+        additionalReferenceIndex: Index
     )(implicit message: Messages): AdditionalReferenceTypeViewModel =
       new AdditionalReferenceTypeViewModel(
         heading(additionalReferenceMode, houseConsignmentIndex),
@@ -56,5 +56,7 @@ object AdditionalReferenceTypeViewModel {
         houseConsignmentIndex,
         additionalReferenceIndex
       )
+
   }
+
 }

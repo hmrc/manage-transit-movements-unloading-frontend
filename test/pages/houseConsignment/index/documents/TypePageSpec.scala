@@ -29,4 +29,5 @@ class TypePageSpec extends PageBehaviours {
 
     beRemovable[DocumentType](TypePage(houseConsignmentIndex, documentIndex))
   }
+
 }

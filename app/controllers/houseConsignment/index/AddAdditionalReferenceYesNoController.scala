@@ -31,13 +31,13 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AddAdditionalReferenceYesNoController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigator: HouseConsignmentNavigator,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: AddAdditionalReferenceYesNoView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigator: HouseConsignmentNavigator,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: AddAdditionalReferenceYesNoView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -45,40 +45,38 @@ class AddAdditionalReferenceYesNoController @Inject() (
   private val prefix = "houseConsignment.index.additionalReference.addAdditionalReferenceYesNo"
 
   def onPageLoad(arrivalId: ArrivalId, mode: Mode, houseConsignmentIndex: Index): Action[AnyContent] =
-    actions.requireData(arrivalId) {
+    actions.requireData(arrivalId) { implicit request =>
+      val form = formProvider(prefix, houseConsignmentIndex)
+      val preparedForm =
+        request.userAnswers.get(AddAdditionalReferenceYesNoPage(houseConsignmentIndex)) match {
+          case None        => form
+          case Some(value) => form.fill(value)
+        }
 
-      implicit request =>
-        val form = formProvider(prefix, houseConsignmentIndex)
-        val preparedForm =
-          request.userAnswers.get(AddAdditionalReferenceYesNoPage(houseConsignmentIndex)) match {
-            case None        => form
-            case Some(value) => form.fill(value)
-          }
-
-        Ok(view(preparedForm, request.userAnswers.mrn, arrivalId, houseConsignmentIndex, mode))
+      Ok(view(preparedForm, request.userAnswers.mrn, arrivalId, houseConsignmentIndex, mode))
     }
 
   def onSubmit(arrivalId: ArrivalId, mode: Mode, houseConsignmentIndex: Index): Action[AnyContent] =
-    actions.requireData(arrivalId).async {
-      implicit request =>
-        val form = formProvider(prefix, houseConsignmentIndex)
-        form
-          .bindFromRequest()
-          .fold(
-            formWithErrors =>
-              Future.successful(
-                BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, houseConsignmentIndex, mode))
-              ),
-            value =>
-              for {
-                updatedAnswers <- Future
-                  .fromTry(
-                    request.userAnswers.set(AddAdditionalReferenceYesNoPage(houseConsignmentIndex), value)
-                  )
-                _ <- sessionRepository.set(updatedAnswers)
-              } yield Redirect(
-                navigator.nextPage(AddAdditionalReferenceYesNoPage(houseConsignmentIndex), mode, updatedAnswers)
-              )
-          )
+    actions.requireData(arrivalId).async { implicit request =>
+      val form = formProvider(prefix, houseConsignmentIndex)
+      form
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future.successful(
+              BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, houseConsignmentIndex, mode))
+            ),
+          value =>
+            for {
+              updatedAnswers <- Future
+                .fromTry(
+                  request.userAnswers.set(AddAdditionalReferenceYesNoPage(houseConsignmentIndex), value)
+                )
+              _ <- sessionRepository.set(updatedAnswers)
+            } yield Redirect(
+              navigator.nextPage(AddAdditionalReferenceYesNoPage(houseConsignmentIndex), mode, updatedAnswers)
+            )
+        )
     }
+
 }

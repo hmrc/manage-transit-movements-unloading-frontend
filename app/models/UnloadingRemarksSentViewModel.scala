@@ -22,10 +22,15 @@ import play.api.i18n.Messages
 case class UnloadingRemarksSentViewModel(customsOffice: CustomsOffice, customsOfficeId: String) {
 
   def fetch(implicit messages: Messages): String = customsOffice match {
-    case CustomsOffice(_, name, _, Some(phone)) if name.nonEmpty && phone.nonEmpty => messages("unloadingRemarksSent.telephoneAvailable", name, phone)
-    case CustomsOffice(_, name, _, Some(phone)) if name.nonEmpty && phone.isEmpty  => messages("unloadingRemarksSent.telephoneNotAvailable", name)
-    case CustomsOffice(_, name, _, None) if name.nonEmpty                          => messages("unloadingRemarksSent.telephoneNotAvailable", name)
-    case CustomsOffice(id, "", _, Some(phone)) if phone.nonEmpty                   => messages("unloadingRemarksSent.teleAvailAndOfficeNameNotAvail", id, phone)
+    case CustomsOffice(_, name, _, Some(phone)) if name.nonEmpty && phone.nonEmpty =>
+      messages("unloadingRemarksSent.telephoneAvailable", name, phone)
+    case CustomsOffice(_, name, _, Some(phone)) if name.nonEmpty && phone.isEmpty =>
+      messages("unloadingRemarksSent.telephoneNotAvailable", name)
+    case CustomsOffice(_, name, _, None) if name.nonEmpty =>
+      messages("unloadingRemarksSent.telephoneNotAvailable", name)
+    case CustomsOffice(id, "", _, Some(phone)) if phone.nonEmpty =>
+      messages("unloadingRemarksSent.teleAvailAndOfficeNameNotAvail", id, phone)
     case _ => messages("unloadingRemarksSent.teleNotAvailAndOfficeNameNotAvail", customsOfficeId)
   }
+
 }

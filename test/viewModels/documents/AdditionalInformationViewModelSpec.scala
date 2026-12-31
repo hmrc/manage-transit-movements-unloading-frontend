@@ -22,7 +22,11 @@ import models.{CheckMode, NormalMode}
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import viewModels.documents.AdditionalInformationViewModel.AdditionalInformationViewModelProvider
 
-class AdditionalInformationViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class AdditionalInformationViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "must create view model" - {
     "when Normal mode" in {
@@ -41,4 +45,5 @@ class AdditionalInformationViewModelSpec extends SpecBase with AppWithDefaultMoc
       result.heading mustEqual "Enter the new additional information"
     }
   }
+
 }

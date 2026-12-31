@@ -23,7 +23,11 @@ import org.scalacheck.Arbitrary.arbitrary
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import pages.houseConsignment.index.items.document.TypePage
 
-class HouseConsignmentLevelDocumentsSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class HouseConsignmentLevelDocumentsSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "House Consignment Level Documents" - {
 
@@ -31,82 +35,74 @@ class HouseConsignmentLevelDocumentsSpec extends SpecBase with AppWithDefaultMoc
 
       "when there is a supporting document" - {
 
-        "when document index not provided" in {
-          forAll(arbitrary[DocumentType](arbitrarySupportDocument)) {
-            document =>
-              val userAnswers = emptyUserAnswers
-                .setValue(TypePage(houseConsignmentIndex, itemIndex, documentIndex), document)
+        "when document index not provided" in
+          forAll(arbitrary[DocumentType](arbitrarySupportDocument)) { document =>
+            val userAnswers = emptyUserAnswers
+              .setValue(TypePage(houseConsignmentIndex, itemIndex, documentIndex), document)
 
-              val result = HouseConsignmentLevelDocuments.apply(userAnswers, houseConsignmentIndex, itemIndex, None)
-              result.supporting mustEqual 1
-              result.transport mustEqual 0
+            val result = HouseConsignmentLevelDocuments.apply(userAnswers, houseConsignmentIndex, itemIndex, None)
+            result.supporting mustEqual 1
+            result.transport mustEqual 0
           }
-        }
 
-        "when filtering out current document index (to allow an amend)" in {
-          forAll(arbitrary[DocumentType](arbitrarySupportDocument)) {
-            document =>
-              val userAnswers = emptyUserAnswers
-                .setValue(TypePage(houseConsignmentIndex, itemIndex, documentIndex), document)
+        "when filtering out current document index (to allow an amend)" in
+          forAll(arbitrary[DocumentType](arbitrarySupportDocument)) { document =>
+            val userAnswers = emptyUserAnswers
+              .setValue(TypePage(houseConsignmentIndex, itemIndex, documentIndex), document)
 
-              val result = HouseConsignmentLevelDocuments.apply(userAnswers, houseConsignmentIndex, itemIndex, Some(index))
-              result.supporting mustEqual 0
-              result.transport mustEqual 0
+            val result =
+              HouseConsignmentLevelDocuments.apply(userAnswers, houseConsignmentIndex, itemIndex, Some(index))
+            result.supporting mustEqual 0
+            result.transport mustEqual 0
           }
-        }
 
         "when not at item level" in {
           import pages.houseConsignment.index.documents.TypePage
 
-          forAll(arbitrary[DocumentType](arbitrarySupportDocument)) {
-            document =>
-              val userAnswers = emptyUserAnswers
-                .setValue(TypePage(houseConsignmentIndex, documentIndex), document)
+          forAll(arbitrary[DocumentType](arbitrarySupportDocument)) { document =>
+            val userAnswers = emptyUserAnswers
+              .setValue(TypePage(houseConsignmentIndex, documentIndex), document)
 
-              val result = HouseConsignmentLevelDocuments.apply(userAnswers, houseConsignmentIndex, documentIndex)
-              result.supporting mustEqual 0
-              result.transport mustEqual 0
+            val result = HouseConsignmentLevelDocuments.apply(userAnswers, houseConsignmentIndex, documentIndex)
+            result.supporting mustEqual 0
+            result.transport mustEqual 0
           }
         }
       }
 
       "when there is a transport document" - {
 
-        "when document index not provided" in {
-          forAll(arbitrary[DocumentType](arbitraryTransportDocument)) {
-            document =>
-              val userAnswers = emptyUserAnswers
-                .setValue(TypePage(houseConsignmentIndex, itemIndex, documentIndex), document)
+        "when document index not provided" in
+          forAll(arbitrary[DocumentType](arbitraryTransportDocument)) { document =>
+            val userAnswers = emptyUserAnswers
+              .setValue(TypePage(houseConsignmentIndex, itemIndex, documentIndex), document)
 
-              val result = HouseConsignmentLevelDocuments.apply(userAnswers, houseConsignmentIndex, itemIndex, None)
-              result.supporting mustEqual 0
-              result.transport mustEqual 1
+            val result = HouseConsignmentLevelDocuments.apply(userAnswers, houseConsignmentIndex, itemIndex, None)
+            result.supporting mustEqual 0
+            result.transport mustEqual 1
           }
-        }
 
-        "when filtering out current document index (to allow an amend)" in {
-          forAll(arbitrary[DocumentType](arbitraryTransportDocument)) {
-            document =>
-              val userAnswers = emptyUserAnswers
-                .setValue(TypePage(houseConsignmentIndex, itemIndex, documentIndex), document)
+        "when filtering out current document index (to allow an amend)" in
+          forAll(arbitrary[DocumentType](arbitraryTransportDocument)) { document =>
+            val userAnswers = emptyUserAnswers
+              .setValue(TypePage(houseConsignmentIndex, itemIndex, documentIndex), document)
 
-              val result = HouseConsignmentLevelDocuments.apply(userAnswers, houseConsignmentIndex, itemIndex, Some(index))
-              result.supporting mustEqual 0
-              result.transport mustEqual 0
+            val result =
+              HouseConsignmentLevelDocuments.apply(userAnswers, houseConsignmentIndex, itemIndex, Some(index))
+            result.supporting mustEqual 0
+            result.transport mustEqual 0
           }
-        }
 
         "when not at item level" in {
           import pages.houseConsignment.index.documents.TypePage
 
-          forAll(arbitrary[DocumentType](arbitraryTransportDocument)) {
-            document =>
-              val userAnswers = emptyUserAnswers
-                .setValue(TypePage(houseConsignmentIndex, documentIndex), document)
+          forAll(arbitrary[DocumentType](arbitraryTransportDocument)) { document =>
+            val userAnswers = emptyUserAnswers
+              .setValue(TypePage(houseConsignmentIndex, documentIndex), document)
 
-              val result = HouseConsignmentLevelDocuments.apply(userAnswers, houseConsignmentIndex, documentIndex)
-              result.supporting mustEqual 0
-              result.transport mustEqual 0
+            val result = HouseConsignmentLevelDocuments.apply(userAnswers, houseConsignmentIndex, documentIndex)
+            result.supporting mustEqual 0
+            result.transport mustEqual 0
           }
         }
       }
@@ -118,9 +114,13 @@ class HouseConsignmentLevelDocumentsSpec extends SpecBase with AppWithDefaultMoc
       val documents    = Seq(transportDoc, supportDoc)
 
       val houseConsignmentLevelDocuments =
-        HouseConsignmentLevelDocuments(frontendAppConfig.maxSupportingDocumentsHouseConsignment - 1, frontendAppConfig.maxTransportDocumentsHouseConsignment)
+        HouseConsignmentLevelDocuments(
+          frontendAppConfig.maxSupportingDocumentsHouseConsignment - 1,
+          frontendAppConfig.maxTransportDocumentsHouseConsignment
+        )
 
       houseConsignmentLevelDocuments.availableDocuments(documents) mustEqual Seq(supportDoc)
     }
   }
+
 }

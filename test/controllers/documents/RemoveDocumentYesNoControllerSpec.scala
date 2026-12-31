@@ -52,34 +52,31 @@ class RemoveDocumentYesNoControllerSpec extends SpecBase with AppWithDefaultMock
 
   "RemoveDocumentYesNoController Controller" - {
 
-    "must return OK and the correct view for a GET" in {
+    "must return OK and the correct view for a GET" in
+      forAll(arbitrary[DocumentType], nonEmptyString) { (documentType, documentReferenceNumber) =>
+        val userAnswers = emptyUserAnswers
+          .setValue(TypePage(documentIndex), documentType)
+          .setValue(DocumentReferenceNumberPage(documentIndex), documentReferenceNumber)
 
-      forAll(arbitrary[DocumentType], nonEmptyString) {
-        (documentType, documentReferenceNumber) =>
-          val userAnswers = emptyUserAnswers
-            .setValue(TypePage(documentIndex), documentType)
-            .setValue(DocumentReferenceNumberPage(documentIndex), documentReferenceNumber)
+        val insetText = s"${documentType.toString} - $documentReferenceNumber"
 
-          val insetText = s"${documentType.toString} - $documentReferenceNumber"
+        setExistingUserAnswers(userAnswers)
 
-          setExistingUserAnswers(userAnswers)
+        val request = FakeRequest(GET, removeDocumentRoute)
 
-          val request = FakeRequest(GET, removeDocumentRoute)
+        val result = route(app, request).value
 
-          val result = route(app, request).value
+        val view = injector.instanceOf[RemoveDocumentYesNoView]
 
-          val view = injector.instanceOf[RemoveDocumentYesNoView]
+        status(result) mustEqual OK
 
-          status(result) mustEqual OK
-
-          contentAsString(result) mustEqual
-            view(form, mrn, arrivalId, documentIndex, mode, Some(insetText))(request, messages).toString
+        contentAsString(result) mustEqual
+          view(form, mrn, arrivalId, documentIndex, mode, Some(insetText))(request, messages).toString
       }
-    }
 
     "when yes submitted" - {
       "must redirect to add another document and remove document at specified index" in {
-        when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+        when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
         val userAnswers = emptyUserAnswers
           .setSequenceNumber(DocumentSection(documentIndex), BigInt(1))
@@ -95,11 +92,14 @@ class RemoveDocumentYesNoControllerSpec extends SpecBase with AppWithDefaultMock
 
         status(result) mustEqual SEE_OTHER
 
-        redirectLocation(result).value mustEqual controllers.documents.routes.AddAnotherDocumentController.onPageLoad(arrivalId, mode).url
+        redirectLocation(result).value mustEqual controllers.documents.routes.AddAnotherDocumentController
+          .onPageLoad(arrivalId, mode)
+          .url
 
         val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
         verify(mockSessionRepository).set(userAnswersCaptor.capture())
-        userAnswersCaptor.getValue.get(DocumentSection(documentIndex)).value mustEqual Json.parse("""
+        userAnswersCaptor.getValue.get(DocumentSection(documentIndex)).value mustEqual Json.parse(
+          """
             |{
             |  "sequenceNumber" : 1,
             |  "type" : {
@@ -107,13 +107,14 @@ class RemoveDocumentYesNoControllerSpec extends SpecBase with AppWithDefaultMock
             |  },
             |  "removed" : true
             |}
-            |""".stripMargin)
+            |""".stripMargin
+        )
       }
     }
 
     "when no submitted" - {
       "must redirect to add another document and not remove document at specified index" in {
-        when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+        when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
         val userAnswers = emptyUserAnswers
           .setValue(TypePage(documentIndex), DocumentType(Support, "code", "desc"))
           .setValue(DocumentReferenceNumberPage(documentIndex), "1234")
@@ -127,7 +128,9 @@ class RemoveDocumentYesNoControllerSpec extends SpecBase with AppWithDefaultMock
 
         status(result) mustEqual SEE_OTHER
 
-        redirectLocation(result).value mustEqual controllers.documents.routes.AddAnotherDocumentController.onPageLoad(arrivalId, mode).url
+        redirectLocation(result).value mustEqual controllers.documents.routes.AddAnotherDocumentController
+          .onPageLoad(arrivalId, mode)
+          .url
 
         val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
         verify(mockSessionRepository).set(userAnswersCaptor.capture())
@@ -139,7 +142,7 @@ class RemoveDocumentYesNoControllerSpec extends SpecBase with AppWithDefaultMock
 
       setExistingUserAnswers(emptyUserAnswers.setValue(TransportMeansSection(documentIndex), Json.obj()))
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, removeDocumentRoute)
         .withFormUrlEncodedBody(("value", "true"))
@@ -148,36 +151,35 @@ class RemoveDocumentYesNoControllerSpec extends SpecBase with AppWithDefaultMock
 
       status(result) mustEqual SEE_OTHER
 
-      redirectLocation(result).value mustEqual controllers.documents.routes.AddAnotherDocumentController.onPageLoad(arrivalId, mode).url
+      redirectLocation(result).value mustEqual controllers.documents.routes.AddAnotherDocumentController
+        .onPageLoad(arrivalId, mode)
+        .url
     }
 
-    "must return a Bad Request and errors when invalid data is submitted" in {
+    "must return a Bad Request and errors when invalid data is submitted" in
+      forAll(arbitrary[DocumentType], nonEmptyString) { (documentType, documentReferenceNumber) =>
+        val userAnswers = emptyUserAnswers
+          .setValue(TypePage(documentIndex), documentType)
+          .setValue(DocumentReferenceNumberPage(documentIndex), documentReferenceNumber)
 
-      forAll(arbitrary[DocumentType], nonEmptyString) {
-        (documentType, documentReferenceNumber) =>
-          val userAnswers = emptyUserAnswers
-            .setValue(TypePage(documentIndex), documentType)
-            .setValue(DocumentReferenceNumberPage(documentIndex), documentReferenceNumber)
+        val insetText = s"${documentType.toString} - $documentReferenceNumber"
 
-          val insetText = s"${documentType.toString} - $documentReferenceNumber"
+        setExistingUserAnswers(userAnswers)
 
-          setExistingUserAnswers(userAnswers)
+        val invalidAnswer = ""
 
-          val invalidAnswer = ""
+        val request    = FakeRequest(POST, removeDocumentRoute).withFormUrlEncodedBody(("value", ""))
+        val filledForm = form.bind(Map("value" -> invalidAnswer))
 
-          val request    = FakeRequest(POST, removeDocumentRoute).withFormUrlEncodedBody(("value", ""))
-          val filledForm = form.bind(Map("value" -> invalidAnswer))
+        val result = route(app, request).value
 
-          val result = route(app, request).value
+        status(result) mustEqual BAD_REQUEST
 
-          status(result) mustEqual BAD_REQUEST
+        val view = injector.instanceOf[RemoveDocumentYesNoView]
 
-          val view = injector.instanceOf[RemoveDocumentYesNoView]
-
-          contentAsString(result) mustEqual
-            view(filledForm, mrn, arrivalId, documentIndex, mode, Some(insetText))(request, messages).toString
+        contentAsString(result) mustEqual
+          view(filledForm, mrn, arrivalId, documentIndex, mode, Some(insetText))(request, messages).toString
       }
-    }
 
     "must redirect to Session Expired for a GET if no existing data is found" in {
 
@@ -206,4 +208,5 @@ class RemoveDocumentYesNoControllerSpec extends SpecBase with AppWithDefaultMock
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

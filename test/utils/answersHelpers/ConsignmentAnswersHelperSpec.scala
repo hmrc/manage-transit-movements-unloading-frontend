@@ -62,139 +62,129 @@ class ConsignmentAnswersHelperSpec extends AnswersHelperSpecBase {
     }
 
     "traderAtDestinationRow" - {
-      "must return row" in {
-        forAll(Gen.alphaNumStr) {
-          value =>
-            val traderAtDestination = TraderAtDestinationType02(value)
-            val ie043               = basicIe043.copy(TraderAtDestination = traderAtDestination)
-            val answers             = emptyUserAnswers.copy(ie043Data = ie043)
+      "must return row" in
+        forAll(Gen.alphaNumStr) { value =>
+          val traderAtDestination = TraderAtDestinationType02(value)
+          val ie043               = basicIe043.copy(TraderAtDestination = traderAtDestination)
+          val answers             = emptyUserAnswers.copy(ie043Data = ie043)
 
-            val helper = new ConsignmentAnswersHelper(answers)
-            val result = helper.traderAtDestinationRow
+          val helper = new ConsignmentAnswersHelper(answers)
+          val result = helper.traderAtDestinationRow
 
-            result.key.value mustEqual "Authorised consignee’s EORI number or Trader Identification Number (TIN)"
-            result.value.value mustEqual value
-            result.actions must not be defined
+          result.key.value mustEqual "Authorised consignee’s EORI number or Trader Identification Number (TIN)"
+          result.value.value mustEqual value
+          result.actions must not be defined
         }
-      }
     }
 
     "consignorSection" - {
 
       "must return no section" - {
-        "when consignor is undefined" in {
-          forAll(arbitrary[ConsignmentType05]) {
-            consignment =>
-              val userAnswers = emptyUserAnswers.copy(
-                ie043Data = basicIe043.copy(
-                  Consignment = Some(
-                    consignment.copy(
-                      Consignor = None
-                    )
+        "when consignor is undefined" in
+          forAll(arbitrary[ConsignmentType05]) { consignment =>
+            val userAnswers = emptyUserAnswers.copy(
+              ie043Data = basicIe043.copy(
+                Consignment = Some(
+                  consignment.copy(
+                    Consignor = None
                   )
                 )
               )
+            )
 
-              val helper = new ConsignmentAnswersHelper(userAnswers)
-              helper.consignorSection must not be defined
+            val helper = new ConsignmentAnswersHelper(userAnswers)
+            helper.consignorSection must not be defined
           }
-        }
       }
 
       "must return section" - {
-        "when consignor is defined" in {
-          forAll(arbitrary[ConsignmentType05], arbitrary[ConsignorType04]) {
-            (consignment, consignor) =>
-              val userAnswers = emptyUserAnswers.copy(
-                ie043Data = basicIe043.copy(
-                  Consignment = Some(
-                    consignment.copy(
-                      Consignor = Some(consignor)
-                    )
+        "when consignor is defined" in
+          forAll(arbitrary[ConsignmentType05], arbitrary[ConsignorType04]) { (consignment, consignor) =>
+            val userAnswers = emptyUserAnswers.copy(
+              ie043Data = basicIe043.copy(
+                Consignment = Some(
+                  consignment.copy(
+                    Consignor = Some(consignor)
                   )
                 )
               )
+            )
 
-              val helper = new ConsignmentAnswersHelper(userAnswers)
-              val result = helper.consignorSection.value
+            val helper = new ConsignmentAnswersHelper(userAnswers)
+            val result = helper.consignorSection.value
 
-              result.sectionTitle.value mustEqual "Consignor"
+            result.sectionTitle.value mustEqual "Consignor"
           }
-        }
       }
     }
 
     "consigneeSection" - {
 
       "must return no section" - {
-        "when consignee is undefined" in {
-          forAll(arbitrary[ConsignmentType05]) {
-            consignment =>
-              val userAnswers = emptyUserAnswers.copy(
-                ie043Data = basicIe043.copy(
-                  Consignment = Some(
-                    consignment.copy(
-                      Consignee = None
-                    )
+        "when consignee is undefined" in
+          forAll(arbitrary[ConsignmentType05]) { consignment =>
+            val userAnswers = emptyUserAnswers.copy(
+              ie043Data = basicIe043.copy(
+                Consignment = Some(
+                  consignment.copy(
+                    Consignee = None
                   )
                 )
               )
+            )
 
-              val helper = new ConsignmentAnswersHelper(userAnswers)
-              helper.consigneeSection must not be defined
+            val helper = new ConsignmentAnswersHelper(userAnswers)
+            helper.consigneeSection must not be defined
           }
-        }
       }
 
       "must return section" - {
-        "when consignee is defined" in {
-          forAll(arbitrary[ConsignmentType05], arbitrary[ConsigneeType05]) {
-            (consignment, consignee) =>
-              val userAnswers = emptyUserAnswers.copy(
-                ie043Data = basicIe043.copy(
-                  Consignment = Some(
-                    consignment.copy(
-                      Consignee = Some(consignee)
-                    )
+        "when consignee is defined" in
+          forAll(arbitrary[ConsignmentType05], arbitrary[ConsigneeType05]) { (consignment, consignee) =>
+            val userAnswers = emptyUserAnswers.copy(
+              ie043Data = basicIe043.copy(
+                Consignment = Some(
+                  consignment.copy(
+                    Consignee = Some(consignee)
                   )
                 )
               )
+            )
 
-              val helper = new ConsignmentAnswersHelper(userAnswers)
-              val result = helper.consigneeSection.value
+            val helper = new ConsignmentAnswersHelper(userAnswers)
+            val result = helper.consigneeSection.value
 
-              result.sectionTitle.value mustEqual "Consignee"
+            result.sectionTitle.value mustEqual "Consignee"
           }
-        }
       }
     }
 
     "countriesOfRouting" - {
-      "must generate accordion section" in {
-        forAll(arbitrary[Country], arbitrary[Country]) {
-          (value1, value2) =>
-            val answers = emptyUserAnswers
-              .setValue(CountryOfRoutingPage(Index(0)), value1)
-              .setValue(CountryOfRoutingPage(Index(1)), value2)
+      "must generate accordion section" in
+        forAll(arbitrary[Country], arbitrary[Country]) { (value1, value2) =>
+          val answers = emptyUserAnswers
+            .setValue(CountryOfRoutingPage(Index(0)), value1)
+            .setValue(CountryOfRoutingPage(Index(1)), value2)
 
-            val helper = new ConsignmentAnswersHelper(answers)
-            val result = helper.countriesOfRoutingSection
+          val helper = new ConsignmentAnswersHelper(answers)
+          val result = helper.countriesOfRoutingSection
 
-            result mustBe a[AccordionSection]
-            result.sectionTitle.value mustEqual "Countries of routing"
-            result.id.value mustEqual "countries-of-routing"
+          result mustBe a[AccordionSection]
+          result.sectionTitle.value mustEqual "Countries of routing"
+          result.id.value mustEqual "countries-of-routing"
 
-            val addOrRemoveLink = result.viewLinks.head
-            addOrRemoveLink.id mustEqual "add-remove-countries-of-routing"
-            addOrRemoveLink.text mustEqual "Add or remove country of routing"
-            addOrRemoveLink.visuallyHidden must not be defined
-            addOrRemoveLink.href mustEqual controllers.countriesOfRouting.routes.AddAnotherCountryController.onPageLoad(arrivalId, NormalMode).url
+          val addOrRemoveLink = result.viewLinks.head
+          addOrRemoveLink.id mustEqual "add-remove-countries-of-routing"
+          addOrRemoveLink.text mustEqual "Add or remove country of routing"
+          addOrRemoveLink.visuallyHidden must not be defined
+          addOrRemoveLink.href mustEqual controllers.countriesOfRouting.routes.AddAnotherCountryController
+            .onPageLoad(arrivalId, NormalMode)
+            .url
 
-            result.rows.size mustEqual 2
-            result.rows.head.value.value mustEqual value1.toString
-            result.rows(1).value.value mustEqual value2.toString
+          result.rows.size mustEqual 2
+          result.rows.head.value.value mustEqual value1.toString
+          result.rows(1).value.value mustEqual value2.toString
         }
-      }
     }
 
     "grossMassRow" - {
@@ -294,7 +284,7 @@ class ConsignmentAnswersHelperSpec extends AnswersHelperSpecBase {
     "departureTransportMeansSections" - {
       import pages.departureMeansOfTransport.*
 
-      "must generate accordion sections" in {
+      "must generate accordion sections" in
         forAll(arbitrary[TransportMeansIdentification], Gen.alphaNumStr, arbitrary[Country]) {
           (`type`, number, country) =>
             val answers = emptyUserAnswers
@@ -308,7 +298,9 @@ class ConsignmentAnswersHelperSpec extends AnswersHelperSpecBase {
             result mustBe a[AccordionSection]
             result.sectionTitle.value mustEqual "Departure means of transport"
             result.viewLinks.head.href mustEqual
-              controllers.departureMeansOfTransport.routes.AddAnotherDepartureMeansOfTransportController.onPageLoad(arrivalId, NormalMode).url
+              controllers.departureMeansOfTransport.routes.AddAnotherDepartureMeansOfTransportController
+                .onPageLoad(arrivalId, NormalMode)
+                .url
 
             result.children.head mustBe a[AccordionSection]
             result.children.head.sectionTitle.value mustEqual "Departure means of transport 1"
@@ -318,98 +310,97 @@ class ConsignmentAnswersHelperSpec extends AnswersHelperSpecBase {
             result.children.head.rows(2).value.value mustEqual country.description
 
         }
-      }
     }
 
     "transportEquipmentSections" - {
       import pages.*
       import pages.transportEquipment.index.seals.SealIdentificationNumberPage
 
-      "must generate accordion section with accordion and static children sections" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr, arbitrary[BigInt]) {
-          (containerId, sealId, item) =>
-            val answers = emptyUserAnswers
-              .setValue(ContainerIdentificationNumberPage(equipmentIndex), containerId)
-              .setValue(SealIdentificationNumberPage(equipmentIndex, sealIndex), sealId)
-              .setValue(ItemPage(equipmentIndex, itemIndex), item)
+      "must generate accordion section with accordion and static children sections" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr, arbitrary[BigInt]) { (containerId, sealId, item) =>
+          val answers = emptyUserAnswers
+            .setValue(ContainerIdentificationNumberPage(equipmentIndex), containerId)
+            .setValue(SealIdentificationNumberPage(equipmentIndex, sealIndex), sealId)
+            .setValue(ItemPage(equipmentIndex, itemIndex), item)
 
-            val helper = new ConsignmentAnswersHelper(answers)
-            val result = helper.transportEquipmentSection
+          val helper = new ConsignmentAnswersHelper(answers)
+          val result = helper.transportEquipmentSection
 
-            result mustBe a[AccordionSection]
-            result.sectionTitle.value mustEqual "Transport equipment"
-            result.viewLinks.head.href mustEqual controllers.transportEquipment.routes.AddAnotherEquipmentController.onPageLoad(arrivalId, NormalMode).url
-            result.children.head mustBe a[AccordionSection]
-            result.children.head.sectionTitle.value mustEqual "Transport equipment 1"
+          result mustBe a[AccordionSection]
+          result.sectionTitle.value mustEqual "Transport equipment"
+          result.viewLinks.head.href mustEqual controllers.transportEquipment.routes.AddAnotherEquipmentController
+            .onPageLoad(arrivalId, NormalMode)
+            .url
+          result.children.head mustBe a[AccordionSection]
+          result.children.head.sectionTitle.value mustEqual "Transport equipment 1"
 
-            result.children.head.rows.size mustEqual 1
-            result.children.head.rows.head.value.value mustEqual containerId
+          result.children.head.rows.size mustEqual 1
+          result.children.head.rows.head.value.value mustEqual containerId
 
-            result.children.head.children.head mustBe a[AccordionSection]
-            result.children.head.children.head.rows.size mustEqual 1
-            result.children.head.children.head.rows.head.value.value mustEqual sealId
-            result.children.head.children.head.viewLinks.head.href mustEqual
-              controllers.transportEquipment.index.routes.AddAnotherSealController.onPageLoad(arrivalId, CheckMode, equipmentIndex).url
+          result.children.head.children.head mustBe a[AccordionSection]
+          result.children.head.children.head.rows.size mustEqual 1
+          result.children.head.children.head.rows.head.value.value mustEqual sealId
+          result.children.head.children.head.viewLinks.head.href mustEqual
+            controllers.transportEquipment.index.routes.AddAnotherSealController
+              .onPageLoad(arrivalId, CheckMode, equipmentIndex)
+              .url
 
-            result.children.head.children(1) mustBe a[AccordionSection]
-            result.children.head.children(1).rows.size mustEqual 1
-            result.children.head.children(1).rows.head.value.value mustEqual item.toString
-            result.children.head.children(1).viewLinks.head.href mustEqual
-              controllers.transportEquipment.index.routes.ApplyAnotherItemController.onPageLoad(arrivalId, CheckMode, equipmentIndex).url
+          result.children.head.children(1) mustBe a[AccordionSection]
+          result.children.head.children(1).rows.size mustEqual 1
+          result.children.head.children(1).rows.head.value.value mustEqual item.toString
+          result.children.head.children(1).viewLinks.head.href mustEqual
+            controllers.transportEquipment.index.routes.ApplyAnotherItemController
+              .onPageLoad(arrivalId, CheckMode, equipmentIndex)
+              .url
         }
-      }
     }
 
     "additionalReferencesSections" - {
       import pages.additionalReference.*
 
-      "must generate accordion sections" in {
-        forAll(arbitrary[AdditionalReferenceType], Gen.alphaNumStr) {
-          (`type`, number) =>
-            val answers = emptyUserAnswers
-              .setValue(AdditionalReferenceTypePage(additionalReferenceIndex), `type`)
-              .setValue(AdditionalReferenceNumberPage(additionalReferenceIndex), number)
+      "must generate accordion sections" in
+        forAll(arbitrary[AdditionalReferenceType], Gen.alphaNumStr) { (`type`, number) =>
+          val answers = emptyUserAnswers
+            .setValue(AdditionalReferenceTypePage(additionalReferenceIndex), `type`)
+            .setValue(AdditionalReferenceNumberPage(additionalReferenceIndex), number)
 
-            val helper = new ConsignmentAnswersHelper(answers)
-            val result = helper.additionalReferencesSection
+          val helper = new ConsignmentAnswersHelper(answers)
+          val result = helper.additionalReferencesSection
 
-            result mustBe a[AccordionSection]
-            result.sectionTitle.value mustEqual "Additional references"
-            result.children.size mustEqual 1
-            result.children.head.sectionTitle.value mustEqual "Additional reference 1"
-            result.children.head.rows.size mustEqual 2
-            result.children.head.rows.head.value.value mustEqual `type`.toString
-            result.children.head.rows(1).value.value mustEqual number
-            result.viewLinks.head.href mustEqual "/manage-transit-movements/unloading/AB123/additional-references/add-another"
-            result.id.value mustEqual "additionalReferences"
+          result mustBe a[AccordionSection]
+          result.sectionTitle.value mustEqual "Additional references"
+          result.children.size mustEqual 1
+          result.children.head.sectionTitle.value mustEqual "Additional reference 1"
+          result.children.head.rows.size mustEqual 2
+          result.children.head.rows.head.value.value mustEqual `type`.toString
+          result.children.head.rows(1).value.value mustEqual number
+          result.viewLinks.head.href mustEqual "/manage-transit-movements/unloading/AB123/additional-references/add-another"
+          result.id.value mustEqual "additionalReferences"
         }
-      }
     }
 
     "additionalInformationSections" - {
       import pages.additionalInformation.*
 
-      "must generate accordion section with children when additional information defined" in {
-        forAll(arbitrary[AdditionalInformationCode], Gen.alphaNumStr) {
-          (code, text) =>
-            val answers = emptyUserAnswers
-              .setValue(AdditionalInformationCodePage(index), code)
-              .setValue(AdditionalInformationTextPage(index), text)
+      "must generate accordion section with children when additional information defined" in
+        forAll(arbitrary[AdditionalInformationCode], Gen.alphaNumStr) { (code, text) =>
+          val answers = emptyUserAnswers
+            .setValue(AdditionalInformationCodePage(index), code)
+            .setValue(AdditionalInformationTextPage(index), text)
 
-            val helper = new ConsignmentAnswersHelper(answers)
-            val result = helper.additionalInformationSection
+          val helper = new ConsignmentAnswersHelper(answers)
+          val result = helper.additionalInformationSection
 
-            result mustBe a[AccordionSection]
-            result.sectionTitle.value mustEqual "Additional information"
-            result.children.size mustEqual 1
-            result.children.head.sectionTitle.value mustEqual "Additional information 1"
-            result.children.head.rows.size mustEqual 2
-            result.children.head.rows.head.value.value mustEqual code.toString
-            result.children.head.rows(1).value.value mustEqual text
-            result.viewLinks mustBe empty
-            result.id.value mustEqual "additionalInformation"
+          result mustBe a[AccordionSection]
+          result.sectionTitle.value mustEqual "Additional information"
+          result.children.size mustEqual 1
+          result.children.head.sectionTitle.value mustEqual "Additional information 1"
+          result.children.head.rows.size mustEqual 2
+          result.children.head.rows.head.value.value mustEqual code.toString
+          result.children.head.rows(1).value.value mustEqual text
+          result.viewLinks mustBe empty
+          result.id.value mustEqual "additionalInformation"
         }
-      }
 
       "must generate accordion section with no children when additional information undefined" in {
         val helper = new ConsignmentAnswersHelper(emptyUserAnswers)
@@ -422,7 +413,7 @@ class ConsignmentAnswersHelperSpec extends AnswersHelperSpecBase {
     "documentSections" - {
       import pages.documents.*
 
-      "must generate accordion sections" in {
+      "must generate accordion sections" in
         forAll(arbitrary[DocumentType], Gen.alphaNumStr, Gen.alphaNumStr) {
           (documentType, referenceNumber, additionalInformation) =>
             val previousDoc = documentType.copy(`type` = Previous)
@@ -442,7 +433,9 @@ class ConsignmentAnswersHelperSpec extends AnswersHelperSpecBase {
 
             result mustBe a[AccordionSection]
             result.sectionTitle.value mustEqual "Documents"
-            result.viewLinks.head.href mustEqual controllers.documents.routes.AddAnotherDocumentController.onPageLoad(arrivalId, NormalMode).url
+            result.viewLinks.head.href mustEqual controllers.documents.routes.AddAnotherDocumentController
+              .onPageLoad(arrivalId, NormalMode)
+              .url
 
             result.children.head.sectionTitle.value mustEqual "Document 1"
             result.children.head.rows.size mustEqual 3
@@ -467,13 +460,12 @@ class ConsignmentAnswersHelperSpec extends AnswersHelperSpecBase {
             result.children(2).rows(2).actions must not be defined
             result.children(2).viewLinks mustEqual Nil
         }
-      }
     }
 
     "houseConsignmentSections" - {
       import pages.*
       "and there are house consignments" - {
-        "must generate accordion sections with add/remove link" in {
+        "must generate accordion sections with add/remove link" in
           forAll(Gen.alphaNumStr, Gen.alphaNumStr, Gen.alphaNumStr, Gen.alphaNumStr) {
             (consignorName, consignorId, consigneeName, consigneeId) =>
               val answers = emptyUserAnswers
@@ -495,7 +487,9 @@ class ConsignmentAnswersHelperSpec extends AnswersHelperSpecBase {
               addOrRemoveLink.id mustEqual "add-remove-house-consignment"
               addOrRemoveLink.text mustEqual "Add or remove house consignment"
               addOrRemoveLink.visuallyHidden must not be defined
-              addOrRemoveLink.href mustEqual controllers.houseConsignment.routes.AddAnotherHouseConsignmentController.onPageLoad(arrivalId, NormalMode).url
+              addOrRemoveLink.href mustEqual controllers.houseConsignment.routes.AddAnotherHouseConsignmentController
+                .onPageLoad(arrivalId, NormalMode)
+                .url
 
               result.children.head mustBe a[AccordionSection]
               result.children.head.sectionTitle.value mustEqual "House consignment 1"
@@ -508,7 +502,6 @@ class ConsignmentAnswersHelperSpec extends AnswersHelperSpecBase {
               link.visuallyHidden.value mustEqual "on house consignment 1"
               result.children.head.id.value mustEqual "houseConsignment1"
           }
-        }
       }
 
       "and there are no house consignments" - {
@@ -529,7 +522,9 @@ class ConsignmentAnswersHelperSpec extends AnswersHelperSpecBase {
           addOrRemoveLink.id mustEqual "add-remove-house-consignment"
           addOrRemoveLink.text mustEqual "Add or remove house consignment"
           addOrRemoveLink.visuallyHidden must not be defined
-          addOrRemoveLink.href mustEqual controllers.houseConsignment.routes.AddAnotherHouseConsignmentController.onPageLoad(arrivalId, NormalMode).url
+          addOrRemoveLink.href mustEqual controllers.houseConsignment.routes.AddAnotherHouseConsignmentController
+            .onPageLoad(arrivalId, NormalMode)
+            .url
         }
       }
     }
@@ -560,7 +555,13 @@ class ConsignmentAnswersHelperSpec extends AnswersHelperSpecBase {
         )
         val consignment = ConsignmentType05(
           containerIndicator = Number0,
-          Incident = Seq(incident.copy(Endorsement = Some(endorsement), Location = locationType, TransportEquipment = Seq(arbitraryTransport)))
+          Incident = Seq(
+            incident.copy(
+              Endorsement = Some(endorsement),
+              Location = locationType,
+              TransportEquipment = Seq(arbitraryTransport)
+            )
+          )
         )
 
         val answers = emptyUserAnswers
@@ -586,7 +587,10 @@ class ConsignmentAnswersHelperSpec extends AnswersHelperSpecBase {
         result.children.head.rows(3).value.value mustEqual qualifier.toString
         result.children.head.rows(4).value.value mustEqual coordinate.toString
         result.children.head.rows(5).value.value mustEqual unLocode
-        result.children.head.rows(6).value.value mustEqual s"${address.streetAndNumber}<br>${address.city}<br>${address.postcode.get}"
+        result.children.head
+          .rows(6)
+          .value
+          .value mustEqual s"${address.streetAndNumber}<br>${address.city}<br>${address.postcode.get}"
 
         result.children.head.children.head.sectionTitle.value mustEqual "Endorsements"
         result.children.head.children.head.rows.head.key.value mustEqual "Endorsement date"
@@ -653,4 +657,5 @@ class ConsignmentAnswersHelperSpec extends AnswersHelperSpecBase {
     }
 
   }
+
 }

@@ -51,12 +51,11 @@ class HolderOfTheTransitProcedureTransformerSpec extends SpecBase with ScalaChec
   }
 
   "return failure if ref data call fails" in {
-    when(mockReferenceDataService.getCountry(eqTo("GB"))(any())).thenReturn(Future.failed(new RuntimeException("test failure")))
+    when(mockReferenceDataService.getCountry(eqTo("GB"))(any()))
+      .thenReturn(Future.failed(new RuntimeException("test failure")))
 
     val result = transformer.transform(Some(hotP)).apply(emptyUserAnswers)
-    whenReady(result.failed) {
-      t =>
-        t.getMessage mustEqual "test failure"
-    }
+    whenReady(result.failed)(t => t.getMessage mustEqual "test failure")
   }
+
 }

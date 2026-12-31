@@ -31,8 +31,7 @@ case class PackageShippingMarkPage(houseConsignmentIndex: Index, itemIndex: Inde
 
   override def valueInIE043(ie043: Seq[PackagingType01], sequenceNumber: Option[BigInt]): Option[String] =
     ie043
-      .find {
-        x => sequenceNumber.contains(x.sequenceNumber)
-      }
+      .find(x => sequenceNumber.contains(x.sequenceNumber))
       .flatMap(_.shippingMarks)
+
 }

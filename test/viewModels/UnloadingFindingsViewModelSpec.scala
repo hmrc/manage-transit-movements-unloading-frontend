@@ -36,7 +36,11 @@ import pages.transportEquipment.index.seals.SealIdentificationNumberPage
 import scalaxb.XMLCalendar
 import viewModels.UnloadingFindingsViewModel.UnloadingFindingsViewModelProvider
 
-class UnloadingFindingsViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class UnloadingFindingsViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "Unloading findings sections" - {
 
@@ -83,19 +87,17 @@ class UnloadingFindingsViewModelSpec extends SpecBase with AppWithDefaultMockFix
       }
 
       "must be rendered" - {
-        "when there is a consignor" in {
-          forAll(arbitrary[CC043CType].retryUntil(_.Consignment.flatMap(_.Consignor).isDefined)) {
-            ie043 =>
-              val userAnswers = emptyUserAnswers.copy(ie043Data = ie043)
+        "when there is a consignor" in
+          forAll(arbitrary[CC043CType].retryUntil(_.Consignment.flatMap(_.Consignor).isDefined)) { ie043 =>
+            val userAnswers = emptyUserAnswers.copy(ie043Data = ie043)
 
-              val viewModelProvider = app.injector.instanceOf[UnloadingFindingsViewModelProvider]
-              val result            = viewModelProvider.apply(userAnswers)
-              val section           = result.sections(1)
+            val viewModelProvider = app.injector.instanceOf[UnloadingFindingsViewModelProvider]
+            val result            = viewModelProvider.apply(userAnswers)
+            val section           = result.sections(1)
 
-              section.sectionTitle.value mustEqual "Consignor"
-              section.viewLinks mustEqual Nil
+            section.sectionTitle.value mustEqual "Consignor"
+            section.viewLinks mustEqual Nil
           }
-        }
       }
     }
 
@@ -116,18 +118,16 @@ class UnloadingFindingsViewModelSpec extends SpecBase with AppWithDefaultMockFix
       }
 
       "must be rendered" - {
-        "when there is a consignee" in {
-          forAll(arbitrary[CC043CType].retryUntil(_.Consignment.flatMap(_.Consignee).isDefined)) {
-            ie043 =>
-              val userAnswers = emptyUserAnswers.copy(ie043Data = ie043)
+        "when there is a consignee" in
+          forAll(arbitrary[CC043CType].retryUntil(_.Consignment.flatMap(_.Consignee).isDefined)) { ie043 =>
+            val userAnswers = emptyUserAnswers.copy(ie043Data = ie043)
 
-              val viewModelProvider = app.injector.instanceOf[UnloadingFindingsViewModelProvider]
-              val result            = viewModelProvider.apply(userAnswers)
-              val section           = result.sections.find(_.sectionTitle.contains("Consignee")).get
+            val viewModelProvider = app.injector.instanceOf[UnloadingFindingsViewModelProvider]
+            val result            = viewModelProvider.apply(userAnswers)
+            val section           = result.sections.find(_.sectionTitle.contains("Consignee")).get
 
-              section.viewLinks mustEqual Nil
+            section.viewLinks mustEqual Nil
           }
-        }
       }
     }
 
@@ -534,11 +534,18 @@ class UnloadingFindingsViewModelSpec extends SpecBase with AppWithDefaultMockFix
           .setValue(ConsignorIdentifierPage(hcIndex), "csgr1")
           .setValue(ConsigneeNamePage(hcIndex), "John Smith")
           .setValue(ConsigneeIdentifierPage(hcIndex), "csgee1")
-          .setValue(pages.houseConsignment.index.departureMeansOfTransport.TransportMeansIdentificationPage(hcIndex, dtmIndex),
-                    TransportMeansIdentification("2", "")
+          .setValue(
+            pages.houseConsignment.index.departureMeansOfTransport.TransportMeansIdentificationPage(hcIndex, dtmIndex),
+            TransportMeansIdentification("2", "")
           )
-          .setValue(pages.houseConsignment.index.departureMeansOfTransport.VehicleIdentificationNumberPage(hcIndex, dtmIndex), "23")
-          .setValue(pages.houseConsignment.index.departureMeansOfTransport.CountryPage(hcIndex, dtmIndex), Country("IT", ""))
+          .setValue(
+            pages.houseConsignment.index.departureMeansOfTransport.VehicleIdentificationNumberPage(hcIndex, dtmIndex),
+            "23"
+          )
+          .setValue(
+            pages.houseConsignment.index.departureMeansOfTransport.CountryPage(hcIndex, dtmIndex),
+            Country("IT", "")
+          )
           .setValue(ItemDescriptionPage(hcIndex, itemIndex), "shirts")
           .setValue(GrossWeightPage(hcIndex, itemIndex), BigDecimal(123.45))
           .setValue(NetWeightPage(hcIndex, itemIndex), BigDecimal(123.45))
@@ -560,11 +567,18 @@ class UnloadingFindingsViewModelSpec extends SpecBase with AppWithDefaultMockFix
           .setValue(ConsignorIdentifierPage(Index(0)), "csgr1")
           .setValue(ConsigneeNamePage(Index(0)), "John Smith")
           .setValue(ConsigneeIdentifierPage(Index(0)), "csgee1")
-          .setValue(pages.houseConsignment.index.departureMeansOfTransport.TransportMeansIdentificationPage(Index(0), dtmIndex),
-                    TransportMeansIdentification("2", "")
+          .setValue(
+            pages.houseConsignment.index.departureMeansOfTransport.TransportMeansIdentificationPage(Index(0), dtmIndex),
+            TransportMeansIdentification("2", "")
           )
-          .setValue(pages.houseConsignment.index.departureMeansOfTransport.VehicleIdentificationNumberPage(Index(0), dtmIndex), "23")
-          .setValue(pages.houseConsignment.index.departureMeansOfTransport.CountryPage(Index(0), dtmIndex), Country("IT", ""))
+          .setValue(
+            pages.houseConsignment.index.departureMeansOfTransport.VehicleIdentificationNumberPage(Index(0), dtmIndex),
+            "23"
+          )
+          .setValue(
+            pages.houseConsignment.index.departureMeansOfTransport.CountryPage(Index(0), dtmIndex),
+            Country("IT", "")
+          )
           .setValue(ItemDescriptionPage(Index(0), itemIndex), "shirts")
           .setValue(GrossWeightPage(Index(0), itemIndex), BigDecimal(123.45))
           .setValue(NetWeightPage(Index(0), itemIndex), BigDecimal(123.45))
@@ -572,11 +586,18 @@ class UnloadingFindingsViewModelSpec extends SpecBase with AppWithDefaultMockFix
           .setValue(ConsignorIdentifierPage(Index(1)), "csgr1")
           .setValue(ConsigneeNamePage(Index(1)), "John Smith")
           .setValue(ConsigneeIdentifierPage(Index(1)), "csgee1")
-          .setValue(pages.houseConsignment.index.departureMeansOfTransport.TransportMeansIdentificationPage(Index(1), dtmIndex),
-                    TransportMeansIdentification("2", "")
+          .setValue(
+            pages.houseConsignment.index.departureMeansOfTransport.TransportMeansIdentificationPage(Index(1), dtmIndex),
+            TransportMeansIdentification("2", "")
           )
-          .setValue(pages.houseConsignment.index.departureMeansOfTransport.VehicleIdentificationNumberPage(Index(1), dtmIndex), "23")
-          .setValue(pages.houseConsignment.index.departureMeansOfTransport.CountryPage(Index(1), dtmIndex), Country("IT", ""))
+          .setValue(
+            pages.houseConsignment.index.departureMeansOfTransport.VehicleIdentificationNumberPage(Index(1), dtmIndex),
+            "23"
+          )
+          .setValue(
+            pages.houseConsignment.index.departureMeansOfTransport.CountryPage(Index(1), dtmIndex),
+            Country("IT", "")
+          )
           .setValue(ItemDescriptionPage(Index(1), itemIndex), "shirts")
           .setValue(GrossWeightPage(Index(1), itemIndex), BigDecimal(123.45))
           .setValue(NetWeightPage(Index(1), itemIndex), BigDecimal(123.45))
@@ -599,7 +620,10 @@ class UnloadingFindingsViewModelSpec extends SpecBase with AppWithDefaultMockFix
       "when there is one" in {
 
         val userAnswers = emptyUserAnswers
-          .setValue(AdditionalReferenceTypePage(index), AdditionalReferenceType("Y015", "The rough diamonds are contained in ..."))
+          .setValue(
+            AdditionalReferenceTypePage(index),
+            AdditionalReferenceType("Y015", "The rough diamonds are contained in ...")
+          )
           .setValue(AdditionalReferenceNumberPage(index), "addref-1")
 
         val viewModelProvider = app.injector.instanceOf[UnloadingFindingsViewModelProvider]
@@ -613,9 +637,15 @@ class UnloadingFindingsViewModelSpec extends SpecBase with AppWithDefaultMockFix
       "when there are multiple" in {
 
         val userAnswers = emptyUserAnswers
-          .setValue(AdditionalReferenceTypePage(Index(0)), AdditionalReferenceType("Y015", "The rough diamonds are contained in ..."))
+          .setValue(
+            AdditionalReferenceTypePage(Index(0)),
+            AdditionalReferenceType("Y015", "The rough diamonds are contained in ...")
+          )
           .setValue(AdditionalReferenceNumberPage(Index(0)), "addref-1")
-          .setValue(AdditionalReferenceTypePage(Index(1)), AdditionalReferenceType("Y022", "Consignor / exporter (AEO certificate number)"))
+          .setValue(
+            AdditionalReferenceTypePage(Index(1)),
+            AdditionalReferenceType("Y022", "Consignor / exporter (AEO certificate number)")
+          )
           .setValue(AdditionalReferenceNumberPage(Index(1)), "addref-2")
 
         val viewModelProvider = app.injector.instanceOf[UnloadingFindingsViewModelProvider]
@@ -711,4 +741,5 @@ class UnloadingFindingsViewModelSpec extends SpecBase with AppWithDefaultMockFix
       }
     }
   }
+
 }

@@ -32,12 +32,12 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class RemoveTransportEquipmentYesNoController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: RemoveTransportEquipmentYesNoView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: RemoveTransportEquipmentYesNoView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -48,37 +48,53 @@ class RemoveTransportEquipmentYesNoController @Inject() (
   private def addAnother(arrivalId: ArrivalId, mode: Mode): Call =
     controllers.transportEquipment.routes.AddAnotherEquipmentController.onPageLoad(arrivalId, mode)
 
-  private def formatInsetText(userAnswers: UserAnswers, transportEquipmentIndex: Index)(implicit messages: Messages): Option[String] =
+  private def formatInsetText(userAnswers: UserAnswers, transportEquipmentIndex: Index)(
+      implicit messages: Messages
+  ): Option[String] =
     TransportEquipment(userAnswers, transportEquipmentIndex).flatMap(_.forRemoveDisplay)
 
   def onPageLoad(arrivalId: ArrivalId, mode: Mode, transportEquipmentIndex: Index): Action[AnyContent] = actions
     .requireIndex(arrivalId, TransportEquipmentSection(transportEquipmentIndex), addAnother(arrivalId, mode)) {
       implicit request =>
         val insetText = formatInsetText(request.userAnswers, transportEquipmentIndex)
-        Ok(view(form(transportEquipmentIndex), request.userAnswers.mrn, arrivalId, transportEquipmentIndex, insetText, mode))
+        Ok(
+          view(
+            form(transportEquipmentIndex),
+            request.userAnswers.mrn,
+            arrivalId,
+            transportEquipmentIndex,
+            insetText,
+            mode
+          )
+        )
     }
 
   def onSubmit(arrivalId: ArrivalId, mode: Mode, transportEquipmentIndex: Index): Action[AnyContent] = actions
     .requireIndex(arrivalId, TransportEquipmentSection(transportEquipmentIndex), addAnother(arrivalId, mode))
-    .async {
-      implicit request =>
-        val insetText = formatInsetText(request.userAnswers, transportEquipmentIndex)
-        form(transportEquipmentIndex)
-          .bindFromRequest()
-          .fold(
-            formWithErrors =>
-              Future
-                .successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, transportEquipmentIndex, insetText, mode))),
-            value =>
-              for {
-                updatedAnswers <-
-                  if (value) {
-                    Future.fromTry(request.userAnswers.removeDataGroup(TransportEquipmentSection(transportEquipmentIndex)))
-                  } else {
-                    Future.successful(request.userAnswers)
-                  }
-                _ <- sessionRepository.set(updatedAnswers)
-              } yield Redirect(addAnother(arrivalId, mode))
-          )
+    .async { implicit request =>
+      val insetText = formatInsetText(request.userAnswers, transportEquipmentIndex)
+      form(transportEquipmentIndex)
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future
+              .successful(
+                BadRequest(
+                  view(formWithErrors, request.userAnswers.mrn, arrivalId, transportEquipmentIndex, insetText, mode)
+                )
+              ),
+          value =>
+            for {
+              updatedAnswers <-
+                if (value) {
+                  Future
+                    .fromTry(request.userAnswers.removeDataGroup(TransportEquipmentSection(transportEquipmentIndex)))
+                } else {
+                  Future.successful(request.userAnswers)
+                }
+              _ <- sessionRepository.set(updatedAnswers)
+            } yield Redirect(addAnother(arrivalId, mode))
+        )
     }
+
 }

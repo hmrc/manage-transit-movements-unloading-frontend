@@ -25,7 +25,11 @@ import navigation.houseConsignment.index.items.AdditionalReferenceNavigator.Addi
 import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.{reset, when}
 import org.scalacheck.Arbitrary.arbitrary
-import pages.houseConsignment.index.items.additionalReference.{AdditionalReferenceInCL234Page, AdditionalReferenceNumberPage, AdditionalReferenceTypePage}
+import pages.houseConsignment.index.items.additionalReference.{
+  AdditionalReferenceInCL234Page,
+  AdditionalReferenceNumberPage,
+  AdditionalReferenceTypePage
+}
 import play.api.inject.bind
 import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.test.FakeRequest
@@ -49,7 +53,15 @@ class AdditionalReferenceNumberControllerSpec extends SpecBase with AppWithDefau
 
   private lazy val additionalReferenceNumberRoute =
     routes.AdditionalReferenceNumberController
-      .onPageLoad(arrivalId, houseConsignmentMode, itemMode, additionalReferenceMode, houseConsignmentIndex, itemIndex, additionalReferenceIndex)
+      .onPageLoad(
+        arrivalId,
+        houseConsignmentMode,
+        itemMode,
+        additionalReferenceMode,
+        houseConsignmentIndex,
+        itemIndex,
+        additionalReferenceIndex
+      )
       .url
 
   private val mockViewModelProvider = mock[AdditionalReferenceNumberViewModelProvider]
@@ -58,7 +70,8 @@ class AdditionalReferenceNumberControllerSpec extends SpecBase with AppWithDefau
     super
       .guiceApplicationBuilder()
       .overrides(
-        bind(classOf[AdditionalReferenceNavigatorProvider]).toInstance(FakeConsignmentItemNavigators.fakeAdditionalReferenceNavigatorProvider),
+        bind(classOf[AdditionalReferenceNavigatorProvider])
+          .toInstance(FakeConsignmentItemNavigators.fakeAdditionalReferenceNavigatorProvider),
         bind(classOf[AdditionalReferenceNumberViewModelProvider]).toInstance(mockViewModelProvider)
       )
 
@@ -66,7 +79,10 @@ class AdditionalReferenceNumberControllerSpec extends SpecBase with AppWithDefau
 
   private val baseAnswers =
     emptyUserAnswers
-      .setValue(AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, additionalReferenceIndex), additionalReference)
+      .setValue(
+        AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, additionalReferenceIndex),
+        additionalReference
+      )
       .setValue(AdditionalReferenceInCL234Page(houseConsignmentIndex, itemIndex, additionalReferenceIndex), false)
 
   override def beforeEach(): Unit = {
@@ -95,7 +111,10 @@ class AdditionalReferenceNumberControllerSpec extends SpecBase with AppWithDefau
 
     "must populate the view correctly on a GET when the question has previously been answered" in {
 
-      val userAnswers = baseAnswers.setValue(AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex), "test string")
+      val userAnswers = baseAnswers.setValue(
+        AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex),
+        "test string"
+      )
       setExistingUserAnswers(userAnswers)
 
       val request = FakeRequest(GET, additionalReferenceNumberRoute)
@@ -116,7 +135,7 @@ class AdditionalReferenceNumberControllerSpec extends SpecBase with AppWithDefau
 
       setExistingUserAnswers(baseAnswers)
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, additionalReferenceNumberRoute)
         .withFormUrlEncodedBody(("value", "test string"))
@@ -174,4 +193,5 @@ class AdditionalReferenceNumberControllerSpec extends SpecBase with AppWithDefau
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

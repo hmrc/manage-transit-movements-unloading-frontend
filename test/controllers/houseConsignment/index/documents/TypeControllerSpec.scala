@@ -58,7 +58,9 @@ class TypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with G
   private val houseConsignmentMode = CheckMode
 
   private def typeRoute(documentMode: Mode) =
-    routes.TypeController.onPageLoad(arrivalId, houseConsignmentMode, documentMode, houseConsignmentIndex, documentIndex).url
+    routes.TypeController
+      .onPageLoad(arrivalId, houseConsignmentMode, documentMode, houseConsignmentIndex, documentIndex)
+      .url
 
   override def beforeEach(): Unit = {
     super.beforeEach()
@@ -72,7 +74,8 @@ class TypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with G
     super
       .guiceApplicationBuilder()
       .overrides(
-        bind[HouseConsignmentDocumentNavigatorProvider].toInstance(FakeHouseConsignmentNavigators.fakeDocumentNavigatorProvider),
+        bind[HouseConsignmentDocumentNavigatorProvider]
+          .toInstance(FakeHouseConsignmentNavigators.fakeDocumentNavigatorProvider),
         bind(classOf[DocumentsService]).toInstance(mockDocumentTypesService),
         bind(classOf[TypeViewModelProvider]).toInstance(mockViewModelProvider)
       )
@@ -84,11 +87,17 @@ class TypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with G
 
       "when transport document type selected" - {
         val form =
-          formProvider(documentMode, "houseConsignment.index.document.type", transportDocumentList, houseConsignmentIndex.display)
+          formProvider(
+            documentMode,
+            "houseConsignment.index.document.type",
+            transportDocumentList,
+            houseConsignmentIndex.display
+          )
 
         "must populate the view correctly on a GET when the question has previously been answered" in {
 
-          when(mockDocumentTypesService.getDocumentList(any(), any(), any(), any())(any())).thenReturn(Future.successful(transportDocumentList))
+          when(mockDocumentTypesService.getDocumentList(any(), any(), any(), any())(any()))
+            .thenReturn(Future.successful(transportDocumentList))
           val userAnswers = emptyUserAnswers.setValue(TypePage(houseConsignmentIndex, documentIndex), document1)
           setExistingUserAnswers(userAnswers)
 
@@ -103,7 +112,17 @@ class TypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with G
           status(result) mustEqual OK
 
           contentAsString(result) mustEqual
-            view(filledForm, mrn, arrivalId, houseConsignmentMode, documentMode, transportDocumentList.values, viewModel, houseConsignmentIndex, documentIndex)(
+            view(
+              filledForm,
+              mrn,
+              arrivalId,
+              houseConsignmentMode,
+              documentMode,
+              transportDocumentList.values,
+              viewModel,
+              houseConsignmentIndex,
+              documentIndex
+            )(
               request,
               messages,
               frontendAppConfig
@@ -112,8 +131,9 @@ class TypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with G
 
         "must redirect to the next page when valid data is submitted" in {
 
-          when(mockDocumentTypesService.getDocumentList(any(), any(), any(), any(), any())(any())).thenReturn(Future.successful(transportDocumentList))
-          when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+          when(mockDocumentTypesService.getDocumentList(any(), any(), any(), any(), any())(any()))
+            .thenReturn(Future.successful(transportDocumentList))
+          when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
           val userAnswers = emptyUserAnswers.setValue(TypePage(houseConsignmentIndex, documentIndex), document1)
           setExistingUserAnswers(userAnswers)
@@ -130,7 +150,8 @@ class TypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with G
 
         "must return a Bad Request and errors when invalid data is submitted" in {
 
-          when(mockDocumentTypesService.getDocumentList(any(), any(), any(), any(), any())(any())).thenReturn(Future.successful(transportDocumentList))
+          when(mockDocumentTypesService.getDocumentList(any(), any(), any(), any(), any())(any()))
+            .thenReturn(Future.successful(transportDocumentList))
           val userAnswers = emptyUserAnswers.setValue(TypePage(houseConsignmentIndex, documentIndex), document1)
           setExistingUserAnswers(userAnswers)
 
@@ -186,11 +207,17 @@ class TypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with G
 
       "when supporting document type selected" - {
         val form =
-          formProvider(documentMode, "houseConsignment.index.document.type", supportingDocumentList, houseConsignmentIndex.display)
+          formProvider(
+            documentMode,
+            "houseConsignment.index.document.type",
+            supportingDocumentList,
+            houseConsignmentIndex.display
+          )
 
         "must populate the view correctly on a GET when the question has previously been answered" in {
 
-          when(mockDocumentTypesService.getDocumentList(any(), any(), any(), any())(any())).thenReturn(Future.successful(supportingDocumentList))
+          when(mockDocumentTypesService.getDocumentList(any(), any(), any(), any())(any()))
+            .thenReturn(Future.successful(supportingDocumentList))
           val userAnswers = emptyUserAnswers.setValue(TypePage(houseConsignmentIndex, documentIndex), document3)
           setExistingUserAnswers(userAnswers)
 
@@ -220,8 +247,9 @@ class TypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with G
 
         "must redirect to the next page when valid data is submitted" in {
 
-          when(mockDocumentTypesService.getDocumentList(any(), any(), any(), any())(any())).thenReturn(Future.successful(supportingDocumentList))
-          when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+          when(mockDocumentTypesService.getDocumentList(any(), any(), any(), any())(any()))
+            .thenReturn(Future.successful(supportingDocumentList))
+          when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
           val userAnswers = emptyUserAnswers.setValue(TypePage(houseConsignmentIndex, documentIndex), document3)
           setExistingUserAnswers(userAnswers)
@@ -239,7 +267,8 @@ class TypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with G
 
         "must return a Bad Request and errors when invalid data is submitted" in {
 
-          when(mockDocumentTypesService.getDocumentList(any(), any(), any(), any())(any())).thenReturn(Future.successful(supportingDocumentList))
+          when(mockDocumentTypesService.getDocumentList(any(), any(), any(), any())(any()))
+            .thenReturn(Future.successful(supportingDocumentList))
           val userAnswers = emptyUserAnswers.setValue(TypePage(houseConsignmentIndex, documentIndex), document3)
           setExistingUserAnswers(userAnswers)
 
@@ -302,7 +331,8 @@ class TypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with G
 
       "must return OK and the correct view for a GET" in {
 
-        when(mockDocumentTypesService.getDocumentList(any(), any(), any(), any())(any())).thenReturn(Future.successful(documentsList))
+        when(mockDocumentTypesService.getDocumentList(any(), any(), any(), any())(any()))
+          .thenReturn(Future.successful(documentsList))
         val userAnswers = emptyUserAnswers
           .setValue(TypePage(houseConsignmentIndex, Index(0)), document1)
           .setValue(TypePage(houseConsignmentIndex, Index(1)), document2)
@@ -336,12 +366,13 @@ class TypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with G
 
       "must filter out maxed document types that cannot be added any more" in {
 
-        when(mockDocumentTypesService.getDocumentList(any(), any(), any(), any())(any())).thenReturn(Future.successful(documentsList))
+        when(mockDocumentTypesService.getDocumentList(any(), any(), any(), any())(any()))
+          .thenReturn(Future.successful(documentsList))
         val maxTransportLimit = frontendAppConfig.maxTransportDocumentsHouseConsignment
         val supportDocsSize   = 2
 
-        val withTransportDocs = (0 until maxTransportLimit).foldLeft(emptyUserAnswers) {
-          (answers, index) => answers.setValue(TypePage(hcIndex, Index(index)), document1)
+        val withTransportDocs = (0 until maxTransportLimit).foldLeft(emptyUserAnswers) { (answers, index) =>
+          answers.setValue(TypePage(hcIndex, Index(index)), document1)
         }
 
         val withBothDocs = (maxTransportLimit until maxTransportLimit + supportDocsSize).foldLeft(withTransportDocs) {
@@ -352,7 +383,10 @@ class TypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with G
 
         val nextIndex = Index(maxTransportLimit + supportDocsSize)
 
-        val request = FakeRequest(GET, routes.TypeController.onPageLoad(arrivalId, houseConsignmentMode, documentMode, hcIndex, nextIndex).url)
+        val request = FakeRequest(
+          GET,
+          routes.TypeController.onPageLoad(arrivalId, houseConsignmentMode, documentMode, hcIndex, nextIndex).url
+        )
 
         val result = route(app, request).value
 
@@ -379,8 +413,9 @@ class TypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with G
 
       "must redirect to the next page when valid data is submitted" in {
 
-        when(mockDocumentTypesService.getDocumentList(any(), any(), any(), any())(any())).thenReturn(Future.successful(transportDocumentList))
-        when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+        when(mockDocumentTypesService.getDocumentList(any(), any(), any(), any())(any()))
+          .thenReturn(Future.successful(transportDocumentList))
+        when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
         val userAnswers = emptyUserAnswers.setValue(TypePage(houseConsignmentIndex, documentIndex), document1)
         setExistingUserAnswers(userAnswers)
@@ -397,7 +432,8 @@ class TypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with G
 
       "must return a Bad Request and errors when invalid data is submitted" in {
 
-        when(mockDocumentTypesService.getDocumentList(any(), any(), any(), any())(any())).thenReturn(Future.successful(transportDocumentList))
+        when(mockDocumentTypesService.getDocumentList(any(), any(), any(), any())(any()))
+          .thenReturn(Future.successful(transportDocumentList))
         val userAnswers = emptyUserAnswers.setValue(TypePage(houseConsignmentIndex, documentIndex), document1)
         setExistingUserAnswers(userAnswers)
 
@@ -451,4 +487,5 @@ class TypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with G
       }
     }
   }
+
 }

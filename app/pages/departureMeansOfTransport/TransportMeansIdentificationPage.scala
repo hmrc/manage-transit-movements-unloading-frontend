@@ -30,10 +30,12 @@ case class TransportMeansIdentificationPage(transportMeansIndex: Index)
 
   override def toString: String = "identification"
 
-  override def valueInIE043(ie043: Seq[CUSTOM_DepartureTransportMeansType01], sequenceNumber: Option[BigInt]): Option[String] =
+  override def valueInIE043(
+      ie043: Seq[CUSTOM_DepartureTransportMeansType01],
+      sequenceNumber: Option[BigInt]
+  ): Option[String] =
     ie043
-      .find {
-        x => sequenceNumber.contains(x.sequenceNumber)
-      }
+      .find(x => sequenceNumber.contains(x.sequenceNumber))
       .flatMap(_.typeOfIdentification)
+
 }

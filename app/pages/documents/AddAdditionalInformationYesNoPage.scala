@@ -34,4 +34,5 @@ case class AddAdditionalInformationYesNoPage(documentIndex: Index) extends Quest
       case Some(false) => userAnswers.remove(AdditionalInformationPage(documentIndex))
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

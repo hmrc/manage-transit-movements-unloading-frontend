@@ -25,14 +25,14 @@ import viewModels.ModeViewModelProvider
 import javax.inject.Inject
 
 case class GrossWeightViewModel(
-  heading: String,
-  title: String,
-  requiredError: String,
-  arrivalId: ArrivalId,
-  houseConsignmentMode: Mode,
-  itemMode: Mode,
-  houseConsignmentIndex: Index,
-  itemIndex: Index
+    heading: String,
+    title: String,
+    requiredError: String,
+    arrivalId: ArrivalId,
+    houseConsignmentMode: Mode,
+    itemMode: Mode,
+    houseConsignmentIndex: Index,
+    itemIndex: Index
 ) {
 
   def onSubmit(): Call = routes.GrossWeightController.onSubmit(
@@ -42,6 +42,7 @@ case class GrossWeightViewModel(
     houseConsignmentMode,
     itemMode
   )
+
 }
 
 object GrossWeightViewModel {
@@ -51,11 +52,11 @@ object GrossWeightViewModel {
     override val prefix = "houseConsignment.item.grossWeight"
 
     def apply(
-      arrivalId: ArrivalId,
-      houseConsignmentMode: Mode,
-      itemMode: Mode,
-      houseConsignmentIndex: Index,
-      itemIndex: Index
+        arrivalId: ArrivalId,
+        houseConsignmentMode: Mode,
+        itemMode: Mode,
+        houseConsignmentIndex: Index,
+        itemIndex: Index
     )(implicit message: Messages): GrossWeightViewModel =
       new GrossWeightViewModel(
         heading(itemMode, houseConsignmentIndex, itemIndex),
@@ -67,5 +68,7 @@ object GrossWeightViewModel {
         houseConsignmentIndex,
         itemIndex
       )
+
   }
+
 }

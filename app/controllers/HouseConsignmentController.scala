@@ -28,25 +28,23 @@ import views.html.HouseConsignmentView
 import scala.concurrent.ExecutionContext
 
 class HouseConsignmentController @Inject() (
-  override val messagesApi: MessagesApi,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: HouseConsignmentView,
-  viewModelProvider: HouseConsignmentViewModelProvider
+    override val messagesApi: MessagesApi,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: HouseConsignmentView,
+    viewModelProvider: HouseConsignmentViewModelProvider
 )(implicit val executionContext: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
   def onPageLoad(arrivalId: ArrivalId, houseConsignmentIndex: Index): Action[AnyContent] =
-    actions.requireData(arrivalId) {
-      implicit request =>
-        val viewModel = viewModelProvider.apply(request.userAnswers, houseConsignmentIndex)
+    actions.requireData(arrivalId) { implicit request =>
+      val viewModel = viewModelProvider.apply(request.userAnswers, houseConsignmentIndex)
 
-        Ok(view(request.userAnswers.mrn, arrivalId, viewModel, houseConsignmentIndex))
+      Ok(view(request.userAnswers.mrn, arrivalId, viewModel, houseConsignmentIndex))
     }
 
   def onSubmit(arrivalId: ArrivalId, houseConsignmentIndex: Index): Action[AnyContent] =
-    actions.requireData(arrivalId) {
-      _ => Redirect(routes.UnloadingFindingsController.onPageLoad(arrivalId))
-    }
+    actions.requireData(arrivalId)(_ => Redirect(routes.UnloadingFindingsController.onPageLoad(arrivalId)))
+
 }

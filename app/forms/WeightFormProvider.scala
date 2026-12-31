@@ -23,10 +23,23 @@ import javax.inject.Inject
 
 class WeightFormProvider @Inject() extends Mappings {
 
-  def apply(prefix: String, decimalPlaceCount: Int, characterCount: Int, isZeroAllowed: Boolean, args: Any*): Form[BigDecimal] =
+  def apply(
+      prefix: String,
+      decimalPlaceCount: Int,
+      characterCount: Int,
+      isZeroAllowed: Boolean,
+      args: Any*
+  ): Form[BigDecimal] =
     apply(prefix, s"$prefix.error.required", decimalPlaceCount, characterCount, isZeroAllowed, args*)
 
-  def apply(prefix: String, requiredError: String, decimalPlaceCount: Int, characterCount: Int, isZeroAllowed: Boolean, args: Any*): Form[BigDecimal] =
+  def apply(
+      prefix: String,
+      requiredError: String,
+      decimalPlaceCount: Int,
+      characterCount: Int,
+      isZeroAllowed: Boolean,
+      args: Any*
+  ): Form[BigDecimal] =
     Form(
       "value" -> bigDecimal(
         decimalPlaceCount,
@@ -37,4 +50,5 @@ class WeightFormProvider @Inject() extends Mappings {
         args = args.map(_.toString)
       )
     )
+
 }

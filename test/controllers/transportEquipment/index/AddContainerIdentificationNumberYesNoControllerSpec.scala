@@ -39,7 +39,9 @@ class AddContainerIdentificationNumberYesNoControllerSpec extends SpecBase with 
   private val mode         = NormalMode
 
   private lazy val addContainerIdentificationNumberYesNoRoute =
-    controllers.transportEquipment.index.routes.AddContainerIdentificationNumberYesNoController.onPageLoad(arrivalId, mode, index).url
+    controllers.transportEquipment.index.routes.AddContainerIdentificationNumberYesNoController
+      .onPageLoad(arrivalId, mode, index)
+      .url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -89,7 +91,7 @@ class AddContainerIdentificationNumberYesNoControllerSpec extends SpecBase with 
 
       setExistingUserAnswers(emptyUserAnswers)
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, addContainerIdentificationNumberYesNoRoute)
         .withFormUrlEncodedBody(("value", "true"))
@@ -107,7 +109,7 @@ class AddContainerIdentificationNumberYesNoControllerSpec extends SpecBase with 
 
       val invalidAnswer = ""
 
-      val request    = FakeRequest(POST, addContainerIdentificationNumberYesNoRoute).withFormUrlEncodedBody(("value", ""))
+      val request = FakeRequest(POST, addContainerIdentificationNumberYesNoRoute).withFormUrlEncodedBody(("value", ""))
       val filledForm = form.bind(Map("value" -> invalidAnswer))
 
       val result = route(app, request).value
@@ -147,4 +149,5 @@ class AddContainerIdentificationNumberYesNoControllerSpec extends SpecBase with 
       redirectLocation(result).value mustEqual routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

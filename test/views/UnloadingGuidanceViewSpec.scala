@@ -39,28 +39,35 @@ class UnloadingGuidanceViewSpec extends ViewBehaviours {
     )
 
   override def view: HtmlFormat.Appendable =
-    injector.instanceOf[UnloadingGuidanceView].apply(mrn, arrivalId, messageId, NormalMode, viewModel)(fakeRequest, messages)
+    injector
+      .instanceOf[UnloadingGuidanceView]
+      .apply(mrn, arrivalId, messageId, NormalMode, viewModel)(fakeRequest, messages)
 
   override val prefix: String = "unloadingGuidance.notNewAuth"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent(
-    "p",
-    s"When unloading, check that the goods match the unloading permission for Movement Reference Number (MRN) $mrn. Take note of any discrepancies as you will need to include them in your unloading remarks."
+  behave.like(
+    pageWithContent(
+      "p",
+      s"When unloading, check that the goods match the unloading permission for Movement Reference Number (MRN) $mrn. Take note of any discrepancies as you will need to include them in your unloading remarks."
+    )
   )
 
-  behave like pageWithLink(
-    id = "download",
-    expectedText = "select no to using the revised unloading procedure.",
-    expectedHref = s"http://localhost:9485/manage-transit-movements/${arrivalId.value}/unloading-permission-document/$messageId"
+  behave.like(
+    pageWithLink(
+      id = "download",
+      expectedText = "select no to using the revised unloading procedure.",
+      expectedHref =
+        s"http://localhost:9485/manage-transit-movements/${arrivalId.value}/unloading-permission-document/$messageId"
+    )
   )
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

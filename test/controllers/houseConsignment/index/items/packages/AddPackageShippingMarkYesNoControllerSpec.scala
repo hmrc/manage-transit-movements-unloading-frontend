@@ -42,7 +42,15 @@ class AddPackageShippingMarkYesNoControllerSpec extends SpecBase with AppWithDef
 
   private lazy val addPackageShippingMarkYesNoRoute =
     routes.AddPackageShippingMarkYesNoController
-      .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, packageIndex, houseConsignmentMode, itemMode, packageMode)
+      .onPageLoad(
+        arrivalId,
+        houseConsignmentIndex,
+        itemIndex,
+        packageIndex,
+        houseConsignmentMode,
+        itemMode,
+        packageMode
+      )
       .url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
@@ -67,12 +75,25 @@ class AddPackageShippingMarkYesNoControllerSpec extends SpecBase with AppWithDef
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, mrn, arrivalId, houseConsignmentIndex, itemIndex, packageIndex, houseConsignmentMode, itemMode, packageMode)(request, messages).toString
+        view(
+          form,
+          mrn,
+          arrivalId,
+          houseConsignmentIndex,
+          itemIndex,
+          packageIndex,
+          houseConsignmentMode,
+          itemMode,
+          packageMode
+        )(request, messages).toString
     }
 
     "must populate the view correctly on a GET when the question has previously been answered" in {
 
-      val userAnswers = emptyUserAnswers.setValue(AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex), true)
+      val userAnswers = emptyUserAnswers.setValue(
+        AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex),
+        true
+      )
       setExistingUserAnswers(userAnswers)
 
       val request = FakeRequest(GET, addPackageShippingMarkYesNoRoute)
@@ -86,16 +107,24 @@ class AddPackageShippingMarkYesNoControllerSpec extends SpecBase with AppWithDef
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(filledForm, mrn, arrivalId, houseConsignmentIndex, itemIndex, packageIndex, houseConsignmentMode, itemMode, packageMode)(request,
-                                                                                                                                      messages
-        ).toString
+        view(
+          filledForm,
+          mrn,
+          arrivalId,
+          houseConsignmentIndex,
+          itemIndex,
+          packageIndex,
+          houseConsignmentMode,
+          itemMode,
+          packageMode
+        )(request, messages).toString
     }
 
     "must redirect to the next page when valid data is submitted" in {
 
       setExistingUserAnswers(emptyUserAnswers)
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, addPackageShippingMarkYesNoRoute)
         .withFormUrlEncodedBody(("value", "true"))
@@ -123,9 +152,17 @@ class AddPackageShippingMarkYesNoControllerSpec extends SpecBase with AppWithDef
       val view = injector.instanceOf[AddPackageShippingMarkYesNoView]
 
       contentAsString(result) mustEqual
-        view(filledForm, mrn, arrivalId, houseConsignmentIndex, itemIndex, packageIndex, houseConsignmentMode, itemMode, packageMode)(request,
-                                                                                                                                      messages
-        ).toString
+        view(
+          filledForm,
+          mrn,
+          arrivalId,
+          houseConsignmentIndex,
+          itemIndex,
+          packageIndex,
+          houseConsignmentMode,
+          itemMode,
+          packageMode
+        )(request, messages).toString
     }
 
     "must redirect to Session Expired for a GET if no existing data is found" in {
@@ -155,4 +192,5 @@ class AddPackageShippingMarkYesNoControllerSpec extends SpecBase with AppWithDef
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

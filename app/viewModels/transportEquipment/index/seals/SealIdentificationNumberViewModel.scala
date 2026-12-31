@@ -32,5 +32,7 @@ object SealIdentificationNumberViewModel {
 
     def apply(mode: Mode)(implicit messages: Messages): SealIdentificationNumberViewModel =
       new SealIdentificationNumberViewModel(heading(mode), title(mode), requiredError(mode))
+
   }
+
 }

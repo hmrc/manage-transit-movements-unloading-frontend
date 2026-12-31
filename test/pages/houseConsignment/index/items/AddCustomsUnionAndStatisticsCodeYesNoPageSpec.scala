@@ -30,30 +30,29 @@ class AddCustomsUnionAndStatisticsCodeYesNoPageSpec extends PageBehaviours {
   }
 
   "cleanup" - {
-    "must remove CUS code when no selected" in {
-      forAll(nonEmptyString) {
-        value =>
-          val userAnswers = emptyUserAnswers
-            .setValue(AddCustomsUnionAndStatisticsCodeYesNoPage(houseConsignmentIndex, itemIndex), true)
-            .setValue(CustomsUnionAndStatisticsCodePage(houseConsignmentIndex, itemIndex), value)
+    "must remove CUS code when no selected" in
+      forAll(nonEmptyString) { value =>
+        val userAnswers = emptyUserAnswers
+          .setValue(AddCustomsUnionAndStatisticsCodeYesNoPage(houseConsignmentIndex, itemIndex), true)
+          .setValue(CustomsUnionAndStatisticsCodePage(houseConsignmentIndex, itemIndex), value)
 
-          val result = userAnswers.setValue(AddCustomsUnionAndStatisticsCodeYesNoPage(houseConsignmentIndex, itemIndex), false)
+        val result =
+          userAnswers.setValue(AddCustomsUnionAndStatisticsCodeYesNoPage(houseConsignmentIndex, itemIndex), false)
 
-          result.get(CustomsUnionAndStatisticsCodePage(houseConsignmentIndex, itemIndex)) must not be defined
+        result.get(CustomsUnionAndStatisticsCodePage(houseConsignmentIndex, itemIndex)) must not be defined
       }
-    }
 
-    "must keep CUS code when yes selected" in {
-      forAll(nonEmptyString) {
-        value =>
-          val userAnswers = emptyUserAnswers
-            .setValue(AddCustomsUnionAndStatisticsCodeYesNoPage(houseConsignmentIndex, itemIndex), true)
-            .setValue(CustomsUnionAndStatisticsCodePage(houseConsignmentIndex, itemIndex), value)
+    "must keep CUS code when yes selected" in
+      forAll(nonEmptyString) { value =>
+        val userAnswers = emptyUserAnswers
+          .setValue(AddCustomsUnionAndStatisticsCodeYesNoPage(houseConsignmentIndex, itemIndex), true)
+          .setValue(CustomsUnionAndStatisticsCodePage(houseConsignmentIndex, itemIndex), value)
 
-          val result = userAnswers.setValue(AddCustomsUnionAndStatisticsCodeYesNoPage(houseConsignmentIndex, itemIndex), true)
+        val result =
+          userAnswers.setValue(AddCustomsUnionAndStatisticsCodeYesNoPage(houseConsignmentIndex, itemIndex), true)
 
-          result.get(CustomsUnionAndStatisticsCodePage(houseConsignmentIndex, itemIndex)) mustBe defined
+        result.get(CustomsUnionAndStatisticsCodePage(houseConsignmentIndex, itemIndex)) mustBe defined
       }
-    }
   }
+
 }

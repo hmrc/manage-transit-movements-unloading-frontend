@@ -37,7 +37,11 @@ import viewModels.houseConsignment.index.additionalReference.AddAnotherAdditiona
 import viewModels.houseConsignment.index.additionalReference.AddAnotherAdditionalReferenceViewModel.AddAnotherAdditionalReferenceViewModelProvider
 import views.html.houseConsignment.index.additionalReference.AddAnotherAdditionalReferenceView
 
-class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar with Generators {
+class AddAnotherAdditionalReferenceControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with MockitoSugar
+    with Generators {
 
   private val formProvider = new AddAnotherFormProvider()
 
@@ -47,7 +51,9 @@ class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithD
   private val houseConsignmentMode = NormalMode
 
   private lazy val addAnotherAdditionalReferenceRoute =
-    routes.AddAnotherAdditionalReferenceController.onPageLoad(arrivalId, houseConsignmentMode, houseConsignmentIndex).url
+    routes.AddAnotherAdditionalReferenceController
+      .onPageLoad(arrivalId, houseConsignmentMode, houseConsignmentIndex)
+      .url
 
   private val mockViewModelProvider = mock[AddAnotherAdditionalReferenceViewModelProvider]
 
@@ -64,8 +70,8 @@ class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithD
     reset(mockViewModelProvider)
   }
 
-  private val listItem          = arbitrary[ListItem].sample.value
-  private val listItems         = Seq.fill(Gen.choose(1, frontendAppConfig.maxAdditionalReferences - 1).sample.value)(listItem)
+  private val listItem  = arbitrary[ListItem].sample.value
+  private val listItems = Seq.fill(Gen.choose(1, frontendAppConfig.maxAdditionalReferences - 1).sample.value)(listItem)
   private val maxedOutListItems = Seq.fill(frontendAppConfig.maxAdditionalReferences)(listItem)
 
   private val viewModel = arbitrary[AddAnotherAdditionalReferenceViewModel].sample.value
@@ -90,7 +96,11 @@ class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithD
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(notMaxedOutViewModel), mrn, arrivalId, notMaxedOutViewModel)(request, messages, frontendAppConfig).toString
+          view(form(notMaxedOutViewModel), mrn, arrivalId, notMaxedOutViewModel)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
 
       "when max limit reached" in {
@@ -108,7 +118,11 @@ class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithD
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(maxedOutViewModel), mrn, arrivalId, maxedOutViewModel)(request, messages, frontendAppConfig).toString
+          view(form(maxedOutViewModel), mrn, arrivalId, maxedOutViewModel)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
     }
 
@@ -117,7 +131,9 @@ class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithD
         when(mockViewModelProvider.apply(any(), any(), any(), ArgumentMatchers.eq(houseConsignmentIndex)))
           .thenReturn(notMaxedOutViewModel)
 
-        setExistingUserAnswers(emptyUserAnswers.setValue(AddAnotherAdditionalReferencePage(houseConsignmentIndex), true))
+        setExistingUserAnswers(
+          emptyUserAnswers.setValue(AddAnotherAdditionalReferencePage(houseConsignmentIndex), true)
+        )
 
         val request = FakeRequest(GET, addAnotherAdditionalReferenceRoute)
 
@@ -137,7 +153,9 @@ class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithD
         when(mockViewModelProvider.apply(any(), any(), any(), ArgumentMatchers.eq(houseConsignmentIndex)))
           .thenReturn(maxedOutViewModel)
 
-        setExistingUserAnswers(emptyUserAnswers.setValue(AddAnotherAdditionalReferencePage(houseConsignmentIndex), true))
+        setExistingUserAnswers(
+          emptyUserAnswers.setValue(AddAnotherAdditionalReferencePage(houseConsignmentIndex), true)
+        )
 
         val request = FakeRequest(GET, addAnotherAdditionalReferenceRoute)
 
@@ -169,8 +187,16 @@ class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithD
 
           status(result) mustEqual SEE_OTHER
 
-          redirectLocation(result).value mustEqual controllers.houseConsignment.index.additionalReference.routes.AdditionalReferenceTypeController
-            .onPageLoad(arrivalId, houseConsignmentMode, NormalMode, houseConsignmentIndex, notMaxedOutViewModel.nextIndex)
+          redirectLocation(
+            result
+          ).value mustEqual controllers.houseConsignment.index.additionalReference.routes.AdditionalReferenceTypeController
+            .onPageLoad(
+              arrivalId,
+              houseConsignmentMode,
+              NormalMode,
+              houseConsignmentIndex,
+              notMaxedOutViewModel.nextIndex
+            )
             .url
 
           val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
@@ -190,7 +216,12 @@ class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithD
             setExistingUserAnswers(emptyUserAnswers)
 
             val request =
-              FakeRequest(POST, routes.AddAnotherAdditionalReferenceController.onPageLoad(arrivalId, houseConsignmentMode, houseConsignmentIndex).url)
+              FakeRequest(
+                POST,
+                routes.AddAnotherAdditionalReferenceController
+                  .onPageLoad(arrivalId, houseConsignmentMode, houseConsignmentIndex)
+                  .url
+              )
                 .withFormUrlEncodedBody(("value", "false"))
 
             val result = route(app, request).value
@@ -204,7 +235,9 @@ class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithD
 
             val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
             verify(mockSessionRepository).set(userAnswersCaptor.capture())
-            userAnswersCaptor.getValue.getValue(AddAnotherAdditionalReferencePage(houseConsignmentIndex)) mustEqual false
+            userAnswersCaptor.getValue.getValue(
+              AddAnotherAdditionalReferencePage(houseConsignmentIndex)
+            ) mustEqual false
           }
 
           "when changing house consignment" in {
@@ -216,7 +249,12 @@ class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithD
             setExistingUserAnswers(emptyUserAnswers)
 
             val request =
-              FakeRequest(POST, routes.AddAnotherAdditionalReferenceController.onPageLoad(arrivalId, houseConsignmentMode, houseConsignmentIndex).url)
+              FakeRequest(
+                POST,
+                routes.AddAnotherAdditionalReferenceController
+                  .onPageLoad(arrivalId, houseConsignmentMode, houseConsignmentIndex)
+                  .url
+              )
                 .withFormUrlEncodedBody(("value", "false"))
 
             val result = route(app, request).value
@@ -229,7 +267,9 @@ class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithD
 
             val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
             verify(mockSessionRepository).set(userAnswersCaptor.capture())
-            userAnswersCaptor.getValue.getValue(AddAnotherAdditionalReferencePage(houseConsignmentIndex)) mustEqual false
+            userAnswersCaptor.getValue.getValue(
+              AddAnotherAdditionalReferencePage(houseConsignmentIndex)
+            ) mustEqual false
           }
         }
       }
@@ -309,4 +349,5 @@ class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithD
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

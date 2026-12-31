@@ -67,4 +67,5 @@ class CanSealsBeReadPageSpec extends PageBehaviours {
       }
     }
   }
+
 }

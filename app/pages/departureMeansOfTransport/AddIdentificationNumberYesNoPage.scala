@@ -34,4 +34,5 @@ case class AddIdentificationNumberYesNoPage(transportMeansIndex: Index) extends 
       case Some(false) => userAnswers.remove(VehicleIdentificationNumberPage(transportMeansIndex))
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

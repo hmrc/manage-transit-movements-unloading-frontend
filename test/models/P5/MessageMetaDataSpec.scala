@@ -30,41 +30,39 @@ class MessageMetaDataSpec extends SpecBase with ScalaCheckPropertyChecks with Ge
 
   "MessageMetaData" - {
 
-    "must deserialize" in {
+    "must deserialize" in
+      forAll(arbitrary[ArrivalMessageType]) { messageType =>
+        val json = Json.parse(
+          s"""
+             |{
+             |   "_links":{
+             |       "self":{
+             |          "href":"/customs/transits/movements/arrivals/63498209a2d89ad8/messages/634982098f02f00a"
+             |       },
+             |       "arrival":{
+             |          "href":"/customs/transits/movements/arrivals/63498209a2d89ad8"
+             |       }
+             |   },
+             |   "id":"634982098f02f00a",
+             |   "arrivalId":"63498209a2d89ad8",
+             |   "received":"2022-11-10T15:32:51.459Z",
+             |   "type": "${messageType.toString}",
+             |   "status" : "Success"
+             |}
+             |""".stripMargin
+        )
 
-      forAll(arbitrary[ArrivalMessageType]) {
-        messageType =>
-          val json = Json.parse(
-            s"""
-               |{
-               |   "_links":{
-               |       "self":{
-               |          "href":"/customs/transits/movements/arrivals/63498209a2d89ad8/messages/634982098f02f00a"
-               |       },
-               |       "arrival":{
-               |          "href":"/customs/transits/movements/arrivals/63498209a2d89ad8"
-               |       }
-               |   },
-               |   "id":"634982098f02f00a",
-               |   "arrivalId":"63498209a2d89ad8",
-               |   "received":"2022-11-10T15:32:51.459Z",
-               |   "type": "${messageType.toString}",
-               |   "status" : "Success"
-               |}
-               |""".stripMargin
-          )
+        val expectedResult = MessageMetaData(
+          LocalDateTime.parse("2022-11-10T15:32:51.459Z", DateTimeFormatter.ISO_DATE_TIME),
+          messageType,
+          "634982098f02f00a",
+          MessageStatus.Success
+        )
 
-          val expectedResult = MessageMetaData(
-            LocalDateTime.parse("2022-11-10T15:32:51.459Z", DateTimeFormatter.ISO_DATE_TIME),
-            messageType,
-            "634982098f02f00a",
-            MessageStatus.Success
-          )
+        val result: MessageMetaData = json.validate[MessageMetaData].asOpt.value
 
-          val result: MessageMetaData = json.validate[MessageMetaData].asOpt.value
-
-          result mustEqual expectedResult
+        result mustEqual expectedResult
       }
-    }
   }
+
 }

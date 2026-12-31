@@ -33,42 +33,40 @@ import views.html.CheckYourAnswersView
 import scala.concurrent.ExecutionContext
 
 class CheckYourAnswersController @Inject() (
-  override val messagesApi: MessagesApi,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: CheckYourAnswersView,
-  viewModelProvider: CheckYourAnswersViewModelProvider,
-  submissionService: SubmissionService,
-  auditService: AuditService,
-  metricsService: MetricsService
+    override val messagesApi: MessagesApi,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: CheckYourAnswersView,
+    viewModelProvider: CheckYourAnswersViewModelProvider,
+    submissionService: SubmissionService,
+    auditService: AuditService,
+    metricsService: MetricsService
 )(implicit val executionContext: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport
     with Logging {
 
   def onPageLoad(arrivalId: ArrivalId): Action[AnyContent] =
-    actions.requireData(arrivalId) {
-      implicit request =>
-        val viewModel: CheckYourAnswersViewModel = viewModelProvider.apply(request.userAnswers)
+    actions.requireData(arrivalId) { implicit request =>
+      val viewModel: CheckYourAnswersViewModel = viewModelProvider.apply(request.userAnswers)
 
-        Ok(view(request.userAnswers.mrn, arrivalId, viewModel))
+      Ok(view(request.userAnswers.mrn, arrivalId, viewModel))
     }
 
   def onSubmit(arrivalId: ArrivalId): Action[AnyContent] =
-    actions.requireData(arrivalId).async {
-      implicit request =>
-        submissionService.submit(request.userAnswers, arrivalId).map {
-          response =>
-            val auditType = UnloadingRemarks
-            metricsService.increment(auditType.name, response)
-            response.status match {
-              case x if is2xx(x) =>
-                auditService.audit(auditType, request.userAnswers)
-                Redirect(controllers.routes.UnloadingRemarksSentController.onPageLoad(arrivalId))
-              case x =>
-                logger.error(s"Error submitting IE044: $x")
-                Redirect(routes.ErrorController.technicalDifficulties())
-            }
+    actions.requireData(arrivalId).async { implicit request =>
+      submissionService.submit(request.userAnswers, arrivalId).map { response =>
+        val auditType = UnloadingRemarks
+        metricsService.increment(auditType.name, response)
+        response.status match {
+          case x if is2xx(x) =>
+            auditService.audit(auditType, request.userAnswers)
+            Redirect(controllers.routes.UnloadingRemarksSentController.onPageLoad(arrivalId))
+          case x =>
+            logger.error(s"Error submitting IE044: $x")
+            Redirect(routes.ErrorController.technicalDifficulties())
         }
+      }
     }
+
 }

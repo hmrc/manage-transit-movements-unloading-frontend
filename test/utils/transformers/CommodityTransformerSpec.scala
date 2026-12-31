@@ -23,7 +23,12 @@ import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.when
 import org.scalacheck.Arbitrary.arbitrary
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
-import pages.houseConsignment.index.items.{CombinedNomenclatureCodePage, CommodityCodePage, CustomsUnionAndStatisticsCodePage, ItemDescriptionPage}
+import pages.houseConsignment.index.items.{
+  CombinedNomenclatureCodePage,
+  CommodityCodePage,
+  CustomsUnionAndStatisticsCodePage,
+  ItemDescriptionPage
+}
 import pages.sections.houseConsignment.index.items.GoodsMeasureSection
 import pages.sections.houseConsignment.index.items.dangerousGoods.DangerousGoodsListSection
 import play.api.libs.json.{JsArray, Json}
@@ -38,26 +43,31 @@ class CommodityTransformerSpec extends SpecBase with ScalaCheckPropertyChecks wi
 
   private val transformer = new CommodityTransformer(mockGoodsMeasureTransformer, mockDangerousGoodsTransformer)
 
-  "must transform data" in {
-    forAll(arbitrary[CommodityType09]) {
-      commodity =>
-        when(mockGoodsMeasureTransformer.transform(any(), any(), any()))
-          .thenReturn {
-            ua => Future.successful(ua.setValue(GoodsMeasureSection(hcIndex, itemIndex), Json.obj("foo" -> "bar")))
-          }
-        when(mockDangerousGoodsTransformer.transform(any(), any(), any()))
-          .thenReturn {
-            ua => Future.successful(ua.setValue(DangerousGoodsListSection(hcIndex, itemIndex), JsArray(Seq(Json.obj("foo1" -> "bar1")))))
-          }
+  "must transform data" in
+    forAll(arbitrary[CommodityType09]) { commodity =>
+      when(mockGoodsMeasureTransformer.transform(any(), any(), any()))
+        .thenReturn { ua =>
+          Future.successful(ua.setValue(GoodsMeasureSection(hcIndex, itemIndex), Json.obj("foo" -> "bar")))
+        }
+      when(mockDangerousGoodsTransformer.transform(any(), any(), any()))
+        .thenReturn { ua =>
+          Future.successful(
+            ua.setValue(DangerousGoodsListSection(hcIndex, itemIndex), JsArray(Seq(Json.obj("foo1" -> "bar1"))))
+          )
+        }
 
-        val result = transformer.transform(commodity, hcIndex, itemIndex).apply(emptyUserAnswers).futureValue
+      val result = transformer.transform(commodity, hcIndex, itemIndex).apply(emptyUserAnswers).futureValue
 
-        result.getValue(ItemDescriptionPage(hcIndex, itemIndex)) mustEqual commodity.descriptionOfGoods
-        result.get(CustomsUnionAndStatisticsCodePage(hcIndex, itemIndex)) mustEqual commodity.cusCode
-        result.get(CommodityCodePage(hcIndex, itemIndex)) mustEqual commodity.CommodityCode.map(_.harmonizedSystemSubHeadingCode)
-        result.get(CombinedNomenclatureCodePage(hcIndex, itemIndex)) mustEqual commodity.CommodityCode.flatMap(_.combinedNomenclatureCode)
-        result.getValue(GoodsMeasureSection(hcIndex, itemIndex)) mustEqual Json.obj("foo" -> "bar")
-        result.getValue(DangerousGoodsListSection(hcIndex, itemIndex)) mustEqual JsArray(Seq(Json.obj("foo1" -> "bar1")))
+      result.getValue(ItemDescriptionPage(hcIndex, itemIndex)) mustEqual commodity.descriptionOfGoods
+      result.get(CustomsUnionAndStatisticsCodePage(hcIndex, itemIndex)) mustEqual commodity.cusCode
+      result.get(CommodityCodePage(hcIndex, itemIndex)) mustEqual commodity.CommodityCode.map(
+        _.harmonizedSystemSubHeadingCode
+      )
+      result.get(CombinedNomenclatureCodePage(hcIndex, itemIndex)) mustEqual commodity.CommodityCode.flatMap(
+        _.combinedNomenclatureCode
+      )
+      result.getValue(GoodsMeasureSection(hcIndex, itemIndex)) mustEqual Json.obj("foo" -> "bar")
+      result.getValue(DangerousGoodsListSection(hcIndex, itemIndex)) mustEqual JsArray(Seq(Json.obj("foo1" -> "bar1")))
     }
-  }
+
 }

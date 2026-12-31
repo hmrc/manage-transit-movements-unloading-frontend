@@ -54,4 +54,5 @@ class AddItemYesNoPageSpec extends PageBehaviours {
 
     }
   }
+
 }

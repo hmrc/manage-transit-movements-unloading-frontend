@@ -25,10 +25,16 @@ import viewModels.houseConsignment.index.items.document.TypeViewModel.typePrefix
 
 import javax.inject.Inject
 
-case class TypeViewModel(heading: String, title: String, requiredError: String, documents: HouseConsignmentLevelDocuments) {
+case class TypeViewModel(
+    heading: String,
+    title: String,
+    requiredError: String,
+    documents: HouseConsignmentLevelDocuments
+) {
 
   def maxLimitLabelForType(implicit config: FrontendAppConfig, messages: Messages): Option[String] =
     Documents.maxLimitLabelForType(documents, typePrefix)
+
 }
 
 object TypeViewModel {
@@ -39,8 +45,8 @@ object TypeViewModel {
 
     override val prefix = typePrefix
 
-    def apply(mode: Mode, documents: HouseConsignmentLevelDocuments, houseConsignmentIndex: Index, itemIndex: Index)(implicit
-      messages: Messages
+    def apply(mode: Mode, documents: HouseConsignmentLevelDocuments, houseConsignmentIndex: Index, itemIndex: Index)(
+        implicit messages: Messages
     ): TypeViewModel =
       new TypeViewModel(
         heading(mode, houseConsignmentIndex, itemIndex),
@@ -48,5 +54,7 @@ object TypeViewModel {
         requiredError(mode, houseConsignmentIndex, itemIndex),
         documents
       )
+
   }
+
 }

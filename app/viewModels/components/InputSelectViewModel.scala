@@ -23,27 +23,28 @@ sealed trait InputSelectViewModel
 object InputSelectViewModel {
 
   case class OrdinarySelect(
-    heading: String,
-    caption: Option[String] = None
+      heading: String,
+      caption: Option[String] = None
   ) extends InputSelectViewModel
 
   case class SelectWithAdditionalHtml(
-    heading: String,
-    caption: Option[String] = None,
-    additionalHtml: Html
+      heading: String,
+      caption: Option[String] = None,
+      additionalHtml: Html
   ) extends InputSelectViewModel
       with AdditionalHtmlViewModel
 
   case class AddressCountrySelect(
-    label: String
+      label: String
   ) extends InputSelectViewModel
 
   def apply(
-    heading: String,
-    caption: Option[String] = None,
-    additionalHtml: Option[Html]
+      heading: String,
+      caption: Option[String] = None,
+      additionalHtml: Option[Html]
   ): InputSelectViewModel = additionalHtml match {
     case Some(value) => SelectWithAdditionalHtml(heading, caption, value)
     case None        => OrdinarySelect(heading, caption)
   }
+
 }

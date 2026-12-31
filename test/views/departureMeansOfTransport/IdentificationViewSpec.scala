@@ -35,7 +35,9 @@ class IdentificationViewSpec extends EnumerableViewBehaviours[TransportMeansIden
   private val viewModel: IdentificationViewModel        = arbitrary[IdentificationViewModel].sample.value
 
   override def applyView(form: Form[TransportMeansIdentification]): HtmlFormat.Appendable =
-    injector.instanceOf[IdentificationView].apply(form, mrn, arrivalId, index, values, NormalMode, viewModel)(fakeRequest, messages)
+    injector
+      .instanceOf[IdentificationView]
+      .apply(form, mrn, arrivalId, index, values, NormalMode, viewModel)(fakeRequest, messages)
 
   override val prefix: String = "departureMeansOfTransport.identification"
 
@@ -47,15 +49,17 @@ class IdentificationViewSpec extends EnumerableViewBehaviours[TransportMeansIden
     TransportMeansIdentification("81", "Name of an inland waterways vehicle")
   )
 
-  behave like pageWithTitle(text = viewModel.title)
+  behave.like(pageWithTitle(text = viewModel.title))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithHeading(text = viewModel.heading)
+  behave.like(pageWithHeading(text = viewModel.heading))
 
-  behave like pageWithRadioItems(args = Seq(index.display), mode = Some(mode))
+  behave.like(pageWithRadioItems(args = Seq(index.display), mode = Some(mode)))
 
-  behave like pageWithContent("p", "This is the means of transport used from the UK office of departure to a UK port or airport.")
+  behave.like(
+    pageWithContent("p", "This is the means of transport used from the UK office of departure to a UK port or airport.")
+  )
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

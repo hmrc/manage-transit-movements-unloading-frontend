@@ -18,17 +18,14 @@ package models.reference
 
 import cats.Order
 import play.api.libs.functional.syntax.*
-import play.api.libs.json.{__, Json, OFormat, Reads}
+import play.api.libs.json.{Json, OFormat, Reads, __}
 
 case class DocTypeExcise(code: String, description: String)
 
 object DocTypeExcise {
 
   val reads: Reads[DocTypeExcise] =
-    (
-      (__ \ "key").read[String] and
-        (__ \ "value").read[String]
-    )(DocTypeExcise.apply)
+    (__ \ "key").read[String].and((__ \ "value").read[String])(DocTypeExcise.apply)
 
   implicit val format: OFormat[DocTypeExcise] = Json.format[DocTypeExcise]
 

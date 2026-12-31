@@ -37,11 +37,12 @@ class RemoveSealYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixt
 
   private val sealIdNumber = nonEmptyString.sample.value
   private val formProvider = new YesNoFormProvider()
-  private val form         = formProvider("transportEquipment.index.seal.removeSealYesNo", equipmentIndex.display, sealIdNumber)
+  private val form = formProvider("transportEquipment.index.seal.removeSealYesNo", equipmentIndex.display, sealIdNumber)
 
   private val equipmentMode = NormalMode
 
-  private lazy val removeSealYesNoRoute = routes.RemoveSealYesNoController.onPageLoad(arrivalId, equipmentMode, equipmentIndex, sealIndex).url
+  private lazy val removeSealYesNoRoute =
+    routes.RemoveSealYesNoController.onPageLoad(arrivalId, equipmentMode, equipmentIndex, sealIndex).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -68,7 +69,7 @@ class RemoveSealYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixt
     "must redirect to the next page" - {
       "when yes is submitted" in {
 
-        when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+        when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
         val userAnswers = emptyUserAnswers
           .setSequenceNumber(SealSection(equipmentIndex, sealIndex), BigInt(1))
           .setValue(SealIdentificationNumberPage(equipmentIndex, sealIndex), sealIdNumber)
@@ -93,7 +94,7 @@ class RemoveSealYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixt
       }
 
       "when no is submitted" in {
-        when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+        when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
         val userAnswers = emptyUserAnswers
           .setValue(SealSection(equipmentIndex, sealIndex), Json.obj())
           .setValue(SealIdentificationNumberPage(equipmentIndex, sealIndex), sealIdNumber)
@@ -128,7 +129,10 @@ class RemoveSealYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixt
       val view = injector.instanceOf[RemoveSealYesNoView]
 
       contentAsString(result) mustEqual
-        view(boundForm, mrn, arrivalId, equipmentMode, equipmentIndex, sealIndex, sealIdNumber)(request, messages).toString
+        view(boundForm, mrn, arrivalId, equipmentMode, equipmentIndex, sealIndex, sealIdNumber)(
+          request,
+          messages
+        ).toString
     }
 
     "must redirect for a GET" - {
@@ -195,4 +199,5 @@ class RemoveSealYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixt
       }
     }
   }
+
 }

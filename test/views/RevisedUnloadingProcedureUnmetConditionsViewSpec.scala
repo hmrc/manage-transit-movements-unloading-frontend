@@ -27,17 +27,19 @@ class RevisedUnloadingProcedureUnmetConditionsViewSpec extends ViewBehaviours {
 
   override val prefix: String = "revisedUnloadingProcedureUnmetConditions"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This is because the movement does not meet all conditions for using it.")
+  behave.like(pageWithContent("p", "This is because the movement does not meet all conditions for using it."))
 
-  behave like pageWithContent("p", "You must continue your unloading remarks without using the revised unloading procedure.")
+  behave.like(
+    pageWithContent("p", "You must continue your unloading remarks without using the revised unloading procedure.")
+  )
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

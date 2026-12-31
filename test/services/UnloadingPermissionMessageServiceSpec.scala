@@ -43,11 +43,20 @@ class UnloadingPermissionMessageServiceSpec extends SpecBase with BeforeAndAfter
     reset(mockConnector)
   }
 
-  private val unloadingPermission1 = MessageMetaData(LocalDateTime.now(), UnloadingPermission, "path1/url", MessageStatus.Success)
-  private val unloadingPermission2 = MessageMetaData(LocalDateTime.now().minusDays(1), UnloadingPermission, "path2/url", MessageStatus.Success)
-  private val unloadingPermission3 = MessageMetaData(LocalDateTime.now().minusDays(2), UnloadingPermission, "path3/url", MessageStatus.Success)
-  private val arrivalNotification  = MessageMetaData(LocalDateTime.now(), ArrivalNotification, "path4/url", MessageStatus.Success)
-  private val unloadingRemarks1    = MessageMetaData(LocalDateTime.now().minusDays(2), UnloadingRemarks, "path5/url", MessageStatus.Success)
+  private val unloadingPermission1 =
+    MessageMetaData(LocalDateTime.now(), UnloadingPermission, "path1/url", MessageStatus.Success)
+
+  private val unloadingPermission2 =
+    MessageMetaData(LocalDateTime.now().minusDays(1), UnloadingPermission, "path2/url", MessageStatus.Success)
+
+  private val unloadingPermission3 =
+    MessageMetaData(LocalDateTime.now().minusDays(2), UnloadingPermission, "path3/url", MessageStatus.Success)
+
+  private val arrivalNotification =
+    MessageMetaData(LocalDateTime.now(), ArrivalNotification, "path4/url", MessageStatus.Success)
+
+  private val unloadingRemarks1 =
+    MessageMetaData(LocalDateTime.now().minusDays(2), UnloadingRemarks, "path5/url", MessageStatus.Success)
 
   "UnloadingPermissionMessageService" - {
 
@@ -57,7 +66,8 @@ class UnloadingPermissionMessageServiceSpec extends SpecBase with BeforeAndAfter
 
         "when head message is an IE043" in {
           val ie007 = MessageMetaData(LocalDateTime.now(), ArrivalNotification, "path/url", MessageStatus.Success)
-          val ie043 = MessageMetaData(LocalDateTime.now().plusDays(1), UnloadingPermission, "path/url", MessageStatus.Success)
+          val ie043 =
+            MessageMetaData(LocalDateTime.now().plusDays(1), UnloadingPermission, "path/url", MessageStatus.Success)
 
           val messageMetaData = MessageList(
             List(
@@ -73,9 +83,16 @@ class UnloadingPermissionMessageServiceSpec extends SpecBase with BeforeAndAfter
 
         "when head message is a rejection after an IE044" in {
           val ie007 = MessageMetaData(LocalDateTime.now(), ArrivalNotification, "path/url", MessageStatus.Success)
-          val ie043 = MessageMetaData(LocalDateTime.now().plusDays(1), UnloadingPermission, "path/url", MessageStatus.Success)
-          val ie044 = MessageMetaData(LocalDateTime.now().plusDays(2), UnloadingRemarks, "path/url", MessageStatus.Success)
-          val ie057 = MessageMetaData(LocalDateTime.now().plusDays(3), RejectionFromOfficeOfDestination, "path/url", MessageStatus.Success)
+          val ie043 =
+            MessageMetaData(LocalDateTime.now().plusDays(1), UnloadingPermission, "path/url", MessageStatus.Success)
+          val ie044 =
+            MessageMetaData(LocalDateTime.now().plusDays(2), UnloadingRemarks, "path/url", MessageStatus.Success)
+          val ie057 = MessageMetaData(
+            LocalDateTime.now().plusDays(3),
+            RejectionFromOfficeOfDestination,
+            "path/url",
+            MessageStatus.Success
+          )
 
           val messageMetaData = MessageList(
             List(
@@ -92,12 +109,25 @@ class UnloadingPermissionMessageServiceSpec extends SpecBase with BeforeAndAfter
         }
 
         "when head message is another rejection after an IE044" in {
-          val ie007   = MessageMetaData(LocalDateTime.now(), ArrivalNotification, "path/url", MessageStatus.Success)
-          val ie043   = MessageMetaData(LocalDateTime.now().plusDays(1), UnloadingPermission, "path/url", MessageStatus.Success)
-          val ie044_1 = MessageMetaData(LocalDateTime.now().plusDays(2), UnloadingRemarks, "path/url", MessageStatus.Success)
-          val ie057_1 = MessageMetaData(LocalDateTime.now().plusDays(3), RejectionFromOfficeOfDestination, "path/url", MessageStatus.Success)
-          val ie044_2 = MessageMetaData(LocalDateTime.now().plusDays(4), UnloadingRemarks, "path/url", MessageStatus.Success)
-          val ie057_2 = MessageMetaData(LocalDateTime.now().plusDays(5), RejectionFromOfficeOfDestination, "path/url", MessageStatus.Success)
+          val ie007 = MessageMetaData(LocalDateTime.now(), ArrivalNotification, "path/url", MessageStatus.Success)
+          val ie043 =
+            MessageMetaData(LocalDateTime.now().plusDays(1), UnloadingPermission, "path/url", MessageStatus.Success)
+          val ie044_1 =
+            MessageMetaData(LocalDateTime.now().plusDays(2), UnloadingRemarks, "path/url", MessageStatus.Success)
+          val ie057_1 = MessageMetaData(
+            LocalDateTime.now().plusDays(3),
+            RejectionFromOfficeOfDestination,
+            "path/url",
+            MessageStatus.Success
+          )
+          val ie044_2 =
+            MessageMetaData(LocalDateTime.now().plusDays(4), UnloadingRemarks, "path/url", MessageStatus.Success)
+          val ie057_2 = MessageMetaData(
+            LocalDateTime.now().plusDays(5),
+            RejectionFromOfficeOfDestination,
+            "path/url",
+            MessageStatus.Success
+          )
 
           val messageMetaData = MessageList(
             List(
@@ -117,8 +147,10 @@ class UnloadingPermissionMessageServiceSpec extends SpecBase with BeforeAndAfter
 
         "when head message is an IE044 with status Failed" in {
           val ie007 = MessageMetaData(LocalDateTime.now(), ArrivalNotification, "path/url", MessageStatus.Success)
-          val ie043 = MessageMetaData(LocalDateTime.now().plusDays(1), UnloadingPermission, "path/url", MessageStatus.Success)
-          val ie044 = MessageMetaData(LocalDateTime.now().plusDays(2), UnloadingRemarks, "path/url", MessageStatus.Failed)
+          val ie043 =
+            MessageMetaData(LocalDateTime.now().plusDays(1), UnloadingPermission, "path/url", MessageStatus.Success)
+          val ie044 =
+            MessageMetaData(LocalDateTime.now().plusDays(2), UnloadingRemarks, "path/url", MessageStatus.Failed)
 
           val messageMetaData = MessageList(
             List(
@@ -137,8 +169,10 @@ class UnloadingPermissionMessageServiceSpec extends SpecBase with BeforeAndAfter
       "must return false" - {
         "when head message is an IE044" in {
           val ie007 = MessageMetaData(LocalDateTime.now(), ArrivalNotification, "path/url", MessageStatus.Success)
-          val ie043 = MessageMetaData(LocalDateTime.now().plusDays(1), UnloadingPermission, "path/url", MessageStatus.Success)
-          val ie044 = MessageMetaData(LocalDateTime.now().plusDays(2), UnloadingRemarks, "path/url", MessageStatus.Success)
+          val ie043 =
+            MessageMetaData(LocalDateTime.now().plusDays(1), UnloadingPermission, "path/url", MessageStatus.Success)
+          val ie044 =
+            MessageMetaData(LocalDateTime.now().plusDays(2), UnloadingRemarks, "path/url", MessageStatus.Success)
 
           val messageMetaData = MessageList(
             List(
@@ -159,7 +193,8 @@ class UnloadingPermissionMessageServiceSpec extends SpecBase with BeforeAndAfter
 
       "must return latest unloading permission message" in {
 
-        val messageMetaData = MessageList(List(unloadingPermission1, arrivalNotification, unloadingPermission3, unloadingPermission2))
+        val messageMetaData =
+          MessageList(List(unloadingPermission1, arrivalNotification, unloadingPermission3, unloadingPermission2))
 
         val message: Node =
           <ncts:CC043C PhaseID="NCTS5.0" xmlns:ncts="http://ncts.dgtaxud.ec">
@@ -581,4 +616,5 @@ class UnloadingPermissionMessageServiceSpec extends SpecBase with BeforeAndAfter
       }
     }
   }
+
 }

@@ -28,4 +28,5 @@ class IncidentTextPageSpec extends PageBehaviours {
 
     beRemovable[String](IncidentTextPage(index))
   }
+
 }

@@ -32,13 +32,13 @@ import views.html.transportEquipment.index.ApplyAnotherItemView
 import javax.inject.Inject
 
 class ApplyAnotherItemController @Inject() (
-  override val messagesApi: MessagesApi,
-  actions: Actions,
-  formProvider: AddAnotherFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: ApplyAnotherItemView,
-  viewModelProvider: ApplyAnotherItemViewModelProvider,
-  goodsReferenceService: GoodsReferenceService
+    override val messagesApi: MessagesApi,
+    actions: Actions,
+    formProvider: AddAnotherFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: ApplyAnotherItemView,
+    viewModelProvider: ApplyAnotherItemViewModelProvider,
+    goodsReferenceService: GoodsReferenceService
 )(implicit config: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
@@ -47,34 +47,40 @@ class ApplyAnotherItemController @Inject() (
     formProvider(viewModel.prefix, viewModel.allowMore, equipmentIndex.display)
 
   def onPageLoad(arrivalId: ArrivalId, equipmentMode: Mode, equipmentIndex: Index): Action[AnyContent] =
-    actions.requireData(arrivalId) {
-      implicit request =>
-        val availableGoodsReferences = goodsReferenceService.getGoodsReferences(request.userAnswers, equipmentIndex, None)
-        val viewModel                = viewModelProvider(request.userAnswers, arrivalId, equipmentMode, equipmentIndex, availableGoodsReferences)
-        Ok(view(form(viewModel, equipmentIndex), request.userAnswers.mrn, arrivalId, viewModel))
+    actions.requireData(arrivalId) { implicit request =>
+      val availableGoodsReferences = goodsReferenceService.getGoodsReferences(request.userAnswers, equipmentIndex, None)
+      val viewModel =
+        viewModelProvider(request.userAnswers, arrivalId, equipmentMode, equipmentIndex, availableGoodsReferences)
+      Ok(view(form(viewModel, equipmentIndex), request.userAnswers.mrn, arrivalId, viewModel))
     }
 
   def onSubmit(arrivalId: ArrivalId, equipmentMode: Mode, equipmentIndex: Index): Action[AnyContent] =
-    actions.requireData(arrivalId) {
-      implicit request =>
-        val availableGoodsReferences = goodsReferenceService.getGoodsReferences(request.userAnswers, equipmentIndex, None)
-        val viewModel                = viewModelProvider(request.userAnswers, arrivalId, equipmentMode, equipmentIndex, availableGoodsReferences)
-        form(viewModel, equipmentIndex)
-          .bindFromRequest()
-          .fold(
-            formWithErrors => BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, viewModel)),
-            {
-              case true =>
-                Redirect(routes.GoodsReferenceController.onPageLoad(arrivalId, equipmentIndex, viewModel.nextIndex, equipmentMode, NormalMode))
-              case false =>
-                equipmentMode match {
-                  case NormalMode =>
-                    Redirect(controllers.transportEquipment.routes.AddAnotherEquipmentController.onPageLoad(arrivalId, equipmentMode))
-                  case CheckMode =>
-                    Redirect(controllers.routes.UnloadingFindingsController.onPageLoad(arrivalId))
-                }
-            }
-          )
+    actions.requireData(arrivalId) { implicit request =>
+      val availableGoodsReferences = goodsReferenceService.getGoodsReferences(request.userAnswers, equipmentIndex, None)
+      val viewModel =
+        viewModelProvider(request.userAnswers, arrivalId, equipmentMode, equipmentIndex, availableGoodsReferences)
+      form(viewModel, equipmentIndex)
+        .bindFromRequest()
+        .fold(
+          formWithErrors => BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, viewModel)),
+          {
+            case true =>
+              Redirect(
+                routes.GoodsReferenceController
+                  .onPageLoad(arrivalId, equipmentIndex, viewModel.nextIndex, equipmentMode, NormalMode)
+              )
+            case false =>
+              equipmentMode match {
+                case NormalMode =>
+                  Redirect(
+                    controllers.transportEquipment.routes.AddAnotherEquipmentController
+                      .onPageLoad(arrivalId, equipmentMode)
+                  )
+                case CheckMode =>
+                  Redirect(controllers.routes.UnloadingFindingsController.onPageLoad(arrivalId))
+              }
+          }
+        )
     }
 
 }

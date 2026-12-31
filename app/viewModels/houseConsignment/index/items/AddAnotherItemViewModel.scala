@@ -26,57 +26,64 @@ import play.api.mvc.Call
 import viewModels.{AddAnotherViewModel, ListItem}
 
 case class AddAnotherItemViewModel(
-  listItems: Seq[ListItem],
-  onSubmitCall: Call,
-  houseConsignmentIndex: Index,
-  nextIndex: Index
+    listItems: Seq[ListItem],
+    onSubmitCall: Call,
+    houseConsignmentIndex: Index,
+    nextIndex: Index
 ) extends AddAnotherViewModel {
   override val prefix: String = "houseConsignment.index.items.addAnotherItem"
 
   override def maxCount(implicit config: FrontendAppConfig): Int = config.maxHouseConsignmentItem
 
-  override def maxLimitLabel(implicit messages: Messages): String = messages(s"$prefix.maxLimit.label", houseConsignmentIndex.display)
+  override def maxLimitLabel(implicit messages: Messages): String =
+    messages(s"$prefix.maxLimit.label", houseConsignmentIndex.display)
 
   override def allowMore(implicit config: FrontendAppConfig): Boolean = count < maxCount
 
-  override def title(implicit messages: Messages): String = messages(s"$prefix.$emptyOrSingularOrPlural.title", count, houseConsignmentIndex.display)
+  override def title(implicit messages: Messages): String =
+    messages(s"$prefix.$emptyOrSingularOrPlural.title", count, houseConsignmentIndex.display)
 
-  override def heading(implicit messages: Messages): String = messages(s"$prefix.$emptyOrSingularOrPlural.heading", count, houseConsignmentIndex.display)
+  override def heading(implicit messages: Messages): String =
+    messages(s"$prefix.$emptyOrSingularOrPlural.heading", count, houseConsignmentIndex.display)
 
   override def legend(implicit messages: Messages): String =
-    if (count > 0) messages(s"$prefix.label", count, houseConsignmentIndex.display) else messages(s"$prefix.empty.label", count, houseConsignmentIndex.display)
+    if (count > 0) messages(s"$prefix.label", count, houseConsignmentIndex.display)
+    else messages(s"$prefix.empty.label", count, houseConsignmentIndex.display)
 
-  def noMoreItemsLabel(implicit messages: Messages): String = messages(s"$prefix.noMoreItems.label", houseConsignmentIndex.display)
+  def noMoreItemsLabel(implicit messages: Messages): String =
+    messages(s"$prefix.noMoreItems.label", houseConsignmentIndex.display)
+
 }
 
 object AddAnotherItemViewModel {
 
   class AddAnotherItemViewModelProvider() {
 
-    def apply(userAnswers: UserAnswers, arrivalId: ArrivalId, houseConsignmentIndex: Index, mode: Mode)(implicit
-      messages: Messages
+    def apply(userAnswers: UserAnswers, arrivalId: ArrivalId, houseConsignmentIndex: Index, mode: Mode)(
+        implicit messages: Messages
     ): AddAnotherItemViewModel = {
 
       val items = userAnswers.get(ItemsSection(houseConsignmentIndex))
 
-      val listItems = items.mapWithIndex {
-        case (_, itemIndex) =>
-          def itemNumber(increment: Int): String = messages("houseConsignment.index.itemPrefix", increment)
+      val listItems = items.mapWithIndex { case (_, itemIndex) =>
+        def itemNumber(increment: Int): String = messages("houseConsignment.index.itemPrefix", increment)
 
-          val name = userAnswers
-            .get(ItemDescriptionPage(houseConsignmentIndex, itemIndex))
-            .map {
-              description => s"${itemNumber(itemIndex.display)} - $description"
-            }
-            .getOrElse {
-              itemNumber(itemIndex.display)
-            }
+        val name = userAnswers
+          .get(ItemDescriptionPage(houseConsignmentIndex, itemIndex))
+          .map(description => s"${itemNumber(itemIndex.display)} - $description")
+          .getOrElse {
+            itemNumber(itemIndex.display)
+          }
 
-          ListItem(
-            name = name,
-            changeUrl = None,
-            removeUrl = Some(routes.RemoveConsignmentItemYesNoController.onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, mode).url)
+        ListItem(
+          name = name,
+          changeUrl = None,
+          removeUrl = Some(
+            routes.RemoveConsignmentItemYesNoController
+              .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, mode)
+              .url
           )
+        )
       }
 
       new AddAnotherItemViewModel(
@@ -86,5 +93,7 @@ object AddAnotherItemViewModel {
         nextIndex = items.nextIndex
       )
     }
+
   }
+
 }

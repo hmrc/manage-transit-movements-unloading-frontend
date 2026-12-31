@@ -26,13 +26,15 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class IncidentEndorsementTransformer @Inject() (
-  referenceDataService: ReferenceDataService
+    referenceDataService: ReferenceDataService
 )(implicit ec: ExecutionContext)
     extends PageTransformer {
 
-  def transform(endorsement: Option[EndorsementType02], incidentIndex: Index)(implicit hc: HeaderCarrier): UserAnswers => Future[UserAnswers] =
-    endorsement.mapWithSets {
-      case EndorsementType02(date, authority, place, country) =>
-        set(EndorsementCountryPage(incidentIndex), country, referenceDataService.getCountry)
+  def transform(endorsement: Option[EndorsementType02], incidentIndex: Index)(
+      implicit hc: HeaderCarrier
+  ): UserAnswers => Future[UserAnswers] =
+    endorsement.mapWithSets { case EndorsementType02(date, authority, place, country) =>
+      set(EndorsementCountryPage(incidentIndex), country, referenceDataService.getCountry)
     }
+
 }

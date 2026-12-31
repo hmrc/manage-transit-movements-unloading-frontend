@@ -39,13 +39,16 @@ class AddIdentificationNumberYesNoControllerSpec extends SpecBase with AppWithDe
   private val mode         = NormalMode
 
   private lazy val addIdentificationNumberYesNoRoute =
-    controllers.departureMeansOfTransport.routes.AddIdentificationNumberYesNoController.onPageLoad(arrivalId, index, mode).url
+    controllers.departureMeansOfTransport.routes.AddIdentificationNumberYesNoController
+      .onPageLoad(arrivalId, index, mode)
+      .url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
       .guiceApplicationBuilder()
       .overrides(
-        bind(classOf[DepartureTransportMeansNavigator]).toInstance(FakeConsignmentNavigators.fakeDepartureTransportMeansNavigator)
+        bind(classOf[DepartureTransportMeansNavigator])
+          .toInstance(FakeConsignmentNavigators.fakeDepartureTransportMeansNavigator)
       )
 
   "AddIdentificationNumberYesNo Controller" - {
@@ -89,7 +92,7 @@ class AddIdentificationNumberYesNoControllerSpec extends SpecBase with AppWithDe
 
       setExistingUserAnswers(emptyUserAnswers)
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, addIdentificationNumberYesNoRoute)
         .withFormUrlEncodedBody(("value", "true"))
@@ -147,4 +150,5 @@ class AddIdentificationNumberYesNoControllerSpec extends SpecBase with AppWithDe
       redirectLocation(result).value mustEqual routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

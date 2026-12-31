@@ -18,7 +18,7 @@ package models.reference
 
 import cats.Order
 import play.api.libs.functional.syntax.*
-import play.api.libs.json.{__, Json, OFormat, Reads}
+import play.api.libs.json.{Json, OFormat, Reads, __}
 
 case class PackageType(code: String, description: String) extends Selectable {
 
@@ -30,10 +30,7 @@ case class PackageType(code: String, description: String) extends Selectable {
 object PackageType {
 
   val reads: Reads[PackageType] =
-    (
-      (__ \ "key").read[String] and
-        (__ \ "value").read[String]
-    )(PackageType.apply)
+    (__ \ "key").read[String].and((__ \ "value").read[String])(PackageType.apply)
 
   implicit val format: OFormat[PackageType] = Json.format[PackageType]
 

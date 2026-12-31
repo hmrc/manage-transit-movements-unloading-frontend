@@ -41,7 +41,10 @@ class SealNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with Gene
 
         navigator
           .nextPage(SealIdentificationNumberPage(equipmentIndex, sealIndex), sealMode, userAnswers)
-          .mustEqual(controllers.transportEquipment.index.routes.AddAnotherSealController.onPageLoad(arrivalId, equipmentMode, equipmentIndex))
+          .mustEqual(
+            controllers.transportEquipment.index.routes.AddAnotherSealController
+              .onPageLoad(arrivalId, equipmentMode, equipmentIndex)
+          )
 
       }
     }
@@ -62,4 +65,5 @@ class SealNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with Gene
       }
     }
   }
+
 }

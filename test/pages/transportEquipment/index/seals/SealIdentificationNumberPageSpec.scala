@@ -28,4 +28,5 @@ class SealIdentificationNumberPageSpec extends PageBehaviours {
 
     beRemovable[String](SealIdentificationNumberPage(equipmentIndex, sealIndex))
   }
+
 }

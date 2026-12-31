@@ -38,7 +38,18 @@ class AdditionalInformationViewSpec extends CharacterCountViewBehaviours with Ge
   override def applyView(form: Form[String]): HtmlFormat.Appendable =
     injector
       .instanceOf[AdditionalInformationView]
-      .apply(form, mrn, arrivalId, NormalMode, NormalMode, NormalMode, viewModel, houseConsignmentIndex, itemIndex, documentIndex)(fakeRequest, messages)
+      .apply(
+        form,
+        mrn,
+        arrivalId,
+        NormalMode,
+        NormalMode,
+        NormalMode,
+        viewModel,
+        houseConsignmentIndex,
+        itemIndex,
+        documentIndex
+      )(fakeRequest, messages)
 
   override val prefix: String = Gen
     .oneOf(
@@ -48,15 +59,15 @@ class AdditionalInformationViewSpec extends CharacterCountViewBehaviours with Ge
     .sample
     .value
 
-  behave like pageWithTitle(text = viewModel.title)
+  behave.like(pageWithTitle(text = viewModel.title))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading(text = viewModel.heading)
+  behave.like(pageWithHeading(text = viewModel.heading))
 
-  behave like pageWithCharacterCount(maxAdditionalInfoLength)
+  behave.like(pageWithCharacterCount(maxAdditionalInfoLength))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

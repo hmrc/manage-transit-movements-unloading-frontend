@@ -28,4 +28,5 @@ class UnloadingCommentsPageSpec extends PageBehaviours {
 
     beRemovable[String](UnloadingCommentsPage)
   }
+
 }

@@ -27,50 +27,43 @@ class SecurityTypeSpec extends SpecBase with ScalaCheckPropertyChecks with Gener
 
   "SecurityType" - {
 
-    "must serialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val value = SecurityType(code, description)
-          Json.toJson(value) mustEqual Json.parse(s"""
-              |{
-              |  "code": "$code",
-              |  "description": "$description"
-              |}
-              |""".stripMargin)
+    "must serialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val value = SecurityType(code, description)
+        Json.toJson(value) mustEqual Json.parse(s"""
+                                                   |{
+                                                   |  "code": "$code",
+                                                   |  "description": "$description"
+                                                   |}
+                                                   |""".stripMargin)
       }
-    }
 
     "must deserialise" - {
-      "when reading from mongo" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (code, description) =>
-            val value = SecurityType(code, description)
-            Json
-              .parse(s"""
-                   |{
-                   |  "code": "$code",
-                   |  "description": "$description"
-                   |}
-                   |""".stripMargin)
-              .as[SecurityType] mustEqual value
+      "when reading from mongo" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+          val value = SecurityType(code, description)
+          Json
+            .parse(s"""
+                      |{
+                      |  "code": "$code",
+                      |  "description": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[SecurityType] mustEqual value
         }
-      }
 
-      "when reading from reference data" in {
-
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (code, description) =>
-            val value = SecurityType(code, description)
-            Json
-              .parse(s"""
-                         |{
-                         |  "key": "$code",
-                         |  "value": "$description"
-                         |}
-                         |""".stripMargin)
-              .as[SecurityType](SecurityType.reads) mustEqual value
+      "when reading from reference data" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+          val value = SecurityType(code, description)
+          Json
+            .parse(s"""
+                      |{
+                      |  "key": "$code",
+                      |  "value": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[SecurityType](SecurityType.reads) mustEqual value
         }
-      }
     }
 
     "must format as string" in {

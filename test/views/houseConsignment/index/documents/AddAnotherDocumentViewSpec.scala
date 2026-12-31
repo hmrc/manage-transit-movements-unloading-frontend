@@ -26,7 +26,8 @@ import views.html.houseConsignment.index.documents.AddAnotherDocumentView
 
 class AddAnotherDocumentViewSpec extends ListWithActionsViewBehaviours {
 
-  override def maxNumber: Int = frontendAppConfig.maxTransportDocumentsHouseConsignment + frontendAppConfig.maxSupportingDocumentsHouseConsignment
+  override def maxNumber: Int =
+    frontendAppConfig.maxTransportDocumentsHouseConsignment + frontendAppConfig.maxSupportingDocumentsHouseConsignment
 
   private def formProvider(viewModel: AddAnotherHouseConsignmentDocumentViewModel) =
     new AddAnotherFormProvider()(viewModel.prefix, viewModel.allowMore)
@@ -41,30 +42,50 @@ class AddAnotherDocumentViewSpec extends ListWithActionsViewBehaviours {
   def applyNoItemsView: HtmlFormat.Appendable =
     injector
       .instanceOf[AddAnotherDocumentView]
-      .apply(formProvider(noItemsViewModel), mrn, arrivalId, houseConsignmentIndex, noItemsViewModel)(fakeRequest, messages, frontendAppConfig)
+      .apply(formProvider(noItemsViewModel), mrn, arrivalId, houseConsignmentIndex, noItemsViewModel)(
+        fakeRequest,
+        messages,
+        frontendAppConfig
+      )
 
   override def applyView(form: Form[Boolean]): HtmlFormat.Appendable =
     injector
       .instanceOf[AddAnotherDocumentView]
-      .apply(form, mrn, arrivalId, houseConsignmentIndex, notMaxedOutViewModel)(fakeRequest, messages, frontendAppConfig)
+      .apply(form, mrn, arrivalId, houseConsignmentIndex, notMaxedOutViewModel)(
+        fakeRequest,
+        messages,
+        frontendAppConfig
+      )
 
   override def applyMaxedOutView: HtmlFormat.Appendable =
     injector
       .instanceOf[AddAnotherDocumentView]
-      .apply(formProvider(maxedOutViewModel), mrn, arrivalId, houseConsignmentIndex, maxedOutViewModel)(fakeRequest, messages, frontendAppConfig)
+      .apply(formProvider(maxedOutViewModel), mrn, arrivalId, houseConsignmentIndex, maxedOutViewModel)(
+        fakeRequest,
+        messages,
+        frontendAppConfig
+      )
 
   override val prefix: String = "houseConsignment.index.document.addAnotherDocument"
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithMoreItemsAllowed(notMaxedOutViewModel.count, houseConsignmentIndex.display, itemIndex.display)(houseConsignmentIndex.display,
-                                                                                                                     itemIndex.display
+  behave.like(
+    pageWithMoreItemsAllowed(notMaxedOutViewModel.count, houseConsignmentIndex.display, itemIndex.display)(
+      houseConsignmentIndex.display,
+      itemIndex.display
+    )
   )
 
-  behave like pageWithItemsMaxedOut(maxedOutViewModel.count, houseConsignmentIndex.display, itemIndex.display)(houseConsignmentIndex.display, itemIndex.display)
+  behave.like(
+    pageWithItemsMaxedOut(maxedOutViewModel.count, houseConsignmentIndex.display, itemIndex.display)(
+      houseConsignmentIndex.display,
+      itemIndex.display
+    )
+  )
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 
 }

@@ -20,8 +20,18 @@ import connectors.ArrivalMovementConnector
 import generated.*
 import models.Procedure.*
 import models.UnloadingSubmissionValues.*
-import models.{ArrivalId, DocType, EoriNumber, Index, Procedure, RichCC043CType, StateOfSeals, UnloadingType, UserAnswers}
-import play.api.libs.json.{__, Reads}
+import models.{
+  ArrivalId,
+  DocType,
+  EoriNumber,
+  Index,
+  Procedure,
+  RichCC043CType,
+  StateOfSeals,
+  UnloadingType,
+  UserAnswers
+}
+import play.api.libs.json.{Reads, __}
 import scalaxb.DataRecord
 import scalaxb.`package`.toXML
 import services.DateTimeService
@@ -34,9 +44,9 @@ import scala.concurrent.Future
 import scala.xml.{NamespaceBinding, NodeSeq}
 
 class SubmissionService @Inject() (
-  dateTimeService: DateTimeService,
-  messageIdentificationService: MessageIdentificationService,
-  connector: ArrivalMovementConnector
+    dateTimeService: DateTimeService,
+    messageIdentificationService: MessageIdentificationService,
+    connector: ArrivalMovementConnector
 ) {
 
   private val scope: NamespaceBinding = scalaxb.toScope(Some("ncts") -> "http://ncts.dgtaxud.ec")
@@ -93,12 +103,11 @@ class SubmissionService @Inject() (
   def transitOperationReads(userAnswers: UserAnswers): Reads[TransitOperationType11] = {
     import pages.OtherThingsToReportPage
 
-    OtherThingsToReportPage.path.readNullable[String].map {
-      otherThingsToReport =>
-        TransitOperationType11(
-          MRN = userAnswers.mrn.value,
-          otherThingsToReport = otherThingsToReport
-        )
+    OtherThingsToReportPage.path.readNullable[String].map { otherThingsToReport =>
+      TransitOperationType11(
+        MRN = userAnswers.mrn.value,
+        otherThingsToReport = otherThingsToReport
+      )
     }
   }
 
@@ -167,15 +176,23 @@ class SubmissionService @Inject() (
     lazy val houseConsignments               = ie043.getList(_.HouseConsignment)
 
     for {
-      grossMass                       <- pages.GrossWeightPage.readNullable(identity).apply(ie043)
-      referenceNumberUCR              <- pages.UniqueConsignmentReferencePage.readNullable(identity).apply(ie043)
-      transportEquipment              <- TransportEquipmentListSection.readArray(consignmentTransportEquipmentReads(transportEquipment))
-      departureTransportMeans         <- TransportMeansListSection.readArray(consignmentDepartureTransportMeansReads(departureTransportMeans))
-      countriesOfRoutingOfConsignment <- CountriesOfRoutingSection.readArray(consignmentCountriesOfRoutingReads(countriesOfRoutingOfConsignment))
-      supportingDocuments             <- DocumentsSection.readArray(consignmentSupportingDocumentReads(supportingDocuments))
-      transportDocuments              <- DocumentsSection.readArray(consignmentTransportDocumentReads(transportDocuments))
-      additionalReferences            <- AdditionalReferencesSection.readArray(consignmentAdditionalReferenceReads(additionalReferences))
-      houseConsignments               <- HouseConsignmentsSection.readArray(houseConsignmentReads(houseConsignments))
+      grossMass          <- pages.GrossWeightPage.readNullable(identity).apply(ie043)
+      referenceNumberUCR <- pages.UniqueConsignmentReferencePage.readNullable(identity).apply(ie043)
+      transportEquipment <- TransportEquipmentListSection.readArray(
+        consignmentTransportEquipmentReads(transportEquipment)
+      )
+      departureTransportMeans <- TransportMeansListSection.readArray(
+        consignmentDepartureTransportMeansReads(departureTransportMeans)
+      )
+      countriesOfRoutingOfConsignment <- CountriesOfRoutingSection.readArray(
+        consignmentCountriesOfRoutingReads(countriesOfRoutingOfConsignment)
+      )
+      supportingDocuments <- DocumentsSection.readArray(consignmentSupportingDocumentReads(supportingDocuments))
+      transportDocuments  <- DocumentsSection.readArray(consignmentTransportDocumentReads(transportDocuments))
+      additionalReferences <- AdditionalReferencesSection.readArray(
+        consignmentAdditionalReferenceReads(additionalReferences)
+      )
+      houseConsignments <- HouseConsignmentsSection.readArray(houseConsignmentReads(houseConsignments))
     } yield (
       grossMass,
       referenceNumberUCR,
@@ -208,7 +225,7 @@ class SubmissionService @Inject() (
 
   // scalastyle:off method.length
   private def consignmentTransportEquipmentReads(
-    ie043: Seq[TransportEquipmentType03]
+      ie043: Seq[TransportEquipmentType03]
   )(index: Index, sequenceNumber: BigInt): Reads[Option[TransportEquipmentType04]] = {
     import pages.ContainerIdentificationNumberPage
     import pages.sections.SealsSection
@@ -217,7 +234,7 @@ class SubmissionService @Inject() (
     import pages.transportEquipment.index.seals.*
 
     def sealReads(
-      ie043: Seq[SealType01]
+        ie043: Seq[SealType01]
     )(sealIndex: Index, sequenceNumber: BigInt): Reads[Option[SealType02]] =
       for {
         removed    <- (__ \ Removed).readNullable[Boolean]
@@ -230,17 +247,16 @@ class SubmissionService @Inject() (
             )
           )
         case _ =>
-          identifier.map {
-            value =>
-              SealType02(
-                sequenceNumber = sequenceNumber,
-                identifier = Some(value)
-              )
+          identifier.map { value =>
+            SealType02(
+              sequenceNumber = sequenceNumber,
+              identifier = Some(value)
+            )
           }
       }
 
     def goodsReferenceReads(
-      ie043: Seq[GoodsReferenceType01]
+        ie043: Seq[GoodsReferenceType01]
     )(goodsReferenceIndex: Index, sequenceNumber: BigInt): Reads[Option[GoodsReferenceType02]] =
       for {
         removed                    <- (__ \ Removed).readNullable[Boolean]
@@ -253,12 +269,11 @@ class SubmissionService @Inject() (
             )
           )
         case _ =>
-          declarationGoodsItemNumber.map {
-            value =>
-              GoodsReferenceType02(
-                sequenceNumber = sequenceNumber,
-                declarationGoodsItemNumber = Some(value)
-              )
+          declarationGoodsItemNumber.map { value =>
+            GoodsReferenceType02(
+              sequenceNumber = sequenceNumber,
+              declarationGoodsItemNumber = Some(value)
+            )
           }
       }
 
@@ -267,8 +282,10 @@ class SubmissionService @Inject() (
     lazy val goodsReferences    = transportEquipment.getList(_.GoodsReference)
 
     for {
-      removed                       <- (__ \ Removed).readNullable[Boolean]
-      containerIdentificationNumber <- ContainerIdentificationNumberPage(index).readNullable(identity).apply(transportEquipment)
+      removed <- (__ \ Removed).readNullable[Boolean]
+      containerIdentificationNumber <- ContainerIdentificationNumberPage(index)
+        .readNullable(identity)
+        .apply(transportEquipment)
       numberOfSeals <- SealsSection(index).count {
         !_.validate((__ \ Removed).readNullable[Boolean]).asOpt.flatten.contains(true)
       }
@@ -301,7 +318,7 @@ class SubmissionService @Inject() (
   // scalastyle:on method.length
 
   private def consignmentDepartureTransportMeansReads(
-    ie043: Seq[CUSTOM_DepartureTransportMeansType01]
+      ie043: Seq[CUSTOM_DepartureTransportMeansType01]
   )(index: Index, sequenceNumber: BigInt): Reads[Option[DepartureTransportMeansType02]] = {
     import pages.departureMeansOfTransport.*
 
@@ -335,7 +352,7 @@ class SubmissionService @Inject() (
   }
 
   private def consignmentCountriesOfRoutingReads(
-    ie043: Seq[CountryOfRoutingOfConsignmentType02]
+      ie043: Seq[CountryOfRoutingOfConsignmentType02]
   )(index: Index, sequenceNumber: BigInt): Reads[Option[CountryOfRoutingOfConsignmentType03]] = {
     import pages.countriesOfRouting.*
 
@@ -350,18 +367,17 @@ class SubmissionService @Inject() (
           )
         )
       case _ =>
-        country.map {
-          value =>
-            CountryOfRoutingOfConsignmentType03(
-              sequenceNumber = sequenceNumber,
-              country = country
-            )
+        country.map { value =>
+          CountryOfRoutingOfConsignmentType03(
+            sequenceNumber = sequenceNumber,
+            country = country
+          )
         }
     }
   }
 
   private def consignmentSupportingDocumentReads(
-    ie043: Seq[SupportingDocumentType02]
+      ie043: Seq[SupportingDocumentType02]
   )(index: Index, sequenceNumber: BigInt): Reads[Option[SupportingDocumentType04]] = {
     import pages.documents.*
 
@@ -400,7 +416,7 @@ class SubmissionService @Inject() (
   }
 
   private def consignmentTransportDocumentReads(
-    ie043: Seq[TransportDocumentType01]
+      ie043: Seq[TransportDocumentType01]
   )(index: Index, sequenceNumber: BigInt): Reads[Option[TransportDocumentType04]] = {
     import pages.documents.*
 
@@ -437,7 +453,7 @@ class SubmissionService @Inject() (
   }
 
   private def consignmentAdditionalReferenceReads(
-    ie043: Seq[AdditionalReferenceType02]
+      ie043: Seq[AdditionalReferenceType02]
   )(index: Index, sequenceNumber: BigInt): Reads[Option[AdditionalReferenceType03]] = {
     import pages.additionalReference.*
 
@@ -469,7 +485,7 @@ class SubmissionService @Inject() (
   }
 
   def houseConsignmentReads(
-    ie043: Seq[HouseConsignmentType04]
+      ie043: Seq[HouseConsignmentType04]
   )(index: Index, sequenceNumber: BigInt): Reads[Option[HouseConsignmentType05]] = {
     import pages.houseConsignment.index.*
     import pages.sections.ItemsSection
@@ -485,14 +501,22 @@ class SubmissionService @Inject() (
     lazy val consignmentItems        = houseConsignment.getList(_.ConsignmentItem)
 
     for {
-      removed                 <- (__ \ Removed).readNullable[Boolean]
-      grossMass               <- GrossWeightPage(index).readNullable(identity).apply(houseConsignment)
-      referenceNumberUCR      <- UniqueConsignmentReferencePage(index).readNullable(identity).apply(houseConsignment)
-      departureTransportMeans <- TransportMeansListSection(index).readArray(houseConsignmentDepartureTransportMeansReads(departureTransportMeans)(index))
-      supportingDocuments     <- DocumentsSection(index).readArray(houseConsignmentSupportingDocumentReads(supportingDocuments)(index))
-      transportDocuments      <- DocumentsSection(index).readArray(houseConsignmentTransportDocumentReads(transportDocuments)(index))
-      additionalReferences    <- AdditionalReferenceListSection(index).readArray(houseConsignmentAdditionalReferenceReads(additionalReferences)(index))
-      consignmentItems        <- ItemsSection(index).readArray(consignmentItemReads(consignmentItems)(index))
+      removed            <- (__ \ Removed).readNullable[Boolean]
+      grossMass          <- GrossWeightPage(index).readNullable(identity).apply(houseConsignment)
+      referenceNumberUCR <- UniqueConsignmentReferencePage(index).readNullable(identity).apply(houseConsignment)
+      departureTransportMeans <- TransportMeansListSection(index).readArray(
+        houseConsignmentDepartureTransportMeansReads(departureTransportMeans)(index)
+      )
+      supportingDocuments <- DocumentsSection(index).readArray(
+        houseConsignmentSupportingDocumentReads(supportingDocuments)(index)
+      )
+      transportDocuments <- DocumentsSection(index).readArray(
+        houseConsignmentTransportDocumentReads(transportDocuments)(index)
+      )
+      additionalReferences <- AdditionalReferenceListSection(index).readArray(
+        houseConsignmentAdditionalReferenceReads(additionalReferences)(index)
+      )
+      consignmentItems <- ItemsSection(index).readArray(consignmentItemReads(consignmentItems)(index))
     } yield removed match {
       case Some(true) =>
         Some(
@@ -501,7 +525,15 @@ class SubmissionService @Inject() (
           )
         )
       case _ =>
-        (grossMass, referenceNumberUCR, departureTransportMeans, supportingDocuments, transportDocuments, additionalReferences, consignmentItems) match {
+        (
+          grossMass,
+          referenceNumberUCR,
+          departureTransportMeans,
+          supportingDocuments,
+          transportDocuments,
+          additionalReferences,
+          consignmentItems
+        ) match {
           case (None, None, Nil, Nil, Nil, Nil, Nil) =>
             None
           case _ =>
@@ -522,17 +554,21 @@ class SubmissionService @Inject() (
   }
 
   private def houseConsignmentDepartureTransportMeansReads(
-    ie043: Seq[DepartureTransportMeansType01]
+      ie043: Seq[DepartureTransportMeansType01]
   )(
-    houseConsignmentIndex: Index
+      houseConsignmentIndex: Index
   )(index: Index, sequenceNumber: BigInt): Reads[Option[DepartureTransportMeansType02]] = {
     import pages.houseConsignment.index.departureMeansOfTransport.*
 
     for {
-      removed              <- (__ \ Removed).readNullable[Boolean]
-      typeOfIdentification <- TransportMeansIdentificationPage(houseConsignmentIndex, index).readNullable(_.`type`).apply(ie043)
-      identificationNumber <- VehicleIdentificationNumberPage(houseConsignmentIndex, index).readNullable(identity).apply(ie043)
-      nationality          <- CountryPage(houseConsignmentIndex, index).readNullable(_.code).apply(ie043)
+      removed <- (__ \ Removed).readNullable[Boolean]
+      typeOfIdentification <- TransportMeansIdentificationPage(houseConsignmentIndex, index)
+        .readNullable(_.`type`)
+        .apply(ie043)
+      identificationNumber <- VehicleIdentificationNumberPage(houseConsignmentIndex, index)
+        .readNullable(identity)
+        .apply(ie043)
+      nationality <- CountryPage(houseConsignmentIndex, index).readNullable(_.code).apply(ie043)
     } yield removed match {
       case Some(true) =>
         Some(
@@ -558,19 +594,23 @@ class SubmissionService @Inject() (
   }
 
   private def houseConsignmentSupportingDocumentReads(
-    ie043: Seq[SupportingDocumentType02]
+      ie043: Seq[SupportingDocumentType02]
   )(
-    houseConsignmentIndex: Index
+      houseConsignmentIndex: Index
   )(index: Index, sequenceNumber: BigInt): Reads[Option[SupportingDocumentType04]] = {
     import pages.houseConsignment.index.documents.*
 
     (TypePage(houseConsignmentIndex, index).path.last \ "type").read[DocType].flatMap {
       case DocType.Support =>
         for {
-          removed                 <- (__ \ Removed).readNullable[Boolean]
-          typeValue               <- SupportingTypePage(houseConsignmentIndex, index).readNullable(_.code).apply(ie043)
-          referenceNumber         <- SupportingDocumentReferenceNumberPage(houseConsignmentIndex, index).readNullable(identity).apply(ie043)
-          complementOfInformation <- AdditionalInformationPage(houseConsignmentIndex, index).readNullable(identity).apply(ie043)
+          removed   <- (__ \ Removed).readNullable[Boolean]
+          typeValue <- SupportingTypePage(houseConsignmentIndex, index).readNullable(_.code).apply(ie043)
+          referenceNumber <- SupportingDocumentReferenceNumberPage(houseConsignmentIndex, index)
+            .readNullable(identity)
+            .apply(ie043)
+          complementOfInformation <- AdditionalInformationPage(houseConsignmentIndex, index)
+            .readNullable(identity)
+            .apply(ie043)
         } yield removed match {
           case Some(true) =>
             Some(
@@ -599,18 +639,20 @@ class SubmissionService @Inject() (
   }
 
   private def houseConsignmentTransportDocumentReads(
-    ie043: Seq[TransportDocumentType01]
+      ie043: Seq[TransportDocumentType01]
   )(
-    houseConsignmentIndex: Index
+      houseConsignmentIndex: Index
   )(index: Index, sequenceNumber: BigInt): Reads[Option[TransportDocumentType04]] = {
     import pages.houseConsignment.index.documents.*
 
     (TypePage(houseConsignmentIndex, index).path.last \ "type").read[DocType].flatMap {
       case DocType.Transport =>
         for {
-          removed         <- (__ \ Removed).readNullable[Boolean]
-          typeValue       <- TransportTypePage(houseConsignmentIndex, index).readNullable(_.code).apply(ie043)
-          referenceNumber <- TransportDocumentReferenceNumberPage(houseConsignmentIndex, index).readNullable(identity).apply(ie043)
+          removed   <- (__ \ Removed).readNullable[Boolean]
+          typeValue <- TransportTypePage(houseConsignmentIndex, index).readNullable(_.code).apply(ie043)
+          referenceNumber <- TransportDocumentReferenceNumberPage(houseConsignmentIndex, index)
+            .readNullable(identity)
+            .apply(ie043)
         } yield removed match {
           case Some(true) =>
             Some(
@@ -638,16 +680,20 @@ class SubmissionService @Inject() (
   }
 
   private def houseConsignmentAdditionalReferenceReads(
-    ie043: Seq[AdditionalReferenceType02]
+      ie043: Seq[AdditionalReferenceType02]
   )(
-    houseConsignmentIndex: Index
+      houseConsignmentIndex: Index
   )(index: Index, sequenceNumber: BigInt): Reads[Option[AdditionalReferenceType03]] = {
     import pages.houseConsignment.index.additionalReference.*
 
     for {
-      removed         <- (__ \ Removed).readNullable[Boolean]
-      typeValue       <- HouseConsignmentAdditionalReferenceTypePage(houseConsignmentIndex, index).readNullable(_.documentType).apply(ie043)
-      referenceNumber <- HouseConsignmentAdditionalReferenceNumberPage(houseConsignmentIndex, index).readNullable(identity).apply(ie043)
+      removed <- (__ \ Removed).readNullable[Boolean]
+      typeValue <- HouseConsignmentAdditionalReferenceTypePage(houseConsignmentIndex, index)
+        .readNullable(_.documentType)
+        .apply(ie043)
+      referenceNumber <- HouseConsignmentAdditionalReferenceNumberPage(houseConsignmentIndex, index)
+        .readNullable(identity)
+        .apply(ie043)
     } yield removed match {
       case Some(true) =>
         Some(
@@ -673,9 +719,9 @@ class SubmissionService @Inject() (
 
   // scalastyle:off method.length
   def consignmentItemReads(
-    ie043: Seq[ConsignmentItemType04]
+      ie043: Seq[ConsignmentItemType04]
   )(
-    houseConsignmentIndex: Index
+      houseConsignmentIndex: Index
   )(itemIndex: Index, sequenceNumber: BigInt): Reads[Option[ConsignmentItemType05]] = {
     import pages.houseConsignment.index.items.*
     import pages.sections.PackagingListSection
@@ -690,10 +736,15 @@ class SubmissionService @Inject() (
     lazy val additionalReferences = consignmentItem.getList(_.AdditionalReference)
 
     for {
-      removed                    <- (__ \ Removed).readNullable[Boolean]
-      declarationGoodsItemNumber <- DeclarationGoodsItemNumberPage(houseConsignmentIndex, itemIndex).path.last.read[BigInt]
-      referenceNumberUCR         <- UniqueConsignmentReferencePage(houseConsignmentIndex, itemIndex).readNullable(identity).apply(consignmentItem)
-      commodity                  <- (__ \ "Commodity").readSafe(consignmentItemCommodityReads(commodity)(houseConsignmentIndex, itemIndex))
+      removed <- (__ \ Removed).readNullable[Boolean]
+      declarationGoodsItemNumber <- DeclarationGoodsItemNumberPage(houseConsignmentIndex, itemIndex).path.last
+        .read[BigInt]
+      referenceNumberUCR <- UniqueConsignmentReferencePage(houseConsignmentIndex, itemIndex)
+        .readNullable(identity)
+        .apply(consignmentItem)
+      commodity <- (__ \ "Commodity").readSafe(
+        consignmentItemCommodityReads(commodity)(houseConsignmentIndex, itemIndex)
+      )
       packaging <- PackagingListSection(houseConsignmentIndex, itemIndex).readArray(
         consignmentItemPackagingReads(packaging)(houseConsignmentIndex, itemIndex)
       )
@@ -715,7 +766,14 @@ class SubmissionService @Inject() (
           )
         )
       case _ =>
-        (referenceNumberUCR, commodity, packaging, supportingDocuments, transportDocuments, additionalReferences) match {
+        (
+          referenceNumberUCR,
+          commodity,
+          packaging,
+          supportingDocuments,
+          transportDocuments,
+          additionalReferences
+        ) match {
           case (None, None, Nil, Nil, Nil, Nil) =>
             None
           case _ =>
@@ -738,10 +796,10 @@ class SubmissionService @Inject() (
 
   // scalastyle:off method.length
   private def consignmentItemCommodityReads(
-    ie043: Option[CommodityType09]
+      ie043: Option[CommodityType09]
   )(
-    houseConsignmentIndex: Index,
-    itemIndex: Index
+      houseConsignmentIndex: Index,
+      itemIndex: Index
   ): Reads[Option[CommodityType02]] = {
     import pages.houseConsignment.index.items.*
 
@@ -750,14 +808,17 @@ class SubmissionService @Inject() (
 
     def commodityCodeReads(ie043: Option[CommodityCodeType05]): Reads[Option[CommodityCodeType01]] =
       for {
-        harmonizedSystemSubHeadingCode <- CommodityCodePage(houseConsignmentIndex, itemIndex).readNullable(identity).apply(ie043)
-        combinedNomenclatureCode       <- CombinedNomenclatureCodePage(houseConsignmentIndex, itemIndex).readNullable(identity).apply(ie043)
-      } yield harmonizedSystemSubHeadingCode.map {
-        value =>
-          CommodityCodeType01(
-            harmonizedSystemSubHeadingCode = value,
-            combinedNomenclatureCode = combinedNomenclatureCode
-          )
+        harmonizedSystemSubHeadingCode <- CommodityCodePage(houseConsignmentIndex, itemIndex)
+          .readNullable(identity)
+          .apply(ie043)
+        combinedNomenclatureCode <- CombinedNomenclatureCodePage(houseConsignmentIndex, itemIndex)
+          .readNullable(identity)
+          .apply(ie043)
+      } yield harmonizedSystemSubHeadingCode.map { value =>
+        CommodityCodeType01(
+          harmonizedSystemSubHeadingCode = value,
+          combinedNomenclatureCode = combinedNomenclatureCode
+        )
       }
 
     def goodsMeasureReads(ie043: Option[CUSTOM_GoodsMeasureType05]): Reads[Option[GoodsMeasureType02]] =
@@ -778,9 +839,9 @@ class SubmissionService @Inject() (
 
     for {
       descriptionOfGoods <- ItemDescriptionPage(houseConsignmentIndex, itemIndex).readNullable(identity).apply(ie043)
-      cusCode            <- CustomsUnionAndStatisticsCodePage(houseConsignmentIndex, itemIndex).readNullable(identity).apply(ie043)
-      commodityCode      <- (__ \ "CommodityCode").readSafe(commodityCodeReads(commodityCode))
-      goodsMeasure       <- (__ \ "GoodsMeasure").readSafe(goodsMeasureReads(goodsMeasure))
+      cusCode <- CustomsUnionAndStatisticsCodePage(houseConsignmentIndex, itemIndex).readNullable(identity).apply(ie043)
+      commodityCode <- (__ \ "CommodityCode").readSafe(commodityCodeReads(commodityCode))
+      goodsMeasure  <- (__ \ "GoodsMeasure").readSafe(goodsMeasureReads(goodsMeasure))
     } yield (descriptionOfGoods, cusCode, commodityCode, goodsMeasure) match {
       case (None, None, None, None) =>
         None
@@ -798,18 +859,22 @@ class SubmissionService @Inject() (
   // scalastyle:on method.length
 
   private def consignmentItemPackagingReads(
-    ie043: Seq[PackagingType01]
+      ie043: Seq[PackagingType01]
   )(
-    houseConsignmentIndex: Index,
-    itemIndex: Index
+      houseConsignmentIndex: Index,
+      itemIndex: Index
   )(index: Index, sequenceNumber: BigInt): Reads[Option[PackagingType02]] = {
     import pages.houseConsignment.index.items.packages.*
 
     for {
-      removed          <- (__ \ Removed).readNullable[Boolean]
-      typeOfPackages   <- PackageTypePage(houseConsignmentIndex, itemIndex, index).readNullable(_.code).apply(ie043)
-      numberOfPackages <- NumberOfPackagesPage(houseConsignmentIndex, itemIndex, index).readNullable(identity).apply(ie043)
-      shippingMarks    <- PackageShippingMarkPage(houseConsignmentIndex, itemIndex, index).readNullable(identity).apply(ie043)
+      removed        <- (__ \ Removed).readNullable[Boolean]
+      typeOfPackages <- PackageTypePage(houseConsignmentIndex, itemIndex, index).readNullable(_.code).apply(ie043)
+      numberOfPackages <- NumberOfPackagesPage(houseConsignmentIndex, itemIndex, index)
+        .readNullable(identity)
+        .apply(ie043)
+      shippingMarks <- PackageShippingMarkPage(houseConsignmentIndex, itemIndex, index)
+        .readNullable(identity)
+        .apply(ie043)
     } yield removed match {
       case Some(true) =>
         Some(
@@ -835,20 +900,24 @@ class SubmissionService @Inject() (
   }
 
   private def consignmentItemSupportingDocumentReads(
-    ie043: Seq[SupportingDocumentType02]
+      ie043: Seq[SupportingDocumentType02]
   )(
-    houseConsignmentIndex: Index,
-    itemIndex: Index
+      houseConsignmentIndex: Index,
+      itemIndex: Index
   )(index: Index, sequenceNumber: BigInt): Reads[Option[SupportingDocumentType04]] = {
     import pages.houseConsignment.index.items.document.*
 
     (TypePage(houseConsignmentIndex, itemIndex, index).path.last \ "type").read[DocType].flatMap {
       case DocType.Support =>
         for {
-          removed                 <- (__ \ Removed).readNullable[Boolean]
-          typeValue               <- SupportingTypePage(houseConsignmentIndex, itemIndex, index).readNullable(_.code).apply(ie043)
-          referenceNumber         <- SupportingDocumentReferenceNumberPage(houseConsignmentIndex, itemIndex, index).readNullable(identity).apply(ie043)
-          complementOfInformation <- AdditionalInformationPage(houseConsignmentIndex, itemIndex, index).readNullable(identity).apply(ie043)
+          removed   <- (__ \ Removed).readNullable[Boolean]
+          typeValue <- SupportingTypePage(houseConsignmentIndex, itemIndex, index).readNullable(_.code).apply(ie043)
+          referenceNumber <- SupportingDocumentReferenceNumberPage(houseConsignmentIndex, itemIndex, index)
+            .readNullable(identity)
+            .apply(ie043)
+          complementOfInformation <- AdditionalInformationPage(houseConsignmentIndex, itemIndex, index)
+            .readNullable(identity)
+            .apply(ie043)
         } yield removed match {
           case Some(true) =>
             Some(
@@ -877,19 +946,21 @@ class SubmissionService @Inject() (
   }
 
   private def consignmentItemTransportDocumentReads(
-    ie043: Seq[TransportDocumentType01]
+      ie043: Seq[TransportDocumentType01]
   )(
-    houseConsignmentIndex: Index,
-    itemIndex: Index
+      houseConsignmentIndex: Index,
+      itemIndex: Index
   )(index: Index, sequenceNumber: BigInt): Reads[Option[TransportDocumentType04]] = {
     import pages.houseConsignment.index.items.document.*
 
     (TypePage(houseConsignmentIndex, itemIndex, index).path.last \ "type").read[DocType].flatMap {
       case DocType.Transport =>
         for {
-          removed         <- (__ \ Removed).readNullable[Boolean]
-          typeValue       <- TransportTypePage(houseConsignmentIndex, itemIndex, index).readNullable(_.code).apply(ie043)
-          referenceNumber <- TransportDocumentReferenceNumberPage(houseConsignmentIndex, itemIndex, index).readNullable(identity).apply(ie043)
+          removed   <- (__ \ Removed).readNullable[Boolean]
+          typeValue <- TransportTypePage(houseConsignmentIndex, itemIndex, index).readNullable(_.code).apply(ie043)
+          referenceNumber <- TransportDocumentReferenceNumberPage(houseConsignmentIndex, itemIndex, index)
+            .readNullable(identity)
+            .apply(ie043)
         } yield removed match {
           case Some(true) =>
             Some(
@@ -917,17 +988,21 @@ class SubmissionService @Inject() (
   }
 
   private def consignmentItemAdditionalReferenceReads(
-    ie043: Seq[AdditionalReferenceType01]
+      ie043: Seq[AdditionalReferenceType01]
   )(
-    houseConsignmentIndex: Index,
-    itemIndex: Index
+      houseConsignmentIndex: Index,
+      itemIndex: Index
   )(index: Index, sequenceNumber: BigInt): Reads[Option[AdditionalReferenceType03]] = {
     import pages.houseConsignment.index.items.additionalReference.*
 
     for {
-      removed         <- (__ \ Removed).readNullable[Boolean]
-      typeValue       <- AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, index).readNullable(_.documentType).apply(ie043)
-      referenceNumber <- AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, index).readNullable(identity).apply(ie043)
+      removed <- (__ \ Removed).readNullable[Boolean]
+      typeValue <- AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, index)
+        .readNullable(_.documentType)
+        .apply(ie043)
+      referenceNumber <- AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, index)
+        .readNullable(identity)
+        .apply(ie043)
     } yield removed match {
       case Some(true) =>
         Some(
@@ -950,4 +1025,5 @@ class SubmissionService @Inject() (
         }
     }
   }
+
 }

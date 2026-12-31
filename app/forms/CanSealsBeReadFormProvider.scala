@@ -27,4 +27,5 @@ class CanSealsBeReadFormProvider @Inject() extends Mappings {
     Form(
       "value" -> boolean("canSealsBeRead.error.required")
     )
+
 }

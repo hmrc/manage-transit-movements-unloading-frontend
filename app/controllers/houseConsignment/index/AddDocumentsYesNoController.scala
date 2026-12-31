@@ -31,21 +31,21 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AddDocumentsYesNoController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigator: HouseConsignmentNavigator,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: AddDocumentsYesNoView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigator: HouseConsignmentNavigator,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: AddDocumentsYesNoView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
   private val prefix = "houseConsignment.index.documents.addDocumentsYesNo"
 
-  def onPageLoad(arrivalId: ArrivalId, mode: Mode, houseConsignmentIndex: Index): Action[AnyContent] = actions.requireData(arrivalId) {
-    implicit request =>
+  def onPageLoad(arrivalId: ArrivalId, mode: Mode, houseConsignmentIndex: Index): Action[AnyContent] =
+    actions.requireData(arrivalId) { implicit request =>
       val form = formProvider(prefix, houseConsignmentIndex)
       val preparedForm =
         request.userAnswers.get(AddDocumentYesNoPage(houseConsignmentIndex)) match {
@@ -54,22 +54,25 @@ class AddDocumentsYesNoController @Inject() (
         }
 
       Ok(view(preparedForm, request.userAnswers.mrn, arrivalId, houseConsignmentIndex, mode))
-  }
+    }
 
   def onSubmit(arrivalId: ArrivalId, mode: Mode, houseConsignmentIndex: Index): Action[AnyContent] =
-    actions.requireData(arrivalId).async {
-      implicit request =>
-        val form = formProvider(prefix, houseConsignmentIndex)
-        form
-          .bindFromRequest()
-          .fold(
-            formWithErrors => Future.successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, houseConsignmentIndex, mode))),
-            value =>
-              for {
-                updatedAnswers <- Future
-                  .fromTry(request.userAnswers.set(AddDocumentYesNoPage(houseConsignmentIndex), value))
-                _ <- sessionRepository.set(updatedAnswers)
-              } yield Redirect(navigator.nextPage(AddDocumentYesNoPage(houseConsignmentIndex), mode, updatedAnswers))
-          )
+    actions.requireData(arrivalId).async { implicit request =>
+      val form = formProvider(prefix, houseConsignmentIndex)
+      form
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future.successful(
+              BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, houseConsignmentIndex, mode))
+            ),
+          value =>
+            for {
+              updatedAnswers <- Future
+                .fromTry(request.userAnswers.set(AddDocumentYesNoPage(houseConsignmentIndex), value))
+              _ <- sessionRepository.set(updatedAnswers)
+            } yield Redirect(navigator.nextPage(AddDocumentYesNoPage(houseConsignmentIndex), mode, updatedAnswers))
+        )
     }
+
 }

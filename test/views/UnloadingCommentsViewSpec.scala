@@ -29,23 +29,30 @@ class UnloadingCommentsViewSpec extends CharacterCountViewBehaviours {
   override def form: Form[String] = new UnloadingCommentsFormProvider()()
 
   override def applyView(form: Form[String]): HtmlFormat.Appendable =
-    injector.instanceOf[UnloadingCommentsView].apply(form, mrn, arrivalId, unloadingCommentsLength, NormalMode)(fakeRequest, messages)
+    injector
+      .instanceOf[UnloadingCommentsView]
+      .apply(form, mrn, arrivalId, unloadingCommentsLength, NormalMode)(fakeRequest, messages)
 
   override val prefix: String = "unloadingComments"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This can be anything else you want to tell us about the discrepancies you spotted when unloading.")
+  behave.like(
+    pageWithContent(
+      "p",
+      "This can be anything else you want to tell us about the discrepancies you spotted when unloading."
+    )
+  )
 
-  behave like pageWithCharacterCount(unloadingCommentsLength)
+  behave.like(pageWithCharacterCount(unloadingCommentsLength))
 
-  behave like pageWithHint(s"You can enter up to $unloadingCommentsLength characters")
+  behave.like(pageWithHint(s"You can enter up to $unloadingCommentsLength characters"))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

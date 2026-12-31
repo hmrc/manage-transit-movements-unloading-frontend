@@ -32,40 +32,59 @@ case class AdditionalReference(`type`: AdditionalReferenceType, referenceNumber:
     case Some(value) => s"${`type`} - $value"
     case None        => `type`.toString
   }
+
 }
 
 object AdditionalReference {
 
   def apply(userAnswers: UserAnswers, additionalReferenceIndex: Index): Option[AdditionalReference] = {
     import pages.additionalReference._
-    implicit val reads: Reads[AdditionalReference] = (
-      AdditionalReferenceTypePage(additionalReferenceIndex).path.read[AdditionalReferenceType] and
-        AdditionalReferenceNumberPage(additionalReferenceIndex).path.readNullable[String]
-    ).apply {
-      (additionalReferenceType, referenceNumber) => AdditionalReference(additionalReferenceType, referenceNumber)
-    }
+    implicit val reads: Reads[AdditionalReference] =
+      AdditionalReferenceTypePage(additionalReferenceIndex).path
+        .read[AdditionalReferenceType]
+        .and(AdditionalReferenceNumberPage(additionalReferenceIndex).path.readNullable[String])
+        .apply { (additionalReferenceType, referenceNumber) =>
+          AdditionalReference(additionalReferenceType, referenceNumber)
+        }
     userAnswers.data.asOpt[AdditionalReference]
   }
 
-  def apply(userAnswers: UserAnswers, houseConsignmentIndex: Index, additionalReferenceIndex: Index): Option[AdditionalReference] = {
+  def apply(
+      userAnswers: UserAnswers,
+      houseConsignmentIndex: Index,
+      additionalReferenceIndex: Index
+  ): Option[AdditionalReference] = {
     import pages.houseConsignment.index.additionalReference._
-    implicit val reads: Reads[AdditionalReference] = (
-      HouseConsignmentAdditionalReferenceTypePage(houseConsignmentIndex, additionalReferenceIndex).path.read[AdditionalReferenceType] and
-        HouseConsignmentAdditionalReferenceNumberPage(houseConsignmentIndex, additionalReferenceIndex).path.readNullable[String]
-    ).apply {
-      (additionalReferenceType, referenceNumber) => AdditionalReference(additionalReferenceType, referenceNumber)
-    }
+    implicit val reads: Reads[AdditionalReference] =
+      HouseConsignmentAdditionalReferenceTypePage(houseConsignmentIndex, additionalReferenceIndex).path
+        .read[AdditionalReferenceType]
+        .and(
+          HouseConsignmentAdditionalReferenceNumberPage(houseConsignmentIndex, additionalReferenceIndex).path
+            .readNullable[String]
+        )
+        .apply { (additionalReferenceType, referenceNumber) =>
+          AdditionalReference(additionalReferenceType, referenceNumber)
+        }
     userAnswers.data.asOpt[AdditionalReference]
   }
 
-  def apply(userAnswers: UserAnswers, houseConsignmentIndex: Index, itemIndex: Index, additionalReferenceIndex: Index): Option[AdditionalReference] = {
+  def apply(
+      userAnswers: UserAnswers,
+      houseConsignmentIndex: Index,
+      itemIndex: Index,
+      additionalReferenceIndex: Index
+  ): Option[AdditionalReference] = {
     import pages.houseConsignment.index.items.additionalReference._
-    implicit val reads: Reads[AdditionalReference] = (
-      AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, additionalReferenceIndex).path.read[AdditionalReferenceType] and
-        AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex).path.readNullable[String]
-    ).apply {
-      (additionalReferenceType, referenceNumber) => AdditionalReference(additionalReferenceType, referenceNumber)
-    }
+    implicit val reads: Reads[AdditionalReference] =
+      AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, additionalReferenceIndex).path
+        .read[AdditionalReferenceType]
+        .and(
+          AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex).path
+            .readNullable[String]
+        )
+        .apply { (additionalReferenceType, referenceNumber) =>
+          AdditionalReference(additionalReferenceType, referenceNumber)
+        }
     userAnswers.data.asOpt[AdditionalReference]
   }
 

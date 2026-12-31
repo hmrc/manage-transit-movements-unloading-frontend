@@ -28,4 +28,5 @@ class AddAnotherHouseConsignmentPageSpec extends PageBehaviours {
 
     beRemovable[Boolean](AddAnotherHouseConsignmentPage)
   }
+
 }

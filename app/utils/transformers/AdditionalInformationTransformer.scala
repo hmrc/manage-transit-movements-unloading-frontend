@@ -25,56 +25,64 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AdditionalInformationTransformer @Inject() (
-  referenceDataService: ReferenceDataService
+    referenceDataService: ReferenceDataService
 )(implicit ec: ExecutionContext)
     extends PageTransformer {
 
   def transform(
-    additionalInformation: Seq[AdditionalInformationType02]
+      additionalInformation: Seq[AdditionalInformationType02]
   )(implicit hc: HeaderCarrier): UserAnswers => Future[UserAnswers] = {
     import pages.additionalInformation.*
     import pages.sections.additionalInformation.AdditionalInformationSection
 
-    additionalInformation.mapWithSets {
-      (value, index) =>
-        setSequenceNumber(AdditionalInformationSection(index), value.sequenceNumber) andThen
-          set(AdditionalInformationCodePage(index), value.code, referenceDataService.getAdditionalInformationCode) andThen
-          set(AdditionalInformationTextPage(index), value.text)
+    additionalInformation.mapWithSets { (value, index) =>
+      setSequenceNumber(AdditionalInformationSection(index), value.sequenceNumber)
+        .andThen(
+          set(AdditionalInformationCodePage(index), value.code, referenceDataService.getAdditionalInformationCode)
+        )
+        .andThen(set(AdditionalInformationTextPage(index), value.text))
     }
   }
 
   def transform(
-    additionalInformation: Seq[AdditionalInformationType02],
-    hcIndex: Index
+      additionalInformation: Seq[AdditionalInformationType02],
+      hcIndex: Index
   )(implicit hc: HeaderCarrier): UserAnswers => Future[UserAnswers] = {
     import pages.houseConsignment.index.additionalinformation.*
     import pages.sections.houseConsignment.index.additionalInformation.AdditionalInformationSection
 
-    additionalInformation.mapWithSets {
-      (value, index) =>
-        setSequenceNumber(AdditionalInformationSection(hcIndex, index), value.sequenceNumber) andThen
-          set(HouseConsignmentAdditionalInformationCodePage(hcIndex, index), value.code, referenceDataService.getAdditionalInformationCode) andThen
-          set(HouseConsignmentAdditionalInformationTextPage(hcIndex, index), value.text)
+    additionalInformation.mapWithSets { (value, index) =>
+      setSequenceNumber(AdditionalInformationSection(hcIndex, index), value.sequenceNumber)
+        .andThen(
+          set(
+            HouseConsignmentAdditionalInformationCodePage(hcIndex, index),
+            value.code,
+            referenceDataService.getAdditionalInformationCode
+          )
+        )
+        .andThen(set(HouseConsignmentAdditionalInformationTextPage(hcIndex, index), value.text))
     }
   }
 
   def transform(
-    additionalInformation: Seq[AdditionalInformationType02],
-    hcIndex: Index,
-    itemIndex: Index
+      additionalInformation: Seq[AdditionalInformationType02],
+      hcIndex: Index,
+      itemIndex: Index
   )(implicit hc: HeaderCarrier): UserAnswers => Future[UserAnswers] = {
     import pages.houseConsignment.index.items.additionalinformation.*
     import pages.sections.houseConsignment.index.items.additionalInformation.AdditionalInformationSection
 
-    additionalInformation.mapWithSets {
-      (value, index) =>
-        setSequenceNumber(AdditionalInformationSection(hcIndex, itemIndex, index), value.sequenceNumber) andThen
+    additionalInformation.mapWithSets { (value, index) =>
+      setSequenceNumber(AdditionalInformationSection(hcIndex, itemIndex, index), value.sequenceNumber)
+        .andThen(
           set(
             HouseConsignmentItemAdditionalInformationCodePage(hcIndex, itemIndex, index),
             value.code,
             referenceDataService.getAdditionalInformationCode
-          ) andThen
-          set(HouseConsignmentItemAdditionalInformationTextPage(hcIndex, itemIndex, index), value.text)
+          )
+        )
+        .andThen(set(HouseConsignmentItemAdditionalInformationTextPage(hcIndex, itemIndex, index), value.text))
     }
   }
+
 }

@@ -98,34 +98,34 @@ class RevisedUnloadingProcedureConditionsYesNoControllerSpec extends SpecBase wi
     "must redirect to the next page when yes is submitted and answer has changed" in {
       val jsonBeforeEverything = Json
         .parse(s"""
-             |{
-             |  "otherQuestions" : {
-             |    "newAuthYesNo" : true,
-             |    "foo" : "bar",
-             |    "otherThingsToReport" : "other things"
-             |  },
-             |  "someDummyTransformedData" : {
-             |    "foo" : "bar"
-             |  },
-             |  "someDummyDiscrepancies" : {
-             |    "foo" : "bar"
-             |  }
-             |}
-             |""".stripMargin)
+                  |{
+                  |  "otherQuestions" : {
+                  |    "newAuthYesNo" : true,
+                  |    "foo" : "bar",
+                  |    "otherThingsToReport" : "other things"
+                  |  },
+                  |  "someDummyTransformedData" : {
+                  |    "foo" : "bar"
+                  |  },
+                  |  "someDummyDiscrepancies" : {
+                  |    "foo" : "bar"
+                  |  }
+                  |}
+                  |""".stripMargin)
         .as[JsObject]
 
       val jsonAfterTransformation = Json
         .parse(s"""
-             |{
-             |  "someDummyTransformedData" : {
-             |    "foo" : "bar"
-             |  },
-             |  "otherQuestions" : {
-             |    "newAuthYesNo" : true,
-             |    "revisedUnloadingProcedureConditionsYesNo" : true
-             |  }
-             |}
-             |""".stripMargin)
+                  |{
+                  |  "someDummyTransformedData" : {
+                  |    "foo" : "bar"
+                  |  },
+                  |  "otherQuestions" : {
+                  |    "newAuthYesNo" : true,
+                  |    "revisedUnloadingProcedureConditionsYesNo" : true
+                  |  }
+                  |}
+                  |""".stripMargin)
         .as[JsObject]
 
       val userAnswers                    = emptyUserAnswers
@@ -137,7 +137,7 @@ class RevisedUnloadingProcedureConditionsYesNoControllerSpec extends SpecBase wi
       when(mockUserAnswersService.retainAndTransform(any(), any())(any(), any()))
         .thenReturn(Future.successful(userAnswersAfterTransformation))
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, revisedUnloadingProcedureConditionsYesNoRoute)
         .withFormUrlEncodedBody(("value", "true"))
@@ -213,7 +213,8 @@ class RevisedUnloadingProcedureConditionsYesNoControllerSpec extends SpecBase wi
 
       val invalidAnswer = ""
 
-      val request    = FakeRequest(POST, revisedUnloadingProcedureConditionsYesNoRoute).withFormUrlEncodedBody(("value", ""))
+      val request =
+        FakeRequest(POST, revisedUnloadingProcedureConditionsYesNoRoute).withFormUrlEncodedBody(("value", ""))
       val filledForm = form.bind(Map("value" -> invalidAnswer))
 
       val result = route(app, request).value
@@ -253,4 +254,5 @@ class RevisedUnloadingProcedureConditionsYesNoControllerSpec extends SpecBase wi
       redirectLocation(result).value mustEqual routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

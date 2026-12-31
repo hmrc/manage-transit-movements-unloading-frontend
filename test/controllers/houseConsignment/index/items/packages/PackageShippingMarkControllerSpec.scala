@@ -51,7 +51,8 @@ class PackageShippingMarkControllerSpec extends SpecBase with AppWithDefaultMock
     super
       .guiceApplicationBuilder()
       .overrides(
-        bind(classOf[PackagesNavigatorProvider]).toInstance(FakeConsignmentItemNavigators.fakePackagesNavigatorProvider),
+        bind(classOf[PackagesNavigatorProvider])
+          .toInstance(FakeConsignmentItemNavigators.fakePackagesNavigatorProvider),
         bind[PackageShippingMarksViewModelProvider].toInstance(mockViewModelProvider)
       )
 
@@ -65,7 +66,15 @@ class PackageShippingMarkControllerSpec extends SpecBase with AppWithDefaultMock
 
   private lazy val packageShippingMarkRoute =
     routes.PackageShippingMarkController
-      .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, packageIndex, houseConsignmentMode, itemMode, packageMode)
+      .onPageLoad(
+        arrivalId,
+        houseConsignmentIndex,
+        itemIndex,
+        packageIndex,
+        houseConsignmentMode,
+        itemMode,
+        packageMode
+      )
       .url
 
   "PackageShippingMarkController" - {
@@ -82,14 +91,24 @@ class PackageShippingMarkControllerSpec extends SpecBase with AppWithDefaultMock
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, mrn, arrivalId, houseConsignmentIndex, itemIndex, packageIndex, houseConsignmentMode, itemMode, packageMode, viewModel)(request,
-                                                                                                                                           messages
-        ).toString
+        view(
+          form,
+          mrn,
+          arrivalId,
+          houseConsignmentIndex,
+          itemIndex,
+          packageIndex,
+          houseConsignmentMode,
+          itemMode,
+          packageMode,
+          viewModel
+        )(request, messages).toString
     }
 
     "must populate the view correctly on a GET when the question has previously been answered" in {
 
-      val userAnswers = emptyUserAnswers.setValue(PackageShippingMarkPage(houseConsignmentIndex, itemIndex, packageIndex), "testString")
+      val userAnswers =
+        emptyUserAnswers.setValue(PackageShippingMarkPage(houseConsignmentIndex, itemIndex, packageIndex), "testString")
       setExistingUserAnswers(userAnswers)
 
       val request = FakeRequest(GET, packageShippingMarkRoute)
@@ -103,16 +122,25 @@ class PackageShippingMarkControllerSpec extends SpecBase with AppWithDefaultMock
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(filledForm, mrn, arrivalId, houseConsignmentIndex, itemIndex, packageIndex, houseConsignmentMode, itemMode, packageMode, viewModel)(request,
-                                                                                                                                                 messages
-        ).toString
+        view(
+          filledForm,
+          mrn,
+          arrivalId,
+          houseConsignmentIndex,
+          itemIndex,
+          packageIndex,
+          houseConsignmentMode,
+          itemMode,
+          packageMode,
+          viewModel
+        )(request, messages).toString
     }
 
     "must redirect to the next page when valid data is submitted" in {
 
       setExistingUserAnswers(emptyUserAnswers)
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, packageShippingMarkRoute)
         .withFormUrlEncodedBody(("value", "testString"))
@@ -140,9 +168,18 @@ class PackageShippingMarkControllerSpec extends SpecBase with AppWithDefaultMock
       val view = injector.instanceOf[PackageShippingMarkView]
 
       contentAsString(result) mustEqual
-        view(filledForm, mrn, arrivalId, houseConsignmentIndex, itemIndex, packageIndex, houseConsignmentMode, itemMode, packageMode, viewModel)(request,
-                                                                                                                                                 messages
-        ).toString
+        view(
+          filledForm,
+          mrn,
+          arrivalId,
+          houseConsignmentIndex,
+          itemIndex,
+          packageIndex,
+          houseConsignmentMode,
+          itemMode,
+          packageMode,
+          viewModel
+        )(request, messages).toString
     }
 
     "must redirect to Session Expired for a GET if no existing data is found" in {
@@ -172,4 +209,5 @@ class PackageShippingMarkControllerSpec extends SpecBase with AppWithDefaultMock
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

@@ -27,29 +27,43 @@ class TransportEquipmentNavigator extends Navigator {
 
   override protected def normalRoutes: PartialFunction[Page, UserAnswers => Option[Call]] = {
 
-    case AddContainerIdentificationNumberYesNoPage(equipmentIndex) => ua => addContainerIdentificationNumberYesNoRoute(ua, equipmentIndex, NormalMode)
+    case AddContainerIdentificationNumberYesNoPage(equipmentIndex) =>
+      ua => addContainerIdentificationNumberYesNoRoute(ua, equipmentIndex, NormalMode)
     case ContainerIdentificationNumberPage(equipmentIndex) =>
-      ua => Some(controllers.transportEquipment.index.routes.AddSealYesNoController.onPageLoad(ua.id, equipmentIndex, NormalMode))
+      ua =>
+        Some(
+          controllers.transportEquipment.index.routes.AddSealYesNoController
+            .onPageLoad(ua.id, equipmentIndex, NormalMode)
+        )
     case AddSealYesNoPage(equipmentIndex)     => ua => addSealYesNoRoute(ua, equipmentIndex, NormalMode)
     case ApplyAnItemYesNoPage(equipmentIndex) => ua => applyAnItemYesNoRoute(ua, ua.id, NormalMode, equipmentIndex)
   }
 
   override protected def checkRoutes: PartialFunction[Page, UserAnswers => Option[Call]] = {
-    case ContainerIdentificationNumberPage(_) => ua => Some(controllers.routes.UnloadingFindingsController.onPageLoad(ua.id))
+    case ContainerIdentificationNumberPage(_) =>
+      ua => Some(controllers.routes.UnloadingFindingsController.onPageLoad(ua.id))
     case ApplyAnItemYesNoPage(equipmentIndex) => ua => applyAnItemYesNoRoute(ua, ua.id, CheckMode, equipmentIndex)
 
   }
 
-  private def addContainerIdentificationNumberYesNoRoute(ua: UserAnswers, equipmentIndex: Index, mode: Mode): Option[Call] =
+  private def addContainerIdentificationNumberYesNoRoute(
+      ua: UserAnswers,
+      equipmentIndex: Index,
+      mode: Mode
+  ): Option[Call] =
     ua.get(AddContainerIdentificationNumberYesNoPage(equipmentIndex)).map {
-      case true  => controllers.transportEquipment.index.routes.ContainerIdentificationNumberController.onPageLoad(ua.id, equipmentIndex, mode)
-      case false => controllers.transportEquipment.index.routes.AddSealYesNoController.onPageLoad(ua.id, equipmentIndex, mode)
+      case true =>
+        controllers.transportEquipment.index.routes.ContainerIdentificationNumberController
+          .onPageLoad(ua.id, equipmentIndex, mode)
+      case false =>
+        controllers.transportEquipment.index.routes.AddSealYesNoController.onPageLoad(ua.id, equipmentIndex, mode)
     }
 
   private def addSealYesNoRoute(ua: UserAnswers, equipmentIndex: Index, mode: Mode): Option[Call] =
     ua.get(AddSealYesNoPage(equipmentIndex)).map {
       case true =>
-        controllers.transportEquipment.index.seals.routes.SealIdentificationNumberController.onPageLoad(ua.id, mode, NormalMode, equipmentIndex, Index(0))
+        controllers.transportEquipment.index.seals.routes.SealIdentificationNumberController
+          .onPageLoad(ua.id, mode, NormalMode, equipmentIndex, Index(0))
       case false =>
         controllers.transportEquipment.index.routes.ApplyAnItemYesNoController.onPageLoad(ua.id, equipmentIndex, mode)
     }
@@ -57,7 +71,14 @@ class TransportEquipmentNavigator extends Navigator {
   def applyAnItemYesNoRoute(ua: UserAnswers, arrivalId: ArrivalId, mode: Mode, equipmentIndex: Index): Option[Call] =
     ua.get(ApplyAnItemYesNoPage(equipmentIndex)).map {
       case true =>
-        controllers.transportEquipment.index.routes.GoodsReferenceController.onPageLoad(arrivalId, equipmentIndex, Index(0), mode, NormalMode)
+        controllers.transportEquipment.index.routes.GoodsReferenceController.onPageLoad(
+          arrivalId,
+          equipmentIndex,
+          Index(0),
+          mode,
+          NormalMode
+        )
       case false => controllers.transportEquipment.routes.AddAnotherEquipmentController.onPageLoad(ua.id, mode)
     }
+
 }

@@ -20,9 +20,9 @@ import generated.{AddressType14, AddressType15}
 import play.api.libs.json.{Json, OFormat}
 
 case class DynamicAddress(
-  numberAndStreet: String,
-  city: String,
-  postalCode: Option[String]
+    numberAndStreet: String,
+    city: String,
+    postalCode: Option[String]
 ) {
 
   override def toString: String = Seq(Some(numberAndStreet), Some(city), postalCode).flatten.mkString("<br>")
@@ -36,4 +36,5 @@ object DynamicAddress {
 
   def apply(address: AddressType15): DynamicAddress =
     new DynamicAddress(address.streetAndNumber, address.city, address.postcode)
+
 }

@@ -28,8 +28,8 @@ import viewModels.sections.Section
 import viewModels.sections.Section.AccordionSection
 
 class TransportEquipmentAnswersHelper(
-  userAnswers: UserAnswers,
-  equipmentIndex: Index
+    userAnswers: UserAnswers,
+    equipmentIndex: Index
 )(implicit messages: Messages)
     extends AnswersHelper(userAnswers) {
 
@@ -39,29 +39,30 @@ class TransportEquipmentAnswersHelper(
     prefix = "unloadingFindings.rowHeadings.containerIdentificationNumber",
     id = Some(s"change-container-identification-number-${equipmentIndex.display}"),
     args = equipmentIndex.display,
-    call = Some(controllers.transportEquipment.index.routes.ContainerIdentificationNumberController.onPageLoad(arrivalId, equipmentIndex, CheckMode))
+    call = Some(
+      controllers.transportEquipment.index.routes.ContainerIdentificationNumberController
+        .onPageLoad(arrivalId, equipmentIndex, CheckMode)
+    )
   )
 
   def containerIndicatorRow: Option[SummaryListRow] =
     userAnswers.ie043Data.Consignment
       .map(_.containerIndicator)
-      .map {
-        containerIndicator =>
-          buildRow(
-            prefix = "unloadingFindings.containerIndicator",
-            answer = formatAsYesOrNo(containerIndicator),
-            id = None,
-            call = None
-          )
+      .map { containerIndicator =>
+        buildRow(
+          prefix = "unloadingFindings.containerIndicator",
+          answer = formatAsYesOrNo(containerIndicator),
+          id = None,
+          call = None
+        )
       }
 
   def transportEquipmentSeals: Section =
     userAnswers
       .get(SealsSection(equipmentIndex))
-      .mapWithIndex {
-        case (_, index) =>
-          val helper = new SealAnswersHelper(userAnswers, equipmentIndex, index)
-          Seq(helper.transportEquipmentSeal).flatten
+      .mapWithIndex { case (_, index) =>
+        val helper = new SealAnswersHelper(userAnswers, equipmentIndex, index)
+        Seq(helper.transportEquipmentSeal).flatten
       } match {
       case rows =>
         AccordionSection(
@@ -75,10 +76,9 @@ class TransportEquipmentAnswersHelper(
   def transportEquipmentItems: Section =
     userAnswers
       .get(ItemsSection(equipmentIndex))
-      .mapWithIndex {
-        case (_, index) =>
-          val helper = new ItemAnswersHelper(userAnswers, equipmentIndex, index)
-          Seq(helper.transportEquipmentItem).flatten
+      .mapWithIndex { case (_, index) =>
+        val helper = new ItemAnswersHelper(userAnswers, equipmentIndex, index)
+        Seq(helper.transportEquipmentItem).flatten
       } match {
       case rows =>
         AccordionSection(
@@ -92,7 +92,9 @@ class TransportEquipmentAnswersHelper(
   private def sealsAddRemoveLink: Link =
     Link(
       id = s"add-remove-transport-equipment-${equipmentIndex.display}-seal",
-      href = controllers.transportEquipment.index.routes.AddAnotherSealController.onPageLoad(arrivalId, CheckMode, equipmentIndex).url,
+      href = controllers.transportEquipment.index.routes.AddAnotherSealController
+        .onPageLoad(arrivalId, CheckMode, equipmentIndex)
+        .url,
       text = messages("sealsLink.addRemove"),
       visuallyHidden = Some(messages("sealsLink.visuallyHidden", equipmentIndex.display))
     )
@@ -100,7 +102,10 @@ class TransportEquipmentAnswersHelper(
   private def itemsAddRemoveLink: Link =
     Link(
       id = s"add-remove-transport-equipment-${equipmentIndex.display}-item",
-      href = controllers.transportEquipment.index.routes.ApplyAnotherItemController.onPageLoad(arrivalId, CheckMode, equipmentIndex).url,
+      href = controllers.transportEquipment.index.routes.ApplyAnotherItemController
+        .onPageLoad(arrivalId, CheckMode, equipmentIndex)
+        .url,
       text = messages("consignmentItemLink.addRemove", equipmentIndex.display)
     )
+
 }

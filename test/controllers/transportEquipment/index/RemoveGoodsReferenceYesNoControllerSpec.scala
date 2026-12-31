@@ -76,7 +76,10 @@ class RemoveGoodsReferenceYesNoControllerSpec extends SpecBase with AppWithDefau
       val view = injector.instanceOf[RemoveItemYesNoView]
 
       contentAsString(result) mustEqual
-        view(form, mrn, arrivalId, equipmentIndex, itemIndex, equipmentMode, Some("Item 123 - shirts"))(request, messages).toString
+        view(form, mrn, arrivalId, equipmentIndex, itemIndex, equipmentMode, Some("Item 123 - shirts"))(
+          request,
+          messages
+        ).toString
     }
 
     "must redirect to the next page" - {
@@ -136,7 +139,10 @@ class RemoveGoodsReferenceYesNoControllerSpec extends SpecBase with AppWithDefau
       val view = injector.instanceOf[RemoveItemYesNoView]
 
       contentAsString(result) mustEqual
-        view(boundForm, mrn, arrivalId, equipmentIndex, itemIndex, equipmentMode, Some("Item 123 - shirts"))(request, messages).toString
+        view(boundForm, mrn, arrivalId, equipmentIndex, itemIndex, equipmentMode, Some("Item 123 - shirts"))(
+          request,
+          messages
+        ).toString
     }
 
     "must redirect for a GET" - {
@@ -199,4 +205,5 @@ class RemoveGoodsReferenceYesNoControllerSpec extends SpecBase with AppWithDefau
       }
     }
   }
+
 }

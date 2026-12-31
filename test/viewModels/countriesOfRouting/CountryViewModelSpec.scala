@@ -22,7 +22,11 @@ import models.{CheckMode, NormalMode}
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import viewModels.countriesOfRouting.CountryViewModel.CountryViewModelProvider
 
-class CountryViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class CountryViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "must create view model" - {
     "when NormalMode" in {
@@ -44,4 +48,5 @@ class CountryViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with
       result.requiredError mustBe "Select the new country you want to add to the transit route"
     }
   }
+
 }

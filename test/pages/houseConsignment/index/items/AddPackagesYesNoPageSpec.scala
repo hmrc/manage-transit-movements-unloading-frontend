@@ -54,4 +54,5 @@ class AddPackagesYesNoPageSpec extends PageBehaviours {
 
     }
   }
+
 }

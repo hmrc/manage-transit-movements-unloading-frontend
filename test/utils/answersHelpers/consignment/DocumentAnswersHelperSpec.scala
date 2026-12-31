@@ -37,37 +37,33 @@ class DocumentAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(arbitrary[DocumentType]) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(arbitrary[DocumentType]) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new DocumentAnswersHelper(answers, documentIndex)
-              val result = helper.documentType().value
+            val helper = new DocumentAnswersHelper(answers, documentIndex)
+            val result = helper.documentType().value
 
-              result.key.value mustEqual "Document type"
-              result.value.value mustEqual value.toString
-              val action = result.actions.value.items.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual "/manage-transit-movements/unloading/AB123/change-document/1/type"
-              action.visuallyHiddenText.value mustEqual "document type for document 1"
-              action.id mustEqual "change-document-type-1"
+            result.key.value mustEqual "Document type"
+            result.value.value mustEqual value.toString
+            val action = result.actions.value.items.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual "/manage-transit-movements/unloading/AB123/change-document/1/type"
+            action.visuallyHiddenText.value mustEqual "document type for document 1"
+            action.id mustEqual "change-document-type-1"
           }
-        }
 
-        s"when $page read only" in {
-          forAll(arbitrary[DocumentType]) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page read only" in
+          forAll(arbitrary[DocumentType]) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new DocumentAnswersHelper(answers, documentIndex)
-              val result = helper.documentType(readOnly = true).value
+            val helper = new DocumentAnswersHelper(answers, documentIndex)
+            val result = helper.documentType(readOnly = true).value
 
-              result.key.value mustEqual "Document type"
-              result.value.value mustEqual value.toString
-              result.actions must not be defined
+            result.key.value mustEqual "Document type"
+            result.value.value mustEqual value.toString
+            result.actions must not be defined
           }
-        }
       }
     }
 
@@ -82,37 +78,33 @@ class DocumentAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(Gen.alphaNumStr) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(Gen.alphaNumStr) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new DocumentAnswersHelper(answers, documentIndex)
-              val result = helper.referenceNumber().value
+            val helper = new DocumentAnswersHelper(answers, documentIndex)
+            val result = helper.referenceNumber().value
 
-              result.key.value mustEqual "Reference number"
-              result.value.value mustEqual value
-              val action = result.actions.value.items.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual "/manage-transit-movements/unloading/AB123/change-document/1/reference-number"
-              action.visuallyHiddenText.value mustEqual "reference number for document 1"
-              action.id mustEqual "change-document-reference-number-1"
+            result.key.value mustEqual "Reference number"
+            result.value.value mustEqual value
+            val action = result.actions.value.items.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual "/manage-transit-movements/unloading/AB123/change-document/1/reference-number"
+            action.visuallyHiddenText.value mustEqual "reference number for document 1"
+            action.id mustEqual "change-document-reference-number-1"
           }
-        }
 
-        s"when $page read only" in {
-          forAll(Gen.alphaNumStr) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page read only" in
+          forAll(Gen.alphaNumStr) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new DocumentAnswersHelper(answers, documentIndex)
-              val result = helper.referenceNumber(readOnly = true).value
+            val helper = new DocumentAnswersHelper(answers, documentIndex)
+            val result = helper.referenceNumber(readOnly = true).value
 
-              result.key.value mustEqual "Reference number"
-              result.value.value mustEqual value
-              result.actions must not be defined
+            result.key.value mustEqual "Reference number"
+            result.value.value mustEqual value
+            result.actions must not be defined
           }
-        }
       }
     }
 
@@ -127,38 +119,35 @@ class DocumentAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(Gen.alphaNumStr) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(Gen.alphaNumStr) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new DocumentAnswersHelper(answers, documentIndex)
-              val result = helper.additionalInformation().value
+            val helper = new DocumentAnswersHelper(answers, documentIndex)
+            val result = helper.additionalInformation().value
 
-              result.key.value mustEqual "Additional information"
-              result.value.value mustEqual value
-              val action = result.actions.value.items.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual "/manage-transit-movements/unloading/AB123/change-document/1/additional-information"
-              action.visuallyHiddenText.value mustEqual "additional information for document 1"
-              action.id mustEqual "change-document-additional-information-1"
+            result.key.value mustEqual "Additional information"
+            result.value.value mustEqual value
+            val action = result.actions.value.items.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual "/manage-transit-movements/unloading/AB123/change-document/1/additional-information"
+            action.visuallyHiddenText.value mustEqual "additional information for document 1"
+            action.id mustEqual "change-document-additional-information-1"
           }
-        }
 
-        s"when $page read only" in {
-          forAll(Gen.alphaNumStr) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page read only" in
+          forAll(Gen.alphaNumStr) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new DocumentAnswersHelper(answers, documentIndex)
-              val result = helper.additionalInformation(readOnly = true).value
+            val helper = new DocumentAnswersHelper(answers, documentIndex)
+            val result = helper.additionalInformation(readOnly = true).value
 
-              result.key.value mustEqual "Additional information"
-              result.value.value mustEqual value
-              result.actions must not be defined
+            result.key.value mustEqual "Additional information"
+            result.value.value mustEqual value
+            result.actions must not be defined
           }
-        }
       }
     }
   }
+
 }

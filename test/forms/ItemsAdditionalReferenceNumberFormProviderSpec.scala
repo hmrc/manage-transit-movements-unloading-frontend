@@ -22,7 +22,10 @@ import forms.behaviours.StringFieldBehaviours
 import models.messages.UnloadingRemarksRequest.stringFieldRegexComma
 import play.api.data.FormError
 
-class ItemsAdditionalReferenceNumberFormProviderSpec extends SpecBase with AppWithDefaultMockFixtures with StringFieldBehaviours {
+class ItemsAdditionalReferenceNumberFormProviderSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with StringFieldBehaviours {
 
   private val prefix      = "houseConsignment.index.items.additionalReference.additionalReferenceNumber"
   private val requiredKey = s"$prefix.error.required"
@@ -36,36 +39,47 @@ class ItemsAdditionalReferenceNumberFormProviderSpec extends SpecBase with AppWi
 
     val fieldName = "value"
 
-    behave like fieldThatBindsValidData(
-      form,
-      fieldName,
-      stringsWithMaxLength(maxAdditionalReferenceNumLength)
+    behave.like(
+      fieldThatBindsValidData(
+        form,
+        fieldName,
+        stringsWithMaxLength(maxAdditionalReferenceNumLength)
+      )
     )
 
-    behave like mandatoryField(
-      form,
-      fieldName,
-      requiredError = FormError(fieldName, requiredKey)
+    behave.like(
+      mandatoryField(
+        form,
+        fieldName,
+        requiredError = FormError(fieldName, requiredKey)
+      )
     )
 
-    behave like fieldWithMaxLength(
-      form,
-      fieldName,
-      maxLength = maxAdditionalReferenceNumLength,
-      lengthError = FormError(fieldName, lengthKey, Seq(maxAdditionalReferenceNumLength))
+    behave.like(
+      fieldWithMaxLength(
+        form,
+        fieldName,
+        maxLength = maxAdditionalReferenceNumLength,
+        lengthError = FormError(fieldName, lengthKey, Seq(maxAdditionalReferenceNumLength))
+      )
     )
 
-    behave like fieldWithInvalidCharacters(
-      form,
-      fieldName,
-      error = FormError(fieldName, invalidKey, Seq(stringFieldRegexComma.regex)),
-      maxAdditionalReferenceNumLength
+    behave.like(
+      fieldWithInvalidCharacters(
+        form,
+        fieldName,
+        error = FormError(fieldName, invalidKey, Seq(stringFieldRegexComma.regex)),
+        maxAdditionalReferenceNumLength
+      )
     )
 
-    behave like fieldWithInvalidInputCL234(
-      form,
-      fieldName,
-      error = FormError(fieldName, cl234Key)
+    behave.like(
+      fieldWithInvalidInputCL234(
+        form,
+        fieldName,
+        error = FormError(fieldName, cl234Key)
+      )
     )
   }
+
 }

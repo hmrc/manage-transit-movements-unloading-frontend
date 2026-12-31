@@ -41,7 +41,8 @@ class DateGoodsUnloadedControllerSpec extends SpecBase with AppWithDefaultMockFi
 
   private def form = new DateGoodsUnloadedFormProvider(dateTimeService)(dateTimeOfPrep)
 
-  private lazy val dateGoodsUnloadedRoute = controllers.routes.DateGoodsUnloadedController.onPageLoad(arrivalId, NormalMode).url
+  private lazy val dateGoodsUnloadedRoute =
+    controllers.routes.DateGoodsUnloadedController.onPageLoad(arrivalId, NormalMode).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -96,7 +97,7 @@ class DateGoodsUnloadedControllerSpec extends SpecBase with AppWithDefaultMockFi
 
     "must redirect on to the next page when valid data is submitted" in {
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val userAnswers = emptyUserAnswers.set(DateGoodsUnloadedPage, dateTimeOfPrep).success.value
 
@@ -170,4 +171,5 @@ class DateGoodsUnloadedControllerSpec extends SpecBase with AppWithDefaultMockFi
       contentAsString(result) mustEqual view(mrn, arrivalId, NormalMode, boundForm)(request, messages).toString
     }
   }
+
 }

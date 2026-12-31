@@ -27,7 +27,7 @@ import scala.jdk.CollectionConverters._
 
 trait ListWithActionsViewBehaviours extends YesNoViewBehaviours with Generators {
 
-  implicit override def frontendAppConfig: FrontendAppConfig = injector.instanceOf[FrontendAppConfig]
+  override implicit def frontendAppConfig: FrontendAppConfig = injector.instanceOf[FrontendAppConfig]
 
   def maxNumber: Int
 
@@ -42,13 +42,13 @@ trait ListWithActionsViewBehaviours extends YesNoViewBehaviours with Generators 
   def pageWithMoreItemsAllowed(h1Args: Any*)(h2Args: Any*): Unit =
     "page with more items allowed" - {
 
-      behave like pageWithTitle(doc, s"$prefix.singular", h1Args*)
+      behave.like(pageWithTitle(doc, s"$prefix.singular", h1Args*))
 
-      behave like pageWithHeading(doc, s"$prefix.singular", h1Args*)
+      behave.like(pageWithHeading(doc, s"$prefix.singular", h1Args*))
 
-      behave like pageWithListWithActions(doc, listItems)
+      behave.like(pageWithListWithActions(doc, listItems))
 
-      behave like pageWithRadioItems(legendIsHeading = false, args = h2Args)
+      behave.like(pageWithRadioItems(legendIsHeading = false, args = h2Args))
 
     }
 
@@ -57,15 +57,15 @@ trait ListWithActionsViewBehaviours extends YesNoViewBehaviours with Generators 
 
       val doc = parseView(applyMaxedOutView)
 
-      behave like pageWithTitle(doc, s"$prefix.plural", args*)
+      behave.like(pageWithTitle(doc, s"$prefix.plural", args*))
 
-      behave like pageWithHeading(doc, s"$prefix.plural", args*)
+      behave.like(pageWithHeading(doc, s"$prefix.plural", args*))
 
-      behave like pageWithListWithActions(doc, maxedOutListItems)
+      behave.like(pageWithListWithActions(doc, maxedOutListItems))
 
-      behave like pageWithoutRadioItems(doc)
+      behave.like(pageWithoutRadioItems(doc))
 
-      behave like pageWithContent(doc, "p", messages(s"$prefix.maxLimit.label", messageArgs*))
+      behave.like(pageWithContent(doc, "p", messages(s"$prefix.maxLimit.label", messageArgs*)))
     }
 
   // scalastyle:off method.length
@@ -78,17 +78,17 @@ trait ListWithActionsViewBehaviours extends YesNoViewBehaviours with Generators 
 
       val renderedItems = doc.getElementsByClass("govuk-summary-list__row").asScala
 
-      listItems.zipWithIndex.foreach {
-        case (listItem, index) =>
-          val renderedItem = renderedItems(index)
+      listItems.zipWithIndex.foreach { case (listItem, index) =>
+        val renderedItem = renderedItems(index)
 
-          s"item ${index + 1}" - {
-            "must contain a name" in {
-              val name = renderedItem.getElementsByClass("govuk-summary-list__key").text()
-              name mustEqual listItem.name
-            }
+        s"item ${index + 1}" - {
+          "must contain a name" in {
+            val name = renderedItem.getElementsByClass("govuk-summary-list__key").text()
+            name mustEqual listItem.name
           }
+        }
       }
     }
   // scalastyle:on method.length
+
 }

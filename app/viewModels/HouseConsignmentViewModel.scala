@@ -30,7 +30,9 @@ object HouseConsignmentViewModel {
 
   class HouseConsignmentViewModelProvider @Inject() {
 
-    def apply(userAnswers: UserAnswers, houseConsignmentIndex: Index)(implicit messages: Messages): HouseConsignmentViewModel = {
+    def apply(userAnswers: UserAnswers, houseConsignmentIndex: Index)(
+        implicit messages: Messages
+    ): HouseConsignmentViewModel = {
       val helper = new HouseConsignmentAnswersHelper(userAnswers, houseConsignmentIndex)
 
       val rows = Seq(
@@ -55,5 +57,7 @@ object HouseConsignmentViewModel {
 
       HouseConsignmentViewModel(houseConsignmentSection)
     }
+
   }
+
 }

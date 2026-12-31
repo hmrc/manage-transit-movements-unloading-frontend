@@ -24,9 +24,19 @@ import models.{CheckMode, Index}
 import org.scalacheck.Arbitrary.arbitrary
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import pages.*
-import pages.houseConsignment.index.additionalReference.{HouseConsignmentAdditionalReferenceNumberPage, HouseConsignmentAdditionalReferenceTypePage}
-import pages.houseConsignment.index.additionalinformation.{HouseConsignmentAdditionalInformationCodePage, HouseConsignmentAdditionalInformationTextPage}
-import pages.houseConsignment.index.departureMeansOfTransport.{CountryPage, TransportMeansIdentificationPage, VehicleIdentificationNumberPage}
+import pages.houseConsignment.index.additionalReference.{
+  HouseConsignmentAdditionalReferenceNumberPage,
+  HouseConsignmentAdditionalReferenceTypePage
+}
+import pages.houseConsignment.index.additionalinformation.{
+  HouseConsignmentAdditionalInformationCodePage,
+  HouseConsignmentAdditionalInformationTextPage
+}
+import pages.houseConsignment.index.departureMeansOfTransport.{
+  CountryPage,
+  TransportMeansIdentificationPage,
+  VehicleIdentificationNumberPage
+}
 import pages.houseConsignment.index.documents.{AdditionalInformationPage, DocumentReferenceNumberPage, TypePage}
 import pages.houseConsignment.index.items.{
   ConsigneeIdentifierPage as ItemConsigneeIdentifierPage,
@@ -45,7 +55,11 @@ import play.api.libs.json.OFormat.oFormatFromReadsAndOWrites
 import viewModels.HouseConsignmentViewModel.HouseConsignmentViewModelProvider
 import viewModels.sections.Section.{AccordionSection, StaticSection}
 
-class HouseConsignmentViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class HouseConsignmentViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val country                     = Country("GB", "United Kingdom")
   private val vehicleIdentificationNumber = "12324"
@@ -374,4 +388,5 @@ class HouseConsignmentViewModelSpec extends SpecBase with AppWithDefaultMockFixt
       }
     }
   }
+
 }

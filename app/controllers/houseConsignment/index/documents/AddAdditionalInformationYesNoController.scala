@@ -31,48 +31,88 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AddAdditionalInformationYesNoController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: HouseConsignmentDocumentNavigatorProvider,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: AddAdditionalInformationYesNoView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: HouseConsignmentDocumentNavigatorProvider,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: AddAdditionalInformationYesNoView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
   private val form = formProvider("houseConsignment.index.documents.addAdditionalInformationYesNo")
 
-  def onPageLoad(arrivalId: ArrivalId, houseConsignmentMode: Mode, documentMode: Mode, houseConsignmentIndex: Index, documentIndex: Index): Action[AnyContent] =
-    actions.requireData(arrivalId) {
-      implicit request =>
-        val preparedForm = request.userAnswers.get(AddAdditionalInformationYesNoPage(houseConsignmentIndex, documentIndex)) match {
+  def onPageLoad(
+      arrivalId: ArrivalId,
+      houseConsignmentMode: Mode,
+      documentMode: Mode,
+      houseConsignmentIndex: Index,
+      documentIndex: Index
+  ): Action[AnyContent] =
+    actions.requireData(arrivalId) { implicit request =>
+      val preparedForm =
+        request.userAnswers.get(AddAdditionalInformationYesNoPage(houseConsignmentIndex, documentIndex)) match {
           case None        => form
           case Some(value) => form.fill(value)
         }
 
-        Ok(view(preparedForm, request.userAnswers.mrn, arrivalId, houseConsignmentIndex, documentIndex, houseConsignmentMode, documentMode))
+      Ok(
+        view(
+          preparedForm,
+          request.userAnswers.mrn,
+          arrivalId,
+          houseConsignmentIndex,
+          documentIndex,
+          houseConsignmentMode,
+          documentMode
+        )
+      )
     }
 
-  def onSubmit(arrivalId: ArrivalId, houseConsignmentMode: Mode, documentMode: Mode, houseConsignmentIndex: Index, documentIndex: Index): Action[AnyContent] =
-    actions.requireData(arrivalId).async {
-      implicit request =>
-        form
-          .bindFromRequest()
-          .fold(
-            formWithErrors =>
-              Future.successful(
-                BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, houseConsignmentIndex, documentIndex, houseConsignmentMode, documentMode))
-              ),
-            value =>
-              for {
-                updatedAnswers <- Future.fromTry(request.userAnswers.set(AddAdditionalInformationYesNoPage(houseConsignmentIndex, documentIndex), value))
-                _              <- sessionRepository.set(updatedAnswers)
-              } yield {
-                val navigator = navigatorProvider.apply(houseConsignmentMode)
-                Redirect(navigator.nextPage(AddAdditionalInformationYesNoPage(houseConsignmentIndex, documentIndex), documentMode, updatedAnswers))
-              }
-          )
+  def onSubmit(
+      arrivalId: ArrivalId,
+      houseConsignmentMode: Mode,
+      documentMode: Mode,
+      houseConsignmentIndex: Index,
+      documentIndex: Index
+  ): Action[AnyContent] =
+    actions.requireData(arrivalId).async { implicit request =>
+      form
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future.successful(
+              BadRequest(
+                view(
+                  formWithErrors,
+                  request.userAnswers.mrn,
+                  arrivalId,
+                  houseConsignmentIndex,
+                  documentIndex,
+                  houseConsignmentMode,
+                  documentMode
+                )
+              )
+            ),
+          value =>
+            for {
+              updatedAnswers <- Future.fromTry(
+                request.userAnswers.set(AddAdditionalInformationYesNoPage(houseConsignmentIndex, documentIndex), value)
+              )
+              _ <- sessionRepository.set(updatedAnswers)
+            } yield {
+              val navigator = navigatorProvider.apply(houseConsignmentMode)
+              Redirect(
+                navigator.nextPage(
+                  AddAdditionalInformationYesNoPage(houseConsignmentIndex, documentIndex),
+                  documentMode,
+                  updatedAnswers
+                )
+              )
+            }
+        )
     }
+
 }

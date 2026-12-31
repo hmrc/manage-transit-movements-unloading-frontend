@@ -25,9 +25,9 @@ import play.api.mvc.Call
 import viewModels.{AddAnotherViewModel, ListItem}
 
 case class AddAnotherEquipmentViewModel(
-  listItems: Seq[ListItem],
-  onSubmitCall: Call,
-  nextIndex: Index
+    listItems: Seq[ListItem],
+    onSubmitCall: Call,
+    nextIndex: Index
 ) extends AddAnotherViewModel {
   override val prefix: String = "transportEquipment.addAnotherEquipment"
 
@@ -44,22 +44,24 @@ object AddAnotherEquipmentViewModel {
 
   class AddAnotherEquipmentViewModelProvider() {
 
-    def apply(userAnswers: UserAnswers, arrivalId: ArrivalId, mode: Mode)(implicit
-      messages: Messages
+    def apply(userAnswers: UserAnswers, arrivalId: ArrivalId, mode: Mode)(
+        implicit messages: Messages
     ): AddAnotherEquipmentViewModel = {
 
       val equipments = userAnswers.get(TransportEquipmentListSection)
 
-      val listItems = equipments.flatMapWithIndex {
-        case (_, index) =>
-          TransportEquipment(userAnswers, index).map {
-            transportEquipment =>
-              ListItem(
-                name = transportEquipment.forAddAnotherDisplay,
-                changeUrl = None,
-                removeUrl = Some(controllers.transportEquipment.index.routes.RemoveTransportEquipmentYesNoController.onPageLoad(arrivalId, mode, index).url)
-              )
-          }
+      val listItems = equipments.flatMapWithIndex { case (_, index) =>
+        TransportEquipment(userAnswers, index).map { transportEquipment =>
+          ListItem(
+            name = transportEquipment.forAddAnotherDisplay,
+            changeUrl = None,
+            removeUrl = Some(
+              controllers.transportEquipment.index.routes.RemoveTransportEquipmentYesNoController
+                .onPageLoad(arrivalId, mode, index)
+                .url
+            )
+          )
+        }
       }
 
       new AddAnotherEquipmentViewModel(
@@ -68,5 +70,7 @@ object AddAnotherEquipmentViewModel {
         nextIndex = equipments.nextIndex
       )
     }
+
   }
+
 }

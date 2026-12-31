@@ -280,4 +280,5 @@ class CheckYourAnswersViewModelSpec extends SpecBase with AppWithDefaultMockFixt
       }
     }
   }
+
 }

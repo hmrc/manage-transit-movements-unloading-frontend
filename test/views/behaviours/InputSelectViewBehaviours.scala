@@ -31,32 +31,28 @@ trait InputSelectViewBehaviours[T <: Selectable] extends QuestionViewBehaviours[
     "behave like a page with a select element" - {
 
       "when rendered" - {
-        "must contain an input for the value" in {
+        "must contain an input for the value" in
           assertRenderedById(doc, field)
-        }
 
         val options = getElementsByTag(doc, "option")
-        values.map(_.toSelectItem()).foreach {
-          selectItem =>
-            s"must contain a select item for ${selectItem.text}" in {
-              assertElementExists(options, x => x.text() == selectItem.text && x.`val`() == selectItem.value.get)
-            }
+        values.map(_.toSelectItem()).foreach { selectItem =>
+          s"must contain a select item for ${selectItem.text}" in
+            assertElementExists(options, x => x.text() == selectItem.text && x.`val`() == selectItem.value.get)
         }
       }
 
       "when rendered with a valid form" - {
-        "must have the correct selection option value 'selected' for the form input value" - {
-          values.foreach {
-            value =>
-              s"when $value selected" in {
-                val filledForm = form.fill(value)
-                val doc        = parseView(applyView(filledForm))
-                doc.getElementsByAttribute("selected").attr("value") mustEqual value.toSelectItem().value.get
-              }
+        "must have the correct selection option value 'selected' for the form input value" -
+          values.foreach { value =>
+            s"when $value selected" in {
+              val filledForm = form.fill(value)
+              val doc        = parseView(applyView(filledForm))
+              doc.getElementsByAttribute("selected").attr("value") mustEqual value.toSelectItem().value.get
+            }
           }
-        }
       }
 
-      behave like pageWithErrorSummary(field)
+      behave.like(pageWithErrorSummary(field))
     }
+
 }

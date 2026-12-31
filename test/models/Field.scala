@@ -22,8 +22,9 @@ object Field {
 
   def apply(name: String, errors: (ErrorFieldType, String)*): Field =
     Field(name, errors.toMap)
+
 }
 
 sealed trait ErrorFieldType
 case object Required extends ErrorFieldType
-case object Invalid extends ErrorFieldType
+case object Invalid  extends ErrorFieldType

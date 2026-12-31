@@ -23,14 +23,14 @@ sealed trait InputDateViewModel
 object InputDateViewModel {
 
   case class OrdinaryDateInput(
-    heading: String,
-    caption: Option[String] = None
+      heading: String,
+      caption: Option[String] = None
   ) extends InputDateViewModel
 
   case class DateInputWithAdditionalHtml(
-    heading: String,
-    caption: Option[String] = None,
-    additionalHtml: Html
+      heading: String,
+      caption: Option[String] = None,
+      additionalHtml: Html
   ) extends InputDateViewModel
       with AdditionalHtmlViewModel
 

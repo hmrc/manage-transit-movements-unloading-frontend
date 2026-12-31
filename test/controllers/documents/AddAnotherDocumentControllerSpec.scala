@@ -37,7 +37,11 @@ import viewModels.documents.AddAnotherDocumentViewModel
 import viewModels.documents.AddAnotherDocumentViewModel.AddAnotherDocumentViewModelProvider
 import views.html.documents.AddAnotherDocumentView
 
-class AddAnotherDocumentControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar with Generators {
+class AddAnotherDocumentControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with MockitoSugar
+    with Generators {
 
   private val formProvider = new AddAnotherFormProvider()
 
@@ -46,7 +50,8 @@ class AddAnotherDocumentControllerSpec extends SpecBase with AppWithDefaultMockF
 
   private val mode = NormalMode
 
-  private lazy val addAnotherDocumentRoute = controllers.documents.routes.AddAnotherDocumentController.onPageLoad(arrivalId, mode).url
+  private lazy val addAnotherDocumentRoute =
+    controllers.documents.routes.AddAnotherDocumentController.onPageLoad(arrivalId, mode).url
 
   private val mockViewModelProvider = mock[AddAnotherDocumentViewModelProvider]
 
@@ -60,7 +65,9 @@ class AddAnotherDocumentControllerSpec extends SpecBase with AppWithDefaultMockF
     reset(mockViewModelProvider)
   }
 
-  private val maxItemsSize      = frontendAppConfig.maxTransportDocumentsConsignment + frontendAppConfig.maxSupportingDocumentsConsignment
+  private val maxItemsSize =
+    frontendAppConfig.maxTransportDocumentsConsignment + frontendAppConfig.maxSupportingDocumentsConsignment
+
   private val listItem          = arbitrary[ListItem].sample.value
   private val listItems         = Seq.fill(Gen.choose(1, maxItemsSize - 1).sample.value)(listItem)
   private val maxedOutListItems = Seq.fill(maxItemsSize)(listItem)
@@ -87,7 +94,11 @@ class AddAnotherDocumentControllerSpec extends SpecBase with AppWithDefaultMockF
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(notMaxedOutViewModel), mrn, arrivalId, notMaxedOutViewModel)(request, messages, frontendAppConfig).toString
+          view(form(notMaxedOutViewModel), mrn, arrivalId, notMaxedOutViewModel)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
 
       "when max limit reached" in {
@@ -105,7 +116,11 @@ class AddAnotherDocumentControllerSpec extends SpecBase with AppWithDefaultMockF
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(maxedOutViewModel), mrn, arrivalId, maxedOutViewModel)(request, messages, frontendAppConfig).toString
+          view(form(maxedOutViewModel), mrn, arrivalId, maxedOutViewModel)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
     }
 
@@ -190,7 +205,9 @@ class AddAnotherDocumentControllerSpec extends SpecBase with AppWithDefaultMockF
 
           status(result) mustEqual SEE_OTHER
 
-          redirectLocation(result).value mustEqual controllers.routes.UnloadingFindingsController.onPageLoad(arrivalId).url
+          redirectLocation(result).value mustEqual controllers.routes.UnloadingFindingsController
+            .onPageLoad(arrivalId)
+            .url
 
           val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
           verify(mockSessionRepository).set(userAnswersCaptor.capture())
@@ -213,7 +230,9 @@ class AddAnotherDocumentControllerSpec extends SpecBase with AppWithDefaultMockF
 
         status(result) mustEqual SEE_OTHER
 
-        redirectLocation(result).value mustEqual controllers.routes.UnloadingFindingsController.onPageLoad(arrivalId).url
+        redirectLocation(result).value mustEqual controllers.routes.UnloadingFindingsController
+          .onPageLoad(arrivalId)
+          .url
 
         val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
         verify(mockSessionRepository).set(userAnswersCaptor.capture())
@@ -269,4 +288,5 @@ class AddAnotherDocumentControllerSpec extends SpecBase with AppWithDefaultMockF
       redirectLocation(result).value mustEqual routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

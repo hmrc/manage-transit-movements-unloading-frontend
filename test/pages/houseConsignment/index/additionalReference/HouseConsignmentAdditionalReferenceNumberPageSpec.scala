@@ -22,10 +22,13 @@ class HouseConsignmentAdditionalReferenceNumberPageSpec extends PageBehaviours {
 
   "HouseConsignmentAdditionalReferenceNumberPage" - {
 
-    beRetrievable[String](HouseConsignmentAdditionalReferenceNumberPage(houseConsignmentIndex, additionalReferenceIndex))
+    beRetrievable[String](
+      HouseConsignmentAdditionalReferenceNumberPage(houseConsignmentIndex, additionalReferenceIndex)
+    )
 
     beSettable[String](HouseConsignmentAdditionalReferenceNumberPage(houseConsignmentIndex, additionalReferenceIndex))
 
     beRemovable[String](HouseConsignmentAdditionalReferenceNumberPage(houseConsignmentIndex, additionalReferenceIndex))
   }
+
 }

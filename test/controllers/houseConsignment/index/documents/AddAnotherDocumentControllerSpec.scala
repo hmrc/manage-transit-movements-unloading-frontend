@@ -37,11 +37,19 @@ import viewModels.houseConsignment.index.documents.AddAnotherHouseConsignmentDoc
 import viewModels.houseConsignment.index.documents.AddAnotherHouseConsignmentDocumentViewModel.AddAnotherHouseConsignmentDocumentViewModelProvider
 import views.html.houseConsignment.index.documents.AddAnotherDocumentView
 
-class AddAnotherDocumentControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar with Generators {
+class AddAnotherDocumentControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with MockitoSugar
+    with Generators {
 
   private val formProvider: AddAnotherFormProvider = new AddAnotherFormProvider()
 
-  private def form(viewModel: AddAnotherHouseConsignmentDocumentViewModel, houseIndex: Index, itemIndex: Index): Form[Boolean] =
+  private def form(
+      viewModel: AddAnotherHouseConsignmentDocumentViewModel,
+      houseIndex: Index,
+      itemIndex: Index
+  ): Form[Boolean] =
     formProvider(viewModel.prefix, viewModel.allowMore, itemIndex.display, houseIndex.display)
 
   private val houseConsignmentMode = NormalMode
@@ -61,15 +69,21 @@ class AddAnotherDocumentControllerSpec extends SpecBase with AppWithDefaultMockF
     reset(mockViewModelProvider)
   }
 
-  private val maxItemsSize      = frontendAppConfig.maxTransportDocumentsHouseConsignment + frontendAppConfig.maxSupportingDocumentsHouseConsignment
+  private val maxItemsSize =
+    frontendAppConfig.maxTransportDocumentsHouseConsignment + frontendAppConfig.maxSupportingDocumentsHouseConsignment
+
   private val listItem          = arbitrary[ListItem].sample.value
   private val listItems         = Seq.fill(Gen.choose(1, maxItemsSize - 1).sample.value)(listItem)
   private val maxedOutListItems = Seq.fill(maxItemsSize)(listItem)
 
-  private val viewModel: AddAnotherHouseConsignmentDocumentViewModel = houseConsignmentDocumentAddAnotherDocumentViewModel.arbitrary.sample.value
+  private val viewModel: AddAnotherHouseConsignmentDocumentViewModel =
+    houseConsignmentDocumentAddAnotherDocumentViewModel.arbitrary.sample.value
 
-  private val notMaxedOutViewModel: AddAnotherHouseConsignmentDocumentViewModel = viewModel.copy(listItems = listItems, allowMore = true)
-  private val maxedOutViewModel: AddAnotherHouseConsignmentDocumentViewModel    = viewModel.copy(listItems = maxedOutListItems, allowMore = false)
+  private val notMaxedOutViewModel: AddAnotherHouseConsignmentDocumentViewModel =
+    viewModel.copy(listItems = listItems, allowMore = true)
+
+  private val maxedOutViewModel: AddAnotherHouseConsignmentDocumentViewModel =
+    viewModel.copy(listItems = maxedOutListItems, allowMore = false)
 
   "AddAnotherDocumentController" - {
     "must return OK and the correct view for a GET" - {
@@ -211,7 +225,10 @@ class AddAnotherDocumentControllerSpec extends SpecBase with AppWithDefaultMockF
 
             setExistingUserAnswers(emptyUserAnswers)
 
-            val request = FakeRequest(POST, routes.AddAnotherDocumentController.onPageLoad(arrivalId, houseConsignmentIndex, houseConsignmentMode).url)
+            val request = FakeRequest(
+              POST,
+              routes.AddAnotherDocumentController.onPageLoad(arrivalId, houseConsignmentIndex, houseConsignmentMode).url
+            )
               .withFormUrlEncodedBody(("value", "false"))
 
             val result = route(app, request).value
@@ -236,7 +253,10 @@ class AddAnotherDocumentControllerSpec extends SpecBase with AppWithDefaultMockF
 
             setExistingUserAnswers(emptyUserAnswers)
 
-            val request = FakeRequest(POST, routes.AddAnotherDocumentController.onPageLoad(arrivalId, houseConsignmentIndex, houseConsignmentMode).url)
+            val request = FakeRequest(
+              POST,
+              routes.AddAnotherDocumentController.onPageLoad(arrivalId, houseConsignmentIndex, houseConsignmentMode).url
+            )
               .withFormUrlEncodedBody(("value", "false"))
 
             val result = route(app, request).value
@@ -298,7 +318,11 @@ class AddAnotherDocumentControllerSpec extends SpecBase with AppWithDefaultMockF
         status(result) mustEqual BAD_REQUEST
 
         contentAsString(result) mustEqual
-          view(boundForm, mrn, arrivalId, houseConsignmentIndex, notMaxedOutViewModel)(request, messages, frontendAppConfig).toString()
+          view(boundForm, mrn, arrivalId, houseConsignmentIndex, notMaxedOutViewModel)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString()
       }
     }
 
@@ -327,4 +351,5 @@ class AddAnotherDocumentControllerSpec extends SpecBase with AppWithDefaultMockF
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

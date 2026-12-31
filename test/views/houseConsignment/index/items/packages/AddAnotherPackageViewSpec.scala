@@ -42,7 +42,14 @@ class AddAnotherPackageViewSpec extends ListWithActionsViewBehaviours {
   def applyNoItemsView: HtmlFormat.Appendable =
     injector
       .instanceOf[AddAnotherPackageView]
-      .apply(formProvider(noItemsViewModel, houseConsignmentIndex, itemIndex), mrn, arrivalId, houseConsignmentIndex, itemIndex, noItemsViewModel)(
+      .apply(
+        formProvider(noItemsViewModel, houseConsignmentIndex, itemIndex),
+        mrn,
+        arrivalId,
+        houseConsignmentIndex,
+        itemIndex,
+        noItemsViewModel
+      )(
         fakeRequest,
         messages,
         frontendAppConfig
@@ -51,12 +58,23 @@ class AddAnotherPackageViewSpec extends ListWithActionsViewBehaviours {
   override def applyView(form: Form[Boolean]): HtmlFormat.Appendable =
     injector
       .instanceOf[AddAnotherPackageView]
-      .apply(form, mrn, arrivalId, houseConsignmentIndex, itemIndex, notMaxedOutViewModel)(fakeRequest, messages, frontendAppConfig)
+      .apply(form, mrn, arrivalId, houseConsignmentIndex, itemIndex, notMaxedOutViewModel)(
+        fakeRequest,
+        messages,
+        frontendAppConfig
+      )
 
   override def applyMaxedOutView: HtmlFormat.Appendable =
     injector
       .instanceOf[AddAnotherPackageView]
-      .apply(formProvider(maxedOutViewModel, houseConsignmentIndex, itemIndex), mrn, arrivalId, houseConsignmentIndex, itemIndex, maxedOutViewModel)(
+      .apply(
+        formProvider(maxedOutViewModel, houseConsignmentIndex, itemIndex),
+        mrn,
+        arrivalId,
+        houseConsignmentIndex,
+        itemIndex,
+        maxedOutViewModel
+      )(
         fakeRequest,
         messages,
         frontendAppConfig
@@ -64,33 +82,47 @@ class AddAnotherPackageViewSpec extends ListWithActionsViewBehaviours {
 
   override val prefix: String = "houseConsignment.index.items.packages.addAnotherPackage"
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithMoreItemsAllowed(notMaxedOutViewModel.count, itemIndex.display, houseConsignmentIndex.display)(notMaxedOutViewModel.count,
-                                                                                                                     itemIndex,
-                                                                                                                     houseConsignmentIndex.display
+  behave.like(
+    pageWithMoreItemsAllowed(notMaxedOutViewModel.count, itemIndex.display, houseConsignmentIndex.display)(
+      notMaxedOutViewModel.count,
+      itemIndex,
+      houseConsignmentIndex.display
+    )
   )
 
-  behave like pageWithItemsMaxedOut(maxedOutViewModel.count, itemIndex.display, houseConsignmentIndex.display)(maxedOutViewModel.count,
-                                                                                                               itemIndex.display,
-                                                                                                               houseConsignmentIndex.display
+  behave.like(
+    pageWithItemsMaxedOut(maxedOutViewModel.count, itemIndex.display, houseConsignmentIndex.display)(
+      maxedOutViewModel.count,
+      itemIndex.display,
+      houseConsignmentIndex.display
+    )
   )
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 
   "page with no items" - {
 
     val doc = parseView(applyNoItemsView)
 
-    behave like pageWithTitle(doc, s"$prefix.empty", noItemsViewModel.count, itemIndex.display, houseConsignmentIndex.display)
+    behave.like(
+      pageWithTitle(doc, s"$prefix.empty", noItemsViewModel.count, itemIndex.display, houseConsignmentIndex.display)
+    )
 
-    behave like pageWithHeading(doc, s"$prefix.empty", noItemsViewModel.count, itemIndex.display, houseConsignmentIndex.display)
+    behave.like(
+      pageWithHeading(doc, s"$prefix.empty", noItemsViewModel.count, itemIndex.display, houseConsignmentIndex.display)
+    )
 
-    behave like pageWithRadioItems(document = doc,
-                                   legendIsHeading = false,
-                                   args = Seq(noItemsViewModel.count, itemIndex.display, houseConsignmentIndex.display)
+    behave.like(
+      pageWithRadioItems(
+        document = doc,
+        legendIsHeading = false,
+        args = Seq(noItemsViewModel.count, itemIndex.display, houseConsignmentIndex.display)
+      )
     )
   }
+
 }

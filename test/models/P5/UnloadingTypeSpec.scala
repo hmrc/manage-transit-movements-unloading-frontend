@@ -31,30 +31,24 @@ class UnloadingTypeSpec extends SpecBase with ScalaCheckPropertyChecks {
 
       val gen = Gen.oneOf(UnloadingType.values)
 
-      forAll(gen) {
-        unloadingType =>
-          JsString(unloadingType.toString).validate[UnloadingType].asOpt.value mustEqual unloadingType
+      forAll(gen) { unloadingType =>
+        JsString(unloadingType.toString).validate[UnloadingType].asOpt.value mustEqual unloadingType
       }
     }
 
     "must fail to deserialise invalid values" in {
 
-      val gen = arbitrary[String] retryUntil (!UnloadingType.values.map(_.toString).contains(_))
+      val gen = arbitrary[String].retryUntil(!UnloadingType.values.map(_.toString).contains(_))
 
-      forAll(gen) {
-        invalidValue =>
-          JsString(invalidValue).validate[UnloadingType] mustEqual JsError("error.invalid")
-      }
+      forAll(gen)(invalidValue => JsString(invalidValue).validate[UnloadingType] mustEqual JsError("error.invalid"))
     }
 
     "must serialise" in {
 
       val gen = Gen.oneOf(UnloadingType.values)
 
-      forAll(gen) {
-        unloadingType =>
-          Json.toJson(unloadingType) mustEqual JsString(unloadingType.toString)
-      }
+      forAll(gen)(unloadingType => Json.toJson(unloadingType) mustEqual JsString(unloadingType.toString))
     }
   }
+
 }

@@ -53,8 +53,10 @@ class CountryControllerSpec extends SpecBase with AppWithDefaultMockFixtures wit
   private val field        = formProvider.field
   def form: Form[Country]  = formProvider(mode, prefix, SelectableList(countries))
 
-  val mockReferenceDataService: ReferenceDataService     = mock[ReferenceDataService]
-  lazy val DepartureMeansOfTransportCountryRoute: String = controllers.departureMeansOfTransport.routes.CountryController.onPageLoad(arrivalId, index, mode).url
+  val mockReferenceDataService: ReferenceDataService = mock[ReferenceDataService]
+
+  lazy val DepartureMeansOfTransportCountryRoute: String =
+    controllers.departureMeansOfTransport.routes.CountryController.onPageLoad(arrivalId, index, mode).url
 
   override def beforeEach(): Unit = {
     super.beforeEach()
@@ -67,7 +69,8 @@ class CountryControllerSpec extends SpecBase with AppWithDefaultMockFixtures wit
     super
       .guiceApplicationBuilder()
       .overrides(
-        bind(classOf[DepartureTransportMeansNavigator]).toInstance(FakeConsignmentNavigators.fakeDepartureTransportMeansNavigator),
+        bind(classOf[DepartureTransportMeansNavigator])
+          .toInstance(FakeConsignmentNavigators.fakeDepartureTransportMeansNavigator),
         bind[ReferenceDataService].toInstance(mockReferenceDataService),
         bind[CountryViewModelProvider].toInstance(mockViewModelProvider)
       )
@@ -115,7 +118,7 @@ class CountryControllerSpec extends SpecBase with AppWithDefaultMockFixtures wit
 
     "must redirect to the next page when valid data is submitted" in {
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
       when(mockReferenceDataService.getCountries()(any())).thenReturn(Future.successful(countries))
 
       setExistingUserAnswers(emptyUserAnswers)
@@ -175,4 +178,5 @@ class CountryControllerSpec extends SpecBase with AppWithDefaultMockFixtures wit
     }
 
   }
+
 }

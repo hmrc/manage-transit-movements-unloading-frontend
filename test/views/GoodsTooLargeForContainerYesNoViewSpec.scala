@@ -25,22 +25,26 @@ import views.html.GoodsTooLargeForContainerYesNoView
 class GoodsTooLargeForContainerYesNoViewSpec extends YesNoViewBehaviours {
 
   override def applyView(form: Form[Boolean]): HtmlFormat.Appendable =
-    injector.instanceOf[GoodsTooLargeForContainerYesNoView].apply(form, mrn, arrivalId, NormalMode)(fakeRequest, messages)
+    injector
+      .instanceOf[GoodsTooLargeForContainerYesNoView]
+      .apply(form, mrn, arrivalId, NormalMode)(fakeRequest, messages)
 
   override val prefix: String = "goodsTooLargeForContainerYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent(
-    "p",
-    "These could be goods on flatbed trucks or vehicles that were driven to their destination, like motorised cranes or boats with sails."
+  behave.like(
+    pageWithContent(
+      "p",
+      "These could be goods on flatbed trucks or vehicles that were driven to their destination, like motorised cranes or boats with sails."
+    )
   )
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 }

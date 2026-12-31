@@ -27,83 +27,74 @@ import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 class DocumentSpec extends SpecBase with ScalaCheckPropertyChecks with Generators {
 
   "apply" - {
-    "must convert SupportingDocumentType02 to SupportingDocument" in {
-      forAll(arbitrary[SupportingDocumentType02]) {
-        document =>
-          val result = SupportingDocument(document)
+    "must convert SupportingDocumentType02 to SupportingDocument" in
+      forAll(arbitrary[SupportingDocumentType02]) { document =>
+        val result = SupportingDocument(document)
 
-          result mustEqual SupportingDocument(
-            sequenceNumber = document.sequenceNumber,
-            typeValue = document.typeValue,
-            referenceNumber = document.referenceNumber,
-            complementOfInformation = document.complementOfInformation
-          )
+        result mustEqual SupportingDocument(
+          sequenceNumber = document.sequenceNumber,
+          typeValue = document.typeValue,
+          referenceNumber = document.referenceNumber,
+          complementOfInformation = document.complementOfInformation
+        )
 
-          result.`type` mustEqual Support
+        result.`type` mustEqual Support
       }
-    }
 
-    "must convert TransportDocumentType01 to TransportDocument" in {
-      forAll(arbitrary[TransportDocumentType01]) {
-        document =>
-          val result = TransportDocument(document)
+    "must convert TransportDocumentType01 to TransportDocument" in
+      forAll(arbitrary[TransportDocumentType01]) { document =>
+        val result = TransportDocument(document)
 
-          result mustEqual TransportDocument(
-            sequenceNumber = document.sequenceNumber,
-            typeValue = document.typeValue,
-            referenceNumber = document.referenceNumber
-          )
+        result mustEqual TransportDocument(
+          sequenceNumber = document.sequenceNumber,
+          typeValue = document.typeValue,
+          referenceNumber = document.referenceNumber
+        )
 
-          result.`type` mustEqual Transport
+        result.`type` mustEqual Transport
       }
-    }
 
-    "must convert PreviousDocumentType03 to PreviousDocument" in {
-      forAll(arbitrary[PreviousDocumentType03]) {
-        document =>
-          val result = PreviousDocument(document)
+    "must convert PreviousDocumentType03 to PreviousDocument" in
+      forAll(arbitrary[PreviousDocumentType03]) { document =>
+        val result = PreviousDocument(document)
 
-          result mustEqual PreviousDocument(
-            sequenceNumber = document.sequenceNumber,
-            typeValue = document.typeValue,
-            referenceNumber = document.referenceNumber,
-            complementOfInformation = document.complementOfInformation
-          )
+        result mustEqual PreviousDocument(
+          sequenceNumber = document.sequenceNumber,
+          typeValue = document.typeValue,
+          referenceNumber = document.referenceNumber,
+          complementOfInformation = document.complementOfInformation
+        )
 
-          result.`type` mustEqual Previous
+        result.`type` mustEqual Previous
       }
-    }
 
-    "must convert PreviousDocumentType05 to PreviousDocument" in {
-      forAll(arbitrary[PreviousDocumentType05]) {
-        document =>
-          val result = PreviousDocument(document)
+    "must convert PreviousDocumentType05 to PreviousDocument" in
+      forAll(arbitrary[PreviousDocumentType05]) { document =>
+        val result = PreviousDocument(document)
 
-          result mustEqual PreviousDocument(
-            sequenceNumber = document.sequenceNumber,
-            typeValue = document.typeValue,
-            referenceNumber = document.referenceNumber,
-            complementOfInformation = document.complementOfInformation
-          )
+        result mustEqual PreviousDocument(
+          sequenceNumber = document.sequenceNumber,
+          typeValue = document.typeValue,
+          referenceNumber = document.referenceNumber,
+          complementOfInformation = document.complementOfInformation
+        )
 
-          result.`type` mustEqual Previous
+        result.`type` mustEqual Previous
       }
-    }
 
-    "must convert PreviousDocumentType06 to PreviousDocument" in {
-      forAll(arbitrary[PreviousDocumentType06]) {
-        document =>
-          val result = PreviousDocument(document)
+    "must convert PreviousDocumentType06 to PreviousDocument" in
+      forAll(arbitrary[PreviousDocumentType06]) { document =>
+        val result = PreviousDocument(document)
 
-          result mustEqual PreviousDocument(
-            sequenceNumber = document.sequenceNumber,
-            typeValue = document.typeValue,
-            referenceNumber = document.referenceNumber,
-            complementOfInformation = document.complementOfInformation
-          )
+        result mustEqual PreviousDocument(
+          sequenceNumber = document.sequenceNumber,
+          typeValue = document.typeValue,
+          referenceNumber = document.referenceNumber,
+          complementOfInformation = document.complementOfInformation
+        )
 
-          result.`type` mustEqual Previous
+        result.`type` mustEqual Previous
       }
-    }
   }
+
 }

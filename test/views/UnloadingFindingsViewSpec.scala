@@ -32,39 +32,38 @@ class UnloadingFindingsViewSpec extends DetailsListViewBehaviours with Generator
 
   private val unloadingFindingsViewModel: UnloadingFindingsViewModel = new UnloadingFindingsViewModel(sections)
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "Change the declaration details below to match the transit movement that arrived.")
+  behave.like(pageWithContent("p", "Change the declaration details below to match the transit movement that arrived."))
 
-  behave like pageWithSections()
+  behave.like(pageWithSections())
 
-  behave like pageWithFormAction(controllers.routes.UnloadingFindingsController.onSubmit(arrivalId).url)
+  behave.like(pageWithFormAction(controllers.routes.UnloadingFindingsController.onSubmit(arrivalId).url))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 
-  "must render section titles when rows are non-empty" - {
-    sections.foreach(_.sectionTitle.map {
-      sectionTitle =>
-        behave like pageWithContent("span", sectionTitle)
-    })
-  }
+  "must render section titles when rows are non-empty" -
+    sections.foreach(_.sectionTitle.map(sectionTitle => behave.like(pageWithContent("span", sectionTitle))))
 
   "must render 'No information provided' when rows and children are empty" in {
     val accordionId                = "foo"
     val sections                   = Seq(AccordionSection(rows = Nil, children = Nil, id = Some(accordionId)))
     val unloadingFindingsViewModel = new UnloadingFindingsViewModel(sections)
 
-    val view = injector.instanceOf[UnloadingFindingsView].apply(mrn, arrivalId, unloadingFindingsViewModel)(fakeRequest, messages)
+    val view = injector
+      .instanceOf[UnloadingFindingsView]
+      .apply(mrn, arrivalId, unloadingFindingsViewModel)(fakeRequest, messages)
 
     val doc       = parseView(view)
     val accordion = doc.getElementById(accordionId)
 
     accordion.text() mustEqual "No information provided"
   }
+
 }

@@ -31,31 +31,28 @@ class AddNationalityYesNoPageSpec extends PageBehaviours {
     beRemovable[Boolean](AddNationalityYesNoPage(index))
 
     "cleanup" - {
-      "must remove nationality page when no selected" in {
-        forAll(Arbitrary.arbitrary[Country]) {
-          country =>
-            val userAnswers = emptyUserAnswers
-              .setValue(AddNationalityYesNoPage(index), true)
-              .setValue(CountryPage(index), country)
+      "must remove nationality page when no selected" in
+        forAll(Arbitrary.arbitrary[Country]) { country =>
+          val userAnswers = emptyUserAnswers
+            .setValue(AddNationalityYesNoPage(index), true)
+            .setValue(CountryPage(index), country)
 
-            val result = userAnswers.setValue(AddNationalityYesNoPage(index), false)
+          val result = userAnswers.setValue(AddNationalityYesNoPage(index), false)
 
-            result.get(CountryPage(index)) must not be defined
+          result.get(CountryPage(index)) must not be defined
         }
-      }
 
-      "must keep identification when yes selected" in {
-        forAll(Arbitrary.arbitrary[Country]) {
-          country =>
-            val userAnswers = emptyUserAnswers
-              .setValue(AddNationalityYesNoPage(index), true)
-              .setValue(CountryPage(index), country)
+      "must keep identification when yes selected" in
+        forAll(Arbitrary.arbitrary[Country]) { country =>
+          val userAnswers = emptyUserAnswers
+            .setValue(AddNationalityYesNoPage(index), true)
+            .setValue(CountryPage(index), country)
 
-            val result = userAnswers.setValue(AddNationalityYesNoPage(index), true)
+          val result = userAnswers.setValue(AddNationalityYesNoPage(index), true)
 
-            result.get(CountryPage(index)) mustBe defined
+          result.get(CountryPage(index)) mustBe defined
         }
-      }
     }
   }
+
 }

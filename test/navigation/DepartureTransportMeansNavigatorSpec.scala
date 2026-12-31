@@ -39,7 +39,10 @@ class DepartureTransportMeansNavigatorSpec extends SpecBase with ScalaCheckPrope
 
           navigator
             .nextPage(AddIdentificationYesNoPage(transportMeansIndex), mode, userAnswers)
-            .mustEqual(controllers.departureMeansOfTransport.routes.IdentificationController.onPageLoad(arrivalId, transportMeansIndex, mode))
+            .mustEqual(
+              controllers.departureMeansOfTransport.routes.IdentificationController
+                .onPageLoad(arrivalId, transportMeansIndex, mode)
+            )
         }
 
         "when user answers No to AddIdentificationNumberYesNoPage" in {
@@ -47,17 +50,26 @@ class DepartureTransportMeansNavigatorSpec extends SpecBase with ScalaCheckPrope
 
           navigator
             .nextPage(AddIdentificationYesNoPage(transportMeansIndex), mode, userAnswers)
-            .mustEqual(controllers.departureMeansOfTransport.routes.AddIdentificationNumberYesNoController.onPageLoad(arrivalId, transportMeansIndex, mode))
+            .mustEqual(
+              controllers.departureMeansOfTransport.routes.AddIdentificationNumberYesNoController
+                .onPageLoad(arrivalId, transportMeansIndex, mode)
+            )
         }
       }
 
       "must go from TransportMeansIdentificationPage to AddIdentificationNumberYesNoPage" - {
 
-        val userAnswers = emptyUserAnswers.setValue(TransportMeansIdentificationPage(transportMeansIndex), TransportMeansIdentification("10", "test"))
+        val userAnswers = emptyUserAnswers.setValue(
+          TransportMeansIdentificationPage(transportMeansIndex),
+          TransportMeansIdentification("10", "test")
+        )
 
         navigator
           .nextPage(TransportMeansIdentificationPage(transportMeansIndex), mode, userAnswers)
-          .mustEqual(controllers.departureMeansOfTransport.routes.AddIdentificationNumberYesNoController.onPageLoad(arrivalId, transportMeansIndex, mode))
+          .mustEqual(
+            controllers.departureMeansOfTransport.routes.AddIdentificationNumberYesNoController
+              .onPageLoad(arrivalId, transportMeansIndex, mode)
+          )
       }
 
       "must go from AddIdentificationNumberYesNo page" - {
@@ -66,7 +78,10 @@ class DepartureTransportMeansNavigatorSpec extends SpecBase with ScalaCheckPrope
 
           navigator
             .nextPage(AddIdentificationNumberYesNoPage(transportMeansIndex), mode, userAnswers)
-            .mustEqual(controllers.departureMeansOfTransport.routes.IdentificationNumberController.onPageLoad(arrivalId, transportMeansIndex, mode))
+            .mustEqual(
+              controllers.departureMeansOfTransport.routes.IdentificationNumberController
+                .onPageLoad(arrivalId, transportMeansIndex, mode)
+            )
         }
 
         "when user answers No to AddNationalityYesNoPage" in {
@@ -74,7 +89,10 @@ class DepartureTransportMeansNavigatorSpec extends SpecBase with ScalaCheckPrope
 
           navigator
             .nextPage(AddIdentificationNumberYesNoPage(transportMeansIndex), mode, userAnswers)
-            .mustEqual(controllers.departureMeansOfTransport.routes.AddNationalityYesNoController.onPageLoad(arrivalId, transportMeansIndex, mode))
+            .mustEqual(
+              controllers.departureMeansOfTransport.routes.AddNationalityYesNoController
+                .onPageLoad(arrivalId, transportMeansIndex, mode)
+            )
         }
       }
 
@@ -84,7 +102,10 @@ class DepartureTransportMeansNavigatorSpec extends SpecBase with ScalaCheckPrope
 
         navigator
           .nextPage(VehicleIdentificationNumberPage(transportMeansIndex), mode, userAnswers)
-          .mustEqual(controllers.departureMeansOfTransport.routes.AddNationalityYesNoController.onPageLoad(arrivalId, transportMeansIndex, mode))
+          .mustEqual(
+            controllers.departureMeansOfTransport.routes.AddNationalityYesNoController
+              .onPageLoad(arrivalId, transportMeansIndex, mode)
+          )
       }
 
       "must go from AddNationalityYesNo page" - {
@@ -93,7 +114,10 @@ class DepartureTransportMeansNavigatorSpec extends SpecBase with ScalaCheckPrope
 
           navigator
             .nextPage(AddNationalityYesNoPage(transportMeansIndex), mode, userAnswers)
-            .mustEqual(controllers.departureMeansOfTransport.routes.CountryController.onPageLoad(arrivalId, transportMeansIndex, mode))
+            .mustEqual(
+              controllers.departureMeansOfTransport.routes.CountryController
+                .onPageLoad(arrivalId, transportMeansIndex, mode)
+            )
         }
 
         "when user answers No to AddNationalityYesNoPage" in {
@@ -101,7 +125,10 @@ class DepartureTransportMeansNavigatorSpec extends SpecBase with ScalaCheckPrope
 
           navigator
             .nextPage(AddNationalityYesNoPage(transportMeansIndex), mode, userAnswers)
-            .mustEqual(controllers.departureMeansOfTransport.routes.AddAnotherDepartureMeansOfTransportController.onPageLoad(arrivalId, mode))
+            .mustEqual(
+              controllers.departureMeansOfTransport.routes.AddAnotherDepartureMeansOfTransportController
+                .onPageLoad(arrivalId, mode)
+            )
         }
       }
 
@@ -111,7 +138,10 @@ class DepartureTransportMeansNavigatorSpec extends SpecBase with ScalaCheckPrope
 
         navigator
           .nextPage(CountryPage(transportMeansIndex), mode, userAnswers)
-          .mustEqual(controllers.departureMeansOfTransport.routes.AddAnotherDepartureMeansOfTransportController.onPageLoad(arrivalId, mode))
+          .mustEqual(
+            controllers.departureMeansOfTransport.routes.AddAnotherDepartureMeansOfTransportController
+              .onPageLoad(arrivalId, mode)
+          )
       }
 
       "in Check mode" - {
@@ -121,7 +151,10 @@ class DepartureTransportMeansNavigatorSpec extends SpecBase with ScalaCheckPrope
         "must go from TransportMeansIdentificationPage to UnloadingFindingsController" in {
 
           val userAnswers = emptyUserAnswers
-            .setValue(TransportMeansIdentificationPage(transportMeansIndex), TransportMeansIdentification("test", "test"))
+            .setValue(
+              TransportMeansIdentificationPage(transportMeansIndex),
+              TransportMeansIdentification("test", "test")
+            )
 
           navigator
             .nextPage(TransportMeansIdentificationPage(transportMeansIndex), mode, userAnswers)
@@ -142,4 +175,5 @@ class DepartureTransportMeansNavigatorSpec extends SpecBase with ScalaCheckPrope
       }
     }
   }
+
 }

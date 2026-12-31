@@ -25,39 +25,29 @@ import play.api.data.{Form, FormError}
 trait FieldBehaviours extends FormSpec with ScalaCheckPropertyChecks with Generators {
 
   def fieldThatBindsValidData(form: Form[?], fieldName: String, validDataGenerator: Gen[String]): Unit =
-    "bind valid data" in {
-
-      forAll(validDataGenerator -> "validDataItem") {
-        (dataItem: String) =>
-          val result = form.bind(Map(fieldName -> dataItem)).apply(fieldName)
-          result.value.value mustEqual dataItem
+    "bind valid data" in
+      forAll(validDataGenerator -> "validDataItem") { (dataItem: String) =>
+        val result = form.bind(Map(fieldName -> dataItem)).apply(fieldName)
+        result.value.value mustEqual dataItem
       }
-    }
 
   def fieldWithExactLength(form: Form[?], fieldName: String, exactLength: Int, lengthError: FormError): Unit =
-    s"must not bind strings where the length is not equal to $exactLength" in {
-
-      forAll(stringsWithLengthNotEqual(exactLength, Gen.numChar) -> "incorrectLength") {
-        string =>
-          val result = form.bind(Map(fieldName -> string)).apply(fieldName)
-          result.errors mustEqual Seq(lengthError)
+    s"must not bind strings where the length is not equal to $exactLength" in
+      forAll(stringsWithLengthNotEqual(exactLength, Gen.numChar) -> "incorrectLength") { string =>
+        val result = form.bind(Map(fieldName -> string)).apply(fieldName)
+        result.errors mustEqual Seq(lengthError)
       }
-    }
 
   def fieldThatRemovesSpaces(form: Form[?], fieldName: String, validDataGenerator: Gen[String]): Unit =
-    "must bind valid data and remove spaces" in {
-
-      forAll(validDataGenerator -> "validDataItem") {
-        (dataItem: String) =>
-          val dataItemWithSpaces = dataItem.foldLeft("") {
-            case (acc, c) =>
-              acc + " " + c.toString + " "
-          }
-          dataItemWithSpaces must not be dataItem
-          val result = form.bind(Map(fieldName -> dataItemWithSpaces))
-          result.value.value mustEqual dataItem
+    "must bind valid data and remove spaces" in
+      forAll(validDataGenerator -> "validDataItem") { (dataItem: String) =>
+        val dataItemWithSpaces = dataItem.foldLeft("") { case (acc, c) =>
+          acc + " " + c.toString + " "
+        }
+        dataItemWithSpaces must not be dataItem
+        val result = form.bind(Map(fieldName -> dataItemWithSpaces))
+        result.value.value mustEqual dataItem
       }
-    }
 
   def mandatoryField(form: Form[?], fieldName: String, requiredError: FormError): Unit = {
 
@@ -73,4 +63,5 @@ trait FieldBehaviours extends FormSpec with ScalaCheckPropertyChecks with Genera
       result.errors mustEqual Seq(requiredError)
     }
   }
+
 }

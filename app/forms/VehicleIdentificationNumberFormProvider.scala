@@ -36,4 +36,5 @@ class VehicleIdentificationNumberFormProvider @Inject() extends Mappings {
           )
         )
     )
+
 }

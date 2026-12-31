@@ -41,4 +41,5 @@ class IdentificationNumberModelSpec extends SpecBase with AppWithDefaultMockFixt
       result.heading mustEqual "What is the identification for the new departure means of transport?"
     }
   }
+
 }

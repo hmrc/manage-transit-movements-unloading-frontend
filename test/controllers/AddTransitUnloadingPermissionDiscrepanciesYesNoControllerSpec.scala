@@ -99,7 +99,7 @@ class AddTransitUnloadingPermissionDiscrepanciesYesNoControllerSpec extends Spec
 
       setExistingUserAnswers(emptyUserAnswers)
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, addTransitUnloadingPermissionDiscrepanciesYesNoRoute)
         .withFormUrlEncodedBody(("value", "true"))
@@ -115,36 +115,36 @@ class AddTransitUnloadingPermissionDiscrepanciesYesNoControllerSpec extends Spec
 
       val jsonBeforeEverything = Json
         .parse(s"""
-           |{
-           |  "otherQuestions" : {
-           |    "newAuthYesNo" : false,
-           |    "canSealsBeRead" : true,
-           |    "areAnySealsBroken" : false
-           |  },
-           |  "someDummyTransformedData" : {
-           |    "foo" : "bar"
-           |  },
-           |  "someDummyDiscrepancies" : {
-           |    "foo" : "bar"
-           |  }
-           |}
-           |""".stripMargin)
+                  |{
+                  |  "otherQuestions" : {
+                  |    "newAuthYesNo" : false,
+                  |    "canSealsBeRead" : true,
+                  |    "areAnySealsBroken" : false
+                  |  },
+                  |  "someDummyTransformedData" : {
+                  |    "foo" : "bar"
+                  |  },
+                  |  "someDummyDiscrepancies" : {
+                  |    "foo" : "bar"
+                  |  }
+                  |}
+                  |""".stripMargin)
         .as[JsObject]
 
       val jsonAfterEverything = Json
         .parse(s"""
-           |{
-           |  "someDummyTransformedData" : {
-           |    "foo" : "bar"
-           |  },
-           |  "otherQuestions" : {
-           |    "newAuthYesNo" : false,
-           |    "canSealsBeRead" : true,
-           |    "areAnySealsBroken" : false,
-           |    "addTransitUnloadingPermissionDiscrepanciesYesNo" : false
-           |  }
-           |}
-           |""".stripMargin)
+                  |{
+                  |  "someDummyTransformedData" : {
+                  |    "foo" : "bar"
+                  |  },
+                  |  "otherQuestions" : {
+                  |    "newAuthYesNo" : false,
+                  |    "canSealsBeRead" : true,
+                  |    "areAnySealsBroken" : false,
+                  |    "addTransitUnloadingPermissionDiscrepanciesYesNo" : false
+                  |  }
+                  |}
+                  |""".stripMargin)
         .as[JsObject]
 
       val userAnswers                 = emptyUserAnswers
@@ -156,7 +156,7 @@ class AddTransitUnloadingPermissionDiscrepanciesYesNoControllerSpec extends Spec
       when(mockUserAnswersService.retainAndTransform(any(), any())(any(), any()))
         .thenReturn(Future.successful(userAnswersAfterEverything))
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, addTransitUnloadingPermissionDiscrepanciesYesNoRoute)
         .withFormUrlEncodedBody(("value", "false"))
@@ -176,39 +176,39 @@ class AddTransitUnloadingPermissionDiscrepanciesYesNoControllerSpec extends Spec
 
       val jsonBeforeEverything = Json
         .parse(s"""
-           |{
-           |  "otherQuestions" : {
-           |    "newAuthYesNo" : true,
-           |    "revisedUnloadingProcedureConditionsYesNo" : true,
-           |    "goodsTooLargeForContainerYesNo" : true,
-           |    "addTransitUnloadingPermissionDiscrepanciesYesNo" : true,
-           |    "canSealsBeRead" : true,
-           |    "areAnySealsBroken" : false
-           |  },
-           |  "someDummyTransformedData" : {
-           |    "foo" : "bar"
-           |  },
-           |  "someDummyDiscrepancies" : {
-           |    "foo" : "bar"
-           |  }
-           |}
-           |""".stripMargin)
+                  |{
+                  |  "otherQuestions" : {
+                  |    "newAuthYesNo" : true,
+                  |    "revisedUnloadingProcedureConditionsYesNo" : true,
+                  |    "goodsTooLargeForContainerYesNo" : true,
+                  |    "addTransitUnloadingPermissionDiscrepanciesYesNo" : true,
+                  |    "canSealsBeRead" : true,
+                  |    "areAnySealsBroken" : false
+                  |  },
+                  |  "someDummyTransformedData" : {
+                  |    "foo" : "bar"
+                  |  },
+                  |  "someDummyDiscrepancies" : {
+                  |    "foo" : "bar"
+                  |  }
+                  |}
+                  |""".stripMargin)
         .as[JsObject]
 
       val jsonAfterEverything = Json
         .parse(s"""
-           |{
-           |  "someDummyTransformedData" : {
-           |    "foo" : "bar"
-           |  },
-           |  "otherQuestions" : {
-           |    "newAuthYesNo" : true,
-           |    "revisedUnloadingProcedureConditionsYesNo" : true,
-           |    "goodsTooLargeForContainerYesNo" : true,
-           |    "addTransitUnloadingPermissionDiscrepanciesYesNo" : false
-           |  }
-           |}
-           |""".stripMargin)
+                  |{
+                  |  "someDummyTransformedData" : {
+                  |    "foo" : "bar"
+                  |  },
+                  |  "otherQuestions" : {
+                  |    "newAuthYesNo" : true,
+                  |    "revisedUnloadingProcedureConditionsYesNo" : true,
+                  |    "goodsTooLargeForContainerYesNo" : true,
+                  |    "addTransitUnloadingPermissionDiscrepanciesYesNo" : false
+                  |  }
+                  |}
+                  |""".stripMargin)
         .as[JsObject]
 
       val userAnswers                 = emptyUserAnswers
@@ -220,7 +220,7 @@ class AddTransitUnloadingPermissionDiscrepanciesYesNoControllerSpec extends Spec
       when(mockUserAnswersService.retainAndTransform(any(), any())(any(), any()))
         .thenReturn(Future.successful(userAnswersAfterEverything))
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, addTransitUnloadingPermissionDiscrepanciesYesNoRoute)
         .withFormUrlEncodedBody(("value", "false"))
@@ -296,7 +296,8 @@ class AddTransitUnloadingPermissionDiscrepanciesYesNoControllerSpec extends Spec
 
       val invalidAnswer = ""
 
-      val request    = FakeRequest(POST, addTransitUnloadingPermissionDiscrepanciesYesNoRoute).withFormUrlEncodedBody(("value", ""))
+      val request =
+        FakeRequest(POST, addTransitUnloadingPermissionDiscrepanciesYesNoRoute).withFormUrlEncodedBody(("value", ""))
       val filledForm = form.bind(Map("value" -> invalidAnswer))
 
       val result = route(app, request).value
@@ -336,4 +337,5 @@ class AddTransitUnloadingPermissionDiscrepanciesYesNoControllerSpec extends Spec
       redirectLocation(result).value mustEqual routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

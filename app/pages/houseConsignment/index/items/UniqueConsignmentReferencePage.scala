@@ -31,4 +31,5 @@ case class UniqueConsignmentReferencePage(houseConsignmentIndex: Index, itemInde
 
   override def valueInIE043(ie043: Option[ConsignmentItemType04], sequenceNumber: Option[BigInt]): Option[String] =
     ie043.flatMap(_.referenceNumberUCR)
+
 }

@@ -44,45 +44,45 @@ class UserAnswersServiceSpec extends SpecBase {
 
   private val jsonBeforeEverything = Json
     .parse(s"""
-         |{
-         |  "foo" : "fooValue",
-         |  "bar" : "barValue",
-         |  "someDummyTransformedData" : {
-         |    "foo" : "bar"
-         |  },
-         |  "someDummyDiscrepancies" : {
-         |    "foo" : "bar"
-         |  }
-         |}
-         |""".stripMargin)
+              |{
+              |  "foo" : "fooValue",
+              |  "bar" : "barValue",
+              |  "someDummyTransformedData" : {
+              |    "foo" : "bar"
+              |  },
+              |  "someDummyDiscrepancies" : {
+              |    "foo" : "bar"
+              |  }
+              |}
+              |""".stripMargin)
     .as[JsObject]
 
   private val jsonAfterWipe = Json
     .parse(s"""
-         |{}
-         |""".stripMargin)
+              |{}
+              |""".stripMargin)
     .as[JsObject]
 
   private val jsonAfterTransformation = Json
     .parse(s"""
-         |{
-         |  "someDummyTransformedData" : {
-         |    "foo" : "bar"
-         |  }
-         |}
-         |""".stripMargin)
+              |{
+              |  "someDummyTransformedData" : {
+              |    "foo" : "bar"
+              |  }
+              |}
+              |""".stripMargin)
     .as[JsObject]
 
   private val jsonAfterRetention = Json
     .parse(s"""
-         |{
-         |  "someDummyTransformedData" : {
-         |    "foo" : "bar"
-         |  },
-         |  "foo" : "fooValue",
-         |  "bar" : "barValue"
-         |}
-         |""".stripMargin)
+              |{
+              |  "someDummyTransformedData" : {
+              |    "foo" : "bar"
+              |  },
+              |  "foo" : "fooValue",
+              |  "bar" : "barValue"
+              |}
+              |""".stripMargin)
     .as[JsObject]
 
   private val userAnswersBeforeEverything    = emptyUserAnswers.copy(data = jsonBeforeEverything, lastUpdated = now)
@@ -93,14 +93,9 @@ class UserAnswersServiceSpec extends SpecBase {
   "UserAnswersService" - {
     "wipeAndTransform" - {
       "wipe all data and apply the transformation block" in {
-        val result = service.wipeAndTransform(userAnswersBeforeEverything) {
-          ua => Future.successful(ua)
-        }
+        val result = service.wipeAndTransform(userAnswersBeforeEverything)(ua => Future.successful(ua))
 
-        whenReady(result) {
-          updatedAnswers =>
-            updatedAnswers.data mustEqual userAnswersAfterWipe.data
-        }
+        whenReady(result)(updatedAnswers => updatedAnswers.data mustEqual userAnswersAfterWipe.data)
       }
     }
 
@@ -111,11 +106,9 @@ class UserAnswersServiceSpec extends SpecBase {
 
         val result = service.retainAndTransform(userAnswersBeforeEverything, FooPage, BarPage)
 
-        whenReady(result) {
-          updatedAnswers =>
-            updatedAnswers.data mustEqual userAnswersAfterRetention.data
-        }
+        whenReady(result)(updatedAnswers => updatedAnswers.data mustEqual userAnswersAfterRetention.data)
       }
     }
   }
+
 }

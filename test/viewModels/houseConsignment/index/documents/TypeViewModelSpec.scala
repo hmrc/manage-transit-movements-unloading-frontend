@@ -28,7 +28,7 @@ class TypeViewModelSpec extends SpecBase with ScalaCheckPropertyChecks with AppW
   "must create view model" - {
     "when Normal mode" in {
       val viewModelProvider = new TypeViewModelProvider()
-      val result            = viewModelProvider.apply(NormalMode, HouseConsignmentLevelDocuments(0, 0), houseConsignmentIndex)
+      val result = viewModelProvider.apply(NormalMode, HouseConsignmentLevelDocuments(0, 0), houseConsignmentIndex)
 
       result.title mustEqual s"What type of document do you want to add for house consignment ${houseConsignmentIndex.display}?"
       result.heading mustEqual s"What type of document do you want to add for house consignment ${houseConsignmentIndex.display}?"
@@ -36,34 +36,33 @@ class TypeViewModelSpec extends SpecBase with ScalaCheckPropertyChecks with AppW
 
     "when Check mode" in {
       val viewModelProvider = new TypeViewModelProvider()
-      val result            = viewModelProvider.apply(CheckMode, HouseConsignmentLevelDocuments(0, 0), houseConsignmentIndex)
+      val result = viewModelProvider.apply(CheckMode, HouseConsignmentLevelDocuments(0, 0), houseConsignmentIndex)
 
       result.title mustEqual s"What is the new document type for house consignment ${houseConsignmentIndex.display}?"
       result.heading mustEqual s"What is the new document type for house consignment ${houseConsignmentIndex.display}?"
     }
   }
 
-  "when transport documents reached max limit" in {
-    forAll(arbitrary[Mode]) {
-      mode =>
-        val result = new TypeViewModelProvider().apply(mode,
-                                                       HouseConsignmentLevelDocuments(0, frontendAppConfig.maxTransportDocumentsHouseConsignment),
-                                                       houseConsignmentIndex
-        )
+  "when transport documents reached max limit" in
+    forAll(arbitrary[Mode]) { mode =>
+      val result = new TypeViewModelProvider().apply(
+        mode,
+        HouseConsignmentLevelDocuments(0, frontendAppConfig.maxTransportDocumentsHouseConsignment),
+        houseConsignmentIndex
+      )
 
-        result.maxLimitLabelForType.get mustEqual "You cannot add any more documents of this type. To add another, you need to remove one first"
+      result.maxLimitLabelForType.get mustEqual "You cannot add any more documents of this type. To add another, you need to remove one first"
     }
-  }
 
-  "when supporting documents reached max limit" in {
-    forAll(arbitrary[Mode]) {
-      mode =>
-        val result = new TypeViewModelProvider().apply(mode,
-                                                       HouseConsignmentLevelDocuments(frontendAppConfig.maxSupportingDocumentsHouseConsignment, 0),
-                                                       houseConsignmentIndex
-        )
+  "when supporting documents reached max limit" in
+    forAll(arbitrary[Mode]) { mode =>
+      val result = new TypeViewModelProvider().apply(
+        mode,
+        HouseConsignmentLevelDocuments(frontendAppConfig.maxSupportingDocumentsHouseConsignment, 0),
+        houseConsignmentIndex
+      )
 
-        result.maxLimitLabelForType.get mustEqual "You cannot add any more documents of this type. To add another, you need to remove one first"
+      result.maxLimitLabelForType.get mustEqual "You cannot add any more documents of this type. To add another, you need to remove one first"
     }
-  }
+
 }

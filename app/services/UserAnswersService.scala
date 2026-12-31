@@ -28,19 +28,19 @@ import scala.concurrent.{ExecutionContext, Future}
 class UserAnswersService @Inject() (dataTransformer: IE043Transformer) {
 
   def retainAndTransform(
-    userAnswers: UserAnswers,
-    pages: QuestionPage[?]*
+      userAnswers: UserAnswers,
+      pages: QuestionPage[?]*
   )(implicit ec: ExecutionContext, hc: HeaderCarrier): Future[UserAnswers] =
     for {
       transformedAnswers <- wipeAndTransform(userAnswers) {
         dataTransformer.transform(_)
       }
-      updatedAnswers = pages.foldLeft(transformedAnswers) {
-        case (acc, page) =>
-          userAnswers.getAndCopyTo(page.path, acc)
+      updatedAnswers = pages.foldLeft(transformedAnswers) { case (acc, page) =>
+        userAnswers.getAndCopyTo(page.path, acc)
       }
     } yield updatedAnswers
 
   def wipeAndTransform(userAnswers: UserAnswers)(block: UserAnswers => Future[UserAnswers]): Future[UserAnswers] =
     block(userAnswers.copy(data = Json.obj()))
+
 }

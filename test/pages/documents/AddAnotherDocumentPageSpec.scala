@@ -28,4 +28,5 @@ class AddAnotherDocumentPageSpec extends PageBehaviours {
 
     beRemovable[Boolean](AddAnotherDocumentPage)
   }
+
 }

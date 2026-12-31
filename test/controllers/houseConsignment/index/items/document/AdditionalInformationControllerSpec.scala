@@ -48,7 +48,15 @@ class AdditionalInformationControllerSpec extends SpecBase with AppWithDefaultMo
 
   private lazy val documentAdditionalInformationRoute =
     routes.AdditionalInformationController
-      .onPageLoad(arrivalId, houseConsignmentMode, itemMode, documentMode, houseConsignmentIndex, itemIndex, documentIndex)
+      .onPageLoad(
+        arrivalId,
+        houseConsignmentMode,
+        itemMode,
+        documentMode,
+        houseConsignmentIndex,
+        itemIndex,
+        documentIndex
+      )
       .url
 
   private val mockViewModelProvider = mock[ItemsAdditionalInformationViewModelProvider]
@@ -65,7 +73,8 @@ class AdditionalInformationControllerSpec extends SpecBase with AppWithDefaultMo
     super
       .guiceApplicationBuilder()
       .overrides(
-        bind(classOf[DocumentNavigatorProvider]).toInstance(FakeConsignmentItemNavigators.fakeDocumentNavigatorProvider),
+        bind(classOf[DocumentNavigatorProvider])
+          .toInstance(FakeConsignmentItemNavigators.fakeDocumentNavigatorProvider),
         bind(classOf[ItemsAdditionalInformationViewModelProvider]).toInstance(mockViewModelProvider)
       )
 
@@ -83,14 +92,26 @@ class AdditionalInformationControllerSpec extends SpecBase with AppWithDefaultMo
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, mrn, arrivalId, houseConsignmentMode, itemMode, documentMode, viewModel, houseConsignmentIndex, itemIndex, documentIndex)(request,
-                                                                                                                                             messages
-        ).toString
+        view(
+          form,
+          mrn,
+          arrivalId,
+          houseConsignmentMode,
+          itemMode,
+          documentMode,
+          viewModel,
+          houseConsignmentIndex,
+          itemIndex,
+          documentIndex
+        )(request, messages).toString
     }
 
     "must populate the view correctly on a GET when the question has previously been answered" in {
 
-      val userAnswers = emptyUserAnswers.setValue(AdditionalInformationPage(houseConsignmentIndex, itemIndex, documentIndex), "testString")
+      val userAnswers = emptyUserAnswers.setValue(
+        AdditionalInformationPage(houseConsignmentIndex, itemIndex, documentIndex),
+        "testString"
+      )
       setExistingUserAnswers(userAnswers)
 
       val request = FakeRequest(GET, documentAdditionalInformationRoute)
@@ -104,16 +125,25 @@ class AdditionalInformationControllerSpec extends SpecBase with AppWithDefaultMo
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(filledForm, mrn, arrivalId, houseConsignmentMode, itemMode, documentMode, viewModel, houseConsignmentIndex, itemIndex, documentIndex)(request,
-                                                                                                                                                   messages
-        ).toString
+        view(
+          filledForm,
+          mrn,
+          arrivalId,
+          houseConsignmentMode,
+          itemMode,
+          documentMode,
+          viewModel,
+          houseConsignmentIndex,
+          itemIndex,
+          documentIndex
+        )(request, messages).toString
     }
 
     "must redirect to the next page when valid data is submitted" in {
 
       setExistingUserAnswers(emptyUserAnswers)
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, documentAdditionalInformationRoute)
         .withFormUrlEncodedBody(("value", "testString"))
@@ -141,9 +171,18 @@ class AdditionalInformationControllerSpec extends SpecBase with AppWithDefaultMo
       val view = injector.instanceOf[AdditionalInformationView]
 
       contentAsString(result) mustEqual
-        view(filledForm, mrn, arrivalId, houseConsignmentMode, itemMode, documentMode, viewModel, houseConsignmentIndex, itemIndex, documentIndex)(request,
-                                                                                                                                                   messages
-        ).toString
+        view(
+          filledForm,
+          mrn,
+          arrivalId,
+          houseConsignmentMode,
+          itemMode,
+          documentMode,
+          viewModel,
+          houseConsignmentIndex,
+          itemIndex,
+          documentIndex
+        )(request, messages).toString
     }
 
     "must redirect to Session Expired for a GET if no existing data is found" in {
@@ -173,4 +212,5 @@ class AdditionalInformationControllerSpec extends SpecBase with AppWithDefaultMo
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

@@ -33,46 +33,50 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AdditionalInformationController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  formProvider: AdditionalInformationFormProvider,
-  navigator: DocumentNavigator,
-  view: AdditionalInformationView,
-  viewModelProvider: AdditionalInformationViewModelProvider
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    formProvider: AdditionalInformationFormProvider,
+    navigator: DocumentNavigator,
+    view: AdditionalInformationView,
+    viewModelProvider: AdditionalInformationViewModelProvider
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
-  def onPageLoad(arrivalId: ArrivalId, mode: Mode, documentIndex: Index): Action[AnyContent] = actions.requireData(arrivalId) {
-    implicit request =>
+  def onPageLoad(arrivalId: ArrivalId, mode: Mode, documentIndex: Index): Action[AnyContent] =
+    actions.requireData(arrivalId) { implicit request =>
       val viewModel = viewModelProvider.apply(mode)
       val preparedForm = request.userAnswers.get(AdditionalInformationPage(documentIndex)) match {
         case None        => formProvider(viewModel.requiredError)
         case Some(value) => formProvider(viewModel.requiredError).fill(value)
       }
       Ok(view(preparedForm, request.userAnswers.mrn, arrivalId, mode, viewModel, documentIndex))
-  }
+    }
 
-  def onSubmit(arrivalId: ArrivalId, mode: Mode, documentIndex: Index): Action[AnyContent] = actions.requireData(arrivalId).async {
-    implicit request =>
+  def onSubmit(arrivalId: ArrivalId, mode: Mode, documentIndex: Index): Action[AnyContent] =
+    actions.requireData(arrivalId).async { implicit request =>
       val viewModel = viewModelProvider.apply(mode)
       formProvider(viewModel.requiredError)
         .bindFromRequest()
         .fold(
-          formWithErrors => Future.successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, mode, viewModel, documentIndex))),
+          formWithErrors =>
+            Future.successful(
+              BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, mode, viewModel, documentIndex))
+            ),
           value => redirect(mode, value, documentIndex)
         )
-  }
+    }
 
   private def redirect(
-    mode: Mode,
-    value: String,
-    documentIndex: Index
+      mode: Mode,
+      value: String,
+      documentIndex: Index
   )(implicit request: MandatoryDataRequest[?]): Future[Result] =
     for {
       updatedAnswers <- Future.fromTry(request.userAnswers.set(AdditionalInformationPage(documentIndex), value))
       _              <- sessionRepository.set(updatedAnswers)
     } yield Redirect(navigator.nextPage(AdditionalInformationPage(documentIndex), mode, request.userAnswers))
+
 }

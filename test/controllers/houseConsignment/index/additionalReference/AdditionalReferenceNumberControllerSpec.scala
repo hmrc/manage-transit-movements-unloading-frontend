@@ -42,14 +42,21 @@ class AdditionalReferenceNumberControllerSpec extends SpecBase with AppWithDefau
 
   private lazy val additionalReferenceNumberRoute =
     routes.AdditionalReferenceNumberController
-      .onPageLoad(arrivalId, houseConsignmentMode, additionalReferenceMode, houseConsignmentIndex, additionalReferenceIndex)
+      .onPageLoad(
+        arrivalId,
+        houseConsignmentMode,
+        additionalReferenceMode,
+        houseConsignmentIndex,
+        additionalReferenceIndex
+      )
       .url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
       .guiceApplicationBuilder()
       .overrides(
-        bind[AdditionalReferenceNavigatorProvider].toInstance(FakeHouseConsignmentNavigators.fakeAdditionalReferenceNavigatorProvider)
+        bind[AdditionalReferenceNavigatorProvider]
+          .toInstance(FakeHouseConsignmentNavigators.fakeAdditionalReferenceNavigatorProvider)
       )
 
   "AdditionalReferenceNumber Controller" - {
@@ -67,12 +74,23 @@ class AdditionalReferenceNumberControllerSpec extends SpecBase with AppWithDefau
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, arrivalId, mrn, houseConsignmentMode, additionalReferenceMode, houseConsignmentIndex, additionalReferenceIndex)(request, messages).toString
+        view(
+          form,
+          arrivalId,
+          mrn,
+          houseConsignmentMode,
+          additionalReferenceMode,
+          houseConsignmentIndex,
+          additionalReferenceIndex
+        )(request, messages).toString
     }
 
     "must populate the view correctly on a GET when the question has previously been answered" in {
 
-      val userAnswers = emptyUserAnswers.setValue(HouseConsignmentAdditionalReferenceNumberPage(houseConsignmentIndex, additionalReferenceIndex), "test string")
+      val userAnswers = emptyUserAnswers.setValue(
+        HouseConsignmentAdditionalReferenceNumberPage(houseConsignmentIndex, additionalReferenceIndex),
+        "test string"
+      )
       setExistingUserAnswers(userAnswers)
 
       val request = FakeRequest(GET, additionalReferenceNumberRoute)
@@ -86,16 +104,22 @@ class AdditionalReferenceNumberControllerSpec extends SpecBase with AppWithDefau
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(filledForm, arrivalId, mrn, houseConsignmentMode, additionalReferenceMode, houseConsignmentIndex, additionalReferenceIndex)(request,
-                                                                                                                                         messages
-        ).toString
+        view(
+          filledForm,
+          arrivalId,
+          mrn,
+          houseConsignmentMode,
+          additionalReferenceMode,
+          houseConsignmentIndex,
+          additionalReferenceIndex
+        )(request, messages).toString
     }
 
     "must redirect to the next page when valid data is submitted" in {
 
       setExistingUserAnswers(emptyUserAnswers)
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, additionalReferenceNumberRoute)
         .withFormUrlEncodedBody(("value", "test string"))
@@ -123,9 +147,15 @@ class AdditionalReferenceNumberControllerSpec extends SpecBase with AppWithDefau
       val view = injector.instanceOf[AdditionalReferenceNumberView]
 
       contentAsString(result) mustEqual
-        view(filledForm, arrivalId, mrn, houseConsignmentMode, additionalReferenceMode, houseConsignmentIndex, additionalReferenceIndex)(request,
-                                                                                                                                         messages
-        ).toString
+        view(
+          filledForm,
+          arrivalId,
+          mrn,
+          houseConsignmentMode,
+          additionalReferenceMode,
+          houseConsignmentIndex,
+          additionalReferenceIndex
+        )(request, messages).toString
     }
 
     "must redirect to Session Expired for a GET if no existing data is found" in {
@@ -155,4 +185,5 @@ class AdditionalReferenceNumberControllerSpec extends SpecBase with AppWithDefau
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

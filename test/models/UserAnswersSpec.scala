@@ -58,7 +58,8 @@ class UserAnswersSpec extends SpecBase with AppWithDefaultMockFixtures {
 
       "must return data when defined" in {
 
-        val userAnswers = UserAnswers(arrivalId, mrn, eoriNumber, basicIe043, JsObject(Map("foo" -> JsString("bar"))), Instant.now())
+        val userAnswers =
+          UserAnswers(arrivalId, mrn, eoriNumber, basicIe043, JsObject(Map("foo" -> JsString("bar"))), Instant.now())
 
         userAnswers.get(TestPage).value mustEqual "bar"
       }
@@ -89,7 +90,8 @@ class UserAnswersSpec extends SpecBase with AppWithDefaultMockFixtures {
 
       "must remove data" in {
 
-        val userAnswers = UserAnswers(arrivalId, mrn, eoriNumber, basicIe043, JsObject(Map("foo" -> JsString("bar"))), Instant.now())
+        val userAnswers =
+          UserAnswers(arrivalId, mrn, eoriNumber, basicIe043, JsObject(Map("foo" -> JsString("bar"))), Instant.now())
 
         val expectedUserAnswers = userAnswers.copy(data = Json.obj())
 
@@ -120,19 +122,19 @@ class UserAnswersSpec extends SpecBase with AppWithDefaultMockFixtures {
           implicit val format: Format[UserAnswers] = UserAnswers.format(sensitiveFormats)
 
           val json: JsValue = Json.parse(s"""
-               |{
-               |  "_id" : "${arrivalId.value}",
-               |  "mrn" : "$mrn",
-               |  "eoriNumber" : "${eoriNumber.value}",
-               |  "ie043Data" : "$encryptedIe043",
-               |  "data" : "T+FWrvLPJMKyRZ1aoW8rdZmETyL89CdpWxaog0joG6B/hxCF",
-               |  "lastUpdated" : {
-               |    "$$date" : {
-               |      "$$numberLong" : "1662546803472"
-               |    }
-               |  }
-               |}
-               |""".stripMargin)
+                                            |{
+                                            |  "_id" : "${arrivalId.value}",
+                                            |  "mrn" : "$mrn",
+                                            |  "eoriNumber" : "${eoriNumber.value}",
+                                            |  "ie043Data" : "$encryptedIe043",
+                                            |  "data" : "T+FWrvLPJMKyRZ1aoW8rdZmETyL89CdpWxaog0joG6B/hxCF",
+                                            |  "lastUpdated" : {
+                                            |    "$$date" : {
+                                            |      "$$numberLong" : "1662546803472"
+                                            |    }
+                                            |  }
+                                            |}
+                                            |""".stripMargin)
 
           "read correctly" in {
             val result = json.as[UserAnswers]
@@ -156,19 +158,19 @@ class UserAnswersSpec extends SpecBase with AppWithDefaultMockFixtures {
           implicit val format: Format[UserAnswers] = UserAnswers.format(sensitiveFormats)
 
           val json: JsValue = Json.parse(s"""
-               |{
-               |  "_id" : "${arrivalId.value}",
-               |  "mrn" : "$mrn",
-               |  "eoriNumber" : "${eoriNumber.value}",
-               |  "ie043Data" : "${basicIe043.toXML.toString()}",
-               |  "data" : {},
-               |  "lastUpdated" : {
-               |    "$$date" : {
-               |      "$$numberLong" : "1662546803472"
-               |    }
-               |  }
-               |}
-               |""".stripMargin)
+                                            |{
+                                            |  "_id" : "${arrivalId.value}",
+                                            |  "mrn" : "$mrn",
+                                            |  "eoriNumber" : "${eoriNumber.value}",
+                                            |  "ie043Data" : "${basicIe043.toXML.toString()}",
+                                            |  "data" : {},
+                                            |  "lastUpdated" : {
+                                            |    "$$date" : {
+                                            |      "$$numberLong" : "1662546803472"
+                                            |    }
+                                            |  }
+                                            |}
+                                            |""".stripMargin)
 
           "must read correctly" in {
             val result = json.as[UserAnswers]
@@ -197,21 +199,21 @@ class UserAnswersSpec extends SpecBase with AppWithDefaultMockFixtures {
         val result = Json.toJson(userAnswers)(UserAnswers.auditWrites)
 
         val json: JsValue = Json.parse(s"""
-             |{
-             |  "_id" : "${arrivalId.value}",
-             |  "mrn" : "$mrn",
-             |  "eoriNumber" : "${eoriNumber.value}",
-             |  "ie043Data" : "${basicIe043.toXML.toString()}",
-             |  "data" : {
-             |    "bar" : "baz"
-             |  },
-             |  "lastUpdated" : {
-             |    "$$date" : {
-             |      "$$numberLong" : "1662546803472"
-             |    }
-             |  }
-             |}
-             |""".stripMargin)
+                                          |{
+                                          |  "_id" : "${arrivalId.value}",
+                                          |  "mrn" : "$mrn",
+                                          |  "eoriNumber" : "${eoriNumber.value}",
+                                          |  "ie043Data" : "${basicIe043.toXML.toString()}",
+                                          |  "data" : {
+                                          |    "bar" : "baz"
+                                          |  },
+                                          |  "lastUpdated" : {
+                                          |    "$$date" : {
+                                          |      "$$numberLong" : "1662546803472"
+                                          |    }
+                                          |  }
+                                          |}
+                                          |""".stripMargin)
 
         result mustEqual json
       }
@@ -228,39 +230,39 @@ class UserAnswersSpec extends SpecBase with AppWithDefaultMockFixtures {
           "when only one element" in {
             val data = Json
               .parse("""
-                  |{
-                  |  "some" : {
-                  |    "example" : {
-                  |      "path" : [
-                  |        {
-                  |          "sequenceNumber" : "1",
-                  |          "foo" : "foo",
-                  |          "bar" : "bar",
-                  |          "baz" : "baz"
-                  |        }
-                  |      ]
-                  |    }
-                  |  }
-                  |}
-                  |""".stripMargin)
+                       |{
+                       |  "some" : {
+                       |    "example" : {
+                       |      "path" : [
+                       |        {
+                       |          "sequenceNumber" : "1",
+                       |          "foo" : "foo",
+                       |          "bar" : "bar",
+                       |          "baz" : "baz"
+                       |        }
+                       |      ]
+                       |    }
+                       |  }
+                       |}
+                       |""".stripMargin)
               .as[JsObject]
 
             val userAnswers = emptyUserAnswers.copy(data = data)
             val result      = userAnswers.removeDataGroup(FakeSection).get
             result.data mustEqual Json.parse("""
-                |{
-                |  "some" : {
-                |    "example" : {
-                |      "path" : [
-                |        {
-                |          "sequenceNumber" : "1",
-                |          "removed" : true
-                |        }
-                |      ]
-                |    }
-                |  }
-                |}
-                |""".stripMargin)
+                                               |{
+                                               |  "some" : {
+                                               |    "example" : {
+                                               |      "path" : [
+                                               |        {
+                                               |          "sequenceNumber" : "1",
+                                               |          "removed" : true
+                                               |        }
+                                               |      ]
+                                               |    }
+                                               |  }
+                                               |}
+                                               |""".stripMargin)
           }
 
           "when one of several elements" in {
@@ -269,63 +271,63 @@ class UserAnswersSpec extends SpecBase with AppWithDefaultMockFixtures {
             }
             val data = Json
               .parse("""
-                  |{
-                  |  "some" : {
-                  |    "example" : {
-                  |      "path" : [
-                  |        {
-                  |          "sequenceNumber" : "1",
-                  |          "foo" : "foo",
-                  |          "bar" : "bar",
-                  |          "baz" : "baz"
-                  |        },
-                  |        {
-                  |          "sequenceNumber" : "2",
-                  |          "foo" : "foo",
-                  |          "bar" : "bar",
-                  |          "baz" : "baz"
-                  |        },
-                  |        {
-                  |          "sequenceNumber" : "3",
-                  |          "foo" : "foo",
-                  |          "bar" : "bar",
-                  |          "baz" : "baz"
-                  |        }
-                  |      ]
-                  |    }
-                  |  }
-                  |}
-                  |""".stripMargin)
+                       |{
+                       |  "some" : {
+                       |    "example" : {
+                       |      "path" : [
+                       |        {
+                       |          "sequenceNumber" : "1",
+                       |          "foo" : "foo",
+                       |          "bar" : "bar",
+                       |          "baz" : "baz"
+                       |        },
+                       |        {
+                       |          "sequenceNumber" : "2",
+                       |          "foo" : "foo",
+                       |          "bar" : "bar",
+                       |          "baz" : "baz"
+                       |        },
+                       |        {
+                       |          "sequenceNumber" : "3",
+                       |          "foo" : "foo",
+                       |          "bar" : "bar",
+                       |          "baz" : "baz"
+                       |        }
+                       |      ]
+                       |    }
+                       |  }
+                       |}
+                       |""".stripMargin)
               .as[JsObject]
 
             val userAnswers = emptyUserAnswers.copy(data = data)
             val result      = userAnswers.removeDataGroup(FakeSection).get
             result.data mustEqual Json.parse("""
-                |{
-                |  "some" : {
-                |    "example" : {
-                |      "path" : [
-                |        {
-                |          "sequenceNumber" : "1",
-                |          "foo" : "foo",
-                |          "bar" : "bar",
-                |          "baz" : "baz"
-                |        },
-                |        {
-                |          "sequenceNumber" : "2",
-                |          "removed" : true
-                |        },
-                |        {
-                |          "sequenceNumber" : "3",
-                |          "foo" : "foo",
-                |          "bar" : "bar",
-                |          "baz" : "baz"
-                |        }
-                |      ]
-                |    }
-                |  }
-                |}
-                |""".stripMargin)
+                                               |{
+                                               |  "some" : {
+                                               |    "example" : {
+                                               |      "path" : [
+                                               |        {
+                                               |          "sequenceNumber" : "1",
+                                               |          "foo" : "foo",
+                                               |          "bar" : "bar",
+                                               |          "baz" : "baz"
+                                               |        },
+                                               |        {
+                                               |          "sequenceNumber" : "2",
+                                               |          "removed" : true
+                                               |        },
+                                               |        {
+                                               |          "sequenceNumber" : "3",
+                                               |          "foo" : "foo",
+                                               |          "bar" : "bar",
+                                               |          "baz" : "baz"
+                                               |        }
+                                               |      ]
+                                               |    }
+                                               |  }
+                                               |}
+                                               |""".stripMargin)
           }
 
           "when element was newly added so doesn't have a sequence number" in {
@@ -334,58 +336,58 @@ class UserAnswersSpec extends SpecBase with AppWithDefaultMockFixtures {
             }
             val data = Json
               .parse("""
-                  |{
-                  |  "some" : {
-                  |    "example" : {
-                  |      "path" : [
-                  |        {
-                  |          "sequenceNumber" : "1",
-                  |          "foo" : "foo",
-                  |          "bar" : "bar",
-                  |          "baz" : "baz"
-                  |        },
-                  |        {
-                  |          "foo" : "foo",
-                  |          "bar" : "bar",
-                  |          "baz" : "baz"
-                  |        },
-                  |        {
-                  |          "sequenceNumber" : "3",
-                  |          "foo" : "foo",
-                  |          "bar" : "bar",
-                  |          "baz" : "baz"
-                  |        }
-                  |      ]
-                  |    }
-                  |  }
-                  |}
-                  |""".stripMargin)
+                       |{
+                       |  "some" : {
+                       |    "example" : {
+                       |      "path" : [
+                       |        {
+                       |          "sequenceNumber" : "1",
+                       |          "foo" : "foo",
+                       |          "bar" : "bar",
+                       |          "baz" : "baz"
+                       |        },
+                       |        {
+                       |          "foo" : "foo",
+                       |          "bar" : "bar",
+                       |          "baz" : "baz"
+                       |        },
+                       |        {
+                       |          "sequenceNumber" : "3",
+                       |          "foo" : "foo",
+                       |          "bar" : "bar",
+                       |          "baz" : "baz"
+                       |        }
+                       |      ]
+                       |    }
+                       |  }
+                       |}
+                       |""".stripMargin)
               .as[JsObject]
 
             val userAnswers = emptyUserAnswers.copy(data = data)
             val result      = userAnswers.removeDataGroup(FakeSection).get
             result.data mustEqual Json.parse("""
-                |{
-                |  "some" : {
-                |    "example" : {
-                |      "path" : [
-                |        {
-                |          "sequenceNumber" : "1",
-                |          "foo" : "foo",
-                |          "bar" : "bar",
-                |          "baz" : "baz"
-                |        },
-                |        {
-                |          "sequenceNumber" : "3",
-                |          "foo" : "foo",
-                |          "bar" : "bar",
-                |          "baz" : "baz"
-                |        }
-                |      ]
-                |    }
-                |  }
-                |}
-                |""".stripMargin)
+                                               |{
+                                               |  "some" : {
+                                               |    "example" : {
+                                               |      "path" : [
+                                               |        {
+                                               |          "sequenceNumber" : "1",
+                                               |          "foo" : "foo",
+                                               |          "bar" : "bar",
+                                               |          "baz" : "baz"
+                                               |        },
+                                               |        {
+                                               |          "sequenceNumber" : "3",
+                                               |          "foo" : "foo",
+                                               |          "bar" : "bar",
+                                               |          "baz" : "baz"
+                                               |        }
+                                               |      ]
+                                               |    }
+                                               |  }
+                                               |}
+                                               |""".stripMargin)
           }
         }
       }
@@ -395,74 +397,74 @@ class UserAnswersSpec extends SpecBase with AppWithDefaultMockFixtures {
           "when sequence number defined" in {
             val data = Json
               .parse("""
-                  |{
-                  |  "some" : {
-                  |    "example" : {
-                  |      "path" : [
-                  |        {
-                  |          "sequenceNumber" : "1",
-                  |          "declarationGoodsItemNumber" : 1,
-                  |          "foo" : "foo",
-                  |          "bar" : "bar",
-                  |          "baz" : "baz"
-                  |        }
-                  |      ]
-                  |    }
-                  |  }
-                  |}
-                  |""".stripMargin)
+                       |{
+                       |  "some" : {
+                       |    "example" : {
+                       |      "path" : [
+                       |        {
+                       |          "sequenceNumber" : "1",
+                       |          "declarationGoodsItemNumber" : 1,
+                       |          "foo" : "foo",
+                       |          "bar" : "bar",
+                       |          "baz" : "baz"
+                       |        }
+                       |      ]
+                       |    }
+                       |  }
+                       |}
+                       |""".stripMargin)
               .as[JsObject]
 
             val userAnswers = emptyUserAnswers.copy(data = data)
             val result      = userAnswers.removeItem(FakeSection).get
             result.data mustEqual Json.parse("""
-                |{
-                |  "some" : {
-                |    "example" : {
-                |      "path" : [
-                |        {
-                |          "sequenceNumber" : "1",
-                |          "declarationGoodsItemNumber" : 1,
-                |          "removed" : true
-                |        }
-                |      ]
-                |    }
-                |  }
-                |}
-                |""".stripMargin)
+                                               |{
+                                               |  "some" : {
+                                               |    "example" : {
+                                               |      "path" : [
+                                               |        {
+                                               |          "sequenceNumber" : "1",
+                                               |          "declarationGoodsItemNumber" : 1,
+                                               |          "removed" : true
+                                               |        }
+                                               |      ]
+                                               |    }
+                                               |  }
+                                               |}
+                                               |""".stripMargin)
           }
 
           "when sequence number undefined" in {
             val data = Json
               .parse("""
-                  |{
-                  |  "some" : {
-                  |    "example" : {
-                  |      "path" : [
-                  |        {
-                  |          "declarationGoodsItemNumber" : 1,
-                  |          "foo" : "foo",
-                  |          "bar" : "bar",
-                  |          "baz" : "baz"
-                  |        }
-                  |      ]
-                  |    }
-                  |  }
-                  |}
-                  |""".stripMargin)
+                       |{
+                       |  "some" : {
+                       |    "example" : {
+                       |      "path" : [
+                       |        {
+                       |          "declarationGoodsItemNumber" : 1,
+                       |          "foo" : "foo",
+                       |          "bar" : "bar",
+                       |          "baz" : "baz"
+                       |        }
+                       |      ]
+                       |    }
+                       |  }
+                       |}
+                       |""".stripMargin)
               .as[JsObject]
 
             val userAnswers = emptyUserAnswers.copy(data = data)
             val result      = userAnswers.removeItem(FakeSection).get
             result.data mustEqual Json.parse("""
-                |{
-                |  "some" : {
-                |    "example" : {
-                |      "path" : []
-                |    }
-                |  }
-                |}
-                |""".stripMargin)
+                                               |{
+                                               |  "some" : {
+                                               |    "example" : {
+                                               |      "path" : []
+                                               |    }
+                                               |  }
+                                               |}
+                                               |""".stripMargin)
           }
         }
       }
@@ -472,84 +474,84 @@ class UserAnswersSpec extends SpecBase with AppWithDefaultMockFixtures {
           "when sequence number defined" in {
             val data = Json
               .parse("""
-                  |{
-                  |  "some" : {
-                  |    "example" : {
-                  |      "path" : [
-                  |        {
-                  |          "sequenceNumber" : "1",
-                  |          "type" : {
-                  |            "type" : "Supporting",
-                  |            "code" : "N002",
-                  |            "description" : "Certificate of conformity with the European Union marketing standards for fresh fruit and vegetables"
-                  |          },
-                  |          "foo" : "foo",
-                  |          "bar" : "bar",
-                  |          "baz" : "baz"
-                  |        }
-                  |      ]
-                  |    }
-                  |  }
-                  |}
-                  |""".stripMargin)
+                       |{
+                       |  "some" : {
+                       |    "example" : {
+                       |      "path" : [
+                       |        {
+                       |          "sequenceNumber" : "1",
+                       |          "type" : {
+                       |            "type" : "Supporting",
+                       |            "code" : "N002",
+                       |            "description" : "Certificate of conformity with the European Union marketing standards for fresh fruit and vegetables"
+                       |          },
+                       |          "foo" : "foo",
+                       |          "bar" : "bar",
+                       |          "baz" : "baz"
+                       |        }
+                       |      ]
+                       |    }
+                       |  }
+                       |}
+                       |""".stripMargin)
               .as[JsObject]
 
             val userAnswers = emptyUserAnswers.copy(data = data)
             val result      = userAnswers.removeDocument(FakeSection).get
             result.data mustEqual Json.parse("""
-                |{
-                |  "some" : {
-                |    "example" : {
-                |      "path" : [
-                |        {
-                |          "sequenceNumber" : "1",
-                |          "type" : {
-                |            "type" : "Supporting"
-                |          },
-                |          "removed" : true
-                |        }
-                |      ]
-                |    }
-                |  }
-                |}
-                |""".stripMargin)
+                                               |{
+                                               |  "some" : {
+                                               |    "example" : {
+                                               |      "path" : [
+                                               |        {
+                                               |          "sequenceNumber" : "1",
+                                               |          "type" : {
+                                               |            "type" : "Supporting"
+                                               |          },
+                                               |          "removed" : true
+                                               |        }
+                                               |      ]
+                                               |    }
+                                               |  }
+                                               |}
+                                               |""".stripMargin)
           }
 
           "when sequence number undefined" in {
             val data = Json
               .parse("""
-                  |{
-                  |  "some" : {
-                  |    "example" : {
-                  |      "path" : [
-                  |        {
-                  |          "type" : {
-                  |            "type" : "Supporting",
-                  |            "code" : "N002",
-                  |            "description" : "Certificate of conformity with the European Union marketing standards for fresh fruit and vegetables"
-                  |          },
-                  |          "foo" : "foo",
-                  |          "bar" : "bar",
-                  |          "baz" : "baz"
-                  |        }
-                  |      ]
-                  |    }
-                  |  }
-                  |}
-                  |""".stripMargin)
+                       |{
+                       |  "some" : {
+                       |    "example" : {
+                       |      "path" : [
+                       |        {
+                       |          "type" : {
+                       |            "type" : "Supporting",
+                       |            "code" : "N002",
+                       |            "description" : "Certificate of conformity with the European Union marketing standards for fresh fruit and vegetables"
+                       |          },
+                       |          "foo" : "foo",
+                       |          "bar" : "bar",
+                       |          "baz" : "baz"
+                       |        }
+                       |      ]
+                       |    }
+                       |  }
+                       |}
+                       |""".stripMargin)
               .as[JsObject]
 
             val userAnswers = emptyUserAnswers.copy(data = data)
             val result      = userAnswers.removeDocument(FakeSection).get
             result.data mustEqual Json.parse("""
-                |{
-                |  "some" : {
-                |    "example" : {
-                |      "path" : []
-                |    }
-                |  }
-                |}
-                |""".stripMargin)
+                                               |{
+                                               |  "some" : {
+                                               |    "example" : {
+                                               |      "path" : []
+                                               |    }
+                                               |  }
+                                               |}
+                                               |""".stripMargin)
           }
         }
       }
@@ -559,68 +561,68 @@ class UserAnswersSpec extends SpecBase with AppWithDefaultMockFixtures {
           "when sequence number defined" in {
             val data = Json
               .parse("""
-                  |{
-                  |  "some" : {
-                  |    "example" : {
-                  |      "path" : [
-                  |        {
-                  |          "sequenceNumber" : "1",
-                  |          "identifier" : "1"
-                  |        }
-                  |      ]
-                  |    }
-                  |  }
-                  |}
-                  |""".stripMargin)
+                       |{
+                       |  "some" : {
+                       |    "example" : {
+                       |      "path" : [
+                       |        {
+                       |          "sequenceNumber" : "1",
+                       |          "identifier" : "1"
+                       |        }
+                       |      ]
+                       |    }
+                       |  }
+                       |}
+                       |""".stripMargin)
               .as[JsObject]
 
             val userAnswers = emptyUserAnswers.copy(data = data)
             val result      = userAnswers.removeSeal(FakeSection).get
             result.data mustEqual Json.parse("""
-                |{
-                |  "some" : {
-                |    "example" : {
-                |      "path" : [
-                |        {
-                |          "sequenceNumber" : "1",
-                |          "identifier" : "1",
-                |          "removed" : true
-                |        }
-                |      ]
-                |    }
-                |  }
-                |}
-                |""".stripMargin)
+                                               |{
+                                               |  "some" : {
+                                               |    "example" : {
+                                               |      "path" : [
+                                               |        {
+                                               |          "sequenceNumber" : "1",
+                                               |          "identifier" : "1",
+                                               |          "removed" : true
+                                               |        }
+                                               |      ]
+                                               |    }
+                                               |  }
+                                               |}
+                                               |""".stripMargin)
           }
 
           "when sequence number undefined" in {
             val data = Json
               .parse("""
-                  |{
-                  |  "some" : {
-                  |    "example" : {
-                  |      "path" : [
-                  |        {
-                  |          "identifier" : "1"
-                  |        }
-                  |      ]
-                  |    }
-                  |  }
-                  |}
-                  |""".stripMargin)
+                       |{
+                       |  "some" : {
+                       |    "example" : {
+                       |      "path" : [
+                       |        {
+                       |          "identifier" : "1"
+                       |        }
+                       |      ]
+                       |    }
+                       |  }
+                       |}
+                       |""".stripMargin)
               .as[JsObject]
 
             val userAnswers = emptyUserAnswers.copy(data = data)
             val result      = userAnswers.removeSeal(FakeSection).get
             result.data mustEqual Json.parse("""
-                |{
-                |  "some" : {
-                |    "example" : {
-                |      "path" : []
-                |    }
-                |  }
-                |}
-                |""".stripMargin)
+                                               |{
+                                               |  "some" : {
+                                               |    "example" : {
+                                               |      "path" : []
+                                               |    }
+                                               |  }
+                                               |}
+                                               |""".stripMargin)
           }
         }
       }
@@ -630,71 +632,72 @@ class UserAnswersSpec extends SpecBase with AppWithDefaultMockFixtures {
           "when sequence number defined" in {
             val data = Json
               .parse("""
-                  |{
-                  |  "some" : {
-                  |    "example" : {
-                  |      "path" : [
-                  |        {
-                  |          "sequenceNumber" : "1",
-                  |          "declarationGoodsItemNumber" : 1
-                  |        }
-                  |      ]
-                  |    }
-                  |  }
-                  |}
-                  |""".stripMargin)
+                       |{
+                       |  "some" : {
+                       |    "example" : {
+                       |      "path" : [
+                       |        {
+                       |          "sequenceNumber" : "1",
+                       |          "declarationGoodsItemNumber" : 1
+                       |        }
+                       |      ]
+                       |    }
+                       |  }
+                       |}
+                       |""".stripMargin)
               .as[JsObject]
 
             val userAnswers = emptyUserAnswers.copy(data = data)
             val result      = userAnswers.removeGoodsReference(FakeSection).get
             result.data mustEqual Json.parse("""
-                |{
-                |  "some" : {
-                |    "example" : {
-                |      "path" : [
-                |        {
-                |          "sequenceNumber" : "1",
-                |          "declarationGoodsItemNumber" : 1,
-                |          "removed" : true
-                |        }
-                |      ]
-                |    }
-                |  }
-                |}
-                |""".stripMargin)
+                                               |{
+                                               |  "some" : {
+                                               |    "example" : {
+                                               |      "path" : [
+                                               |        {
+                                               |          "sequenceNumber" : "1",
+                                               |          "declarationGoodsItemNumber" : 1,
+                                               |          "removed" : true
+                                               |        }
+                                               |      ]
+                                               |    }
+                                               |  }
+                                               |}
+                                               |""".stripMargin)
           }
 
           "when sequence number undefined" in {
             val data = Json
               .parse("""
-                  |{
-                  |  "some" : {
-                  |    "example" : {
-                  |      "path" : [
-                  |        {
-                  |          "declarationGoodsItemNumber" : 1
-                  |        }
-                  |      ]
-                  |    }
-                  |  }
-                  |}
-                  |""".stripMargin)
+                       |{
+                       |  "some" : {
+                       |    "example" : {
+                       |      "path" : [
+                       |        {
+                       |          "declarationGoodsItemNumber" : 1
+                       |        }
+                       |      ]
+                       |    }
+                       |  }
+                       |}
+                       |""".stripMargin)
               .as[JsObject]
 
             val userAnswers = emptyUserAnswers.copy(data = data)
             val result      = userAnswers.removeGoodsReference(FakeSection).get
             result.data mustEqual Json.parse("""
-                |{
-                |  "some" : {
-                |    "example" : {
-                |      "path" : []
-                |    }
-                |  }
-                |}
-                |""".stripMargin)
+                                               |{
+                                               |  "some" : {
+                                               |    "example" : {
+                                               |      "path" : []
+                                               |    }
+                                               |  }
+                                               |}
+                                               |""".stripMargin)
           }
         }
       }
     }
   }
+
 }

@@ -200,34 +200,31 @@ class CheckYourAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixture
     }
 
     "goodsUnloadedDate" - {
-      "must return row" in {
+      "must return row" in
+        forAll(arbitrary[LocalDate]) { localDate =>
+          val answers = emptyUserAnswers.setValue(DateGoodsUnloadedPage, localDate)
+          val helper  = new CheckYourAnswersHelper(answers)
+          val result  = helper.goodsUnloadedDate
 
-        forAll(arbitrary[LocalDate]) {
-          localDate =>
-            val answers = emptyUserAnswers.setValue(DateGoodsUnloadedPage, localDate)
-            val helper  = new CheckYourAnswersHelper(answers)
-            val result  = helper.goodsUnloadedDate
-
-            result mustEqual Some(
-              SummaryListRow(
-                key = Key("Goods’ unloaded date".toText),
-                value = Value(localDate.format(cyaDateFormatter).toText),
-                actions = Some(
-                  Actions(
-                    items = List(
-                      ActionItem(
-                        content = "Change".toText,
-                        href = routes.DateGoodsUnloadedController.onPageLoad(arrivalId, CheckMode).url,
-                        visuallyHiddenText = Some("goods’ unloaded date"),
-                        attributes = Map("id" -> "change-goods-unloaded-date")
-                      )
+          result mustEqual Some(
+            SummaryListRow(
+              key = Key("Goods’ unloaded date".toText),
+              value = Value(localDate.format(cyaDateFormatter).toText),
+              actions = Some(
+                Actions(
+                  items = List(
+                    ActionItem(
+                      content = "Change".toText,
+                      href = routes.DateGoodsUnloadedController.onPageLoad(arrivalId, CheckMode).url,
+                      visuallyHiddenText = Some("goods’ unloaded date"),
+                      attributes = Map("id" -> "change-goods-unloaded-date")
                     )
                   )
                 )
               )
             )
+          )
         }
-      }
     }
 
     "anySealsBroken" - {
@@ -357,7 +354,9 @@ class CheckYourAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixture
                   items = List(
                     ActionItem(
                       content = "Change".toText,
-                      href = routes.AddTransitUnloadingPermissionDiscrepanciesYesNoController.onPageLoad(arrivalId, CheckMode).url,
+                      href = routes.AddTransitUnloadingPermissionDiscrepanciesYesNoController
+                        .onPageLoad(arrivalId, CheckMode)
+                        .url,
                       visuallyHiddenText = Some(
                         "if there were any discrepancies between the transit movement and unloading permission"
                       ),
@@ -384,8 +383,11 @@ class CheckYourAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixture
                   items = List(
                     ActionItem(
                       content = "Change".toText,
-                      href = routes.AddTransitUnloadingPermissionDiscrepanciesYesNoController.onPageLoad(arrivalId, CheckMode).url,
-                      visuallyHiddenText = Some("if there were any discrepancies between the transit movement and unloading permission"),
+                      href = routes.AddTransitUnloadingPermissionDiscrepanciesYesNoController
+                        .onPageLoad(arrivalId, CheckMode)
+                        .url,
+                      visuallyHiddenText =
+                        Some("if there were any discrepancies between the transit movement and unloading permission"),
                       attributes = Map("id" -> "change-add-discrepancies")
                     )
                   )
@@ -398,34 +400,31 @@ class CheckYourAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixture
     }
 
     "additionalComment" - {
-      "must return row" in {
+      "must return row" in
+        forAll(Gen.alphaNumStr) { comments =>
+          val answers = emptyUserAnswers.setValue(UnloadingCommentsPage, comments)
+          val helper  = new CheckYourAnswersHelper(answers)
+          val result  = helper.additionalComment
 
-        forAll(Gen.alphaNumStr) {
-          comments =>
-            val answers = emptyUserAnswers.setValue(UnloadingCommentsPage, comments)
-            val helper  = new CheckYourAnswersHelper(answers)
-            val result  = helper.additionalComment
-
-            result mustEqual Some(
-              SummaryListRow(
-                key = Key("Comments".toText),
-                value = Value(s"$comments".toText),
-                actions = Some(
-                  Actions(
-                    items = List(
-                      ActionItem(
-                        content = "Change".toText,
-                        href = routes.UnloadingCommentsController.onPageLoad(arrivalId, CheckMode).url,
-                        visuallyHiddenText = Some("comments"),
-                        attributes = Map("id" -> "change-comment")
-                      )
+          result mustEqual Some(
+            SummaryListRow(
+              key = Key("Comments".toText),
+              value = Value(s"$comments".toText),
+              actions = Some(
+                Actions(
+                  items = List(
+                    ActionItem(
+                      content = "Change".toText,
+                      href = routes.UnloadingCommentsController.onPageLoad(arrivalId, CheckMode).url,
+                      visuallyHiddenText = Some("comments"),
+                      attributes = Map("id" -> "change-comment")
                     )
                   )
                 )
               )
             )
+          )
         }
-      }
     }
 
     "addReportYesNo" - {
@@ -488,12 +487,43 @@ class CheckYourAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixture
 
     "report" - {
       "must return row" - {
-        "when not a revised procedure" in {
+        "when not a revised procedure" in
+          forAll(Gen.alphaNumStr) { report =>
+            val answers = emptyUserAnswers
+              .setValue(NewAuthYesNoPage, false)
+              .setValue(OtherThingsToReportPage, report)
 
-          forAll(Gen.alphaNumStr) {
-            report =>
+            val helper = new CheckYourAnswersHelper(answers)
+            val result = helper.report
+
+            result mustEqual Some(
+              SummaryListRow(
+                key = Key("What do you want to report?".toText),
+                value = Value(s"$report".toText),
+                actions = Some(
+                  Actions(
+                    items = List(
+                      ActionItem(
+                        content = "Change".toText,
+                        href = routes.OtherThingsToReportController.onPageLoad(arrivalId, CheckMode).url,
+                        visuallyHiddenText = Some("what you want to report"),
+                        attributes = Map("id" -> "change-report")
+                      )
+                    )
+                  )
+                )
+              )
+            )
+          }
+
+        "when a revised procedure" - {
+          "and seal replaced" in
+            forAll(Gen.alphaNumStr) { report =>
               val answers = emptyUserAnswers
-                .setValue(NewAuthYesNoPage, false)
+                .setValue(NewAuthYesNoPage, true)
+                .setValue(RevisedUnloadingProcedureConditionsYesNoPage, true)
+                .setValue(GoodsTooLargeForContainerYesNoPage, false)
+                .setValue(SealsReplacedByCustomsAuthorityYesNoPage, true)
                 .setValue(OtherThingsToReportPage, report)
 
               val helper = new CheckYourAnswersHelper(answers)
@@ -501,7 +531,7 @@ class CheckYourAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixture
 
               result mustEqual Some(
                 SummaryListRow(
-                  key = Key("What do you want to report?".toText),
+                  key = Key("Identification number for replacement external seal".toText),
                   value = Value(s"$report".toText),
                   actions = Some(
                     Actions(
@@ -509,7 +539,7 @@ class CheckYourAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixture
                         ActionItem(
                           content = "Change".toText,
                           href = routes.OtherThingsToReportController.onPageLoad(arrivalId, CheckMode).url,
-                          visuallyHiddenText = Some("what you want to report"),
+                          visuallyHiddenText = Some("identification number for replacement external seal"),
                           attributes = Map("id" -> "change-report")
                         )
                       )
@@ -517,79 +547,39 @@ class CheckYourAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixture
                   )
                 )
               )
-          }
-        }
+            }
 
-        "when a revised procedure" - {
-          "and seal replaced" in {
+          "and seal not replaced" in
+            forAll(Gen.alphaNumStr) { report =>
+              val answers = emptyUserAnswers
+                .setValue(NewAuthYesNoPage, true)
+                .setValue(RevisedUnloadingProcedureConditionsYesNoPage, true)
+                .setValue(GoodsTooLargeForContainerYesNoPage, false)
+                .setValue(SealsReplacedByCustomsAuthorityYesNoPage, false)
+                .setValue(OtherThingsToReportPage, report)
 
-            forAll(Gen.alphaNumStr) {
-              report =>
-                val answers = emptyUserAnswers
-                  .setValue(NewAuthYesNoPage, true)
-                  .setValue(RevisedUnloadingProcedureConditionsYesNoPage, true)
-                  .setValue(GoodsTooLargeForContainerYesNoPage, false)
-                  .setValue(SealsReplacedByCustomsAuthorityYesNoPage, true)
-                  .setValue(OtherThingsToReportPage, report)
+              val helper = new CheckYourAnswersHelper(answers)
+              val result = helper.report
 
-                val helper = new CheckYourAnswersHelper(answers)
-                val result = helper.report
-
-                result mustEqual Some(
-                  SummaryListRow(
-                    key = Key("Identification number for replacement external seal".toText),
-                    value = Value(s"$report".toText),
-                    actions = Some(
-                      Actions(
-                        items = List(
-                          ActionItem(
-                            content = "Change".toText,
-                            href = routes.OtherThingsToReportController.onPageLoad(arrivalId, CheckMode).url,
-                            visuallyHiddenText = Some("identification number for replacement external seal"),
-                            attributes = Map("id" -> "change-report")
-                          )
+              result mustEqual Some(
+                SummaryListRow(
+                  key = Key("Identification number for external seal".toText),
+                  value = Value(s"$report".toText),
+                  actions = Some(
+                    Actions(
+                      items = List(
+                        ActionItem(
+                          content = "Change".toText,
+                          href = routes.OtherThingsToReportController.onPageLoad(arrivalId, CheckMode).url,
+                          visuallyHiddenText = Some("identification number for external seal"),
+                          attributes = Map("id" -> "change-report")
                         )
                       )
                     )
                   )
                 )
+              )
             }
-          }
-
-          "and seal not replaced" in {
-
-            forAll(Gen.alphaNumStr) {
-              report =>
-                val answers = emptyUserAnswers
-                  .setValue(NewAuthYesNoPage, true)
-                  .setValue(RevisedUnloadingProcedureConditionsYesNoPage, true)
-                  .setValue(GoodsTooLargeForContainerYesNoPage, false)
-                  .setValue(SealsReplacedByCustomsAuthorityYesNoPage, false)
-                  .setValue(OtherThingsToReportPage, report)
-
-                val helper = new CheckYourAnswersHelper(answers)
-                val result = helper.report
-
-                result mustEqual Some(
-                  SummaryListRow(
-                    key = Key("Identification number for external seal".toText),
-                    value = Value(s"$report".toText),
-                    actions = Some(
-                      Actions(
-                        items = List(
-                          ActionItem(
-                            content = "Change".toText,
-                            href = routes.OtherThingsToReportController.onPageLoad(arrivalId, CheckMode).url,
-                            visuallyHiddenText = Some("identification number for external seal"),
-                            attributes = Map("id" -> "change-report")
-                          )
-                        )
-                      )
-                    )
-                  )
-                )
-            }
-          }
         }
       }
 
@@ -624,8 +614,10 @@ class CheckYourAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixture
                   items = List(
                     ActionItem(
                       content = "Change".toText,
-                      href = routes.RevisedUnloadingProcedureConditionsYesNoController.onPageLoad(arrivalId, CheckMode).url,
-                      visuallyHiddenText = Some("if the movement meets the conditions for using the revised unloading procedure"),
+                      href =
+                        routes.RevisedUnloadingProcedureConditionsYesNoController.onPageLoad(arrivalId, CheckMode).url,
+                      visuallyHiddenText =
+                        Some("if the movement meets the conditions for using the revised unloading procedure"),
                       attributes = Map("id" -> "change-revised-unloading-procedure-conditions-yes-no")
                     )
                   )
@@ -649,8 +641,10 @@ class CheckYourAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixture
                   items = List(
                     ActionItem(
                       content = "Change".toText,
-                      href = routes.RevisedUnloadingProcedureConditionsYesNoController.onPageLoad(arrivalId, CheckMode).url,
-                      visuallyHiddenText = Some("if the movement meets the conditions for using the revised unloading procedure"),
+                      href =
+                        routes.RevisedUnloadingProcedureConditionsYesNoController.onPageLoad(arrivalId, CheckMode).url,
+                      visuallyHiddenText =
+                        Some("if the movement meets the conditions for using the revised unloading procedure"),
                       attributes = Map("id" -> "change-revised-unloading-procedure-conditions-yes-no")
                     )
                   )
@@ -662,4 +656,5 @@ class CheckYourAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixture
       }
     }
   }
+
 }

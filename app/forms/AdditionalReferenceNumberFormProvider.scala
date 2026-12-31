@@ -30,7 +30,10 @@ class AdditionalReferenceNumberFormProvider @Inject extends Mappings {
         .verifying(
           forms.StopOnFirstFail[String](
             regexp(UnloadingRemarksRequest.stringFieldRegexComma, "additionalReferenceNumber.index.error.characters"),
-            maxLength(UnloadingRemarksRequest.additionalReferenceNumberMaximumLength, "additionalReferenceNumber.index.error.length")
+            maxLength(
+              UnloadingRemarksRequest.additionalReferenceNumberMaximumLength,
+              "additionalReferenceNumber.index.error.length"
+            )
           )
         )
     )

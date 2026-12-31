@@ -37,11 +37,14 @@ object OtherThingsToReport {
           case Some(false) =>
             "otherThingsToReport.newAuth"
           case None =>
-            throw new Exception(s"[${userAnswers.id}] - Couldn't determine value because SealsReplacedByCustomsAuthorityYesNoPage is unpopulated")
+            throw new Exception(
+              s"[${userAnswers.id}] - Couldn't determine value because SealsReplacedByCustomsAuthorityYesNoPage is unpopulated"
+            )
         }
       case Unrevised | _: CannotUseRevised =>
         "otherThingsToReport.oldAuth"
     }
     OtherThingsToReport(prefix)
   }
+
 }

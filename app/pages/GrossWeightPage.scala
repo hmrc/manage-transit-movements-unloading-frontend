@@ -28,4 +28,5 @@ case object GrossWeightPage extends DiscrepancyQuestionPage[BigDecimal, Option[C
 
   override def valueInIE043(ie043: Option[ConsignmentType05], sequenceNumber: Option[BigInt]): Option[BigDecimal] =
     ie043.flatMap(_.grossMass)
+
 }

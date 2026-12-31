@@ -30,68 +30,61 @@ class DocumentTypeSpec extends SpecBase with ScalaCheckPropertyChecks with Gener
 
   "DocumentType" - {
 
-    "must serialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val value = DocumentType(DocType.Previous, code, description)
-          Json.toJson(value) mustEqual Json.parse(s"""
-              |{
-              |  "type": "Previous",
-              |  "code": "$code",
-              |  "description": "$description"
-              |}
-              |""".stripMargin)
+    "must serialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val value = DocumentType(DocType.Previous, code, description)
+        Json.toJson(value) mustEqual Json.parse(s"""
+                                                   |{
+                                                   |  "type": "Previous",
+                                                   |  "code": "$code",
+                                                   |  "description": "$description"
+                                                   |}
+                                                   |""".stripMargin)
       }
-    }
 
     "must deserialise" - {
-      "when reading from mongo" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (code, description) =>
-            val value = DocumentType(DocType.Support, code, description)
-            Json
-              .parse(s"""
-                   |{
-                   |  "type": "Supporting",
-                   |  "code": "$code",
-                   |  "description": "$description"
-                   |}
-                   |""".stripMargin)
-              .as[DocumentType] mustEqual value
+      "when reading from mongo" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+          val value = DocumentType(DocType.Support, code, description)
+          Json
+            .parse(s"""
+                      |{
+                      |  "type": "Supporting",
+                      |  "code": "$code",
+                      |  "description": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[DocumentType] mustEqual value
         }
-      }
 
-      "when reading from reference data" in {
-
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (code, description) =>
-            val value = DocumentType(DocType.Previous, code, description)
-            Json
-              .parse(s"""
-                         |{
-                         |  "type": "Previous",
-                         |  "key": "$code",
-                         |  "value": "$description"
-                         |}
-                         |""".stripMargin)
-              .as[DocumentType](DocumentType.reads(DocType.Previous)) mustEqual value
+      "when reading from reference data" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+          val value = DocumentType(DocType.Previous, code, description)
+          Json
+            .parse(s"""
+                      |{
+                      |  "type": "Previous",
+                      |  "key": "$code",
+                      |  "value": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[DocumentType](DocumentType.reads(DocType.Previous)) mustEqual value
         }
-      }
     }
 
-    "must convert to select item" in {
-      forAll(arbitrary[DocumentType], arbitrary[Boolean]) {
-        (value, selected) =>
-          value.toSelectItem(selected) mustEqual SelectItem(Some(value.code), s"${value.`type`.display} - (${value.code}) ${value.description}", selected)
+    "must convert to select item" in
+      forAll(arbitrary[DocumentType], arbitrary[Boolean]) { (value, selected) =>
+        value.toSelectItem(selected) mustEqual SelectItem(
+          Some(value.code),
+          s"${value.`type`.display} - (${value.code}) ${value.description}",
+          selected
+        )
       }
-    }
 
-    "must format as string" in {
-      forAll(arbitrary[DocumentType]) {
-        value =>
-          value.toString mustEqual s"${value.`type`.display} - (${value.code}) ${value.description}"
+    "must format as string" in
+      forAll(arbitrary[DocumentType]) { value =>
+        value.toString mustEqual s"${value.`type`.display} - (${value.code}) ${value.description}"
       }
-    }
 
     "must order" in {
       val value1 = DocumentType(DocType.Support, "RS", "Serbia")

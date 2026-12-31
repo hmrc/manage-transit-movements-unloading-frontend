@@ -20,7 +20,10 @@ import controllers.houseConsignment.index.additionalReference.routes
 import models.CheckMode
 import models.reference.AdditionalReferenceType
 import org.scalacheck.Arbitrary.arbitrary
-import pages.houseConsignment.index.additionalReference.{HouseConsignmentAdditionalReferenceNumberPage, HouseConsignmentAdditionalReferenceTypePage}
+import pages.houseConsignment.index.additionalReference.{
+  HouseConsignmentAdditionalReferenceNumberPage,
+  HouseConsignmentAdditionalReferenceTypePage
+}
 import utils.answersHelpers.AnswersHelperSpecBase
 
 class HouseConsignmentAdditionalReferencesAnswersHelperSpec extends AnswersHelperSpecBase {
@@ -37,23 +40,23 @@ class HouseConsignmentAdditionalReferencesAnswersHelperSpec extends AnswersHelpe
         }
       }
 
-      "must return Some(Row)" in {
-        forAll(arbitrary[AdditionalReferenceType]) {
-          value =>
-            val answers = emptyUserAnswers.setValue(page, value)
+      "must return Some(Row)" in
+        forAll(arbitrary[AdditionalReferenceType]) { value =>
+          val answers = emptyUserAnswers.setValue(page, value)
 
-            val helper = new HouseConsignmentAdditionalReferencesAnswersHelper(answers, hcIndex, index)
-            val result = helper.referenceType.value
+          val helper = new HouseConsignmentAdditionalReferencesAnswersHelper(answers, hcIndex, index)
+          val result = helper.referenceType.value
 
-            result.key.value mustEqual "Type"
-            result.value.value mustEqual value.toString
-            val action = result.actions.value.items.head
-            action.content.value mustEqual "Change"
-            action.href mustEqual routes.AdditionalReferenceTypeController.onPageLoad(arrivalId, CheckMode, CheckMode, hcIndex, index).url
-            action.visuallyHiddenText.value mustEqual "type for additional reference 1"
-            action.id mustEqual "change-additional-reference-type-1"
+          result.key.value mustEqual "Type"
+          result.value.value mustEqual value.toString
+          val action = result.actions.value.items.head
+          action.content.value mustEqual "Change"
+          action.href mustEqual routes.AdditionalReferenceTypeController
+            .onPageLoad(arrivalId, CheckMode, CheckMode, hcIndex, index)
+            .url
+          action.visuallyHiddenText.value mustEqual "type for additional reference 1"
+          action.id mustEqual "change-additional-reference-type-1"
         }
-      }
     }
 
     "referenceNumber" - {
@@ -66,23 +69,24 @@ class HouseConsignmentAdditionalReferencesAnswersHelperSpec extends AnswersHelpe
         }
       }
 
-      "must return Some(Row)" in {
-        forAll(nonEmptyString) {
-          value =>
-            val answers = emptyUserAnswers.setValue(page, value)
+      "must return Some(Row)" in
+        forAll(nonEmptyString) { value =>
+          val answers = emptyUserAnswers.setValue(page, value)
 
-            val helper = new HouseConsignmentAdditionalReferencesAnswersHelper(answers, hcIndex, index)
-            val result = helper.referenceNumber.value
+          val helper = new HouseConsignmentAdditionalReferencesAnswersHelper(answers, hcIndex, index)
+          val result = helper.referenceNumber.value
 
-            result.key.value mustEqual "Reference number"
-            result.value.value mustEqual value
-            val action = result.actions.value.items.head
-            action.content.value mustEqual "Change"
-            action.href mustEqual routes.AdditionalReferenceNumberController.onPageLoad(arrivalId, CheckMode, CheckMode, hcIndex, index).url
-            action.visuallyHiddenText.value mustEqual "reference number for additional reference 1"
-            action.id mustEqual "change-additional-reference-number-1"
+          result.key.value mustEqual "Reference number"
+          result.value.value mustEqual value
+          val action = result.actions.value.items.head
+          action.content.value mustEqual "Change"
+          action.href mustEqual routes.AdditionalReferenceNumberController
+            .onPageLoad(arrivalId, CheckMode, CheckMode, hcIndex, index)
+            .url
+          action.visuallyHiddenText.value mustEqual "reference number for additional reference 1"
+          action.id mustEqual "change-additional-reference-number-1"
         }
-      }
     }
   }
+
 }

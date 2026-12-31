@@ -40,7 +40,10 @@ class TransportEquipmentNavigatorSpec extends SpecBase with ScalaCheckPropertyCh
 
           navigator
             .nextPage(AddContainerIdentificationNumberYesNoPage(equipmentIndex), mode, userAnswers)
-            .mustEqual(controllers.transportEquipment.index.routes.ContainerIdentificationNumberController.onPageLoad(arrivalId, equipmentIndex, mode))
+            .mustEqual(
+              controllers.transportEquipment.index.routes.ContainerIdentificationNumberController
+                .onPageLoad(arrivalId, equipmentIndex, mode)
+            )
 
         }
 
@@ -49,7 +52,10 @@ class TransportEquipmentNavigatorSpec extends SpecBase with ScalaCheckPropertyCh
 
           navigator
             .nextPage(AddContainerIdentificationNumberYesNoPage(equipmentIndex), mode, userAnswers)
-            .mustEqual(controllers.transportEquipment.index.routes.AddSealYesNoController.onPageLoad(arrivalId, equipmentIndex, mode))
+            .mustEqual(
+              controllers.transportEquipment.index.routes.AddSealYesNoController
+                .onPageLoad(arrivalId, equipmentIndex, mode)
+            )
 
         }
       }
@@ -59,7 +65,10 @@ class TransportEquipmentNavigatorSpec extends SpecBase with ScalaCheckPropertyCh
 
         navigator
           .nextPage(ContainerIdentificationNumberPage(equipmentIndex), mode, userAnswers)
-          .mustEqual(controllers.transportEquipment.index.routes.AddSealYesNoController.onPageLoad(arrivalId, equipmentIndex, mode))
+          .mustEqual(
+            controllers.transportEquipment.index.routes.AddSealYesNoController
+              .onPageLoad(arrivalId, equipmentIndex, mode)
+          )
 
       }
 
@@ -82,7 +91,10 @@ class TransportEquipmentNavigatorSpec extends SpecBase with ScalaCheckPropertyCh
           val userAnswers = emptyUserAnswers.setValue(AddSealYesNoPage(equipmentIndex), false)
           navigator
             .nextPage(AddSealYesNoPage(equipmentIndex), mode, userAnswers)
-            .mustEqual(controllers.transportEquipment.index.routes.ApplyAnItemYesNoController.onPageLoad(arrivalId, equipmentIndex, mode))
+            .mustEqual(
+              controllers.transportEquipment.index.routes.ApplyAnItemYesNoController
+                .onPageLoad(arrivalId, equipmentIndex, mode)
+            )
         }
       }
 
@@ -93,7 +105,10 @@ class TransportEquipmentNavigatorSpec extends SpecBase with ScalaCheckPropertyCh
 
           navigator
             .nextPage(ApplyAnItemYesNoPage(equipmentIndex), mode, userAnswers)
-            .mustEqual(controllers.transportEquipment.index.routes.GoodsReferenceController.onPageLoad(arrivalId, equipmentIndex, itemIndex, mode, NormalMode))
+            .mustEqual(
+              controllers.transportEquipment.index.routes.GoodsReferenceController
+                .onPageLoad(arrivalId, equipmentIndex, itemIndex, mode, NormalMode)
+            )
 
         }
 
@@ -129,7 +144,10 @@ class TransportEquipmentNavigatorSpec extends SpecBase with ScalaCheckPropertyCh
 
           navigator
             .nextPage(ApplyAnItemYesNoPage(equipmentIndex), mode, userAnswers)
-            .mustEqual(controllers.transportEquipment.index.routes.GoodsReferenceController.onPageLoad(arrivalId, equipmentIndex, itemIndex, mode, NormalMode))
+            .mustEqual(
+              controllers.transportEquipment.index.routes.GoodsReferenceController
+                .onPageLoad(arrivalId, equipmentIndex, itemIndex, mode, NormalMode)
+            )
 
         }
 
@@ -144,4 +162,5 @@ class TransportEquipmentNavigatorSpec extends SpecBase with ScalaCheckPropertyCh
       }
     }
   }
+
 }

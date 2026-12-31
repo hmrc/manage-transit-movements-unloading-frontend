@@ -31,18 +31,19 @@ package object submission {
   implicit class RichJsPath(value: JsPath) {
 
     def readNullableSafe[T](implicit reads: Reads[T]): Reads[Option[T]] =
-      value.readNullable[T] orElse Reads.pure(None)
+      value.readNullable[T].orElse(Reads.pure(None))
 
     def readSafe[T](implicit reads: Reads[Option[T]]): Reads[Option[T]] =
-      value.read[Option[T]] orElse Reads.pure(None)
+      value.read[Option[T]].orElse(Reads.pure(None))
 
     /** @param pathNodes
       *   number of path nodes to take from the right
       * @return
       *   the rightmost path nodes
       *
-      * Examples: <blockquote> <pre> (JsPath \ "foo" \ "bar" \ "baz").take(1) returns JsPath \ "baz" (JsPath \ "foo" \ "bar" \ "baz").take(2) returns JsPath \
-      * "bar" \ "baz" (JsPath \ "foo" \ "bar" \ "baz").take(3) returns JsPath \ "foo" \ "bar" \ "baz" </pre> </blockquote>
+      * Examples: <blockquote> <pre> (JsPath \ "foo" \ "bar" \ "baz").take(1) returns JsPath \ "baz" (JsPath \ "foo" \
+      * "bar" \ "baz").take(2) returns JsPath \ "bar" \ "baz" (JsPath \ "foo" \ "bar" \ "baz").take(3) returns JsPath \
+      * "foo" \ "bar" \ "baz" </pre> </blockquote>
       */
     def take(pathNodes: Int): JsPath =
       JsPath(value.path.takeRight(pathNodes))

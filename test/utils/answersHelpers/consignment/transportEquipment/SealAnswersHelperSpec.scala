@@ -35,27 +35,26 @@ class SealAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(Gen.alphaNumStr) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(Gen.alphaNumStr) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new SealAnswersHelper(answers, equipmentIndex, sealIndex)
-              val result = helper.transportEquipmentSeal.value
+            val helper = new SealAnswersHelper(answers, equipmentIndex, sealIndex)
+            val result = helper.transportEquipmentSeal.value
 
-              result.key.value mustEqual "Seal 1"
-              result.value.value mustEqual value
-              val action = result.actions.value.items.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual
-                controllers.transportEquipment.index.seals.routes.SealIdentificationNumberController
-                  .onPageLoad(arrivalId, CheckMode, CheckMode, equipmentIndex, sealIndex)
-                  .url
-              action.visuallyHiddenText.value mustEqual "seal 1 for transport equipment 1"
-              action.id mustEqual "change-seal-details-1-1"
+            result.key.value mustEqual "Seal 1"
+            result.value.value mustEqual value
+            val action = result.actions.value.items.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual
+              controllers.transportEquipment.index.seals.routes.SealIdentificationNumberController
+                .onPageLoad(arrivalId, CheckMode, CheckMode, equipmentIndex, sealIndex)
+                .url
+            action.visuallyHiddenText.value mustEqual "seal 1 for transport equipment 1"
+            action.id mustEqual "change-seal-details-1-1"
           }
-        }
       }
     }
   }
+
 }

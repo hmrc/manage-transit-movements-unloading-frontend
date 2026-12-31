@@ -23,7 +23,11 @@ import org.scalacheck.Arbitrary.arbitrary
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import viewModels.houseConsignment.index.items.CustomsUnionAndStatisticsCodeViewModel.CustomsUnionAndStatisticsCodeViewModelProvider
 
-class CustomsUnionAndStatisticsCodeViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class CustomsUnionAndStatisticsCodeViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val houseConsignmentMode = arbitrary[Mode].sample.value
 
@@ -47,4 +51,5 @@ class CustomsUnionAndStatisticsCodeViewModelSpec extends SpecBase with AppWithDe
       result.requiredError mustEqual "Enter the new Customs Union and Statistics (CUS) code for item 2 in house consignment 1"
     }
   }
+
 }

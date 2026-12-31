@@ -28,58 +28,47 @@ class TransportMeansIdentificationSpec extends SpecBase with ScalaCheckPropertyC
 
   "TransportMeansIdentification" - {
 
-    "must serialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val value = TransportMeansIdentification(code, description)
-          Json.toJson(value) mustEqual Json.parse(s"""
-              |{
-              |  "type": "$code",
-              |  "description": "$description"
-              |}
-              |""".stripMargin)
+    "must serialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val value = TransportMeansIdentification(code, description)
+        Json.toJson(value) mustEqual Json.parse(s"""
+                                                   |{
+                                                   |  "type": "$code",
+                                                   |  "description": "$description"
+                                                   |}
+                                                   |""".stripMargin)
       }
-    }
 
     "must deserialise" - {
-      "when reading from mongo" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (code, description) =>
-            val value = TransportMeansIdentification(code, description)
-            Json
-              .parse(s"""
-                   |{
-                   |  "type": "$code",
-                   |  "description": "$description"
-                   |}
-                   |""".stripMargin)
-              .as[TransportMeansIdentification] mustEqual value
+      "when reading from mongo" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+          val value = TransportMeansIdentification(code, description)
+          Json
+            .parse(s"""
+                      |{
+                      |  "type": "$code",
+                      |  "description": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[TransportMeansIdentification] mustEqual value
         }
-      }
 
-      "when reading from reference data" in {
-
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (code, description) =>
-            val value = TransportMeansIdentification(code, description)
-            Json
-              .parse(s"""
-                         |{
-                         |  "key": "$code",
-                         |  "value": "$description"
-                         |}
-                         |""".stripMargin)
-              .as[TransportMeansIdentification](TransportMeansIdentification.reads) mustEqual value
+      "when reading from reference data" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+          val value = TransportMeansIdentification(code, description)
+          Json
+            .parse(s"""
+                      |{
+                      |  "key": "$code",
+                      |  "value": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[TransportMeansIdentification](TransportMeansIdentification.reads) mustEqual value
         }
-      }
     }
 
-    "must format as string" in {
-      forAll(arbitrary[TransportMeansIdentification]) {
-        value =>
-          value.toString mustEqual value.description
-      }
-    }
+    "must format as string" in
+      forAll(arbitrary[TransportMeansIdentification])(value => value.toString mustEqual value.description)
 
     "must order" in {
       val value1 = TransportMeansIdentification("RS", "Serbia")

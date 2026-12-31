@@ -25,21 +25,23 @@ import views.html.DoYouHaveAnythingElseToReportYesNoView
 class DoYouHaveAnythingElseToReportYesNoViewSpec extends YesNoViewBehaviours {
 
   override def applyView(form: Form[Boolean]): HtmlFormat.Appendable =
-    injector.instanceOf[DoYouHaveAnythingElseToReportYesNoView].apply(form, mrn, arrivalId, NormalMode)(fakeRequest, messages)
+    injector
+      .instanceOf[DoYouHaveAnythingElseToReportYesNoView]
+      .apply(form, mrn, arrivalId, NormalMode)(fakeRequest, messages)
 
   override val prefix: String = "doYouHaveAnythingElseToReportYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This can be anything else you want to tell us about the transit movement.")
+  behave.like(pageWithContent("p", "This can be anything else you want to tell us about the transit movement."))
 
-  behave like pageWithHint("Adding further comments is optional.")
+  behave.like(pageWithHint("Adding further comments is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 }

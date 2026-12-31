@@ -44,7 +44,9 @@ class NetWeightControllerSpec extends SpecBase with AppWithDefaultMockFixtures w
   private val characterCount = notTooBigPositiveNumbers.sample.value
 
   private val formProvider = new WeightFormProvider()
-  private val form         = formProvider("netWeight", viewModel.requiredError, decimalPlace, characterCount, isZeroAllowed = false)
+
+  private val form =
+    formProvider("netWeight", viewModel.requiredError, decimalPlace, characterCount, isZeroAllowed = false)
 
   private val houseConsignmentMode = NormalMode
   private val itemMode             = NormalMode
@@ -58,7 +60,8 @@ class NetWeightControllerSpec extends SpecBase with AppWithDefaultMockFixtures w
     super
       .guiceApplicationBuilder()
       .overrides(
-        bind[HouseConsignmentItemNavigatorProvider].toProvider(classOf[FakeHouseConsignmentItemNavigatorProviderProvider]),
+        bind[HouseConsignmentItemNavigatorProvider]
+          .toProvider(classOf[FakeHouseConsignmentItemNavigatorProviderProvider]),
         bind(classOf[NetWeightViewModelProvider]).toInstance(mockViewModelProvider)
       )
 
@@ -105,7 +108,7 @@ class NetWeightControllerSpec extends SpecBase with AppWithDefaultMockFixtures w
     }
 
     "must redirect to the next page when valid data is submitted" in {
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       setExistingUserAnswers(emptyUserAnswers)
 
@@ -187,8 +190,11 @@ class NetWeightControllerSpec extends SpecBase with AppWithDefaultMockFixtures w
 
       status(result) mustEqual SEE_OTHER
 
-      redirectLocation(result).value mustEqual controllers.routes.CannotSendUnloadingRemarksController.onPageLoad(arrivalId).url
+      redirectLocation(result).value mustEqual controllers.routes.CannotSendUnloadingRemarksController
+        .onPageLoad(arrivalId)
+        .url
 
     }
   }
+
 }

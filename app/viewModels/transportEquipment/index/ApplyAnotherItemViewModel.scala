@@ -27,11 +27,11 @@ import play.api.mvc.Call
 import viewModels.{AddAnotherViewModel, ListItem}
 
 case class ApplyAnotherItemViewModel(
-  listItems: Seq[ListItem],
-  onSubmitCall: Call,
-  equipmentIndex: Index,
-  isNumberItemsZero: Boolean,
-  nextIndex: Index
+    listItems: Seq[ListItem],
+    onSubmitCall: Call,
+    equipmentIndex: Index,
+    isNumberItemsZero: Boolean,
+    nextIndex: Index
 ) extends AddAnotherViewModel {
   override val prefix: String = "transport.equipment.applyAnotherItem"
 
@@ -61,27 +61,27 @@ object ApplyAnotherItemViewModel {
 
     // scalastyle:off method.length
     def apply(
-      userAnswers: UserAnswers,
-      arrivalId: ArrivalId,
-      equipmentMode: Mode,
-      equipmentIndex: Index,
-      availableGoodsReferences: Seq[GoodsReference]
+        userAnswers: UserAnswers,
+        arrivalId: ArrivalId,
+        equipmentMode: Mode,
+        equipmentIndex: Index,
+        availableGoodsReferences: Seq[GoodsReference]
     )(implicit messages: Messages): ApplyAnotherItemViewModel = {
       val array = userAnswers.get(ItemsSection(equipmentIndex))
 
       val listItems = array
-        .flatMapWithIndex {
-          case (_, itemIndex) =>
-            userAnswers.get(ItemPage(equipmentIndex, itemIndex)).map {
-              declarationGoodsItemNumber =>
-                ListItem(
-                  name = messages("transport.item.prefix", declarationGoodsItemNumber.toString),
-                  changeUrl = None,
-                  removeUrl = Some(
-                    routes.RemoveGoodsReferenceYesNoController.onPageLoad(arrivalId, equipmentIndex, itemIndex, equipmentMode).url
-                  )
-                )
-            }
+        .flatMapWithIndex { case (_, itemIndex) =>
+          userAnswers.get(ItemPage(equipmentIndex, itemIndex)).map { declarationGoodsItemNumber =>
+            ListItem(
+              name = messages("transport.item.prefix", declarationGoodsItemNumber.toString),
+              changeUrl = None,
+              removeUrl = Some(
+                routes.RemoveGoodsReferenceYesNoController
+                  .onPageLoad(arrivalId, equipmentIndex, itemIndex, equipmentMode)
+                  .url
+              )
+            )
+          }
         }
 
       new ApplyAnotherItemViewModel(
@@ -93,5 +93,7 @@ object ApplyAnotherItemViewModel {
       )
     }
     // scalastyle:on method.length
+
   }
+
 }

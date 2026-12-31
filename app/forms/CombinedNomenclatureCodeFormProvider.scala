@@ -37,4 +37,5 @@ class CombinedNomenclatureCodeFormProvider @Inject() extends Mappings {
         )
     )
   }
+
 }

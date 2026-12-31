@@ -30,7 +30,7 @@ class RevisedUnloadingProcedureConditionsYesNoPageSpec extends PageBehaviours {
     beRemovable[Boolean](RevisedUnloadingProcedureConditionsYesNoPage)
 
     "cleanup" - {
-      "must cleanup when no selected" in {
+      "must cleanup when no selected" in
         forAll(arbitrary[Boolean], arbitrary[Boolean], arbitrary[Boolean], nonEmptyString) {
           (goodsTooLarge, anyDiscrepancies, sealsReplaced, otherThingsToReport) =>
             val userAnswers = emptyUserAnswers
@@ -46,9 +46,8 @@ class RevisedUnloadingProcedureConditionsYesNoPageSpec extends PageBehaviours {
             result.get(SealsReplacedByCustomsAuthorityYesNoPage) must not be defined
             result.get(OtherThingsToReportPage) must not be defined
         }
-      }
 
-      "must not cleanup when yes selected" in {
+      "must not cleanup when yes selected" in
         forAll(arbitrary[Boolean], arbitrary[Boolean], arbitrary[Boolean], nonEmptyString) {
           (goodsTooLarge, anyDiscrepancies, sealsReplaced, otherThingsToReport) =>
             val userAnswers = emptyUserAnswers
@@ -64,7 +63,7 @@ class RevisedUnloadingProcedureConditionsYesNoPageSpec extends PageBehaviours {
             result.get(SealsReplacedByCustomsAuthorityYesNoPage) mustBe defined
             result.get(OtherThingsToReportPage) mustBe defined
         }
-      }
     }
   }
+
 }

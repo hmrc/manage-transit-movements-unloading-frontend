@@ -31,17 +31,17 @@ class AddAdditionalReferenceYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "houseConsignment.index.additionalReference.addAdditionalReferenceYesNo"
 
-  behave like pageWithTitle(hcIndex)
+  behave.like(pageWithTitle(hcIndex))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading(hcIndex)
+  behave.like(pageWithHeading(hcIndex))
 
-  behave like pageWithHint("Adding an additional reference is optional.")
+  behave.like(pageWithHint("Adding an additional reference is optional."))
 
-  behave like pageWithRadioItems(args = Seq(hcIndex.display))
+  behave.like(pageWithRadioItems(args = Seq(hcIndex.display)))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

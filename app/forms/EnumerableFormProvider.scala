@@ -29,6 +29,9 @@ class EnumerableFormProvider @Inject() extends Mappings {
       "value" -> enumerable[T](s"$prefix.$mode.error.required", args = args)
     )
 
-  def apply[T <: Radioable[T]](mode: Mode, prefix: String, values: Seq[T], args: Any*)(implicit et: Seq[T] => Enumerable[T]): Form[T] =
+  def apply[T <: Radioable[T]](mode: Mode, prefix: String, values: Seq[T], args: Any*)(
+      implicit et: Seq[T] => Enumerable[T]
+  ): Form[T] =
     apply(mode, prefix, args)(et(values))
+
 }

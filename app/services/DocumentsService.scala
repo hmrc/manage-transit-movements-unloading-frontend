@@ -24,13 +24,13 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class DocumentsService @Inject() (
-  referenceDataService: ReferenceDataService
+    referenceDataService: ReferenceDataService
 )(implicit ec: ExecutionContext) {
 
   def getDocumentList(
-    userAnswers: UserAnswers,
-    documentIndex: Index,
-    mode: Mode
+      userAnswers: UserAnswers,
+      documentIndex: Index,
+      mode: Mode
   )(implicit hc: HeaderCarrier): Future[SelectableList[DocumentType]] = {
     import pages.documents.TypePage
 
@@ -48,11 +48,11 @@ class DocumentsService @Inject() (
   }
 
   def getDocumentList(
-    userAnswers: UserAnswers,
-    houseConsignmentIndex: Index,
-    itemIndex: Index,
-    documentIndex: Index,
-    mode: Mode
+      userAnswers: UserAnswers,
+      houseConsignmentIndex: Index,
+      itemIndex: Index,
+      documentIndex: Index,
+      mode: Mode
   )(implicit hc: HeaderCarrier): Future[SelectableList[DocumentType]] = {
     import pages.houseConsignment.index.items.document.TypePage
 
@@ -70,10 +70,10 @@ class DocumentsService @Inject() (
   }
 
   def getDocumentList(
-    userAnswers: UserAnswers,
-    houseConsignmentIndex: Index,
-    documentIndex: Index,
-    mode: Mode
+      userAnswers: UserAnswers,
+      houseConsignmentIndex: Index,
+      documentIndex: Index,
+      mode: Mode
   )(implicit hc: HeaderCarrier): Future[SelectableList[DocumentType]] = {
     import pages.houseConsignment.index.documents.TypePage
 
@@ -89,4 +89,5 @@ class DocumentsService @Inject() (
 
     documentsF.map(SelectableList(_))
   }
+
 }

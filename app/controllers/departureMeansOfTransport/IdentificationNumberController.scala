@@ -32,14 +32,14 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class IdentificationNumberController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: VehicleIdentificationNumberFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  navigator: DepartureTransportMeansNavigator,
-  view: IdentificationNumberView,
-  identificationNumberViewModelProvider: IdentificationNumberViewModelProvider
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: VehicleIdentificationNumberFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    navigator: DepartureTransportMeansNavigator,
+    view: IdentificationNumberView,
+    identificationNumberViewModelProvider: IdentificationNumberViewModelProvider
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -47,33 +47,38 @@ class IdentificationNumberController @Inject() (
   val prefix = "departureMeansOfTransport.identificationNumber"
 
   def onPageLoad(arrivalId: ArrivalId, transportMeansIndex: Index, mode: Mode): Action[AnyContent] =
-    actions.requireData(arrivalId) {
-      implicit request =>
-        val viewModel = identificationNumberViewModelProvider.apply(mode)
-        val form      = formProvider(prefix, mode)
+    actions.requireData(arrivalId) { implicit request =>
+      val viewModel = identificationNumberViewModelProvider.apply(mode)
+      val form      = formProvider(prefix, mode)
 
-        val preparedForm = request.userAnswers.get(VehicleIdentificationNumberPage(transportMeansIndex)) match {
-          case None        => form
-          case Some(value) => form.fill(value)
-        }
+      val preparedForm = request.userAnswers.get(VehicleIdentificationNumberPage(transportMeansIndex)) match {
+        case None        => form
+        case Some(value) => form.fill(value)
+      }
 
-        Ok(view(preparedForm, request.userAnswers.mrn, arrivalId, transportMeansIndex, mode, viewModel))
+      Ok(view(preparedForm, request.userAnswers.mrn, arrivalId, transportMeansIndex, mode, viewModel))
     }
 
   def onSubmit(arrivalId: ArrivalId, transportMeansIndex: Index, mode: Mode): Action[AnyContent] =
-    actions.requireData(arrivalId).async {
-      implicit request =>
-        val viewModel = identificationNumberViewModelProvider.apply(mode)
-        val form      = formProvider(prefix, mode)
-        form
-          .bindFromRequest()
-          .fold(
-            formWithErrors => Future.successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, transportMeansIndex, mode, viewModel))),
-            value =>
-              for {
-                updatedAnswers <- Future.fromTry(request.userAnswers.set(VehicleIdentificationNumberPage(transportMeansIndex), value))
-                _              <- sessionRepository.set(updatedAnswers)
-              } yield Redirect(navigator.nextPage(VehicleIdentificationNumberPage(transportMeansIndex), mode, request.userAnswers))
-          )
+    actions.requireData(arrivalId).async { implicit request =>
+      val viewModel = identificationNumberViewModelProvider.apply(mode)
+      val form      = formProvider(prefix, mode)
+      form
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future.successful(
+              BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, transportMeansIndex, mode, viewModel))
+            ),
+          value =>
+            for {
+              updatedAnswers <- Future
+                .fromTry(request.userAnswers.set(VehicleIdentificationNumberPage(transportMeansIndex), value))
+              _ <- sessionRepository.set(updatedAnswers)
+            } yield Redirect(
+              navigator.nextPage(VehicleIdentificationNumberPage(transportMeansIndex), mode, request.userAnswers)
+            )
+        )
     }
+
 }

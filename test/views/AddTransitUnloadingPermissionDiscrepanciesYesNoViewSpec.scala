@@ -25,21 +25,25 @@ import views.html.AddTransitUnloadingPermissionDiscrepanciesYesNoView
 class AddTransitUnloadingPermissionDiscrepanciesYesNoViewSpec extends YesNoViewBehaviours {
 
   override def applyView(form: Form[Boolean]): HtmlFormat.Appendable =
-    injector.instanceOf[AddTransitUnloadingPermissionDiscrepanciesYesNoView].apply(form, mrn, arrivalId, NormalMode)(fakeRequest, messages)
+    injector
+      .instanceOf[AddTransitUnloadingPermissionDiscrepanciesYesNoView]
+      .apply(form, mrn, arrivalId, NormalMode)(fakeRequest, messages)
 
   override val prefix: String = "addTransitUnloadingPermissionDiscrepanciesYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This includes any changes to the means of transport, items or transport equipment.")
+  behave.like(
+    pageWithContent("p", "This includes any changes to the means of transport, items or transport equipment.")
+  )
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

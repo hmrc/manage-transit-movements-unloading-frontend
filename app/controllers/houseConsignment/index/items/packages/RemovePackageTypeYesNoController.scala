@@ -32,92 +32,111 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class RemovePackageTypeYesNoController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: RemovePackageTypeYesNoView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: RemovePackageTypeYesNoView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
-  private def addAnother(arrivalId: ArrivalId, houseConsignmentIndex: Index, itemIndex: Index, houseConsignmentMode: Mode, itemMode: Mode): Call =
-    routes.AddAnotherPackageController.onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
+  private def addAnother(
+      arrivalId: ArrivalId,
+      houseConsignmentIndex: Index,
+      itemIndex: Index,
+      houseConsignmentMode: Mode,
+      itemMode: Mode
+  ): Call =
+    routes.AddAnotherPackageController.onPageLoad(
+      arrivalId,
+      houseConsignmentIndex,
+      itemIndex,
+      houseConsignmentMode,
+      itemMode
+    )
 
   private def form(houseConsignmentIndex: Index, itemIndex: Index): Form[Boolean] =
     formProvider("houseConsignment.index.items.packages.removePackageTypeYesNo", houseConsignmentIndex, itemIndex)
 
   def onPageLoad(
-    arrivalId: ArrivalId,
-    houseConsignmentIndex: Index,
-    itemIndex: Index,
-    packageIndex: Index,
-    houseConsignmentMode: Mode,
-    itemMode: Mode
+      arrivalId: ArrivalId,
+      houseConsignmentIndex: Index,
+      itemIndex: Index,
+      packageIndex: Index,
+      houseConsignmentMode: Mode,
+      itemMode: Mode
   ): Action[AnyContent] =
     actions
-      .requireData(arrivalId) {
-        implicit request =>
-          Ok(
-            view(
-              form(houseConsignmentIndex, itemIndex),
-              request.userAnswers.mrn,
-              arrivalId,
-              houseConsignmentIndex,
-              itemIndex,
-              packageIndex,
-              houseConsignmentMode,
-              itemMode,
-              insetText(request.userAnswers, houseConsignmentIndex, itemIndex, packageIndex)
-            )
+      .requireData(arrivalId) { implicit request =>
+        Ok(
+          view(
+            form(houseConsignmentIndex, itemIndex),
+            request.userAnswers.mrn,
+            arrivalId,
+            houseConsignmentIndex,
+            itemIndex,
+            packageIndex,
+            houseConsignmentMode,
+            itemMode,
+            insetText(request.userAnswers, houseConsignmentIndex, itemIndex, packageIndex)
           )
+        )
       }
 
   def onSubmit(
-    arrivalId: ArrivalId,
-    houseConsignmentIndex: Index,
-    itemIndex: Index,
-    packageIndex: Index,
-    houseConsignmentMode: Mode,
-    itemMode: Mode
+      arrivalId: ArrivalId,
+      houseConsignmentIndex: Index,
+      itemIndex: Index,
+      packageIndex: Index,
+      houseConsignmentMode: Mode,
+      itemMode: Mode
   ): Action[AnyContent] =
     actions
       .requireData(arrivalId)
-      .async {
-        implicit request =>
-          form(houseConsignmentIndex, itemIndex)
-            .bindFromRequest()
-            .fold(
-              formWithErrors =>
-                Future.successful(
-                  BadRequest(
-                    view(
-                      formWithErrors,
-                      request.userAnswers.mrn,
-                      arrivalId,
-                      houseConsignmentIndex,
-                      itemIndex,
-                      packageIndex,
-                      houseConsignmentMode,
-                      itemMode,
-                      insetText(request.userAnswers, houseConsignmentIndex, itemIndex, packageIndex)
-                    )
+      .async { implicit request =>
+        form(houseConsignmentIndex, itemIndex)
+          .bindFromRequest()
+          .fold(
+            formWithErrors =>
+              Future.successful(
+                BadRequest(
+                  view(
+                    formWithErrors,
+                    request.userAnswers.mrn,
+                    arrivalId,
+                    houseConsignmentIndex,
+                    itemIndex,
+                    packageIndex,
+                    houseConsignmentMode,
+                    itemMode,
+                    insetText(request.userAnswers, houseConsignmentIndex, itemIndex, packageIndex)
                   )
-                ),
-              value =>
-                for {
-                  updatedAnswers <-
-                    if (value) {
-                      Future.fromTry(request.userAnswers.removeDataGroup(PackagingSection(houseConsignmentIndex, itemIndex, packageIndex)))
-                    } else { Future.successful(request.userAnswers) }
-                  _ <- sessionRepository.set(updatedAnswers)
-                } yield Redirect(
-                  addAnother(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
                 )
-            )
+              ),
+            value =>
+              for {
+                updatedAnswers <-
+                  if (value) {
+                    Future.fromTry(
+                      request.userAnswers
+                        .removeDataGroup(PackagingSection(houseConsignmentIndex, itemIndex, packageIndex))
+                    )
+                  } else { Future.successful(request.userAnswers) }
+                _ <- sessionRepository.set(updatedAnswers)
+              } yield Redirect(
+                addAnother(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
+              )
+          )
       }
 
-  private def insetText(userAnswers: UserAnswers, houseConsignmentIndex: Index, itemIndex: Index, packageIndex: Index): Option[String] =
+  private def insetText(
+      userAnswers: UserAnswers,
+      houseConsignmentIndex: Index,
+      itemIndex: Index,
+      packageIndex: Index
+  ): Option[String] =
     Packaging(userAnswers, houseConsignmentIndex, itemIndex, packageIndex).map(_.forRemoveDisplay)
+
 }

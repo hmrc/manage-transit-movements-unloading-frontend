@@ -28,10 +28,12 @@ case class VehicleIdentificationNumberPage(transportMeansIndex: Index)
   override def path: JsPath     = TransportMeansSection(transportMeansIndex).path \ toString
   override def toString: String = "identificationNumber"
 
-  override def valueInIE043(ie043: Seq[CUSTOM_DepartureTransportMeansType01], sequenceNumber: Option[BigInt]): Option[String] =
+  override def valueInIE043(
+      ie043: Seq[CUSTOM_DepartureTransportMeansType01],
+      sequenceNumber: Option[BigInt]
+  ): Option[String] =
     ie043
-      .find {
-        x => sequenceNumber.contains(x.sequenceNumber)
-      }
+      .find(x => sequenceNumber.contains(x.sequenceNumber))
       .flatMap(_.identificationNumber)
+
 }

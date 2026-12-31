@@ -29,66 +29,57 @@ class CountrySpec extends SpecBase with ScalaCheckPropertyChecks with Generators
 
   "Country" - {
 
-    "must serialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val value = Country(code, description)
-          Json.toJson(value) mustEqual Json.parse(s"""
-              |{
-              |  "code": "$code",
-              |  "description": "$description"
-              |}
-              |""".stripMargin)
+    "must serialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val value = Country(code, description)
+        Json.toJson(value) mustEqual Json.parse(s"""
+                                                   |{
+                                                   |  "code": "$code",
+                                                   |  "description": "$description"
+                                                   |}
+                                                   |""".stripMargin)
       }
-    }
 
     "must deserialise" - {
-      "when reading from mongo" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (code, description) =>
-            val value = Country(code, description)
-            Json
-              .parse(s"""
-                   |{
-                   |  "code": "$code",
-                   |  "description": "$description"
-                   |}
-                   |""".stripMargin)
-              .as[Country] mustEqual value
-        }
-      }
-
-      "when reading from reference data" - {
-
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (code, description) =>
-            val value = Country(code, description)
-            Json
-              .parse(s"""
-                     |{
-                     |  "key": "$code",
-                     |  "value": "$description"
-                     |}
-                     |""".stripMargin)
-              .as[Country](Country.reads) mustEqual value
+      "when reading from mongo" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+          val value = Country(code, description)
+          Json
+            .parse(s"""
+                      |{
+                      |  "code": "$code",
+                      |  "description": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[Country] mustEqual value
         }
 
-      }
+      "when reading from reference data" -
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+          val value = Country(code, description)
+          Json
+            .parse(s"""
+                      |{
+                      |  "key": "$code",
+                      |  "value": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[Country](Country.reads) mustEqual value
+        }
+
     }
 
-    "must convert to select item" in {
-      forAll(arbitrary[Country], arbitrary[Boolean]) {
-        (value, selected) =>
-          value.toSelectItem(selected) mustEqual SelectItem(Some(value.code), s"${value.description} - ${value.code}", selected)
+    "must convert to select item" in
+      forAll(arbitrary[Country], arbitrary[Boolean]) { (value, selected) =>
+        value.toSelectItem(selected) mustEqual SelectItem(
+          Some(value.code),
+          s"${value.description} - ${value.code}",
+          selected
+        )
       }
-    }
 
-    "must format as string" in {
-      forAll(arbitrary[Country]) {
-        value =>
-          value.toString mustEqual s"${value.description} - ${value.code}"
-      }
-    }
+    "must format as string" in
+      forAll(arbitrary[Country])(value => value.toString mustEqual s"${value.description} - ${value.code}")
 
     "must order" in {
       val value1 = Country("RS", "Serbia")

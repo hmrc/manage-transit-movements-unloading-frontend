@@ -31,11 +31,20 @@ import views.html.houseConsignment.index.items.RemoveCombinedNomenclatureCodeYes
 
 import scala.concurrent.Future
 
-class RemoveCombinedNomenclatureCodeYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with Generators {
+class RemoveCombinedNomenclatureCodeYesNoControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with Generators {
 
   private val formProvider = new YesNoFormProvider()
-  private val form         = formProvider("houseConsignment.removeCombinedNomenclatureCodeYesNo", houseConsignmentIndex.display, itemIndex.display)
-  private val mode         = NormalMode
+
+  private val form = formProvider(
+    "houseConsignment.removeCombinedNomenclatureCodeYesNo",
+    houseConsignmentIndex.display,
+    itemIndex.display
+  )
+
+  private val mode = NormalMode
 
   private lazy val removeCombinedNomenclatureCodeRoute =
     controllers.houseConsignment.index.items.routes.RemoveCombinedNomenclatureCodeYesNoController
@@ -48,34 +57,35 @@ class RemoveCombinedNomenclatureCodeYesNoControllerSpec extends SpecBase with Ap
 
   "RemoveCombinedNomenclatureCodeYesNoController" - {
 
-    "must return OK and the correct view for a GET" in {
+    "must return OK and the correct view for a GET" in
+      forAll(nonEmptyString) { combinedNomenclatureCode =>
+        val userAnswers = emptyUserAnswers
+          .setValue(CombinedNomenclatureCodePage(houseConsignmentIndex, itemIndex), combinedNomenclatureCode)
 
-      forAll(nonEmptyString) {
-        combinedNomenclatureCode =>
-          val userAnswers = emptyUserAnswers
-            .setValue(CombinedNomenclatureCodePage(houseConsignmentIndex, itemIndex), combinedNomenclatureCode)
+        setExistingUserAnswers(userAnswers)
 
-          setExistingUserAnswers(userAnswers)
+        val request = FakeRequest(GET, removeCombinedNomenclatureCodeRoute)
 
-          val request = FakeRequest(GET, removeCombinedNomenclatureCodeRoute)
+        val result = route(app, request).value
 
-          val result = route(app, request).value
+        val view = injector.instanceOf[RemoveCombinedNomenclatureCodeYesNoView]
 
-          val view = injector.instanceOf[RemoveCombinedNomenclatureCodeYesNoView]
+        status(result) mustEqual OK
 
-          status(result) mustEqual OK
-
-          contentAsString(result) mustEqual
-            view(form, mrn, arrivalId, houseConsignmentIndex, itemIndex, mode, Some(combinedNomenclatureCode))(request, messages).toString
+        contentAsString(result) mustEqual
+          view(form, mrn, arrivalId, houseConsignmentIndex, itemIndex, mode, Some(combinedNomenclatureCode))(
+            request,
+            messages
+          ).toString
       }
-    }
 
     "when yes submitted" - {
       "must redirect to house consignment summary and remove combined nomenclature code at specified index" in {
-        val userAnswers = emptyUserAnswers.setValue(CombinedNomenclatureCodePage(houseConsignmentIndex, itemIndex), "code")
+        val userAnswers =
+          emptyUserAnswers.setValue(CombinedNomenclatureCodePage(houseConsignmentIndex, itemIndex), "code")
 
         setExistingUserAnswers(userAnswers)
-        when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+        when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
         val request = FakeRequest(POST, removeCombinedNomenclatureCodeRoute)
           .withFormUrlEncodedBody(("value", "true"))
@@ -84,17 +94,21 @@ class RemoveCombinedNomenclatureCodeYesNoControllerSpec extends SpecBase with Ap
 
         status(result) mustEqual SEE_OTHER
 
-        redirectLocation(result).value mustEqual controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, houseConsignmentIndex).url
+        redirectLocation(result).value mustEqual controllers.routes.HouseConsignmentController
+          .onPageLoad(arrivalId, houseConsignmentIndex)
+          .url
 
         val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
         verify(mockSessionRepository).set(userAnswersCaptor.capture())
-        userAnswersCaptor.getValue.get(CombinedNomenclatureCodePage(houseConsignmentIndex, itemIndex)) mustNot be(defined)
+        userAnswersCaptor.getValue.get(CombinedNomenclatureCodePage(houseConsignmentIndex, itemIndex)) mustNot be(
+          defined
+        )
       }
     }
 
     "when no submitted" - {
       "must redirect to house consignment summary and not remove departureTransportMeans at specified index" in {
-        when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+        when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
         val userAnswers = emptyUserAnswers.setValue(CombinedNomenclatureCodePage(houseConsignmentIndex, itemIndex), "3")
 
         setExistingUserAnswers(userAnswers)
@@ -106,7 +120,9 @@ class RemoveCombinedNomenclatureCodeYesNoControllerSpec extends SpecBase with Ap
 
         status(result) mustEqual SEE_OTHER
 
-        redirectLocation(result).value mustEqual controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, houseConsignmentIndex).url
+        redirectLocation(result).value mustEqual controllers.routes.HouseConsignmentController
+          .onPageLoad(arrivalId, houseConsignmentIndex)
+          .url
 
         val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
         verify(mockSessionRepository).set(userAnswersCaptor.capture())
@@ -114,30 +130,35 @@ class RemoveCombinedNomenclatureCodeYesNoControllerSpec extends SpecBase with Ap
       }
     }
 
-    "must return a Bad Request and errors when invalid data is submitted" in {
+    "must return a Bad Request and errors when invalid data is submitted" in
+      forAll(nonEmptyString) { combinedNomenClaturecCodeaturecCode =>
+        val userAnswers = emptyUserAnswers
+          .setValue(CombinedNomenclatureCodePage(houseConsignmentIndex, itemIndex), combinedNomenClaturecCodeaturecCode)
 
-      forAll(nonEmptyString) {
-        combinedNomenClaturecCodeaturecCode =>
-          val userAnswers = emptyUserAnswers
-            .setValue(CombinedNomenclatureCodePage(houseConsignmentIndex, itemIndex), combinedNomenClaturecCodeaturecCode)
+        setExistingUserAnswers(userAnswers)
 
-          setExistingUserAnswers(userAnswers)
+        val invalidAnswer = ""
 
-          val invalidAnswer = ""
+        val request    = FakeRequest(POST, removeCombinedNomenclatureCodeRoute).withFormUrlEncodedBody(("value", ""))
+        val filledForm = form.bind(Map("value" -> invalidAnswer))
 
-          val request    = FakeRequest(POST, removeCombinedNomenclatureCodeRoute).withFormUrlEncodedBody(("value", ""))
-          val filledForm = form.bind(Map("value" -> invalidAnswer))
+        val result = route(app, request).value
 
-          val result = route(app, request).value
+        status(result) mustEqual BAD_REQUEST
 
-          status(result) mustEqual BAD_REQUEST
+        val view = injector.instanceOf[RemoveCombinedNomenclatureCodeYesNoView]
 
-          val view = injector.instanceOf[RemoveCombinedNomenclatureCodeYesNoView]
-
-          contentAsString(result) mustEqual
-            view(filledForm, mrn, arrivalId, houseConsignmentIndex, itemIndex, mode, Some(combinedNomenClaturecCodeaturecCode))(request, messages).toString
+        contentAsString(result) mustEqual
+          view(
+            filledForm,
+            mrn,
+            arrivalId,
+            houseConsignmentIndex,
+            itemIndex,
+            mode,
+            Some(combinedNomenClaturecCodeaturecCode)
+          )(request, messages).toString
       }
-    }
 
     "must redirect to Session Expired for a GET if no existing data is found" in {
 
@@ -166,4 +187,5 @@ class RemoveCombinedNomenclatureCodeYesNoControllerSpec extends SpecBase with Ap
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

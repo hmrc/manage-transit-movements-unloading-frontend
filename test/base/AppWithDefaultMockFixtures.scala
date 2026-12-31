@@ -30,7 +30,7 @@ import org.scalatestplus.play.guice.{GuiceFakeApplicationFactory, GuiceOneAppPer
 import play.api.Application
 import play.api.cache.AsyncCacheApi
 import play.api.i18n.{Messages, MessagesApi}
-import play.api.inject.{bind, Injector}
+import play.api.inject.{Injector, bind}
 import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.mvc.{AnyContent, Call}
 import play.api.test.FakeRequest
@@ -39,7 +39,11 @@ import services.UnloadingPermissionMessageService
 
 import scala.concurrent.Future
 
-trait AppWithDefaultMockFixtures extends BeforeAndAfterEach with GuiceOneAppPerSuite with GuiceFakeApplicationFactory with MockitoSugar {
+trait AppWithDefaultMockFixtures
+    extends BeforeAndAfterEach
+    with GuiceOneAppPerSuite
+    with GuiceFakeApplicationFactory
+    with MockitoSugar {
   self: TestSuite =>
 
   def injector: Injector = app.injector
@@ -67,17 +71,17 @@ trait AppWithDefaultMockFixtures extends BeforeAndAfterEach with GuiceOneAppPerS
   final val mockUnloadingPermissionMessageService    = mock[UnloadingPermissionMessageService]
   final val mockUnloadingPermissionActionProvider    = mock[UnloadingPermissionActionProvider]
 
-  final private val mockDataRetrievalActionProvider = mock[DataRetrievalActionProvider]
+  private final val mockDataRetrievalActionProvider = mock[DataRetrievalActionProvider]
 
-  final override def fakeApplication(): Application =
+  override final def fakeApplication(): Application =
     guiceApplicationBuilder()
       .build()
 
   protected def setExistingUserAnswers(answers: UserAnswers): Unit =
-    when(mockDataRetrievalActionProvider.apply(any())) `thenReturn` new FakeDataRetrievalAction(Some(answers))
+    when(mockDataRetrievalActionProvider.apply(any())).`thenReturn`(new FakeDataRetrievalAction(Some(answers)))
 
   protected def setNoExistingUserAnswers(): Unit =
-    when(mockDataRetrievalActionProvider.apply(any())) `thenReturn` new FakeDataRetrievalAction(None)
+    when(mockDataRetrievalActionProvider.apply(any())).`thenReturn`(new FakeDataRetrievalAction(None))
 
   protected val onwardRoute: Call = Call("GET", "/foo")
 
@@ -101,7 +105,8 @@ trait AppWithDefaultMockFixtures extends BeforeAndAfterEach with GuiceOneAppPerS
     }
 
     val fakeGoodsReferenceNavigatorProvider: GoodsReferenceNavigatorProvider = new GoodsReferenceNavigatorProvider {
-      override def apply(equipmentMode: Mode): GoodsReferenceNavigator = new FakeGoodsReferenceNavigator(onwardRoute, equipmentMode)
+      override def apply(equipmentMode: Mode): GoodsReferenceNavigator =
+        new FakeGoodsReferenceNavigator(onwardRoute, equipmentMode)
     }
 
     val fakeDocumentNavigator: DocumentNavigator =
@@ -115,6 +120,7 @@ trait AppWithDefaultMockFixtures extends BeforeAndAfterEach with GuiceOneAppPerS
 
     val fakeAdditionalReferenceNavigator: AdditionalReferenceNavigator =
       new FakeAdditionalReferenceNavigator(onwardRoute)
+
   }
 
   object FakeHouseConsignmentNavigators {
@@ -144,6 +150,7 @@ trait AppWithDefaultMockFixtures extends BeforeAndAfterEach with GuiceOneAppPerS
         override def apply(houseConsignmentMode: Mode): HouseConsignmentDocumentNavigator =
           new FakeHouseConsignmentDocumentNavigator(onwardRoute, houseConsignmentMode)
       }
+
   }
 
   object FakeConsignmentItemNavigators {
@@ -173,6 +180,7 @@ trait AppWithDefaultMockFixtures extends BeforeAndAfterEach with GuiceOneAppPerS
         override def apply(houseConsignmentMode: Mode, itemMode: Mode): DocumentNavigator =
           new FakeItemDocumentNavigator(onwardRoute, houseConsignmentMode, itemMode)
       }
+
   }
 
   private def defaultApplicationBuilder(): GuiceApplicationBuilder =
@@ -190,4 +198,5 @@ trait AppWithDefaultMockFixtures extends BeforeAndAfterEach with GuiceOneAppPerS
 
   protected def guiceApplicationBuilder(): GuiceApplicationBuilder =
     defaultApplicationBuilder()
+
 }

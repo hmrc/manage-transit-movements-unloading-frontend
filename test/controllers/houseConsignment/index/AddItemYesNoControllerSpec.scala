@@ -107,7 +107,7 @@ class AddItemYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixture
 
       setExistingUserAnswers(initialAnswers)
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       when(mockGoodsReferenceService.setNextDeclarationGoodsItemNumber(any(), any(), any()))
         .thenReturn(Success(answersAfterSet))
@@ -133,7 +133,7 @@ class AddItemYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixture
 
       setExistingUserAnswers(initialAnswers)
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, addItemYesNoRoute)
         .withFormUrlEncodedBody(("value", "false"))
@@ -197,4 +197,5 @@ class AddItemYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixture
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

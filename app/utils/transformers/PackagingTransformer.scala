@@ -27,20 +27,26 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class PackagingTransformer @Inject() (
-  referenceDataService: ReferenceDataService
+    referenceDataService: ReferenceDataService
 )(implicit ec: ExecutionContext)
     extends PageTransformer {
 
   def transform(
-    packages: Seq[PackagingType01],
-    hcIndex: Index,
-    itemIndex: Index
+      packages: Seq[PackagingType01],
+      hcIndex: Index,
+      itemIndex: Index
   )(implicit hc: HeaderCarrier): UserAnswers => Future[UserAnswers] =
-    packages.mapWithSets {
-      (value, packageIndex) =>
-        setSequenceNumber(PackagingSection(hcIndex, itemIndex, packageIndex), value.sequenceNumber) andThen
-          set(PackageTypePage(hcIndex, itemIndex, packageIndex), value.typeOfPackages, referenceDataService.getPackageType) andThen
-          set(NumberOfPackagesPage(hcIndex, itemIndex, packageIndex), value.numberOfPackages) andThen
-          set(PackageShippingMarkPage(hcIndex, itemIndex, packageIndex), value.shippingMarks)
+    packages.mapWithSets { (value, packageIndex) =>
+      setSequenceNumber(PackagingSection(hcIndex, itemIndex, packageIndex), value.sequenceNumber)
+        .andThen(
+          set(
+            PackageTypePage(hcIndex, itemIndex, packageIndex),
+            value.typeOfPackages,
+            referenceDataService.getPackageType
+          )
+        )
+        .andThen(set(NumberOfPackagesPage(hcIndex, itemIndex, packageIndex), value.numberOfPackages))
+        .andThen(set(PackageShippingMarkPage(hcIndex, itemIndex, packageIndex), value.shippingMarks))
     }
+
 }

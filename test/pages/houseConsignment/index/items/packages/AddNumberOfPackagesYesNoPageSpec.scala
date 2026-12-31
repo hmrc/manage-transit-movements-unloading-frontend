@@ -29,32 +29,31 @@ class AddNumberOfPackagesYesNoPageSpec extends PageBehaviours {
     beRemovable[Boolean](AddNumberOfPackagesYesNoPage(index, index, index))
 
     "cleanup" - {
-      "must remove number of packages when no selected" in {
-        forAll(positiveBigInts) {
-          value =>
-            val userAnswers = emptyUserAnswers
-              .setValue(AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), true)
-              .setValue(NumberOfPackagesPage(houseConsignmentIndex, itemIndex, packageIndex), value)
+      "must remove number of packages when no selected" in
+        forAll(positiveBigInts) { value =>
+          val userAnswers = emptyUserAnswers
+            .setValue(AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), true)
+            .setValue(NumberOfPackagesPage(houseConsignmentIndex, itemIndex, packageIndex), value)
 
-            val result = userAnswers.setValue(AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), false)
+          val result =
+            userAnswers.setValue(AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), false)
 
-            result.get(NumberOfPackagesPage(houseConsignmentIndex, itemIndex, packageIndex)) must not be defined
+          result.get(NumberOfPackagesPage(houseConsignmentIndex, itemIndex, packageIndex)) must not be defined
 
         }
-      }
 
-      "must keep number of packages when yes selected" in {
-        forAll(positiveBigInts) {
-          value =>
-            val userAnswers = emptyUserAnswers
-              .setValue(AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), true)
-              .setValue(NumberOfPackagesPage(houseConsignmentIndex, itemIndex, packageIndex), value)
+      "must keep number of packages when yes selected" in
+        forAll(positiveBigInts) { value =>
+          val userAnswers = emptyUserAnswers
+            .setValue(AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), true)
+            .setValue(NumberOfPackagesPage(houseConsignmentIndex, itemIndex, packageIndex), value)
 
-            val result = userAnswers.setValue(AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), true)
+          val result =
+            userAnswers.setValue(AddNumberOfPackagesYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), true)
 
-            result.get(NumberOfPackagesPage(houseConsignmentIndex, itemIndex, packageIndex)) mustBe defined
+          result.get(NumberOfPackagesPage(houseConsignmentIndex, itemIndex, packageIndex)) mustBe defined
         }
-      }
     }
   }
+
 }

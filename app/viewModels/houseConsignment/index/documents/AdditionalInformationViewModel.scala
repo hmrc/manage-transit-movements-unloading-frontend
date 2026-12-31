@@ -31,6 +31,12 @@ object AdditionalInformationViewModel {
     override val prefix = "houseConsignment.index.documents.additionalInformation"
 
     def apply(mode: Mode, houseConsignmentIndex: Index)(implicit messages: Messages): AdditionalInformationViewModel =
-      new AdditionalInformationViewModel(heading(mode, houseConsignmentIndex), title(mode, houseConsignmentIndex), requiredError(mode, houseConsignmentIndex))
+      new AdditionalInformationViewModel(
+        heading(mode, houseConsignmentIndex),
+        title(mode, houseConsignmentIndex),
+        requiredError(mode, houseConsignmentIndex)
+      )
+
   }
+
 }

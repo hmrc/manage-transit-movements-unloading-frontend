@@ -22,8 +22,11 @@ import pages.QuestionPage
 import pages.sections.houseConsignment.index.items.additionalInformation.AdditionalInformationSection
 import play.api.libs.json.JsPath
 
-case class HouseConsignmentItemAdditionalInformationCodePage(houseConsignmentIndex: Index, itemIndex: Index, additionalInformationIndex: Index)
-    extends QuestionPage[AdditionalInformationCode] {
+case class HouseConsignmentItemAdditionalInformationCodePage(
+    houseConsignmentIndex: Index,
+    itemIndex: Index,
+    additionalInformationIndex: Index
+) extends QuestionPage[AdditionalInformationCode] {
 
   override def path: JsPath =
     AdditionalInformationSection(houseConsignmentIndex, itemIndex, additionalInformationIndex).path \ toString

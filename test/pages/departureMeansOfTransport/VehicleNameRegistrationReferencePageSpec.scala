@@ -28,4 +28,5 @@ class VehicleNameRegistrationReferencePageSpec extends PageBehaviours {
 
     beRemovable[String](VehicleIdentificationNumberPage(index))
   }
+
 }

@@ -27,15 +27,16 @@ import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryListRow
 import utils.answersHelpers.AnswersHelper
 
 class AdditionalInformationsAnswerHelper(
-  userAnswers: UserAnswers,
-  houseConsignmentIndex: Index,
-  itemIndex: Index,
-  additionalInformationIndex: Index
+    userAnswers: UserAnswers,
+    houseConsignmentIndex: Index,
+    itemIndex: Index,
+    additionalInformationIndex: Index
 )(implicit messages: Messages)
     extends AnswersHelper(userAnswers) {
 
   def additionalInformationCodeRow: Option[SummaryListRow] = getAnswerAndBuildRow[AdditionalInformationCode](
-    page = HouseConsignmentItemAdditionalInformationCodePage(houseConsignmentIndex, itemIndex, additionalInformationIndex),
+    page =
+      HouseConsignmentItemAdditionalInformationCodePage(houseConsignmentIndex, itemIndex, additionalInformationIndex),
     formatAnswer = formatAsText,
     prefix = "unloadingFindings.additional.information.code",
     id = None,
@@ -43,7 +44,9 @@ class AdditionalInformationsAnswerHelper(
   )
 
   def additionalInformationTextRow: Option[SummaryListRow] = buildRowWithNoChangeLink[String](
-    data = userAnswers.get(HouseConsignmentItemAdditionalInformationTextPage(houseConsignmentIndex, itemIndex, additionalInformationIndex)),
+    data = userAnswers.get(
+      HouseConsignmentItemAdditionalInformationTextPage(houseConsignmentIndex, itemIndex, additionalInformationIndex)
+    ),
     formatAnswer = formatAsText,
     prefix = "unloadingFindings.additional.information.description"
   )

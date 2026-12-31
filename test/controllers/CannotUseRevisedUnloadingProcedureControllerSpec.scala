@@ -25,7 +25,11 @@ import play.api.test.FakeRequest
 import play.api.test.Helpers.*
 import views.html.CannotUseRevisedUnloadingProcedureView
 
-class CannotUseRevisedUnloadingProcedureControllerSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class CannotUseRevisedUnloadingProcedureControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val mode = NormalMode
 
@@ -89,7 +93,9 @@ class CannotUseRevisedUnloadingProcedureControllerSpec extends SpecBase with App
       val result = route(app, request).value
 
       status(result) mustEqual SEE_OTHER
-      redirectLocation(result).value mustEqual controllers.routes.CanSealsBeReadController.onPageLoad(arrivalId, NormalMode).url
+      redirectLocation(result).value mustEqual controllers.routes.CanSealsBeReadController
+        .onPageLoad(arrivalId, NormalMode)
+        .url
     }
 
     "must redirect to UnloadingFindings page if number of ie043 seals is zero" in {
@@ -122,4 +128,5 @@ class CannotUseRevisedUnloadingProcedureControllerSpec extends SpecBase with App
     }
 
   }
+
 }

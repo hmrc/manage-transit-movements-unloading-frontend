@@ -23,23 +23,24 @@ sealed trait InputRadioViewModel
 object InputRadioViewModel {
 
   case class Radio(
-    heading: String,
-    caption: Option[String] = None
+      heading: String,
+      caption: Option[String] = None
   ) extends InputRadioViewModel
 
   case class RadioWithAdditionalHtml(
-    heading: String,
-    caption: Option[String] = None,
-    additionalHtml: Html
+      heading: String,
+      caption: Option[String] = None,
+      additionalHtml: Html
   ) extends InputRadioViewModel
       with AdditionalHtmlViewModel
 
   def apply(
-    heading: String,
-    caption: Option[String],
-    additionalHtml: Option[Html]
+      heading: String,
+      caption: Option[String],
+      additionalHtml: Option[Html]
   ): InputRadioViewModel = additionalHtml match {
     case Some(value) => RadioWithAdditionalHtml(heading, caption, value)
     case None        => Radio(heading, caption)
   }
+
 }

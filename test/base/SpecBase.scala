@@ -103,6 +103,7 @@ trait SpecBase
 
     def setValue[T](section: Section[JsObject], path: JsPath, value: T)(implicit writes: Writes[T]): UserAnswers =
       userAnswers.set(JsPath(section.path.path ++ path.path), value).success.value
+
   }
 
   implicit class RichContent(c: Content) {

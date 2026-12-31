@@ -30,7 +30,10 @@ class ContainerIdentificationNumberFormProvider @Inject extends Mappings {
         .verifying(
           forms.StopOnFirstFail[String](
             regexp(UnloadingRemarksRequest.alphaNumericRegex, "containerIdentificationNumber.error.characters"),
-            maxLength(UnloadingRemarksRequest.newContainerIdentificationNumberMaximumLength, "containerIdentificationNumber.error.length"),
+            maxLength(
+              UnloadingRemarksRequest.newContainerIdentificationNumberMaximumLength,
+              "containerIdentificationNumber.error.length"
+            ),
             valueIsNotInList(otherContainerIdentificationNumbers, "containerIdentificationNumber.error.duplicate")
           )
         )

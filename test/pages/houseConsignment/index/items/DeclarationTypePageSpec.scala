@@ -28,4 +28,5 @@ class DeclarationTypePageSpec extends PageBehaviours {
 
     beRemovable[String](DeclarationTypePage(houseConsignmentIndex, itemIndex))
   }
+
 }

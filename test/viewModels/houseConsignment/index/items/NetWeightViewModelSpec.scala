@@ -23,7 +23,11 @@ import org.scalacheck.Arbitrary.arbitrary
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import viewModels.houseConsignment.index.items.NetWeightViewModel.NetWeightViewModelProvider
 
-class NetWeightViewModelSpec extends SpecBase with ScalaCheckPropertyChecks with AppWithDefaultMockFixtures with Generators {
+class NetWeightViewModelSpec
+    extends SpecBase
+    with ScalaCheckPropertyChecks
+    with AppWithDefaultMockFixtures
+    with Generators {
 
   private val houseConsignmentMode = arbitrary[Mode].sample.value
 
@@ -47,4 +51,5 @@ class NetWeightViewModelSpec extends SpecBase with ScalaCheckPropertyChecks with
       result.requiredError mustEqual "Enter the new net weight of item 2 in house consignment 1"
     }
   }
+
 }

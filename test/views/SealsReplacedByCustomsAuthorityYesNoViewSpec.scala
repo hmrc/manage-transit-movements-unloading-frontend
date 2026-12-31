@@ -25,27 +25,33 @@ import views.html.SealsReplacedByCustomsAuthorityYesNoView
 class SealsReplacedByCustomsAuthorityYesNoViewSpec extends YesNoViewBehaviours {
 
   override def applyView(form: Form[Boolean]): HtmlFormat.Appendable =
-    injector.instanceOf[SealsReplacedByCustomsAuthorityYesNoView].apply(form, mrn, arrivalId, NormalMode)(fakeRequest, messages)
+    injector
+      .instanceOf[SealsReplacedByCustomsAuthorityYesNoView]
+      .apply(form, mrn, arrivalId, NormalMode)(fakeRequest, messages)
 
   override val prefix: String = "sealsReplacedByCustomsAuthorityYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent(
-    "p",
-    "This means the seal on the outside of the container or freight vehicle."
+  behave.like(
+    pageWithContent(
+      "p",
+      "This means the seal on the outside of the container or freight vehicle."
+    )
   )
 
-  behave like pageWithContent(
-    "p",
-    "It could have been replaced during routine checks or following an incident."
+  behave.like(
+    pageWithContent(
+      "p",
+      "It could have been replaced during routine checks or following an incident."
+    )
   )
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 }

@@ -46,26 +46,34 @@ class ApplyAnotherItemViewSpec extends ListWithActionsViewBehaviours {
   override def applyMaxedOutView: HtmlFormat.Appendable =
     injector
       .instanceOf[ApplyAnotherItemView]
-      .apply(formProvider(maxedOutViewModel), mrn, arrivalId, maxedOutViewModel)(fakeRequest, messages, frontendAppConfig)
+      .apply(formProvider(maxedOutViewModel), mrn, arrivalId, maxedOutViewModel)(
+        fakeRequest,
+        messages,
+        frontendAppConfig
+      )
 
   def applyNoMoreItemsView: HtmlFormat.Appendable = injector
     .instanceOf[ApplyAnotherItemView]
-    .apply(formProvider(noMoreItemsViewModel), mrn, arrivalId, noMoreItemsViewModel)(fakeRequest, messages, frontendAppConfig)
+    .apply(formProvider(noMoreItemsViewModel), mrn, arrivalId, noMoreItemsViewModel)(
+      fakeRequest,
+      messages,
+      frontendAppConfig
+    )
 
   override val prefix: String = "transport.equipment.applyAnotherItem"
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithMoreItemsAllowed(notMaxedOutViewModel.count)(equipmentIndex.display)
+  behave.like(pageWithMoreItemsAllowed(notMaxedOutViewModel.count)(equipmentIndex.display))
 
-  behave like pageWithItemsMaxedOut(maxedOutViewModel.count, equipmentIndex.display)()
+  behave.like(pageWithItemsMaxedOut(maxedOutViewModel.count, equipmentIndex.display)())
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 
   "page with no more items" - {
 
     val doc = parseView(applyNoMoreItemsView)
-    behave like pageWithContent(doc, "p", "There are no items left to apply to this transport equipment.")
+    behave.like(pageWithContent(doc, "p", "There are no items left to apply to this transport equipment."))
 
   }
 

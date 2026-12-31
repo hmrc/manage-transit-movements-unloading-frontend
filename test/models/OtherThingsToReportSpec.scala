@@ -97,4 +97,5 @@ class OtherThingsToReportSpec extends SpecBase {
       }
     }
   }
+
 }

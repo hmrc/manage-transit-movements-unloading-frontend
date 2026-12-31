@@ -22,7 +22,12 @@ import viewModels.ModeViewModelProvider
 
 import javax.inject.Inject
 
-case class UniqueConsignmentReferenceViewModel(heading: String, title: String, requiredError: String, houseConsignmentIndex: Index)
+case class UniqueConsignmentReferenceViewModel(
+    heading: String,
+    title: String,
+    requiredError: String,
+    houseConsignmentIndex: Index
+)
 
 object UniqueConsignmentReferenceViewModel {
 
@@ -30,7 +35,9 @@ object UniqueConsignmentReferenceViewModel {
 
     override val prefix: String = "houseConsignment.uniqueConsignmentReference"
 
-    def apply(mode: Mode, houseConsignmentIndex: Index)(implicit message: Messages): UniqueConsignmentReferenceViewModel =
+    def apply(mode: Mode, houseConsignmentIndex: Index)(
+        implicit message: Messages
+    ): UniqueConsignmentReferenceViewModel =
       new UniqueConsignmentReferenceViewModel(
         heading(mode, houseConsignmentIndex),
         title(mode, houseConsignmentIndex),
@@ -39,4 +46,5 @@ object UniqueConsignmentReferenceViewModel {
       )
 
   }
+
 }

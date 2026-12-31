@@ -32,14 +32,14 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class RevisedUnloadingProcedureConditionsYesNoController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigator: Navigation,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: RevisedUnloadingProcedureConditionsYesNoView,
-  userAnswersService: UserAnswersService
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigator: Navigation,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: RevisedUnloadingProcedureConditionsYesNoView,
+    userAnswersService: UserAnswersService
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -56,16 +56,21 @@ class RevisedUnloadingProcedureConditionsYesNoController @Inject() (
       Ok(view(preparedForm, request.userAnswers.mrn, arrivalId, mode))
   }
 
-  def onSubmit(arrivalId: ArrivalId, mode: Mode): Action[AnyContent] = actions.requireData(arrivalId).async {
-    implicit request =>
+  def onSubmit(arrivalId: ArrivalId, mode: Mode): Action[AnyContent] =
+    actions.requireData(arrivalId).async { implicit request =>
       form
         .bindFromRequest()
         .fold(
-          formWithErrors => Future.successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, mode))),
+          formWithErrors =>
+            Future.successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, mode))),
           value =>
             val userAnswersF: Future[UserAnswers] =
               if (request.userAnswers.hasAnswerChanged(RevisedUnloadingProcedureConditionsYesNoPage, value) && value) {
-                userAnswersService.retainAndTransform(request.userAnswers, NewAuthYesNoPage, RevisedUnloadingProcedureConditionsYesNoPage)
+                userAnswersService.retainAndTransform(
+                  request.userAnswers,
+                  NewAuthYesNoPage,
+                  RevisedUnloadingProcedureConditionsYesNoPage
+                )
               } else {
                 Future.successful(request.userAnswers)
               }
@@ -76,5 +81,6 @@ class RevisedUnloadingProcedureConditionsYesNoController @Inject() (
               _              <- sessionRepository.set(updatedAnswers)
             } yield Redirect(navigator.nextPage(RevisedUnloadingProcedureConditionsYesNoPage, mode, updatedAnswers))
         )
-  }
+    }
+
 }

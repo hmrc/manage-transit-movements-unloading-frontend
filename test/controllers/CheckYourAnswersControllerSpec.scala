@@ -36,7 +36,11 @@ import views.html.CheckYourAnswersView
 
 import scala.concurrent.Future
 
-class CheckYourAnswersControllerSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class CheckYourAnswersControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private lazy val mockCheckYourAnswersViewModelProvider = mock[CheckYourAnswersViewModelProvider]
   private lazy val mockSubmissionService                 = mock[SubmissionService]
@@ -101,27 +105,25 @@ class CheckYourAnswersControllerSpec extends SpecBase with AppWithDefaultMockFix
       verify(mockAuditService).audit(eqTo(UnloadingRemarks), eqTo(userAnswers))(any())
     }
 
-    "must redirect to tech difficulties when submission unsuccessful" in {
-      forAll(Gen.choose(400: Int, 599: Int)) {
-        errorCode =>
-          when(mockSubmissionService.submit(any(), any())(any()))
-            .thenReturn(Future.successful(HttpResponse(errorCode, "")))
+    "must redirect to tech difficulties when submission unsuccessful" in
+      forAll(Gen.choose(400: Int, 599: Int)) { errorCode =>
+        when(mockSubmissionService.submit(any(), any())(any()))
+          .thenReturn(Future.successful(HttpResponse(errorCode, "")))
 
-          val userAnswers = emptyUserAnswers
-          setExistingUserAnswers(userAnswers)
+        val userAnswers = emptyUserAnswers
+        setExistingUserAnswers(userAnswers)
 
-          val request = FakeRequest(POST, checkYourAnswersRoute)
-            .withFormUrlEncodedBody(("value", "true"))
+        val request = FakeRequest(POST, checkYourAnswersRoute)
+          .withFormUrlEncodedBody(("value", "true"))
 
-          val result = route(app, request).value
+        val result = route(app, request).value
 
-          status(result) mustEqual SEE_OTHER
+        status(result) mustEqual SEE_OTHER
 
-          redirectLocation(result).value mustEqual routes.ErrorController.technicalDifficulties().url
+        redirectLocation(result).value mustEqual routes.ErrorController.technicalDifficulties().url
 
-          verifyNoInteractions(mockAuditService)
+        verifyNoInteractions(mockAuditService)
       }
-    }
 
     "must redirect to Session Expired for a GET if no existing data is found" in {
       setNoExistingUserAnswers()
@@ -148,4 +150,5 @@ class CheckYourAnswersControllerSpec extends SpecBase with AppWithDefaultMockFix
       redirectLocation(result).value mustEqual routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

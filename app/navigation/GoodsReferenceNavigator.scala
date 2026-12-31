@@ -29,10 +29,10 @@ class GoodsReferenceNavigator(equipmentMode: Mode) extends Navigator {
       ua => Some(routes.ApplyAnotherItemController.onPageLoad(ua.id, equipmentMode, equipmentIndex))
   }
 
-  override protected def checkRoutes: PartialFunction[Page, UserAnswers => Option[Call]] = {
-    case ItemPage(_, _) =>
-      ua => Some(controllers.routes.UnloadingFindingsController.onPageLoad(ua.id))
+  override protected def checkRoutes: PartialFunction[Page, UserAnswers => Option[Call]] = { case ItemPage(_, _) =>
+    ua => Some(controllers.routes.UnloadingFindingsController.onPageLoad(ua.id))
   }
+
 }
 
 object GoodsReferenceNavigator {
@@ -40,4 +40,5 @@ object GoodsReferenceNavigator {
   class GoodsReferenceNavigatorProvider {
     def apply(equipmentMode: Mode): GoodsReferenceNavigator = new GoodsReferenceNavigator(equipmentMode)
   }
+
 }

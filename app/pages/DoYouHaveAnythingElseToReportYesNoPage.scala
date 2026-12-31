@@ -33,4 +33,5 @@ case object DoYouHaveAnythingElseToReportYesNoPage extends QuestionPage[Boolean]
       case Some(false) => userAnswers.remove(OtherThingsToReportPage)
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

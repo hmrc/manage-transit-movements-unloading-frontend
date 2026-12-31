@@ -25,10 +25,10 @@ import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryListRow
 import utils.answersHelpers.AnswersHelper
 
 class AdditionalReferencesAnswerHelper(
-  userAnswers: UserAnswers,
-  houseConsignmentIndex: Index,
-  itemIndex: Index,
-  additionalReferenceIndex: Index
+    userAnswers: UserAnswers,
+    houseConsignmentIndex: Index,
+    itemIndex: Index,
+    additionalReferenceIndex: Index
 )(implicit messages: Messages)
     extends AnswersHelper(userAnswers) {
 
@@ -39,7 +39,15 @@ class AdditionalReferencesAnswerHelper(
     id = Some(s"change-additional-reference-type-${itemIndex.display}-${additionalReferenceIndex.display}"),
     call = Some(
       routes.AdditionalReferenceTypeController
-        .onPageLoad(arrivalId, CheckMode, CheckMode, CheckMode, houseConsignmentIndex, itemIndex, additionalReferenceIndex)
+        .onPageLoad(
+          arrivalId,
+          CheckMode,
+          CheckMode,
+          CheckMode,
+          houseConsignmentIndex,
+          itemIndex,
+          additionalReferenceIndex
+        )
     ),
     args = Seq(itemIndex.display, additionalReferenceIndex.display)*
   )
@@ -51,8 +59,17 @@ class AdditionalReferencesAnswerHelper(
     id = Some(s"change-additional-reference-number-${itemIndex.display}-${additionalReferenceIndex.display}"),
     call = Some(
       routes.AdditionalReferenceNumberController
-        .onPageLoad(arrivalId, CheckMode, CheckMode, CheckMode, houseConsignmentIndex, itemIndex, additionalReferenceIndex)
+        .onPageLoad(
+          arrivalId,
+          CheckMode,
+          CheckMode,
+          CheckMode,
+          houseConsignmentIndex,
+          itemIndex,
+          additionalReferenceIndex
+        )
     ),
     args = Seq(itemIndex.display, additionalReferenceIndex.display)*
   )
+
 }

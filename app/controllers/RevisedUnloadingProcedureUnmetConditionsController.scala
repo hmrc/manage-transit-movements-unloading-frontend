@@ -26,22 +26,19 @@ import views.html.RevisedUnloadingProcedureUnmetConditionsView
 import javax.inject.Inject
 
 class RevisedUnloadingProcedureUnmetConditionsController @Inject() (
-  override val messagesApi: MessagesApi,
-  val controllerComponents: MessagesControllerComponents,
-  actions: Actions,
-  view: RevisedUnloadingProcedureUnmetConditionsView
+    override val messagesApi: MessagesApi,
+    val controllerComponents: MessagesControllerComponents,
+    actions: Actions,
+    view: RevisedUnloadingProcedureUnmetConditionsView
 ) extends FrontendBaseController
     with I18nSupport {
 
   def onPageLoad(arrivalId: ArrivalId): Action[AnyContent] =
-    actions.requireData(arrivalId) {
-      implicit request =>
-        Ok(view(request.userAnswers.mrn, arrivalId))
-    }
+    actions.requireData(arrivalId)(implicit request => Ok(view(request.userAnswers.mrn, arrivalId)))
 
   def onSubmit(arrivalId: ArrivalId): Action[AnyContent] =
-    actions.requireData(arrivalId) {
-      implicit request =>
-        Redirect(controllers.routes.UnloadingGuidanceController.onPageLoad(arrivalId))
+    actions.requireData(arrivalId) { implicit request =>
+      Redirect(controllers.routes.UnloadingGuidanceController.onPageLoad(arrivalId))
     }
+
 }

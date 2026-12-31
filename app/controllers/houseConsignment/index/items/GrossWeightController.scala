@@ -36,14 +36,14 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class GrossWeightController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  navigatorProvider: HouseConsignmentItemNavigatorProvider,
-  formProvider: WeightFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: GrossWeightView,
-  viewModelProvider: GrossWeightViewModelProvider
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    navigatorProvider: HouseConsignmentItemNavigatorProvider,
+    formProvider: WeightFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: GrossWeightView,
+    viewModelProvider: GrossWeightViewModelProvider
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -57,48 +57,63 @@ class GrossWeightController @Inject() (
       isZeroAllowed = true
     )
 
-  def onPageLoad(arrivalId: ArrivalId, houseConsignmentIndex: Index, itemIndex: Index, houseConsignmentMode: Mode, itemMode: Mode): Action[AnyContent] =
-    actions.requireData(arrivalId) {
-      implicit request =>
-        val viewModel = viewModelProvider.apply(arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex)
-        val preparedForm = request.userAnswers.get(GrossWeightPage(houseConsignmentIndex, itemIndex)) match {
-          case None        => form(viewModel)
-          case Some(value) => form(viewModel).fill(value)
-        }
+  def onPageLoad(
+      arrivalId: ArrivalId,
+      houseConsignmentIndex: Index,
+      itemIndex: Index,
+      houseConsignmentMode: Mode,
+      itemMode: Mode
+  ): Action[AnyContent] =
+    actions.requireData(arrivalId) { implicit request =>
+      val viewModel =
+        viewModelProvider.apply(arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex)
+      val preparedForm = request.userAnswers.get(GrossWeightPage(houseConsignmentIndex, itemIndex)) match {
+        case None        => form(viewModel)
+        case Some(value) => form(viewModel).fill(value)
+      }
 
-        Ok(view(preparedForm, request.userAnswers.mrn, viewModel))
+      Ok(view(preparedForm, request.userAnswers.mrn, viewModel))
     }
 
-  def onSubmit(arrivalId: ArrivalId, houseConsignmentIndex: Index, itemIndex: Index, houseConsignmentMode: Mode, itemMode: Mode): Action[AnyContent] =
+  def onSubmit(
+      arrivalId: ArrivalId,
+      houseConsignmentIndex: Index,
+      itemIndex: Index,
+      houseConsignmentMode: Mode,
+      itemMode: Mode
+  ): Action[AnyContent] =
     actions
       .requireData(arrivalId)
-      .async {
-        implicit request =>
-          val viewModel = viewModelProvider.apply(arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex)
-          form(viewModel)
-            .bindFromRequest()
-            .fold(
-              formWithErrors =>
-                Future.successful(
-                  BadRequest(view(formWithErrors, request.userAnswers.mrn, viewModel))
-                ),
-              value => redirect(value, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
-            )
+      .async { implicit request =>
+        val viewModel =
+          viewModelProvider.apply(arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex)
+        form(viewModel)
+          .bindFromRequest()
+          .fold(
+            formWithErrors =>
+              Future.successful(
+                BadRequest(view(formWithErrors, request.userAnswers.mrn, viewModel))
+              ),
+            value => redirect(value, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
+          )
 
       }
 
   private def redirect(
-    value: BigDecimal,
-    houseConsignmentIndex: Index,
-    itemIndex: Index,
-    houseConsignmentMode: Mode,
-    itemMode: Mode
+      value: BigDecimal,
+      houseConsignmentIndex: Index,
+      itemIndex: Index,
+      houseConsignmentMode: Mode,
+      itemMode: Mode
   )(implicit request: MandatoryDataRequest[?]): Future[Result] =
     for {
-      updatedAnswers <- Future.fromTry(request.userAnswers.set(GrossWeightPage(houseConsignmentIndex, itemIndex), value))
-      _              <- sessionRepository.set(updatedAnswers)
+      updatedAnswers <- Future.fromTry(
+        request.userAnswers.set(GrossWeightPage(houseConsignmentIndex, itemIndex), value)
+      )
+      _ <- sessionRepository.set(updatedAnswers)
     } yield {
       val navigator = navigatorProvider.apply(houseConsignmentMode)
       Redirect(navigator.nextPage(GrossWeightPage(houseConsignmentIndex, itemIndex), itemMode, request.userAnswers))
     }
+
 }

@@ -22,8 +22,8 @@ import pages.documents.TypePage
 import pages.sections.documents.DocumentsSection
 
 case class ConsignmentLevelDocuments(
-  supporting: Int,
-  transport: Int
+    supporting: Int,
+    transport: Int
 ) {
 
   def canAdd(documentType: DocType)(implicit config: FrontendAppConfig): Boolean = documentType match {
@@ -37,9 +37,8 @@ case class ConsignmentLevelDocuments(
 
   def availableDocuments(documents: Seq[DocumentType])(implicit config: FrontendAppConfig): Seq[DocumentType] =
     documents
-      .filter(
-        doc => canAdd(doc.`type`)
-      )
+      .filter(doc => canAdd(doc.`type`))
+
 }
 
 object ConsignmentLevelDocuments {
@@ -65,4 +64,5 @@ object ConsignmentLevelDocuments {
       case (consignmentLevelDocuments, _) => consignmentLevelDocuments
     }
   }
+
 }

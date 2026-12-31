@@ -51,28 +51,33 @@ class AddAnotherDepartureMeansOfTransportViewSpec extends ListWithActionsViewBeh
   override def applyMaxedOutView: HtmlFormat.Appendable =
     injector
       .instanceOf[AddAnotherDepartureMeansOfTransportView]
-      .apply(formProvider(maxedOutViewModel), mrn, arrivalId, maxedOutViewModel)(fakeRequest, messages, frontendAppConfig)
+      .apply(formProvider(maxedOutViewModel), mrn, arrivalId, maxedOutViewModel)(
+        fakeRequest,
+        messages,
+        frontendAppConfig
+      )
 
   override val prefix: String = "departureMeansOfTransport.addAnotherDepartureMeansOfTransport"
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithMoreItemsAllowed(notMaxedOutViewModel.count)(notMaxedOutViewModel.count)
+  behave.like(pageWithMoreItemsAllowed(notMaxedOutViewModel.count)(notMaxedOutViewModel.count))
 
-  behave like pageWithItemsMaxedOut(maxedOutViewModel.count)()
+  behave.like(pageWithItemsMaxedOut(maxedOutViewModel.count)())
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 
   "page with no items" - {
 
     val doc = parseView(applyNoItemsView)
 
-    behave like pageWithTitle(doc, s"$prefix.empty", noItemsViewModel.count)
+    behave.like(pageWithTitle(doc, s"$prefix.empty", noItemsViewModel.count))
 
-    behave like pageWithHeading(doc, s"$prefix.empty", noItemsViewModel.count)
+    behave.like(pageWithHeading(doc, s"$prefix.empty", noItemsViewModel.count))
 
-    behave like pageWithRadioItems(document = doc, legendIsHeading = false, args = Seq(noItemsViewModel.count))
+    behave.like(pageWithRadioItems(document = doc, legendIsHeading = false, args = Seq(noItemsViewModel.count)))
   }
+
 }

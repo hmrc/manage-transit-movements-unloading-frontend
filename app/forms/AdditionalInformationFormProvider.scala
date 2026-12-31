@@ -35,4 +35,5 @@ class AdditionalInformationFormProvider @Inject() extends Mappings {
           )
         )
     )
+
 }

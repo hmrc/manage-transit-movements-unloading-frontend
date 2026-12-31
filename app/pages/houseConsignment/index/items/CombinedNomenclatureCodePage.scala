@@ -31,4 +31,5 @@ case class CombinedNomenclatureCodePage(houseConsignmentIndex: Index, itemIndex:
 
   override def valueInIE043(ie043: Option[CommodityCodeType05], sequenceNumber: Option[BigInt]): Option[String] =
     ie043.flatMap(_.combinedNomenclatureCode)
+
 }

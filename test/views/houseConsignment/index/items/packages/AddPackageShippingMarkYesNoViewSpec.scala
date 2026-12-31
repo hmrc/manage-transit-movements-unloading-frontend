@@ -27,25 +27,31 @@ class AddPackageShippingMarkYesNoViewSpec extends YesNoViewBehaviours {
   override def applyView(form: Form[Boolean]): HtmlFormat.Appendable =
     injector
       .instanceOf[AddPackageShippingMarkYesNoView]
-      .apply(form, mrn, arrivalId, houseConsignmentIndex, itemIndex, packageIndex, NormalMode, NormalMode, NormalMode)(fakeRequest, messages)
+      .apply(form, mrn, arrivalId, houseConsignmentIndex, itemIndex, packageIndex, NormalMode, NormalMode, NormalMode)(
+        fakeRequest,
+        messages
+      )
 
   override val prefix: String = "houseConsignment.index.items.packages.addPackageShippingMarkYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithContent("p",
-                              "This tells carriers what type of product is inside the package and helps consignees identify the order once it’s been delivered."
+  behave.like(
+    pageWithContent(
+      "p",
+      "This tells carriers what type of product is inside the package and helps consignees identify the order once it’s been delivered."
+    )
   )
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithHint("Adding a shipping mark is optional.")
+  behave.like(pageWithHint("Adding a shipping mark is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

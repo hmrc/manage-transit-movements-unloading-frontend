@@ -53,13 +53,15 @@ class AdditionalReferenceNumberControllerSpec extends SpecBase with AppWithDefau
     super
       .guiceApplicationBuilder()
       .overrides(
-        bind(classOf[AdditionalReferenceNavigator]).toInstance(FakeConsignmentNavigators.fakeAdditionalReferenceNavigator),
+        bind(classOf[AdditionalReferenceNavigator])
+          .toInstance(FakeConsignmentNavigators.fakeAdditionalReferenceNavigator),
         bind(classOf[AdditionalReferenceNumberViewModelProvider]).toInstance(mockViewModelProvider)
       )
 
   private val additionalReference = arbitrary[AdditionalReferenceType].sample.value
 
-  private val baseAnswers = emptyUserAnswers.setValue(AdditionalReferenceTypePage(additionalReferenceIndex), additionalReference)
+  private val baseAnswers =
+    emptyUserAnswers.setValue(AdditionalReferenceTypePage(additionalReferenceIndex), additionalReference)
 
   override def beforeEach(): Unit = {
     super.beforeEach()
@@ -108,7 +110,7 @@ class AdditionalReferenceNumberControllerSpec extends SpecBase with AppWithDefau
 
       setExistingUserAnswers(baseAnswers)
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, additionalReferenceNumberRoute)
         .withFormUrlEncodedBody(("value", "test string"))
@@ -167,4 +169,5 @@ class AdditionalReferenceNumberControllerSpec extends SpecBase with AppWithDefau
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

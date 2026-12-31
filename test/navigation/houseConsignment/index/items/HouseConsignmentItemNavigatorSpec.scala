@@ -46,7 +46,10 @@ class HouseConsignmentItemNavigatorSpec extends SpecBase with ScalaCheckProperty
 
         navigator
           .nextPage(ItemDescriptionPage(houseConsignmentIndex, itemIndex), itemMode, userAnswers)
-          .mustEqual(routes.AddGrossWeightYesNoController.onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode))
+          .mustEqual(
+            routes.AddGrossWeightYesNoController
+              .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
+          )
       }
 
       "must go from AddGrossWeightYesNoPage to GrossWeightPage when answer is true" in {
@@ -56,7 +59,10 @@ class HouseConsignmentItemNavigatorSpec extends SpecBase with ScalaCheckProperty
 
         navigator
           .nextPage(AddGrossWeightYesNoPage(houseConsignmentIndex, itemIndex), itemMode, userAnswers)
-          .mustEqual(routes.GrossWeightController.onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode))
+          .mustEqual(
+            routes.GrossWeightController
+              .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
+          )
       }
 
       "must go from AddGrossWeightYesNoPage to AddNetWeightYesNoPage when answer is false" in {
@@ -66,7 +72,10 @@ class HouseConsignmentItemNavigatorSpec extends SpecBase with ScalaCheckProperty
 
         navigator
           .nextPage(AddGrossWeightYesNoPage(houseConsignmentIndex, itemIndex), itemMode, userAnswers)
-          .mustEqual(routes.AddNetWeightYesNoController.onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode))
+          .mustEqual(
+            routes.AddNetWeightYesNoController
+              .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
+          )
       }
 
       "must go from GrossWeightPage to AddNetWeightYesNoPage" in {
@@ -76,7 +85,10 @@ class HouseConsignmentItemNavigatorSpec extends SpecBase with ScalaCheckProperty
 
         navigator
           .nextPage(GrossWeightPage(houseConsignmentIndex, itemIndex), itemMode, userAnswers)
-          .mustEqual(routes.AddNetWeightYesNoController.onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode))
+          .mustEqual(
+            routes.AddNetWeightYesNoController
+              .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
+          )
       }
 
       "must go from AddNetWeightYesNoPage to NetWeightPage when answer is true" in {
@@ -86,7 +98,10 @@ class HouseConsignmentItemNavigatorSpec extends SpecBase with ScalaCheckProperty
 
         navigator
           .nextPage(AddNetWeightYesNoPage(houseConsignmentIndex, itemIndex), itemMode, userAnswers)
-          .mustEqual(routes.NetWeightController.onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode))
+          .mustEqual(
+            routes.NetWeightController
+              .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
+          )
       }
 
       "must go from AddNetWeightYesNoPage" - {
@@ -98,7 +113,10 @@ class HouseConsignmentItemNavigatorSpec extends SpecBase with ScalaCheckProperty
 
             navigator
               .nextPage(AddNetWeightYesNoPage(houseConsignmentIndex, itemIndex), itemMode, userAnswers)
-              .mustEqual(routes.NetWeightController.onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode))
+              .mustEqual(
+                routes.NetWeightController
+                  .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
+              )
           }
         }
 
@@ -112,7 +130,8 @@ class HouseConsignmentItemNavigatorSpec extends SpecBase with ScalaCheckProperty
             navigator
               .nextPage(AddNetWeightYesNoPage(houseConsignmentIndex, itemIndex), itemMode, userAnswers)
               .mustEqual(
-                routes.UniqueConsignmentReferenceYesNoController.onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode)
+                routes.UniqueConsignmentReferenceYesNoController
+                  .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode)
               )
           }
         }
@@ -126,7 +145,8 @@ class HouseConsignmentItemNavigatorSpec extends SpecBase with ScalaCheckProperty
           navigator
             .nextPage(NetWeightPage(houseConsignmentIndex, itemIndex), itemMode, userAnswers)
             .mustEqual(
-              routes.UniqueConsignmentReferenceYesNoController.onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode)
+              routes.UniqueConsignmentReferenceYesNoController
+                .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode)
             )
         }
 
@@ -139,7 +159,10 @@ class HouseConsignmentItemNavigatorSpec extends SpecBase with ScalaCheckProperty
 
           navigator
             .nextPage(page, itemMode, userAnswers)
-            .mustEqual(routes.UniqueConsignmentReferenceController.onPageLoad(arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex))
+            .mustEqual(
+              routes.UniqueConsignmentReferenceController
+                .onPageLoad(arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex)
+            )
         }
 
         "when user selects no must go to AddCusCodeForTheItemYesNoPage " in {
@@ -149,7 +172,8 @@ class HouseConsignmentItemNavigatorSpec extends SpecBase with ScalaCheckProperty
           navigator
             .nextPage(page, itemMode, userAnswers)
             .mustEqual(
-              routes.AddCustomsUnionAndStatisticsCodeYesNoController.onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
+              routes.AddCustomsUnionAndStatisticsCodeYesNoController
+                .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
             )
 
         }
@@ -163,7 +187,8 @@ class HouseConsignmentItemNavigatorSpec extends SpecBase with ScalaCheckProperty
           navigator
             .nextPage(page, itemMode, userAnswers)
             .mustEqual(
-              routes.AddCustomsUnionAndStatisticsCodeYesNoController.onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
+              routes.AddCustomsUnionAndStatisticsCodeYesNoController
+                .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
             )
         }
       }
@@ -175,7 +200,10 @@ class HouseConsignmentItemNavigatorSpec extends SpecBase with ScalaCheckProperty
 
         navigator
           .nextPage(AddCustomsUnionAndStatisticsCodeYesNoPage(houseConsignmentIndex, itemIndex), itemMode, userAnswers)
-          .mustEqual(routes.CustomsUnionAndStatisticsCodeController.onPageLoad(arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex))
+          .mustEqual(
+            routes.CustomsUnionAndStatisticsCodeController
+              .onPageLoad(arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex)
+          )
       }
 
       "must go from AddCustomsUnionAndStatisticsCodeYesNoPage to AddCommodityCodeYesNoPage when answer is false" in {
@@ -185,7 +213,10 @@ class HouseConsignmentItemNavigatorSpec extends SpecBase with ScalaCheckProperty
 
         navigator
           .nextPage(AddCustomsUnionAndStatisticsCodeYesNoPage(houseConsignmentIndex, itemIndex), itemMode, userAnswers)
-          .mustEqual(routes.AddCommodityCodeYesNoController.onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode))
+          .mustEqual(
+            routes.AddCommodityCodeYesNoController
+              .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
+          )
       }
 
       "must go from CustomsUnionAndStatisticsCodePage to AddCommodityCodeYesNoPage" in {
@@ -195,23 +226,36 @@ class HouseConsignmentItemNavigatorSpec extends SpecBase with ScalaCheckProperty
 
         navigator
           .nextPage(CustomsUnionAndStatisticsCodePage(houseConsignmentIndex, itemIndex), itemMode, userAnswers)
-          .mustEqual(routes.AddCommodityCodeYesNoController.onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode))
+          .mustEqual(
+            routes.AddCommodityCodeYesNoController
+              .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
+          )
       }
 
       "must go from AddAdditionalReferenceYesNo page" - {
         "when user answers Yes to AdditionalReferenceType page" in {
-          val userAnswers = emptyUserAnswers.setValue(AddAdditionalReferenceYesNoPage(houseConsignmentIndex, itemIndex), true)
+          val userAnswers =
+            emptyUserAnswers.setValue(AddAdditionalReferenceYesNoPage(houseConsignmentIndex, itemIndex), true)
 
           navigator
             .nextPage(AddAdditionalReferenceYesNoPage(houseConsignmentIndex, itemIndex), itemMode, userAnswers)
             .mustEqual(
               controllers.houseConsignment.index.items.additionalReference.routes.AdditionalReferenceTypeController
-                .onPageLoad(arrivalId, houseConsignmentMode, itemMode, NormalMode, houseConsignmentIndex, itemIndex, additionalReferenceIndex)
+                .onPageLoad(
+                  arrivalId,
+                  houseConsignmentMode,
+                  itemMode,
+                  NormalMode,
+                  houseConsignmentIndex,
+                  itemIndex,
+                  additionalReferenceIndex
+                )
             )
         }
 
         "when user answers No to AddPackagesYesNoPage" in {
-          val userAnswers = emptyUserAnswers.setValue(AddAdditionalReferenceYesNoPage(houseConsignmentIndex, itemIndex), false)
+          val userAnswers =
+            emptyUserAnswers.setValue(AddAdditionalReferenceYesNoPage(houseConsignmentIndex, itemIndex), false)
 
           navigator
             .nextPage(AddAdditionalReferenceYesNoPage(houseConsignmentIndex, itemIndex), itemMode, userAnswers)
@@ -230,7 +274,15 @@ class HouseConsignmentItemNavigatorSpec extends SpecBase with ScalaCheckProperty
             .nextPage(AddPackagesYesNoPage(houseConsignmentIndex, itemIndex), itemMode, userAnswers)
             .mustEqual(
               controllers.houseConsignment.index.items.packages.routes.PackageTypeController
-                .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, packageIndex, houseConsignmentMode, itemMode, NormalMode)
+                .onPageLoad(
+                  arrivalId,
+                  houseConsignmentIndex,
+                  itemIndex,
+                  packageIndex,
+                  houseConsignmentMode,
+                  itemMode,
+                  NormalMode
+                )
             )
         }
 
@@ -240,7 +292,8 @@ class HouseConsignmentItemNavigatorSpec extends SpecBase with ScalaCheckProperty
           navigator
             .nextPage(AddPackagesYesNoPage(houseConsignmentIndex, itemIndex), itemMode, userAnswers)
             .mustEqual(
-              controllers.houseConsignment.index.items.routes.AddAnotherItemController.onPageLoad(arrivalId, houseConsignmentIndex, houseConsignmentMode)
+              controllers.houseConsignment.index.items.routes.AddAnotherItemController
+                .onPageLoad(arrivalId, houseConsignmentIndex, houseConsignmentMode)
             )
         }
       }
@@ -265,7 +318,10 @@ class HouseConsignmentItemNavigatorSpec extends SpecBase with ScalaCheckProperty
 
         navigator
           .nextPage(AddCommodityCodeYesNoPage(houseConsignmentIndex, itemIndex), itemMode, userAnswers)
-          .mustEqual(routes.AddDocumentYesNoController.onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode))
+          .mustEqual(
+            routes.AddDocumentYesNoController
+              .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
+          )
       }
 
       "must go from CommodityCodePage to AddCombinedNomenclatureCodeYesNoPage " in {
@@ -300,7 +356,10 @@ class HouseConsignmentItemNavigatorSpec extends SpecBase with ScalaCheckProperty
 
         navigator
           .nextPage(AddCombinedNomenclatureCodeYesNoPage(houseConsignmentIndex, itemIndex), itemMode, userAnswers)
-          .mustEqual(routes.AddDocumentYesNoController.onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode))
+          .mustEqual(
+            routes.AddDocumentYesNoController
+              .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
+          )
       }
 
       "must go from CombinedNomenclatureCodePage to AddDocumentYesNoPage" in {
@@ -309,7 +368,10 @@ class HouseConsignmentItemNavigatorSpec extends SpecBase with ScalaCheckProperty
 
         navigator
           .nextPage(CombinedNomenclatureCodePage(houseConsignmentIndex, itemIndex), itemMode, userAnswers)
-          .mustEqual(routes.AddDocumentYesNoController.onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode))
+          .mustEqual(
+            routes.AddDocumentYesNoController
+              .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
+          )
       }
 
       "must go from AddDocumentYesNoPage to TypePage when answered Yes" in {
@@ -321,7 +383,15 @@ class HouseConsignmentItemNavigatorSpec extends SpecBase with ScalaCheckProperty
           .nextPage(AddDocumentYesNoPage(houseConsignmentIndex, itemIndex), itemMode, userAnswers)
           .mustEqual(
             controllers.houseConsignment.index.items.document.routes.TypeController
-              .onPageLoad(arrivalId, houseConsignmentMode, itemMode, NormalMode, houseConsignmentIndex, itemIndex, documentIndex)
+              .onPageLoad(
+                arrivalId,
+                houseConsignmentMode,
+                itemMode,
+                NormalMode,
+                houseConsignmentIndex,
+                itemIndex,
+                documentIndex
+              )
           )
       }
 
@@ -387,7 +457,8 @@ class HouseConsignmentItemNavigatorSpec extends SpecBase with ScalaCheckProperty
 
       "must go from Change Gross Mass Page to House Consignment Item Declaration Summary Page" - {
 
-        val userAnswers = emptyUserAnswers.setValue(GrossWeightPage(houseConsignmentIndex, itemIndex), BigDecimal(123.45))
+        val userAnswers =
+          emptyUserAnswers.setValue(GrossWeightPage(houseConsignmentIndex, itemIndex), BigDecimal(123.45))
 
         navigator
           .nextPage(GrossWeightPage(houseConsignmentIndex, itemIndex), itemMode, userAnswers)
@@ -395,16 +466,14 @@ class HouseConsignmentItemNavigatorSpec extends SpecBase with ScalaCheckProperty
       }
 
       "must go from NetWeight page" - {
-        "to HouseConsignment CrossCheck" in {
-          forAll(arbitrary[BigDecimal]) {
-            netWeight =>
-              val userAnswers = emptyUserAnswers.setValue(NetWeightPage(houseConsignmentIndex, itemIndex), netWeight)
+        "to HouseConsignment CrossCheck" in
+          forAll(arbitrary[BigDecimal]) { netWeight =>
+            val userAnswers = emptyUserAnswers.setValue(NetWeightPage(houseConsignmentIndex, itemIndex), netWeight)
 
-              navigator
-                .nextPage(NetWeightPage(houseConsignmentIndex, itemIndex), itemMode, userAnswers)
-                .mustEqual(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, hcIndex))
+            navigator
+              .nextPage(NetWeightPage(houseConsignmentIndex, itemIndex), itemMode, userAnswers)
+              .mustEqual(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, hcIndex))
           }
-        }
 
       }
       "must go from UniqueConsignmentReferenceYesNoPage to HouseConsignment CrossCheck Page" - {
@@ -431,7 +500,8 @@ class HouseConsignmentItemNavigatorSpec extends SpecBase with ScalaCheckProperty
 
       "must go from Customs Union and Statistics Code Page to House Consignment Item Declaration Summary Page" - {
 
-        val userAnswers = emptyUserAnswers.setValue(CustomsUnionAndStatisticsCodePage(houseConsignmentIndex, itemIndex), "12345")
+        val userAnswers =
+          emptyUserAnswers.setValue(CustomsUnionAndStatisticsCodePage(houseConsignmentIndex, itemIndex), "12345")
 
         navigator
           .nextPage(CustomsUnionAndStatisticsCodePage(houseConsignmentIndex, itemIndex), itemMode, userAnswers)
@@ -440,26 +510,26 @@ class HouseConsignmentItemNavigatorSpec extends SpecBase with ScalaCheckProperty
 
       "must go from Combined Nomenclature Page to House Consignment Item Declaration Summary Page" - {
 
-        val userAnswers = emptyUserAnswers.setValue(CombinedNomenclatureCodePage(houseConsignmentIndex, itemIndex), "23")
+        val userAnswers =
+          emptyUserAnswers.setValue(CombinedNomenclatureCodePage(houseConsignmentIndex, itemIndex), "23")
 
         navigator
           .nextPage(CombinedNomenclatureCodePage(houseConsignmentIndex, itemIndex), itemMode, userAnswers)
           .mustEqual(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, houseConsignmentIndex))
       }
 
-      "must go from CommodityCode page to HouseConsignment cross check page" in {
-        forAll(nonEmptyString) {
-          code =>
-            val userAnswers = emptyUserAnswers.setValue(CommodityCodePage(houseConsignmentIndex, itemIndex), code)
+      "must go from CommodityCode page to HouseConsignment cross check page" in
+        forAll(nonEmptyString) { code =>
+          val userAnswers = emptyUserAnswers.setValue(CommodityCodePage(houseConsignmentIndex, itemIndex), code)
 
-            navigator
-              .nextPage(CommodityCodePage(houseConsignmentIndex, itemIndex), itemMode, userAnswers)
-              .mustEqual(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, houseConsignmentIndex))
+          navigator
+            .nextPage(CommodityCodePage(houseConsignmentIndex, itemIndex), itemMode, userAnswers)
+            .mustEqual(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, houseConsignmentIndex))
         }
-      }
 
       "must go from AddAdditionalReferenceYesNoPage to HouseConsignmentController page when No selected" in {
-        val userAnswers = emptyUserAnswers.setValue(AddAdditionalReferenceYesNoPage(houseConsignmentIndex, itemIndex), false)
+        val userAnswers =
+          emptyUserAnswers.setValue(AddAdditionalReferenceYesNoPage(houseConsignmentIndex, itemIndex), false)
 
         navigator
           .nextPage(AddAdditionalReferenceYesNoPage(houseConsignmentIndex, itemIndex), itemMode, userAnswers)
@@ -469,13 +539,22 @@ class HouseConsignmentItemNavigatorSpec extends SpecBase with ScalaCheckProperty
       }
 
       "must go from AddAdditionalReferenceYesNoPage to AdditionalReferenceTypeController page when Yes selected" in {
-        val userAnswers = emptyUserAnswers.setValue(AddAdditionalReferenceYesNoPage(houseConsignmentIndex, itemIndex), true)
+        val userAnswers =
+          emptyUserAnswers.setValue(AddAdditionalReferenceYesNoPage(houseConsignmentIndex, itemIndex), true)
 
         navigator
           .nextPage(AddAdditionalReferenceYesNoPage(houseConsignmentIndex, itemIndex), itemMode, userAnswers)
           .mustEqual(
             controllers.houseConsignment.index.items.additionalReference.routes.AdditionalReferenceTypeController
-              .onPageLoad(arrivalId, houseConsignmentMode, itemMode, NormalMode, hcIndex, itemIndex, additionalReferenceIndex)
+              .onPageLoad(
+                arrivalId,
+                houseConsignmentMode,
+                itemMode,
+                NormalMode,
+                hcIndex,
+                itemIndex,
+                additionalReferenceIndex
+              )
           )
       }
 
@@ -488,7 +567,15 @@ class HouseConsignmentItemNavigatorSpec extends SpecBase with ScalaCheckProperty
           .nextPage(AddDocumentYesNoPage(houseConsignmentIndex, itemIndex), itemMode, userAnswers)
           .mustEqual(
             controllers.houseConsignment.index.items.document.routes.TypeController
-              .onPageLoad(arrivalId, houseConsignmentMode, itemMode, NormalMode, houseConsignmentIndex, itemIndex, documentIndex)
+              .onPageLoad(
+                arrivalId,
+                houseConsignmentMode,
+                itemMode,
+                NormalMode,
+                houseConsignmentIndex,
+                itemIndex,
+                documentIndex
+              )
           )
       }
 
@@ -510,7 +597,15 @@ class HouseConsignmentItemNavigatorSpec extends SpecBase with ScalaCheckProperty
             .nextPage(AddPackagesYesNoPage(houseConsignmentIndex, itemIndex), itemMode, userAnswers)
             .mustEqual(
               controllers.houseConsignment.index.items.packages.routes.PackageTypeController
-                .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, packageIndex, houseConsignmentMode, itemMode, NormalMode)
+                .onPageLoad(
+                  arrivalId,
+                  houseConsignmentIndex,
+                  itemIndex,
+                  packageIndex,
+                  houseConsignmentMode,
+                  itemMode,
+                  NormalMode
+                )
             )
         }
 
@@ -530,7 +625,10 @@ class HouseConsignmentItemNavigatorSpec extends SpecBase with ScalaCheckProperty
 
         navigator
           .nextPage(AddGrossWeightYesNoPage(houseConsignmentIndex, itemIndex), itemMode, userAnswers)
-          .mustEqual(routes.GrossWeightController.onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode))
+          .mustEqual(
+            routes.GrossWeightController
+              .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
+          )
       }
 
       "must go from AddGrossWeightYesNoPage to cross-check page when answer is false" in {
@@ -550,7 +648,10 @@ class HouseConsignmentItemNavigatorSpec extends SpecBase with ScalaCheckProperty
 
         navigator
           .nextPage(AddNetWeightYesNoPage(houseConsignmentIndex, itemIndex), itemMode, userAnswers)
-          .mustEqual(routes.NetWeightController.onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode))
+          .mustEqual(
+            routes.NetWeightController
+              .onPageLoad(arrivalId, houseConsignmentIndex, itemIndex, houseConsignmentMode, itemMode)
+          )
       }
 
       "must go from AddNetWeightYesNoPage to cross-check page when answer is false" in {
@@ -564,4 +665,5 @@ class HouseConsignmentItemNavigatorSpec extends SpecBase with ScalaCheckProperty
       }
     }
   }
+
 }

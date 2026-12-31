@@ -36,23 +36,23 @@ class CountryOfRoutingAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(arbitrary[Country]) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(arbitrary[Country]) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new CountryOfRoutingAnswersHelper(answers, index)
-              val result = helper.country.value
+            val helper = new CountryOfRoutingAnswersHelper(answers, index)
+            val result = helper.country.value
 
-              result.key.value mustBe "Country 1"
-              result.value.value mustBe value.toString
-              val action = result.actions.value.items.head
-              action.content.value mustBe "Change"
-              action.href mustBe controllers.countriesOfRouting.routes.CountryController.onPageLoad(arrivalId, index, CheckMode).url
-              action.visuallyHiddenText.value mustBe "country 1"
-              action.id mustBe "change-country-1"
+            result.key.value mustBe "Country 1"
+            result.value.value mustBe value.toString
+            val action = result.actions.value.items.head
+            action.content.value mustBe "Change"
+            action.href mustBe controllers.countriesOfRouting.routes.CountryController
+              .onPageLoad(arrivalId, index, CheckMode)
+              .url
+            action.visuallyHiddenText.value mustBe "country 1"
+            action.id mustBe "change-country-1"
           }
-        }
       }
     }
   }

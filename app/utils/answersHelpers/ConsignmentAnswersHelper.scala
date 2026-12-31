@@ -39,7 +39,7 @@ import viewModels.sections.Section
 import viewModels.sections.Section.{AccordionSection, StaticSection}
 
 class ConsignmentAnswersHelper(
-  userAnswers: UserAnswers
+    userAnswers: UserAnswers
 )(implicit messages: Messages)
     extends AnswersHelper(userAnswers) {
 
@@ -51,7 +51,9 @@ class ConsignmentAnswersHelper(
 
   private val additionalReferenceAddRemoveLink: Link = Link(
     id = "add-remove-additional-reference",
-    href = controllers.additionalReference.index.routes.AddAnotherAdditionalReferenceController.onPageLoad(arrivalId, NormalMode).url,
+    href = controllers.additionalReference.index.routes.AddAnotherAdditionalReferenceController
+      .onPageLoad(arrivalId, NormalMode)
+      .url,
     text = messages("additionalReferenceLink.addRemove")
   )
 
@@ -72,14 +74,17 @@ class ConsignmentAnswersHelper(
   private val departureTransportMeansAddRemoveLink: Link =
     Link(
       id = s"add-remove-departure-transport-means",
-      href = controllers.departureMeansOfTransport.routes.AddAnotherDepartureMeansOfTransportController.onPageLoad(arrivalId, NormalMode).url,
+      href = controllers.departureMeansOfTransport.routes.AddAnotherDepartureMeansOfTransportController
+        .onPageLoad(arrivalId, NormalMode)
+        .url,
       text = messages("departureTransportMeans.addRemove")
     )
 
   private val houseConsignmentAddRemoveLink: Link =
     Link(
       id = s"add-remove-house-consignment",
-      href = controllers.houseConsignment.routes.AddAnotherHouseConsignmentController.onPageLoad(arrivalId, NormalMode).url,
+      href =
+        controllers.houseConsignment.routes.AddAnotherHouseConsignmentController.onPageLoad(arrivalId, NormalMode).url,
       text = messages("houseConsignment.addRemove")
     )
 
@@ -102,13 +107,13 @@ class ConsignmentAnswersHelper(
     rows = Seq(inlandModeOfTransportRow).flatten
   )
 
-  private def declarationTypeRow: Option[SummaryListRow] = userAnswers.ie043Data.TransitOperation.declarationType.map(
-    dec =>
+  private def declarationTypeRow: Option[SummaryListRow] =
+    userAnswers.ie043Data.TransitOperation.declarationType.map(dec =>
       buildRowWithNoChangeLink(
         prefix = "declarationType",
         answer = dec.toText
       )
-  )
+    )
 
   private def securityTypeRow: Option[SummaryListRow] = getAnswerAndBuildRow[SecurityType](
     page = SecurityTypePage,
@@ -123,13 +128,13 @@ class ConsignmentAnswersHelper(
     answer = formatAsYesOrNo(userAnswers.ie043Data.TransitOperation.reducedDatasetIndicator)
   )
 
-  private def declarationAcceptanceDateRow: Option[SummaryListRow] = userAnswers.ie043Data.TransitOperation.declarationAcceptanceDate.map(
-    dec =>
+  private def declarationAcceptanceDateRow: Option[SummaryListRow] =
+    userAnswers.ie043Data.TransitOperation.declarationAcceptanceDate.map(dec =>
       buildRowWithNoChangeLink(
         prefix = "declarationAcceptanceDate",
         answer = formatAsDate(dec)
       )
-  )
+    )
 
   def traderAtDestinationRow: SummaryListRow = buildRow(
     prefix = "traderAtDestination",
@@ -180,67 +185,63 @@ class ConsignmentAnswersHelper(
   )
 
   def consignorSection: Option[Section] =
-    userAnswers.ie043Data.Consignment.flatMap(_.Consignor).map {
-      consignor =>
-        val helper = new ConsignorAnswersHelper(userAnswers)
-        StaticSection(
-          sectionTitle = messages("unloadingFindings.consignor.heading"),
-          rows = Seq(
-            helper.identificationNumber(consignor.identificationNumber),
-            helper.name(consignor.name),
-            helper.country,
-            helper.address(consignor.Address)
-          ).flatten
-        )
+    userAnswers.ie043Data.Consignment.flatMap(_.Consignor).map { consignor =>
+      val helper = new ConsignorAnswersHelper(userAnswers)
+      StaticSection(
+        sectionTitle = messages("unloadingFindings.consignor.heading"),
+        rows = Seq(
+          helper.identificationNumber(consignor.identificationNumber),
+          helper.name(consignor.name),
+          helper.country,
+          helper.address(consignor.Address)
+        ).flatten
+      )
     }
 
   def consigneeSection: Option[Section] =
-    userAnswers.ie043Data.Consignment.flatMap(_.Consignee).map {
-      consignee =>
-        val helper = new ConsigneeAnswersHelper(userAnswers)
-        StaticSection(
-          sectionTitle = messages("unloadingFindings.consignee.heading"),
-          rows = Seq(
-            helper.identificationNumber(consignee.identificationNumber),
-            helper.name(consignee.name),
-            helper.country,
-            helper.address(consignee.Address)
-          ).flatten
-        )
+    userAnswers.ie043Data.Consignment.flatMap(_.Consignee).map { consignee =>
+      val helper = new ConsigneeAnswersHelper(userAnswers)
+      StaticSection(
+        sectionTitle = messages("unloadingFindings.consignee.heading"),
+        rows = Seq(
+          helper.identificationNumber(consignee.identificationNumber),
+          helper.name(consignee.name),
+          helper.country,
+          helper.address(consignee.Address)
+        ).flatten
+      )
     }
 
   def holderOfTheTransitProcedureSection: Option[Section] =
-    userAnswers.ie043Data.HolderOfTheTransitProcedure.map {
-      hotP =>
-        val helper = new HolderOfTheTransitProcedureHelper(userAnswers)
-        StaticSection(
-          sectionTitle = Some(messages("unloadingFindings.rowHeadings.holderOfTheTransitProcedure.heading")),
-          rows = Seq(
-            helper.identificationNumber(hotP.identificationNumber),
-            helper.name(hotP.name),
-            helper.country,
-            helper.address(hotP.Address),
-            helper.tirHolderIdentificationNumber(hotP.TIRHolderIdentificationNumber)
-          ).flatten
-        )
+    userAnswers.ie043Data.HolderOfTheTransitProcedure.map { hotP =>
+      val helper = new HolderOfTheTransitProcedureHelper(userAnswers)
+      StaticSection(
+        sectionTitle = Some(messages("unloadingFindings.rowHeadings.holderOfTheTransitProcedure.heading")),
+        rows = Seq(
+          helper.identificationNumber(hotP.identificationNumber),
+          helper.name(hotP.name),
+          helper.country,
+          helper.address(hotP.Address),
+          helper.tirHolderIdentificationNumber(hotP.TIRHolderIdentificationNumber)
+        ).flatten
+      )
     }
 
   def departureTransportMeansSection: Section =
     userAnswers
       .get(TransportMeansListSection)
-      .mapWithIndex {
-        case (_, index) =>
-          val helper = new DepartureTransportMeansAnswersHelper(userAnswers, index)
-          val rows = Seq(
-            helper.transportMeansID,
-            helper.transportMeansNumber,
-            helper.transportRegisteredCountry
-          ).flatten
-          AccordionSection(
-            sectionTitle = Some(messages("unloadingFindings.subsections.transportMeans", index.display)),
-            rows = rows,
-            id = Some(s"departureTransportMeans$index")
-          )
+      .mapWithIndex { case (_, index) =>
+        val helper = new DepartureTransportMeansAnswersHelper(userAnswers, index)
+        val rows = Seq(
+          helper.transportMeansID,
+          helper.transportMeansNumber,
+          helper.transportRegisteredCountry
+        ).flatten
+        AccordionSection(
+          sectionTitle = Some(messages("unloadingFindings.subsections.transportMeans", index.display)),
+          rows = rows,
+          id = Some(s"departureTransportMeans$index")
+        )
       } match {
       case children =>
         AccordionSection(
@@ -252,21 +253,20 @@ class ConsignmentAnswersHelper(
     }
 
   def transportEquipmentSection: Section =
-    userAnswers.get(TransportEquipmentListSection).mapWithIndex {
-      case (_, index) =>
-        val helper = new TransportEquipmentAnswersHelper(userAnswers, index)
-        val rows   = Seq(helper.containerIndicatorRow, helper.containerIdentificationNumber).flatten
-        val children = Seq(
-          helper.transportEquipmentSeals,
-          helper.transportEquipmentItems
-        )
-        AccordionSection(
-          sectionTitle = Some(messages("unloadingFindings.subsections.transportEquipment", index.display)),
-          viewLinks = Nil,
-          rows = rows,
-          children = children,
-          id = Some(s"transportEquipment$index")
-        )
+    userAnswers.get(TransportEquipmentListSection).mapWithIndex { case (_, index) =>
+      val helper = new TransportEquipmentAnswersHelper(userAnswers, index)
+      val rows   = Seq(helper.containerIndicatorRow, helper.containerIdentificationNumber).flatten
+      val children = Seq(
+        helper.transportEquipmentSeals,
+        helper.transportEquipmentItems
+      )
+      AccordionSection(
+        sectionTitle = Some(messages("unloadingFindings.subsections.transportEquipment", index.display)),
+        viewLinks = Nil,
+        rows = rows,
+        children = children,
+        id = Some(s"transportEquipment$index")
+      )
     } match {
       case children =>
         AccordionSection(
@@ -278,15 +278,14 @@ class ConsignmentAnswersHelper(
     }
 
   def additionalReferencesSection: Section =
-    userAnswers.get(AdditionalReferencesSection).mapWithIndex {
-      case (_, index) =>
-        val helper = new AdditionalReferenceAnswersHelper(userAnswers, index)
-        val rows   = Seq(helper.code, helper.referenceNumber).flatten
-        AccordionSection(
-          sectionTitle = Some(messages("unloadingFindings.additional.reference", index.display)),
-          rows = rows,
-          id = Some(s"additionalReference$index")
-        )
+    userAnswers.get(AdditionalReferencesSection).mapWithIndex { case (_, index) =>
+      val helper = new AdditionalReferenceAnswersHelper(userAnswers, index)
+      val rows   = Seq(helper.code, helper.referenceNumber).flatten
+      AccordionSection(
+        sectionTitle = Some(messages("unloadingFindings.additional.reference", index.display)),
+        rows = rows,
+        id = Some(s"additionalReference$index")
+      )
     } match {
       case children =>
         AccordionSection(
@@ -300,10 +299,9 @@ class ConsignmentAnswersHelper(
   def countriesOfRoutingSection: Section =
     userAnswers
       .get(CountriesOfRoutingSection)
-      .mapWithIndex {
-        case (_, index) =>
-          val helper = new CountryOfRoutingAnswersHelper(userAnswers, index)
-          Seq(helper.country).flatten
+      .mapWithIndex { case (_, index) =>
+        val helper = new CountryOfRoutingAnswersHelper(userAnswers, index)
+        Seq(helper.country).flatten
       } match {
       case rows =>
         AccordionSection(
@@ -317,15 +315,14 @@ class ConsignmentAnswersHelper(
   def additionalInformationSection: Section =
     userAnswers
       .get(AdditionalInformationListSection)
-      .mapWithIndex {
-        case (_, index) =>
-          val helper = new AdditionalInformationAnswersHelper(userAnswers, index)
-          val rows   = Seq(helper.code, helper.description).flatten
-          AccordionSection(
-            sectionTitle = Some(messages("unloadingFindings.additionalInformation.label", index.display)),
-            rows = rows,
-            id = Some(s"additionalInformation$index")
-          )
+      .mapWithIndex { case (_, index) =>
+        val helper = new AdditionalInformationAnswersHelper(userAnswers, index)
+        val rows   = Seq(helper.code, helper.description).flatten
+        AccordionSection(
+          sectionTitle = Some(messages("unloadingFindings.additionalInformation.label", index.display)),
+          rows = rows,
+          id = Some(s"additionalInformation$index")
+        )
       } match {
       case children =>
         AccordionSection(
@@ -338,45 +335,44 @@ class ConsignmentAnswersHelper(
   def incidentSection: Section =
     userAnswers
       .get(IncidentsSection)
-      .mapWithIndex {
-        case (_, index) =>
-          val helper = new IncidentAnswersHelper(userAnswers, index)
+      .mapWithIndex { case (_, index) =>
+        val helper = new IncidentAnswersHelper(userAnswers, index)
 
-          val rows = Seq(
-            helper.incidentCountryRow,
-            helper.incidentCodeRow,
-            helper.incidentDescriptionRow,
-            helper.incidentQualifierRow,
-            helper.incidentCoordinatesRow,
-            helper.incidentUnLocodeRow,
-            helper.incidentLocationAddressRow,
-            helper.containerIndicator
+        val rows = Seq(
+          helper.incidentCountryRow,
+          helper.incidentCodeRow,
+          helper.incidentDescriptionRow,
+          helper.incidentQualifierRow,
+          helper.incidentCoordinatesRow,
+          helper.incidentUnLocodeRow,
+          helper.incidentLocationAddressRow,
+          helper.containerIndicator
+        ).flatten
+
+        val transhipment = StaticSection(
+          sectionTitle = Some(messages("unloadingFindings.subsections.incidents.replacementMeansOfTransport")),
+          rows = helper.incidentReplacementMeansOfTransport
+        )
+        val endorsementSection = StaticSection(
+          sectionTitle = Some(messages("unloadingFindings.subsections.incidents.endorsements")),
+          rows = Seq(
+            helper.incidentEndorsementDateRow,
+            helper.incidentEndorsementAuthorityRow,
+            helper.incidentEndorsementCountryRow,
+            helper.incidentEndorsementPlaceRow
           ).flatten
+        )
 
-          val transhipment = StaticSection(
-            sectionTitle = Some(messages("unloadingFindings.subsections.incidents.replacementMeansOfTransport")),
-            rows = helper.incidentReplacementMeansOfTransport
-          )
-          val endorsementSection = StaticSection(
-            sectionTitle = Some(messages("unloadingFindings.subsections.incidents.endorsements")),
-            rows = Seq(
-              helper.incidentEndorsementDateRow,
-              helper.incidentEndorsementAuthorityRow,
-              helper.incidentEndorsementCountryRow,
-              helper.incidentEndorsementPlaceRow
-            ).flatten
-          )
-
-          AccordionSection(
-            sectionTitle = Some(messages("unloadingFindings.subsections.incidents", index.display)),
-            rows = rows,
-            children = Seq(
-              endorsementSection,
-              helper.incidentTransportEquipments,
-              transhipment
-            ),
-            id = Some(s"incident$index")
-          )
+        AccordionSection(
+          sectionTitle = Some(messages("unloadingFindings.subsections.incidents", index.display)),
+          rows = rows,
+          children = Seq(
+            endorsementSection,
+            helper.incidentTransportEquipments,
+            transhipment
+          ),
+          id = Some(s"incident$index")
+        )
       } match {
       case children =>
         AccordionSection(
@@ -387,22 +383,21 @@ class ConsignmentAnswersHelper(
     }
 
   def documentSection: Section =
-    userAnswers.get(DocumentsSection).mapWithIndex {
-      case (_, index) =>
-        val helper   = new DocumentAnswersHelper(userAnswers, index)
-        val readOnly = userAnswers.get(TypePage(index)).map(_.`type`).contains(Previous)
+    userAnswers.get(DocumentsSection).mapWithIndex { case (_, index) =>
+      val helper   = new DocumentAnswersHelper(userAnswers, index)
+      val readOnly = userAnswers.get(TypePage(index)).map(_.`type`).contains(Previous)
 
-        val rows = Seq(
-          helper.documentType(readOnly),
-          helper.referenceNumber(readOnly),
-          helper.additionalInformation(readOnly)
-        ).flatten
+      val rows = Seq(
+        helper.documentType(readOnly),
+        helper.referenceNumber(readOnly),
+        helper.additionalInformation(readOnly)
+      ).flatten
 
-        AccordionSection(
-          sectionTitle = Some(messages("unloadingFindings.document.heading", index.display)),
-          rows = rows,
-          id = Some(s"document$index")
-        )
+      AccordionSection(
+        sectionTitle = Some(messages("unloadingFindings.document.heading", index.display)),
+        rows = rows,
+        id = Some(s"document$index")
+      )
     } match {
       case children =>
         AccordionSection(
@@ -417,28 +412,27 @@ class ConsignmentAnswersHelper(
   def houseConsignmentSection: Section =
     userAnswers
       .get(HouseConsignmentsSection)
-      .mapWithIndex {
-        case (_, index) =>
-          val helper = new HouseConsignmentAnswersHelper(userAnswers, index)
+      .mapWithIndex { case (_, index) =>
+        val helper = new HouseConsignmentAnswersHelper(userAnswers, index)
 
-          AccordionSection(
-            sectionTitle = messages("unloadingFindings.subsections.houseConsignment", index.display),
-            rows = Seq(
-              helper.grossMassRowOnConsignmentPage,
-              helper.consignorIdentificationOnConsignmentPage,
-              helper.consignorNameOnConsignmentPage
-            ).flatten,
-            viewLinks = Seq(
-              Link(
-                id = s"view-house-consignment-${index.display}",
-                text = messages("summaryDetails.link"),
-                href = controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, index).url,
-                visuallyHidden = Some(messages("summaryDetails.visuallyHidden", index.display))
-              )
-            ),
-            id = s"houseConsignment$index",
-            children = Nil
-          )
+        AccordionSection(
+          sectionTitle = messages("unloadingFindings.subsections.houseConsignment", index.display),
+          rows = Seq(
+            helper.grossMassRowOnConsignmentPage,
+            helper.consignorIdentificationOnConsignmentPage,
+            helper.consignorNameOnConsignmentPage
+          ).flatten,
+          viewLinks = Seq(
+            Link(
+              id = s"view-house-consignment-${index.display}",
+              text = messages("summaryDetails.link"),
+              href = controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, index).url,
+              visuallyHidden = Some(messages("summaryDetails.visuallyHidden", index.display))
+            )
+          ),
+          id = s"houseConsignment$index",
+          children = Nil
+        )
       } match {
       case children =>
         AccordionSection(

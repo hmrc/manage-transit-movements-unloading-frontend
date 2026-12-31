@@ -34,25 +34,24 @@ class AdditionalInformationsAnswersHelperSpec extends AnswersHelperSpecBase {
 
       "must return None" - {
         s"when $page undefined" in {
-          val helper = new AdditionalInformationsAnswerHelper(emptyUserAnswers, hcIndex, itemIndex, additionalReferenceIndex)
+          val helper =
+            new AdditionalInformationsAnswerHelper(emptyUserAnswers, hcIndex, itemIndex, additionalReferenceIndex)
           helper.additionalInformationCodeRow must not be defined
         }
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(arbitrary[AdditionalInformationCode]) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(arbitrary[AdditionalInformationCode]) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new AdditionalInformationsAnswerHelper(answers, hcIndex, itemIndex, additionalReferenceIndex)
-              val result = helper.additionalInformationCodeRow.value
+            val helper = new AdditionalInformationsAnswerHelper(answers, hcIndex, itemIndex, additionalReferenceIndex)
+            val result = helper.additionalInformationCodeRow.value
 
-              result.key.value mustEqual "Type"
-              result.value.value mustEqual value.toString
-              result.actions must not be defined
+            result.key.value mustEqual "Type"
+            result.value.value mustEqual value.toString
+            result.actions must not be defined
           }
-        }
       }
     }
 
@@ -61,26 +60,26 @@ class AdditionalInformationsAnswersHelperSpec extends AnswersHelperSpecBase {
 
       "must return None" - {
         s"when $page undefined" in {
-          val helper = new AdditionalInformationsAnswerHelper(emptyUserAnswers, hcIndex, itemIndex, additionalReferenceIndex)
+          val helper =
+            new AdditionalInformationsAnswerHelper(emptyUserAnswers, hcIndex, itemIndex, additionalReferenceIndex)
           helper.additionalInformationTextRow must not be defined
         }
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(Gen.alphaNumStr) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(Gen.alphaNumStr) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new AdditionalInformationsAnswerHelper(answers, hcIndex, itemIndex, additionalReferenceIndex)
-              val result = helper.additionalInformationTextRow.value
+            val helper = new AdditionalInformationsAnswerHelper(answers, hcIndex, itemIndex, additionalReferenceIndex)
+            val result = helper.additionalInformationTextRow.value
 
-              result.key.value mustEqual "Description"
-              result.value.value mustEqual value
-              result.actions must not be defined
+            result.key.value mustEqual "Description"
+            result.value.value mustEqual value
+            result.actions must not be defined
           }
-        }
       }
     }
   }
+
 }

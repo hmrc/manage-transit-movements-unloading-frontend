@@ -28,4 +28,5 @@ class NumberOfPackagesPageSpec extends PageBehaviours {
 
     beRemovable[BigInt](NumberOfPackagesPage(hcIndex, itemIndex, index))
   }
+
 }

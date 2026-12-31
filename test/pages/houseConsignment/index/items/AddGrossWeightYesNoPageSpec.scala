@@ -31,30 +31,27 @@ class AddGrossWeightYesNoPageSpec extends PageBehaviours {
   }
 
   "cleanup" - {
-    "must remove gross weight when no selected" in {
-      forAll(arbitrary[BigDecimal]) {
-        value =>
-          val userAnswers = emptyUserAnswers
-            .setValue(AddGrossWeightYesNoPage(houseConsignmentIndex, itemIndex), true)
-            .setValue(GrossWeightPage(houseConsignmentIndex, itemIndex), value)
+    "must remove gross weight when no selected" in
+      forAll(arbitrary[BigDecimal]) { value =>
+        val userAnswers = emptyUserAnswers
+          .setValue(AddGrossWeightYesNoPage(houseConsignmentIndex, itemIndex), true)
+          .setValue(GrossWeightPage(houseConsignmentIndex, itemIndex), value)
 
-          val result = userAnswers.setValue(AddGrossWeightYesNoPage(houseConsignmentIndex, itemIndex), false)
+        val result = userAnswers.setValue(AddGrossWeightYesNoPage(houseConsignmentIndex, itemIndex), false)
 
-          result.get(GrossWeightPage(houseConsignmentIndex, itemIndex)) must not be defined
+        result.get(GrossWeightPage(houseConsignmentIndex, itemIndex)) must not be defined
       }
-    }
 
-    "must keep gross weight when yes selected" in {
-      forAll(arbitrary[BigDecimal]) {
-        value =>
-          val userAnswers = emptyUserAnswers
-            .setValue(AddGrossWeightYesNoPage(houseConsignmentIndex, itemIndex), true)
-            .setValue(GrossWeightPage(houseConsignmentIndex, itemIndex), value)
+    "must keep gross weight when yes selected" in
+      forAll(arbitrary[BigDecimal]) { value =>
+        val userAnswers = emptyUserAnswers
+          .setValue(AddGrossWeightYesNoPage(houseConsignmentIndex, itemIndex), true)
+          .setValue(GrossWeightPage(houseConsignmentIndex, itemIndex), value)
 
-          val result = userAnswers.setValue(AddGrossWeightYesNoPage(houseConsignmentIndex, itemIndex), true)
+        val result = userAnswers.setValue(AddGrossWeightYesNoPage(houseConsignmentIndex, itemIndex), true)
 
-          result.get(GrossWeightPage(houseConsignmentIndex, itemIndex)) mustBe defined
+        result.get(GrossWeightPage(houseConsignmentIndex, itemIndex)) mustBe defined
       }
-    }
   }
+
 }

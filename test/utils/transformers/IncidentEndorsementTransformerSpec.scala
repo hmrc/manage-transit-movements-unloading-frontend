@@ -32,7 +32,11 @@ import services.ReferenceDataService
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
 
-class IncidentEndorsementTransformerSpec extends SpecBase with BeforeAndAfterEach with ScalaCheckPropertyChecks with Generators {
+class IncidentEndorsementTransformerSpec
+    extends SpecBase
+    with BeforeAndAfterEach
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private lazy val mockReferenceDataService: ReferenceDataService = mock[ReferenceDataService]
 
@@ -44,23 +48,21 @@ class IncidentEndorsementTransformerSpec extends SpecBase with BeforeAndAfterEac
   }
 
   "must transform data" - {
-    "when endorsement defined" in {
-      forAll(arbitrary[EndorsementType02], Gen.alphaNumStr) {
-        (endorsement, countryDescription) =>
-          beforeEach()
+    "when endorsement defined" in
+      forAll(arbitrary[EndorsementType02], Gen.alphaNumStr) { (endorsement, countryDescription) =>
+        beforeEach()
 
-          val country = Country(endorsement.country, countryDescription)
+        val country = Country(endorsement.country, countryDescription)
 
-          when(mockReferenceDataService.getCountry(any())(any()))
-            .thenReturn(Future.successful(country))
+        when(mockReferenceDataService.getCountry(any())(any()))
+          .thenReturn(Future.successful(country))
 
-          val result = transformer.transform(Some(endorsement), index).apply(emptyUserAnswers).futureValue
+        val result = transformer.transform(Some(endorsement), index).apply(emptyUserAnswers).futureValue
 
-          result.getValue(EndorsementCountryPage(index)) mustEqual country
+        result.getValue(EndorsementCountryPage(index)) mustEqual country
 
-          verify(mockReferenceDataService).getCountry(eqTo(endorsement.country))(any())
+        verify(mockReferenceDataService).getCountry(eqTo(endorsement.country))(any())
       }
-    }
 
     "when endorsement undefined" in {
       val result = transformer.transform(None, index).apply(emptyUserAnswers).futureValue
@@ -70,4 +72,5 @@ class IncidentEndorsementTransformerSpec extends SpecBase with BeforeAndAfterEac
       verifyNoInteractions(mockReferenceDataService)
     }
   }
+
 }

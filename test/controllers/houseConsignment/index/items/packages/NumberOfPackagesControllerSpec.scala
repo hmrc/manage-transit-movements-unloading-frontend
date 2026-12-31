@@ -54,7 +54,8 @@ class NumberOfPackagesControllerSpec extends SpecBase with AppWithDefaultMockFix
     super
       .guiceApplicationBuilder()
       .overrides(
-        bind(classOf[PackagesNavigatorProvider]).toInstance(FakeConsignmentItemNavigators.fakePackagesNavigatorProvider),
+        bind(classOf[PackagesNavigatorProvider])
+          .toInstance(FakeConsignmentItemNavigators.fakePackagesNavigatorProvider),
         bind[NumberOfPackagesViewModelProvider].toInstance(mockViewModelProvider)
       )
 
@@ -67,7 +68,9 @@ class NumberOfPackagesControllerSpec extends SpecBase with AppWithDefaultMockFix
   }
 
   lazy val totalNumberOfPackagesRoute: String =
-    routes.NumberOfPackagesController.onPageLoad(arrivalId, hcIndex, itemIndex, index, houseConsignmentMode, itemMode, packageMode).url
+    routes.NumberOfPackagesController
+      .onPageLoad(arrivalId, hcIndex, itemIndex, index, houseConsignmentMode, itemMode, packageMode)
+      .url
 
   "TotalNumberOfPackages Controller" - {
 
@@ -81,7 +84,10 @@ class NumberOfPackagesControllerSpec extends SpecBase with AppWithDefaultMockFix
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, arrivalId, mrn, hcIndex, itemIndex, index, houseConsignmentMode, itemMode, packageMode, viewModel)(request, messages).toString
+        view(form, arrivalId, mrn, hcIndex, itemIndex, index, houseConsignmentMode, itemMode, packageMode, viewModel)(
+          request,
+          messages
+        ).toString
     }
 
     "must populate the view correctly on a GET when the question has previously been answered" in {
@@ -98,11 +104,22 @@ class NumberOfPackagesControllerSpec extends SpecBase with AppWithDefaultMockFix
       val view       = injector.instanceOf[NumberOfPackagesView]
 
       contentAsString(result) mustEqual
-        view(filledForm, arrivalId, mrn, hcIndex, itemIndex, index, houseConsignmentMode, itemMode, packageMode, viewModel)(request, messages).toString
+        view(
+          filledForm,
+          arrivalId,
+          mrn,
+          hcIndex,
+          itemIndex,
+          index,
+          houseConsignmentMode,
+          itemMode,
+          packageMode,
+          viewModel
+        )(request, messages).toString
     }
 
     "must redirect to the next page when valid data is submitted" in {
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       setExistingUserAnswers(emptyUserAnswers)
 
@@ -129,7 +146,18 @@ class NumberOfPackagesControllerSpec extends SpecBase with AppWithDefaultMockFix
       val view = injector.instanceOf[NumberOfPackagesView]
 
       contentAsString(result) mustEqual
-        view(boundForm, arrivalId, mrn, hcIndex, itemIndex, index, houseConsignmentMode, itemMode, packageMode, viewModel)(request, messages).toString
+        view(
+          boundForm,
+          arrivalId,
+          mrn,
+          hcIndex,
+          itemIndex,
+          index,
+          houseConsignmentMode,
+          itemMode,
+          packageMode,
+          viewModel
+        )(request, messages).toString
     }
 
     "must redirect to Session Expired for a GET if no existing data is found" in {
@@ -157,4 +185,5 @@ class NumberOfPackagesControllerSpec extends SpecBase with AppWithDefaultMockFix
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

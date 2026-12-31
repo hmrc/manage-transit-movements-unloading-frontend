@@ -39,39 +39,37 @@ class DocumentAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(arbitrary[DocumentType]) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(arbitrary[DocumentType]) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new DocumentAnswersHelper(answers, hcIndex, itemIndex, documentIndex)
-              val result = helper.documentType().value
+            val helper = new DocumentAnswersHelper(answers, hcIndex, itemIndex, documentIndex)
+            val result = helper.documentType().value
 
-              result.key.value mustEqual "Document type"
-              result.value.value mustEqual value.toString
-              val action = result.actions.value.items.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual routes.TypeController.onPageLoad(arrivalId, CheckMode, CheckMode, CheckMode, hcIndex, itemIndex, documentIndex).url
-              action.visuallyHiddenText.value mustEqual "document type for document 1 in item 1"
-              action.id mustEqual "change-document-type-1-1"
+            result.key.value mustEqual "Document type"
+            result.value.value mustEqual value.toString
+            val action = result.actions.value.items.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual routes.TypeController
+              .onPageLoad(arrivalId, CheckMode, CheckMode, CheckMode, hcIndex, itemIndex, documentIndex)
+              .url
+            action.visuallyHiddenText.value mustEqual "document type for document 1 in item 1"
+            action.id mustEqual "change-document-type-1-1"
           }
-        }
       }
 
       "must return Some(Row) without links" - {
-        s"when $page read only" in {
-          forAll(arbitrary[DocumentType]) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page read only" in
+          forAll(arbitrary[DocumentType]) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new DocumentAnswersHelper(answers, hcIndex, itemIndex, documentIndex)
-              val result = helper.documentType(true).value
+            val helper = new DocumentAnswersHelper(answers, hcIndex, itemIndex, documentIndex)
+            val result = helper.documentType(true).value
 
-              result.key.value mustEqual "Document type"
-              result.value.value mustEqual value.toString
-              result.actions must not be defined
+            result.key.value mustEqual "Document type"
+            result.value.value mustEqual value.toString
+            result.actions must not be defined
           }
-        }
       }
     }
 
@@ -86,41 +84,37 @@ class DocumentAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(nonEmptyString) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(nonEmptyString) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new DocumentAnswersHelper(answers, hcIndex, itemIndex, documentIndex)
-              val result = helper.referenceNumber().value
+            val helper = new DocumentAnswersHelper(answers, hcIndex, itemIndex, documentIndex)
+            val result = helper.referenceNumber().value
 
-              result.key.value mustEqual "Reference number"
-              result.value.value mustEqual value
-              val action = result.actions.value.items.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual routes.DocumentReferenceNumberController
-                .onPageLoad(arrivalId, CheckMode, CheckMode, CheckMode, hcIndex, itemIndex, documentIndex)
-                .url
-              action.visuallyHiddenText.value mustEqual "reference number for document 1 in item 1"
-              action.id mustEqual "change-document-reference-number-1-1"
+            result.key.value mustEqual "Reference number"
+            result.value.value mustEqual value
+            val action = result.actions.value.items.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual routes.DocumentReferenceNumberController
+              .onPageLoad(arrivalId, CheckMode, CheckMode, CheckMode, hcIndex, itemIndex, documentIndex)
+              .url
+            action.visuallyHiddenText.value mustEqual "reference number for document 1 in item 1"
+            action.id mustEqual "change-document-reference-number-1-1"
           }
-        }
       }
 
       "must return Some(Row) without links" - {
-        s"when $page read only" in {
-          forAll(Gen.alphaNumStr) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page read only" in
+          forAll(Gen.alphaNumStr) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new DocumentAnswersHelper(answers, hcIndex, itemIndex, documentIndex)
-              val result = helper.referenceNumber(true).value
+            val helper = new DocumentAnswersHelper(answers, hcIndex, itemIndex, documentIndex)
+            val result = helper.referenceNumber(true).value
 
-              result.key.value mustEqual "Reference number"
-              result.value.value mustEqual value
-              result.actions must not be defined
+            result.key.value mustEqual "Reference number"
+            result.value.value mustEqual value
+            result.actions must not be defined
           }
-        }
       }
     }
 
@@ -135,42 +129,39 @@ class DocumentAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(Gen.alphaNumStr) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(Gen.alphaNumStr) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new DocumentAnswersHelper(answers, hcIndex, itemIndex, documentIndex)
-              val result = helper.additionalInformation().value
+            val helper = new DocumentAnswersHelper(answers, hcIndex, itemIndex, documentIndex)
+            val result = helper.additionalInformation().value
 
-              result.key.value mustEqual "Additional information"
-              result.value.value mustEqual value
-              val action = result.actions.value.items.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual routes.AdditionalInformationController
-                .onPageLoad(arrivalId, CheckMode, CheckMode, CheckMode, hcIndex, itemIndex, documentIndex)
-                .url
-              action.visuallyHiddenText.value mustEqual "additional information for document 1 in item 1"
-              action.id mustEqual "change-document-additional-information-1-1"
+            result.key.value mustEqual "Additional information"
+            result.value.value mustEqual value
+            val action = result.actions.value.items.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual routes.AdditionalInformationController
+              .onPageLoad(arrivalId, CheckMode, CheckMode, CheckMode, hcIndex, itemIndex, documentIndex)
+              .url
+            action.visuallyHiddenText.value mustEqual "additional information for document 1 in item 1"
+            action.id mustEqual "change-document-additional-information-1-1"
           }
-        }
       }
 
       "must return Some(Row) without links" - {
-        s"when $page read only" in {
-          forAll(Gen.alphaNumStr) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page read only" in
+          forAll(Gen.alphaNumStr) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new DocumentAnswersHelper(answers, hcIndex, itemIndex, documentIndex)
-              val result = helper.additionalInformation(true).value
+            val helper = new DocumentAnswersHelper(answers, hcIndex, itemIndex, documentIndex)
+            val result = helper.additionalInformation(true).value
 
-              result.key.value mustEqual "Additional information"
-              result.value.value mustEqual value
-              result.actions must not be defined
+            result.key.value mustEqual "Additional information"
+            result.value.value mustEqual value
+            result.actions must not be defined
           }
-        }
       }
     }
   }
+
 }

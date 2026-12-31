@@ -25,42 +25,49 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class DepartureTransportMeansTransformer @Inject() (
-  referenceDataService: ReferenceDataService
+    referenceDataService: ReferenceDataService
 )(implicit ec: ExecutionContext)
     extends PageTransformer {
 
   def transform(
-    departureTransportMeans: Seq[CUSTOM_DepartureTransportMeansType01]
+      departureTransportMeans: Seq[CUSTOM_DepartureTransportMeansType01]
   )(implicit headerCarrier: HeaderCarrier): UserAnswers => Future[UserAnswers] = {
     import pages.departureMeansOfTransport.*
     import pages.sections.TransportMeansSection
 
-    departureTransportMeans.mapWithSets {
-      (value, index) =>
-        setSequenceNumber(TransportMeansSection(index), value.sequenceNumber) andThen
-          set(TransportMeansIdentificationPage(index), value.typeOfIdentification, referenceDataService.getMeansOfTransportIdentificationType) andThen
-          set(VehicleIdentificationNumberPage(index), value.identificationNumber) andThen
-          set(CountryPage(index), value.nationality, referenceDataService.getCountry)
+    departureTransportMeans.mapWithSets { (value, index) =>
+      setSequenceNumber(TransportMeansSection(index), value.sequenceNumber)
+        .andThen(
+          set(
+            TransportMeansIdentificationPage(index),
+            value.typeOfIdentification,
+            referenceDataService.getMeansOfTransportIdentificationType
+          )
+        )
+        .andThen(set(VehicleIdentificationNumberPage(index), value.identificationNumber))
+        .andThen(set(CountryPage(index), value.nationality, referenceDataService.getCountry))
     }
   }
 
   def transform(
-    departureTransportMeans: Seq[DepartureTransportMeansType01],
-    hcIndex: Index
+      departureTransportMeans: Seq[DepartureTransportMeansType01],
+      hcIndex: Index
   )(implicit headerCarrier: HeaderCarrier): UserAnswers => Future[UserAnswers] = {
     import pages.houseConsignment.index.departureMeansOfTransport.*
     import pages.sections.houseConsignment.index.departureTransportMeans.TransportMeansSection
 
-    departureTransportMeans.mapWithSets {
-      (value, index) =>
-        setSequenceNumber(TransportMeansSection(hcIndex, index), value.sequenceNumber) andThen
+    departureTransportMeans.mapWithSets { (value, index) =>
+      setSequenceNumber(TransportMeansSection(hcIndex, index), value.sequenceNumber)
+        .andThen(
           set(
             TransportMeansIdentificationPage(hcIndex, index),
             value.typeOfIdentification,
             referenceDataService.getMeansOfTransportIdentificationType
-          ) andThen
-          set(VehicleIdentificationNumberPage(hcIndex, index), value.identificationNumber) andThen
-          set(CountryPage(hcIndex, index), value.nationality, referenceDataService.getCountry)
+          )
+        )
+        .andThen(set(VehicleIdentificationNumberPage(hcIndex, index), value.identificationNumber))
+        .andThen(set(CountryPage(hcIndex, index), value.nationality, referenceDataService.getCountry))
     }
   }
+
 }

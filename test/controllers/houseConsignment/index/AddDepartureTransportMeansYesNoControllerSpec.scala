@@ -35,8 +35,11 @@ import scala.concurrent.Future
 class AddDepartureTransportMeansYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures {
 
   private val formProvider = new YesNoFormProvider()
-  private val form         = formProvider("houseConsignment.index.addDepartureTransportMeansYesNo", houseConsignmentIndex.display)
-  private val mode         = NormalMode
+
+  private val form =
+    formProvider("houseConsignment.index.addDepartureTransportMeansYesNo", houseConsignmentIndex.display)
+
+  private val mode = NormalMode
 
   private lazy val addDepartureTransportMeansYesNoRoute =
     routes.AddDepartureTransportMeansYesNoController.onPageLoad(arrivalId, houseConsignmentIndex, mode).url
@@ -89,7 +92,7 @@ class AddDepartureTransportMeansYesNoControllerSpec extends SpecBase with AppWit
 
       setExistingUserAnswers(emptyUserAnswers)
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, addDepartureTransportMeansYesNoRoute)
         .withFormUrlEncodedBody(("value", "true"))
@@ -147,4 +150,5 @@ class AddDepartureTransportMeansYesNoControllerSpec extends SpecBase with AppWit
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

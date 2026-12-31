@@ -22,12 +22,17 @@ import models.{CheckMode, NormalMode}
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import viewModels.houseConsignment.index.additionalReference.AdditionalReferenceTypeViewModel.AdditionalReferenceTypeViewModelProvider
 
-class AdditionalReferenceTypeViewModelSpec extends SpecBase with ScalaCheckPropertyChecks with AppWithDefaultMockFixtures with Generators {
+class AdditionalReferenceTypeViewModelSpec
+    extends SpecBase
+    with ScalaCheckPropertyChecks
+    with AppWithDefaultMockFixtures
+    with Generators {
 
   "must create view model" - {
     "when Normal mode" in {
       val viewModelProvider = new AdditionalReferenceTypeViewModelProvider()
-      val result            = viewModelProvider.apply(arrivalId, NormalMode, NormalMode, houseConsignmentIndex, additionalReferenceIndex)
+      val result =
+        viewModelProvider.apply(arrivalId, NormalMode, NormalMode, houseConsignmentIndex, additionalReferenceIndex)
 
       result.title mustEqual s"What type of additional reference do you want to add for house consignment ${houseConsignmentIndex.display}?"
       result.heading mustEqual s"What type of additional reference do you want to add for house consignment ${houseConsignmentIndex.display}?"
@@ -36,10 +41,12 @@ class AdditionalReferenceTypeViewModelSpec extends SpecBase with ScalaCheckPrope
     "when Check mode" in {
       val viewModelProvider = new AdditionalReferenceTypeViewModelProvider()
 
-      val result = viewModelProvider.apply(arrivalId, CheckMode, CheckMode, houseConsignmentIndex, additionalReferenceIndex)
+      val result =
+        viewModelProvider.apply(arrivalId, CheckMode, CheckMode, houseConsignmentIndex, additionalReferenceIndex)
 
       result.title mustEqual s"What is the new additional reference type in house consignment ${houseConsignmentIndex.display}?"
       result.heading mustEqual s"What is the new additional reference type in house consignment ${houseConsignmentIndex.display}?"
     }
   }
+
 }

@@ -19,8 +19,8 @@ package models
 import play.api.libs.json.{Json, OFormat}
 
 case class Coordinates(
-  latitude: String,
-  longitude: String
+    latitude: String,
+    longitude: String
 ) {
   override def toString: String = s"($latitude, $longitude)"
 }

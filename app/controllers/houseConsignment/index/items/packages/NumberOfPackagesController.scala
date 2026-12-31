@@ -32,14 +32,14 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class NumberOfPackagesController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: PackagesNavigatorProvider,
-  actions: Actions,
-  formProvider: NumberOfPackagesFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: NumberOfPackagesView,
-  modeViewModelProvider: NumberOfPackagesViewModelProvider
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: PackagesNavigatorProvider,
+    actions: Actions,
+    formProvider: NumberOfPackagesFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: NumberOfPackagesView,
+    modeViewModelProvider: NumberOfPackagesViewModelProvider
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -47,82 +47,90 @@ class NumberOfPackagesController @Inject() (
   val prefix = "houseConsignment.index.item.numberOfPackages"
 
   def onPageLoad(
-    arrivalId: ArrivalId,
-    houseConsignmentIndex: Index,
-    itemIndex: Index,
-    packageIndex: Index,
-    houseConsignmentMode: Mode,
-    itemMode: Mode,
-    packageMode: Mode
+      arrivalId: ArrivalId,
+      houseConsignmentIndex: Index,
+      itemIndex: Index,
+      packageIndex: Index,
+      houseConsignmentMode: Mode,
+      itemMode: Mode,
+      packageMode: Mode
   ): Action[AnyContent] =
-    actions.requireData(arrivalId) {
-      implicit request =>
-        val viewModel = modeViewModelProvider.apply(houseConsignmentIndex, itemIndex, packageMode)
-        val form      = formProvider(prefix)
-        val preparedForm = request.userAnswers.get(NumberOfPackagesPage(houseConsignmentIndex, itemIndex, packageIndex)) match {
+    actions.requireData(arrivalId) { implicit request =>
+      val viewModel = modeViewModelProvider.apply(houseConsignmentIndex, itemIndex, packageMode)
+      val form      = formProvider(prefix)
+      val preparedForm =
+        request.userAnswers.get(NumberOfPackagesPage(houseConsignmentIndex, itemIndex, packageIndex)) match {
           case None        => form
           case Some(value) => form.fill(value)
         }
-        Ok(
-          view(
-            preparedForm,
-            arrivalId,
-            request.userAnswers.mrn,
-            houseConsignmentIndex,
-            itemIndex,
-            packageIndex,
-            houseConsignmentMode,
-            itemMode,
-            packageMode,
-            viewModel
-          )
+      Ok(
+        view(
+          preparedForm,
+          arrivalId,
+          request.userAnswers.mrn,
+          houseConsignmentIndex,
+          itemIndex,
+          packageIndex,
+          houseConsignmentMode,
+          itemMode,
+          packageMode,
+          viewModel
         )
+      )
 
     }
 
   def onSubmit(
-    arrivalId: ArrivalId,
-    houseConsignmentIndex: Index,
-    itemIndex: Index,
-    packageIndex: Index,
-    houseConsignmentMode: Mode,
-    itemMode: Mode,
-    packageMode: Mode
+      arrivalId: ArrivalId,
+      houseConsignmentIndex: Index,
+      itemIndex: Index,
+      packageIndex: Index,
+      houseConsignmentMode: Mode,
+      itemMode: Mode,
+      packageMode: Mode
   ): Action[AnyContent] =
-    actions.requireData(arrivalId).async {
-      implicit request =>
-        val viewModel = modeViewModelProvider.apply(houseConsignmentIndex, itemIndex, packageMode)
-        val form      = formProvider(prefix, args = viewModel.args)
-        form
-          .bindFromRequest()
-          .fold(
-            formWithErrors =>
-              Future.successful(
-                BadRequest(
-                  view(
-                    formWithErrors,
-                    arrivalId,
-                    request.userAnswers.mrn,
-                    houseConsignmentIndex,
-                    itemIndex,
-                    packageIndex,
-                    houseConsignmentMode,
-                    itemMode,
-                    packageMode,
-                    viewModel
-                  )
+    actions.requireData(arrivalId).async { implicit request =>
+      val viewModel = modeViewModelProvider.apply(houseConsignmentIndex, itemIndex, packageMode)
+      val form      = formProvider(prefix, args = viewModel.args)
+      form
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future.successful(
+              BadRequest(
+                view(
+                  formWithErrors,
+                  arrivalId,
+                  request.userAnswers.mrn,
+                  houseConsignmentIndex,
+                  itemIndex,
+                  packageIndex,
+                  houseConsignmentMode,
+                  itemMode,
+                  packageMode,
+                  viewModel
                 )
-              ),
-            value =>
-              for {
+              )
+            ),
+          value =>
+            for {
 
-                updatedAnswers <- Future
-                  .fromTry(request.userAnswers.set(NumberOfPackagesPage(houseConsignmentIndex, itemIndex, packageIndex), value))
-                _ <- sessionRepository.set(updatedAnswers)
-              } yield {
-                val navigator = navigatorProvider.apply(houseConsignmentMode, itemMode)
-                Redirect(navigator.nextPage(NumberOfPackagesPage(houseConsignmentIndex, itemIndex, packageIndex), packageMode, updatedAnswers))
-              }
-          )
+              updatedAnswers <- Future
+                .fromTry(
+                  request.userAnswers.set(NumberOfPackagesPage(houseConsignmentIndex, itemIndex, packageIndex), value)
+                )
+              _ <- sessionRepository.set(updatedAnswers)
+            } yield {
+              val navigator = navigatorProvider.apply(houseConsignmentMode, itemMode)
+              Redirect(
+                navigator.nextPage(
+                  NumberOfPackagesPage(houseConsignmentIndex, itemIndex, packageIndex),
+                  packageMode,
+                  updatedAnswers
+                )
+              )
+            }
+        )
     }
+
 }

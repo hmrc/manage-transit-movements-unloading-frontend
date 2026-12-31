@@ -44,21 +44,18 @@ trait DateInputViewBehaviour extends QuestionViewBehaviours[LocalDate] {
     "page with date input" - {
       "when rendered" - {
 
-        "must display day" in {
+        "must display day" in
           assertRenderedById(doc, "value.day")
-        }
 
-        "must display month" in {
+        "must display month" in
           assertRenderedById(doc, "value.month")
-        }
 
-        "must display year" in {
+        "must display year" in
           assertRenderedById(doc, "value.year")
-        }
       }
 
       "when rendered with error" - {
-        behave like pageWithErrorSummary()
+        behave.like(pageWithErrorSummary())
 
         "must show an error class on the inputs" in {
           val formWithErrors = form.withError(FormError("value", errorMessage, Seq("day", "month", "year")))
@@ -266,4 +263,5 @@ trait DateInputViewBehaviour extends QuestionViewBehaviours[LocalDate] {
       }
     }
   // scalastyle:on method.length
+
 }

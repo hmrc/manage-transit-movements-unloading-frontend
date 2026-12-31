@@ -32,12 +32,12 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class RemoveAdditionalReferenceYesNoController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: RemoveAdditionalReferenceYesNoView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: RemoveAdditionalReferenceYesNoView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -68,35 +68,36 @@ class RemoveAdditionalReferenceYesNoController @Inject() (
 
   def onSubmit(arrivalId: ArrivalId, additionalReferenceIndex: Index, mode: Mode): Action[AnyContent] = actions
     .requireIndex(arrivalId, AdditionalReferenceSection(additionalReferenceIndex), addAnother(arrivalId, mode))
-    .async {
-      implicit request =>
-        form(additionalReferenceIndex)
-          .bindFromRequest()
-          .fold(
-            formWithErrors =>
-              Future
-                .successful(
-                  BadRequest(
-                    view(
-                      formWithErrors,
-                      request.userAnswers.mrn,
-                      arrivalId,
-                      additionalReferenceIndex,
-                      insetText(request.userAnswers, additionalReferenceIndex),
-                      mode
-                    )
+    .async { implicit request =>
+      form(additionalReferenceIndex)
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future
+              .successful(
+                BadRequest(
+                  view(
+                    formWithErrors,
+                    request.userAnswers.mrn,
+                    arrivalId,
+                    additionalReferenceIndex,
+                    insetText(request.userAnswers, additionalReferenceIndex),
+                    mode
                   )
-                ),
-            value =>
-              for {
-                updatedAnswers <-
-                  if (value) {
-                    Future.fromTry(request.userAnswers.removeDataGroup(AdditionalReferenceSection(additionalReferenceIndex)))
-                  } else {
-                    Future.successful(request.userAnswers)
-                  }
-                _ <- sessionRepository.set(updatedAnswers)
-              } yield Redirect(addAnother(arrivalId, mode))
-          )
+                )
+              ),
+          value =>
+            for {
+              updatedAnswers <-
+                if (value) {
+                  Future
+                    .fromTry(request.userAnswers.removeDataGroup(AdditionalReferenceSection(additionalReferenceIndex)))
+                } else {
+                  Future.successful(request.userAnswers)
+                }
+              _ <- sessionRepository.set(updatedAnswers)
+            } yield Redirect(addAnother(arrivalId, mode))
+        )
     }
+
 }

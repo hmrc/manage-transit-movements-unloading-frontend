@@ -20,9 +20,10 @@ import cats.Order
 import models.{DynamicEnumerableType, Radioable}
 import org.apache.commons.text.StringEscapeUtils
 import play.api.libs.functional.syntax.*
-import play.api.libs.json.{__, Format, Json, Reads}
+import play.api.libs.json.{Format, Json, Reads, __}
 
-case class TransportMeansIdentification(`type`: String, description: String) extends Radioable[TransportMeansIdentification] {
+case class TransportMeansIdentification(`type`: String, description: String)
+    extends Radioable[TransportMeansIdentification] {
 
   override def toString: String = StringEscapeUtils.unescapeXml(description)
 
@@ -34,14 +35,12 @@ case class TransportMeansIdentification(`type`: String, description: String) ext
 object TransportMeansIdentification extends DynamicEnumerableType[TransportMeansIdentification] {
 
   val reads: Reads[TransportMeansIdentification] =
-    (
-      (__ \ "key").read[String] and
-        (__ \ "value").read[String]
-    )(TransportMeansIdentification.apply)
+    (__ \ "key").read[String].and((__ \ "value").read[String])(TransportMeansIdentification.apply)
 
   implicit val format: Format[TransportMeansIdentification] = Json.format[TransportMeansIdentification]
 
-  implicit val order: Order[TransportMeansIdentification] = (x: TransportMeansIdentification, y: TransportMeansIdentification) => (x, y).compareBy(_.`type`)
+  implicit val order: Order[TransportMeansIdentification] =
+    (x: TransportMeansIdentification, y: TransportMeansIdentification) => (x, y).compareBy(_.`type`)
 
   val messageKeyPrefix = "departureMeansOfTransport.identification"
 

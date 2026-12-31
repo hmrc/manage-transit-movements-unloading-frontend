@@ -23,36 +23,37 @@ sealed trait InputYesNoViewModel
 object InputYesNoViewModel {
 
   case class OrdinaryYesNo(
-    heading: String,
-    caption: Option[String] = None
+      heading: String,
+      caption: Option[String] = None
   ) extends InputYesNoViewModel
 
   case class YesNoWithAdditionalHtml(
-    heading: String,
-    caption: Option[String] = None,
-    additionalHtml: Html
+      heading: String,
+      caption: Option[String] = None,
+      additionalHtml: Html
   ) extends InputYesNoViewModel
       with AdditionalHtmlViewModel
 
   case class YesNoWithLegend(
-    legend: String,
-    additionalHtml: Option[Html] = None
+      legend: String,
+      additionalHtml: Option[Html] = None
   ) extends InputYesNoViewModel
 
   case class YesNoWithStatementHeading(
-    heading: String,
-    legend: String,
-    caption: Option[String] = None,
-    additionalHtml: Html
+      heading: String,
+      legend: String,
+      caption: Option[String] = None,
+      additionalHtml: Html
   ) extends InputYesNoViewModel
       with AdditionalHtmlViewModel
 
   def apply(
-    heading: String,
-    caption: Option[String],
-    additionalHtml: Option[Html]
+      heading: String,
+      caption: Option[String],
+      additionalHtml: Option[Html]
   ): InputYesNoViewModel = additionalHtml match {
     case Some(value) => YesNoWithAdditionalHtml(heading, caption, value)
     case None        => OrdinaryYesNo(heading, caption)
   }
+
 }

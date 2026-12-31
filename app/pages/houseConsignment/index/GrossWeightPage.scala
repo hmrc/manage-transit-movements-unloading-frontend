@@ -22,7 +22,8 @@ import pages.DiscrepancyQuestionPage
 import pages.sections.HouseConsignmentSection
 import play.api.libs.json.JsPath
 
-case class GrossWeightPage(houseConsignmentIndex: Index) extends DiscrepancyQuestionPage[BigDecimal, Option[HouseConsignmentType04], BigDecimal] {
+case class GrossWeightPage(houseConsignmentIndex: Index)
+    extends DiscrepancyQuestionPage[BigDecimal, Option[HouseConsignmentType04], BigDecimal] {
 
   override def path: JsPath = HouseConsignmentSection(houseConsignmentIndex).path \ toString
 
@@ -30,4 +31,5 @@ case class GrossWeightPage(houseConsignmentIndex: Index) extends DiscrepancyQues
 
   override def valueInIE043(ie043: Option[HouseConsignmentType04], sequenceNumber: Option[BigInt]): Option[BigDecimal] =
     ie043.map(_.grossMass)
+
 }

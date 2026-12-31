@@ -43,20 +43,18 @@ class IncidentAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(arbitrary[Country]) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(arbitrary[Country]) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new IncidentAnswersHelper(answers, index)
-              val result = helper.incidentCountryRow.value
+            val helper = new IncidentAnswersHelper(answers, index)
+            val result = helper.incidentCountryRow.value
 
-              result.key.value mustEqual "Country"
-              result.value.value mustEqual value.toString
-              val action = result.actions
-              action must not be defined
+            result.key.value mustEqual "Country"
+            result.value.value mustEqual value.toString
+            val action = result.actions
+            action must not be defined
           }
-        }
       }
     }
 
@@ -70,20 +68,18 @@ class IncidentAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(arbitrary[Incident]) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(arbitrary[Incident]) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new IncidentAnswersHelper(answers, index)
-              val result = helper.incidentCodeRow.value
+            val helper = new IncidentAnswersHelper(answers, index)
+            val result = helper.incidentCodeRow.value
 
-              result.key.value mustEqual "Incident code"
-              result.value.value mustEqual s"${value.toString}"
-              val action = result.actions
-              action must not be defined
+            result.key.value mustEqual "Incident code"
+            result.value.value mustEqual s"${value.toString}"
+            val action = result.actions
+            action must not be defined
           }
-        }
       }
     }
 
@@ -97,20 +93,18 @@ class IncidentAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(Gen.alphaNumStr) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(Gen.alphaNumStr) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new IncidentAnswersHelper(answers, index)
-              val result = helper.incidentDescriptionRow.value
+            val helper = new IncidentAnswersHelper(answers, index)
+            val result = helper.incidentDescriptionRow.value
 
-              result.key.value mustEqual "Description"
-              result.value.value mustEqual s"$value"
-              val action = result.actions
-              action must not be defined
+            result.key.value mustEqual "Description"
+            result.value.value mustEqual s"$value"
+            val action = result.actions
+            action must not be defined
           }
-        }
       }
     }
 
@@ -124,20 +118,18 @@ class IncidentAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(arbitrary[QualifierOfIdentification]) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(arbitrary[QualifierOfIdentification]) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new IncidentAnswersHelper(answers, index)
-              val result = helper.incidentQualifierRow.value
+            val helper = new IncidentAnswersHelper(answers, index)
+            val result = helper.incidentQualifierRow.value
 
-              result.key.value mustEqual "Identifier type"
-              result.value.value mustEqual s"${value.toString}"
-              val action = result.actions
-              action must not be defined
+            result.key.value mustEqual "Identifier type"
+            result.value.value mustEqual s"${value.toString}"
+            val action = result.actions
+            action must not be defined
           }
-        }
       }
     }
 
@@ -150,25 +142,24 @@ class IncidentAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when endorsement defined" in {
-          forAll(arbitrary[IncidentType03], arbitrary[EndorsementType02]) {
-            (incident, endorsement) =>
-              val consignment = ConsignmentType05(
-                containerIndicator = Number0,
-                Incident = Seq(incident.copy(Endorsement = Some(endorsement)))
-              )
+        s"when endorsement defined" in
+          forAll(arbitrary[IncidentType03], arbitrary[EndorsementType02]) { (incident, endorsement) =>
+            val consignment = ConsignmentType05(
+              containerIndicator = Number0,
+              Incident = Seq(incident.copy(Endorsement = Some(endorsement)))
+            )
 
-              val answers = emptyUserAnswers.copy(ie043Data = emptyUserAnswers.ie043Data.copy(Consignment = Some(consignment)))
+            val answers =
+              emptyUserAnswers.copy(ie043Data = emptyUserAnswers.ie043Data.copy(Consignment = Some(consignment)))
 
-              val helper = new IncidentAnswersHelper(answers, index)
-              val result = helper.incidentEndorsementDateRow.value
+            val helper = new IncidentAnswersHelper(answers, index)
+            val result = helper.incidentEndorsementDateRow.value
 
-              result.key.value mustEqual "Endorsement date"
-              result.value.value mustEqual s"${endorsement.date.toGregorianCalendar.toZonedDateTime.format(cyaDateFormatter)}"
-              val action = result.actions
-              action must not be defined
+            result.key.value mustEqual "Endorsement date"
+            result.value.value mustEqual s"${endorsement.date.toGregorianCalendar.toZonedDateTime.format(cyaDateFormatter)}"
+            val action = result.actions
+            action must not be defined
           }
-        }
       }
     }
 
@@ -181,25 +172,24 @@ class IncidentAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when endorsement defined" in {
-          forAll(arbitrary[IncidentType03], arbitrary[EndorsementType02]) {
-            (incident, endorsement) =>
-              val consignment = ConsignmentType05(
-                containerIndicator = Number0,
-                Incident = Seq(incident.copy(Endorsement = Some(endorsement)))
-              )
+        s"when endorsement defined" in
+          forAll(arbitrary[IncidentType03], arbitrary[EndorsementType02]) { (incident, endorsement) =>
+            val consignment = ConsignmentType05(
+              containerIndicator = Number0,
+              Incident = Seq(incident.copy(Endorsement = Some(endorsement)))
+            )
 
-              val answers = emptyUserAnswers.copy(ie043Data = emptyUserAnswers.ie043Data.copy(Consignment = Some(consignment)))
+            val answers =
+              emptyUserAnswers.copy(ie043Data = emptyUserAnswers.ie043Data.copy(Consignment = Some(consignment)))
 
-              val helper = new IncidentAnswersHelper(answers, index)
-              val result = helper.incidentEndorsementAuthorityRow.value
+            val helper = new IncidentAnswersHelper(answers, index)
+            val result = helper.incidentEndorsementAuthorityRow.value
 
-              result.key.value mustEqual "Authority"
-              result.value.value mustEqual s"${endorsement.authority}"
-              val action = result.actions
-              action must not be defined
+            result.key.value mustEqual "Authority"
+            result.value.value mustEqual s"${endorsement.authority}"
+            val action = result.actions
+            action must not be defined
           }
-        }
       }
     }
 
@@ -212,25 +202,24 @@ class IncidentAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when endorsement defined" in {
-          forAll(arbitrary[IncidentType03], arbitrary[EndorsementType02]) {
-            (incident, endorsement) =>
-              val consignment = ConsignmentType05(
-                containerIndicator = Number0,
-                Incident = Seq(incident.copy(Endorsement = Some(endorsement)))
-              )
+        s"when endorsement defined" in
+          forAll(arbitrary[IncidentType03], arbitrary[EndorsementType02]) { (incident, endorsement) =>
+            val consignment = ConsignmentType05(
+              containerIndicator = Number0,
+              Incident = Seq(incident.copy(Endorsement = Some(endorsement)))
+            )
 
-              val answers = emptyUserAnswers.copy(ie043Data = emptyUserAnswers.ie043Data.copy(Consignment = Some(consignment)))
+            val answers =
+              emptyUserAnswers.copy(ie043Data = emptyUserAnswers.ie043Data.copy(Consignment = Some(consignment)))
 
-              val helper = new IncidentAnswersHelper(answers, index)
-              val result = helper.incidentEndorsementPlaceRow.value
+            val helper = new IncidentAnswersHelper(answers, index)
+            val result = helper.incidentEndorsementPlaceRow.value
 
-              result.key.value mustEqual "Location"
-              result.value.value mustEqual s"${endorsement.place}"
-              val action = result.actions
-              action must not be defined
+            result.key.value mustEqual "Location"
+            result.value.value mustEqual s"${endorsement.place}"
+            val action = result.actions
+            action must not be defined
           }
-        }
       }
     }
 
@@ -244,20 +233,18 @@ class IncidentAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(arbitrary[Country]) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(arbitrary[Country]) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new IncidentAnswersHelper(answers, index)
-              val result = helper.incidentEndorsementCountryRow.value
+            val helper = new IncidentAnswersHelper(answers, index)
+            val result = helper.incidentEndorsementCountryRow.value
 
-              result.key.value mustEqual "Country"
-              result.value.value mustEqual s"${value.description}"
-              val action = result.actions
-              action must not be defined
+            result.key.value mustEqual "Country"
+            result.value.value mustEqual s"${value.description}"
+            val action = result.actions
+            action must not be defined
           }
-        }
       }
     }
 
@@ -270,28 +257,35 @@ class IncidentAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when location address defined" in {
-          forAll(arbitrary[IncidentType03], arbitrary[LocationType]) {
-            (incident, location) =>
-              val address = Some(AddressType21("streetAndNumber", Some("postcode"), "city"))
-              val consignment = ConsignmentType05(
-                containerIndicator = Number0,
-                Incident = Seq(
-                  incident.copy(Location = LocationType(location.qualifierOfIdentification, location.UNLocode, location.country, location.GNSS, address))
+        s"when location address defined" in
+          forAll(arbitrary[IncidentType03], arbitrary[LocationType]) { (incident, location) =>
+            val address = Some(AddressType21("streetAndNumber", Some("postcode"), "city"))
+            val consignment = ConsignmentType05(
+              containerIndicator = Number0,
+              Incident = Seq(
+                incident.copy(Location =
+                  LocationType(
+                    location.qualifierOfIdentification,
+                    location.UNLocode,
+                    location.country,
+                    location.GNSS,
+                    address
+                  )
                 )
               )
+            )
 
-              val answers = emptyUserAnswers.copy(ie043Data = emptyUserAnswers.ie043Data.copy(Consignment = Some(consignment)))
+            val answers =
+              emptyUserAnswers.copy(ie043Data = emptyUserAnswers.ie043Data.copy(Consignment = Some(consignment)))
 
-              val helper = new IncidentAnswersHelper(answers, index)
-              val result = helper.incidentLocationAddressRow.value
+            val helper = new IncidentAnswersHelper(answers, index)
+            val result = helper.incidentLocationAddressRow.value
 
-              result.key.value mustEqual "Address"
-              result.value.value mustEqual s"${address.value.streetAndNumber}<br>${address.value.city}<br>${address.value.postcode.get}"
-              val action = result.actions
-              action must not be defined
+            result.key.value mustEqual "Address"
+            result.value.value mustEqual s"${address.value.streetAndNumber}<br>${address.value.city}<br>${address.value.postcode.get}"
+            val action = result.actions
+            action must not be defined
           }
-        }
       }
     }
 
@@ -304,7 +298,7 @@ class IncidentAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when incident defined" in {
+        s"when incident defined" in
           forAll(arbitrary[IncidentType03], arbitrary[Coordinates], arbitrary[LocationType]) {
             (incident, coordinate, LocationType) =>
               val locationType = LocationType.copy(GNSS = Some(GNSSType(coordinate.latitude, coordinate.longitude)))
@@ -313,7 +307,8 @@ class IncidentAnswersHelperSpec extends AnswersHelperSpecBase {
                 Incident = Seq(incident.copy(Location = locationType))
               )
 
-              val answers = emptyUserAnswers.copy(ie043Data = emptyUserAnswers.ie043Data.copy(Consignment = Some(consignment)))
+              val answers =
+                emptyUserAnswers.copy(ie043Data = emptyUserAnswers.ie043Data.copy(Consignment = Some(consignment)))
 
               val helper = new IncidentAnswersHelper(answers, index)
               val result = helper.incidentCoordinatesRow.value
@@ -323,7 +318,6 @@ class IncidentAnswersHelperSpec extends AnswersHelperSpecBase {
               val action = result.actions
               action must not be defined
           }
-        }
       }
     }
     "containerIndicator" - {
@@ -335,21 +329,19 @@ class IncidentAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when  Container Indicator  defined" in {
+        s"when  Container Indicator  defined" in
+          forAll(arbitrary[Flag]) { containerIndicator =>
+            val consignment = ConsignmentType05(containerIndicator = containerIndicator)
+            val answers =
+              emptyUserAnswers.copy(ie043Data = emptyUserAnswers.ie043Data.copy(Consignment = Some(consignment)))
+            val helper = new IncidentAnswersHelper(answers, index)
+            val result = helper.containerIndicator.value
 
-          forAll(arbitrary[Flag]) {
-            containerIndicator =>
-              val consignment = ConsignmentType05(containerIndicator = containerIndicator)
-              val answers     = emptyUserAnswers.copy(ie043Data = emptyUserAnswers.ie043Data.copy(Consignment = Some(consignment)))
-              val helper      = new IncidentAnswersHelper(answers, index)
-              val result      = helper.containerIndicator.value
-
-              result.key.value mustEqual "Are you using any containers?"
-              result.value.value.contains(containerIndicator.toString)
-              val action = result.actions
-              action must not be defined
+            result.key.value mustEqual "Are you using any containers?"
+            result.value.value.contains(containerIndicator.toString)
+            val action = result.actions
+            action must not be defined
           }
-        }
       }
     }
 
@@ -362,7 +354,7 @@ class IncidentAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when incident defined" in {
+        s"when incident defined" in
           forAll(arbitrary[IncidentType03], Gen.alphaNumStr, arbitrary[LocationType]) {
             (incident, unLocode, LocationType) =>
               val locationType = LocationType.copy(UNLocode = Some(unLocode))
@@ -371,7 +363,8 @@ class IncidentAnswersHelperSpec extends AnswersHelperSpecBase {
                 Incident = Seq(incident.copy(Location = locationType))
               )
 
-              val answers = emptyUserAnswers.copy(ie043Data = emptyUserAnswers.ie043Data.copy(Consignment = Some(consignment)))
+              val answers =
+                emptyUserAnswers.copy(ie043Data = emptyUserAnswers.ie043Data.copy(Consignment = Some(consignment)))
 
               val helper = new IncidentAnswersHelper(answers, index)
               val result = helper.incidentUnLocodeRow.value
@@ -381,7 +374,6 @@ class IncidentAnswersHelperSpec extends AnswersHelperSpecBase {
               val action = result.actions
               action must not be defined
           }
-        }
       }
     }
 
@@ -422,22 +414,22 @@ class IncidentAnswersHelperSpec extends AnswersHelperSpecBase {
             )
           )
 
-          forAll(arbitrary[IncidentType03]) {
-            incident =>
-              val consignment = ConsignmentType05(
-                containerIndicator = Number0,
-                Incident = Seq(incident.copy(TransportEquipment = Seq(transportEquipment)))
-              )
+          forAll(arbitrary[IncidentType03]) { incident =>
+            val consignment = ConsignmentType05(
+              containerIndicator = Number0,
+              Incident = Seq(incident.copy(TransportEquipment = Seq(transportEquipment)))
+            )
 
-              val answers = emptyUserAnswers.copy(ie043Data = emptyUserAnswers.ie043Data.copy(Consignment = Some(consignment)))
+            val answers =
+              emptyUserAnswers.copy(ie043Data = emptyUserAnswers.ie043Data.copy(Consignment = Some(consignment)))
 
-              val helper = new IncidentAnswersHelper(answers, index)
-              val result = helper.incidentTransportEquipments
-              result.sectionTitle.value mustEqual "Transport equipment"
+            val helper = new IncidentAnswersHelper(answers, index)
+            val result = helper.incidentTransportEquipments
+            result.sectionTitle.value mustEqual "Transport equipment"
 
-              result.children.size mustEqual 1
+            result.children.size mustEqual 1
 
-              result.children.head.sectionTitle.value mustEqual "Transport equipment 1"
+            result.children.head.sectionTitle.value mustEqual "Transport equipment 1"
           }
         }
       }
@@ -452,34 +444,38 @@ class IncidentAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when incident defined" in {
-          forAll(arbitrary[IncidentType03], arbitrary[TranshipmentType], arbitrary[Country], arbitrary[TransportMeansIdentification]) {
-            (incident, transhipment, country, identification) =>
-              val consignment = ConsignmentType05(
-                containerIndicator = Number0,
-                Incident = Seq(incident.copy(Transhipment = Some(transhipment)))
-              )
+        s"when incident defined" in
+          forAll(
+            arbitrary[IncidentType03],
+            arbitrary[TranshipmentType],
+            arbitrary[Country],
+            arbitrary[TransportMeansIdentification]
+          ) { (incident, transhipment, country, identification) =>
+            val consignment = ConsignmentType05(
+              containerIndicator = Number0,
+              Incident = Seq(incident.copy(Transhipment = Some(transhipment)))
+            )
 
-              val answers = emptyUserAnswers
-                .copy(ie043Data = emptyUserAnswers.ie043Data.copy(Consignment = Some(consignment)))
-                .setValue(IdentificationPage(index), identification)
-                .setValue(NationalityPage(index), country)
+            val answers = emptyUserAnswers
+              .copy(ie043Data = emptyUserAnswers.ie043Data.copy(Consignment = Some(consignment)))
+              .setValue(IdentificationPage(index), identification)
+              .setValue(NationalityPage(index), country)
 
-              val helper = new IncidentAnswersHelper(answers, index)
-              val result = helper.incidentReplacementMeansOfTransport
+            val helper = new IncidentAnswersHelper(answers, index)
+            val result = helper.incidentReplacementMeansOfTransport
 
-              result.head.key.value mustEqual "Identification type"
-              result.head.value.value mustEqual identification.toString
+            result.head.key.value mustEqual "Identification type"
+            result.head.value.value mustEqual identification.toString
 
-              result(1).key.value mustEqual "Identification number"
-              result(1).value.value mustEqual transhipment.TransportMeans.identificationNumber
+            result(1).key.value mustEqual "Identification number"
+            result(1).value.value mustEqual transhipment.TransportMeans.identificationNumber
 
-              result(2).key.value mustEqual "Registered country"
-              result(2).value.value mustEqual country.description
+            result(2).key.value mustEqual "Registered country"
+            result(2).value.value mustEqual country.description
 
           }
-        }
       }
     }
   }
+
 }

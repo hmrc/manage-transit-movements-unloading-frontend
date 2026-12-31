@@ -31,16 +31,14 @@ class SealsTransformerSpec extends SpecBase with ScalaCheckPropertyChecks with G
 
   private val transformer = new SealsTransformer()
 
-  "must transform data" in {
-    forAll(arbitrary[Seq[SealType01]]) {
-      seals =>
-        val result = transformer.transform(seals, equipmentIndex).apply(emptyUserAnswers).futureValue
+  "must transform data" in
+    forAll(arbitrary[Seq[SealType01]]) { seals =>
+      val result = transformer.transform(seals, equipmentIndex).apply(emptyUserAnswers).futureValue
 
-        seals.zipWithIndex.map {
-          case (seal, i) =>
-            result.getSequenceNumber(SealSection(equipmentIndex, Index(i))) mustEqual seal.sequenceNumber
-            result.getValue(SealIdentificationNumberPage(equipmentIndex, Index(i))) mustEqual seal.identifier
-        }
+      seals.zipWithIndex.map { case (seal, i) =>
+        result.getSequenceNumber(SealSection(equipmentIndex, Index(i))) mustEqual seal.sequenceNumber
+        result.getValue(SealIdentificationNumberPage(equipmentIndex, Index(i))) mustEqual seal.identifier
+      }
     }
-  }
+
 }

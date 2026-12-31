@@ -36,4 +36,5 @@ class DateGoodsUnloadedFormProvider @Inject() (dateTimeService: DateTimeService)
         maxDate(dateTimeService.currentDate, "dateGoodsUnloaded.error.max.date")
       )
     )
+
 }

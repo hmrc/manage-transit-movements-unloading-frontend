@@ -52,7 +52,8 @@ class IdentificationNumberControllerSpec extends SpecBase with AppWithDefaultMoc
     super
       .guiceApplicationBuilder()
       .overrides(
-        bind(classOf[DepartureTransportMeansNavigatorProvider]).toInstance(FakeHouseConsignmentNavigators.fakeDepartureTransportMeansNavigatorProvider),
+        bind(classOf[DepartureTransportMeansNavigatorProvider])
+          .toInstance(FakeHouseConsignmentNavigators.fakeDepartureTransportMeansNavigatorProvider),
         bind[IdentificationNumberViewModelProvider].toInstance(mockViewModelProvider)
       )
 
@@ -65,7 +66,9 @@ class IdentificationNumberControllerSpec extends SpecBase with AppWithDefaultMoc
   }
 
   lazy val vehicleIdentificationNumberRoute: String =
-    routes.IdentificationNumberController.onPageLoad(arrivalId, houseConsignmentIndex, index, houseConsignmentMode, transportMeansMode).url
+    routes.IdentificationNumberController
+      .onPageLoad(arrivalId, houseConsignmentIndex, index, houseConsignmentMode, transportMeansMode)
+      .url
 
   "departureMeansOfTransport.identificationNumber Controller" - {
 
@@ -81,11 +84,15 @@ class IdentificationNumberControllerSpec extends SpecBase with AppWithDefaultMoc
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, mrn, arrivalId, houseConsignmentIndex, index, houseConsignmentMode, transportMeansMode, viewModel)(request, messages).toString
+        view(form, mrn, arrivalId, houseConsignmentIndex, index, houseConsignmentMode, transportMeansMode, viewModel)(
+          request,
+          messages
+        ).toString
     }
 
     "must populate the view correctly on a GET when the question has previously been answered" in {
-      val userAnswers = emptyUserAnswers.setValue(VehicleIdentificationNumberPage(houseConsignmentIndex, index), "answer")
+      val userAnswers =
+        emptyUserAnswers.setValue(VehicleIdentificationNumberPage(houseConsignmentIndex, index), "answer")
       setExistingUserAnswers(userAnswers)
 
       val request = FakeRequest(GET, vehicleIdentificationNumberRoute)
@@ -99,12 +106,21 @@ class IdentificationNumberControllerSpec extends SpecBase with AppWithDefaultMoc
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(filledForm, mrn, arrivalId, houseConsignmentIndex, index, houseConsignmentMode, transportMeansMode, viewModel)(request, messages).toString
+        view(
+          filledForm,
+          mrn,
+          arrivalId,
+          houseConsignmentIndex,
+          index,
+          houseConsignmentMode,
+          transportMeansMode,
+          viewModel
+        )(request, messages).toString
     }
 
     "must redirect to the next page when valid data is submitted" in {
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       setExistingUserAnswers(emptyUserAnswers)
 
@@ -131,7 +147,16 @@ class IdentificationNumberControllerSpec extends SpecBase with AppWithDefaultMoc
       val view = injector.instanceOf[IdentificationNumberView]
 
       contentAsString(result) mustEqual
-        view(boundForm, mrn, arrivalId, houseConsignmentIndex, index, houseConsignmentMode, transportMeansMode, viewModel)(request, messages).toString
+        view(
+          boundForm,
+          mrn,
+          arrivalId,
+          houseConsignmentIndex,
+          index,
+          houseConsignmentMode,
+          transportMeansMode,
+          viewModel
+        )(request, messages).toString
     }
 
     "must redirect to Session Expired for a GET if no existing data is found" in {
@@ -161,4 +186,5 @@ class IdentificationNumberControllerSpec extends SpecBase with AppWithDefaultMoc
     }
 
   }
+
 }

@@ -32,18 +32,21 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class RemoveDepartureMeansOfTransportYesNoController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: RemoveDepartureMeansOfTransportYesNoView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: RemoveDepartureMeansOfTransportYesNoView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
   def form(transportMeansIndex: Index): Form[Boolean] =
-    formProvider("houseConsignment.index.departureMeansOfTransport.removeDepartureMeansOfTransportYesNo", transportMeansIndex)
+    formProvider(
+      "houseConsignment.index.departureMeansOfTransport.removeDepartureMeansOfTransportYesNo",
+      transportMeansIndex
+    )
 
   private def addAnother(arrivalId: ArrivalId, mode: Mode, houseConsignmentIndex: Index): Call =
     routes.AddAnotherDepartureMeansOfTransportController.onPageLoad(arrivalId, houseConsignmentIndex, mode)
@@ -51,54 +54,74 @@ class RemoveDepartureMeansOfTransportYesNoController @Inject() (
   def insetText(userAnswers: UserAnswers, houseConsignmentIndex: Index, transportMeansIndex: Index): Option[String] =
     TransportMeans(userAnswers, houseConsignmentIndex, transportMeansIndex).flatMap(_.forRemoveDisplay)
 
-  def onPageLoad(arrivalId: ArrivalId, houseConsignmentIndex: Index, transportMeansIndex: Index, mode: Mode): Action[AnyContent] = actions
-    .requireIndex(arrivalId, TransportMeansSection(houseConsignmentIndex, transportMeansIndex), addAnother(arrivalId, mode, houseConsignmentIndex)) {
-      implicit request =>
-        Ok(
-          view(
-            form(transportMeansIndex),
-            request.userAnswers.mrn,
-            arrivalId,
-            mode,
-            houseConsignmentIndex,
-            transportMeansIndex,
-            insetText(request.userAnswers, houseConsignmentIndex, transportMeansIndex)
-          )
+  def onPageLoad(
+      arrivalId: ArrivalId,
+      houseConsignmentIndex: Index,
+      transportMeansIndex: Index,
+      mode: Mode
+  ): Action[AnyContent] = actions
+    .requireIndex(
+      arrivalId,
+      TransportMeansSection(houseConsignmentIndex, transportMeansIndex),
+      addAnother(arrivalId, mode, houseConsignmentIndex)
+    ) { implicit request =>
+      Ok(
+        view(
+          form(transportMeansIndex),
+          request.userAnswers.mrn,
+          arrivalId,
+          mode,
+          houseConsignmentIndex,
+          transportMeansIndex,
+          insetText(request.userAnswers, houseConsignmentIndex, transportMeansIndex)
+        )
+      )
+    }
+
+  def onSubmit(
+      arrivalId: ArrivalId,
+      houseConsignmentIndex: Index,
+      transportMeansIndex: Index,
+      mode: Mode
+  ): Action[AnyContent] = actions
+    .requireIndex(
+      arrivalId,
+      TransportMeansSection(houseConsignmentIndex, transportMeansIndex),
+      addAnother(arrivalId, mode, houseConsignmentIndex)
+    )
+    .async { implicit request =>
+      form(transportMeansIndex)
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future
+              .successful(
+                BadRequest(
+                  view(
+                    formWithErrors,
+                    request.userAnswers.mrn,
+                    arrivalId,
+                    mode,
+                    houseConsignmentIndex,
+                    transportMeansIndex,
+                    insetText(request.userAnswers, houseConsignmentIndex, transportMeansIndex)
+                  )
+                )
+              ),
+          value =>
+            for {
+              updatedAnswers <-
+                if (value) {
+                  Future.fromTry(
+                    request.userAnswers
+                      .removeDataGroup(TransportMeansSection(houseConsignmentIndex, transportMeansIndex))
+                  )
+                } else {
+                  Future.successful(request.userAnswers)
+                }
+              _ <- sessionRepository.set(updatedAnswers)
+            } yield Redirect(addAnother(arrivalId, mode, houseConsignmentIndex))
         )
     }
 
-  def onSubmit(arrivalId: ArrivalId, houseConsignmentIndex: Index, transportMeansIndex: Index, mode: Mode): Action[AnyContent] = actions
-    .requireIndex(arrivalId, TransportMeansSection(houseConsignmentIndex, transportMeansIndex), addAnother(arrivalId, mode, houseConsignmentIndex))
-    .async {
-      implicit request =>
-        form(transportMeansIndex)
-          .bindFromRequest()
-          .fold(
-            formWithErrors =>
-              Future
-                .successful(
-                  BadRequest(
-                    view(
-                      formWithErrors,
-                      request.userAnswers.mrn,
-                      arrivalId,
-                      mode,
-                      houseConsignmentIndex,
-                      transportMeansIndex,
-                      insetText(request.userAnswers, houseConsignmentIndex, transportMeansIndex)
-                    )
-                  )
-                ),
-            value =>
-              for {
-                updatedAnswers <-
-                  if (value) {
-                    Future.fromTry(request.userAnswers.removeDataGroup(TransportMeansSection(houseConsignmentIndex, transportMeansIndex)))
-                  } else {
-                    Future.successful(request.userAnswers)
-                  }
-                _ <- sessionRepository.set(updatedAnswers)
-              } yield Redirect(addAnother(arrivalId, mode, houseConsignmentIndex))
-          )
-    }
 }

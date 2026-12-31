@@ -34,13 +34,13 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AddAnotherDepartureMeansOfTransportController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: AddAnotherFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: AddAnotherDepartureMeansOfTransportView,
-  viewModelProvider: AddAnotherDepartureMeansOfTransportViewModelProvider
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: AddAnotherFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: AddAnotherDepartureMeansOfTransportView,
+    viewModelProvider: AddAnotherDepartureMeansOfTransportViewModelProvider
 )(implicit ec: ExecutionContext, config: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
@@ -48,28 +48,30 @@ class AddAnotherDepartureMeansOfTransportController @Inject() (
   private def form(viewModel: AddAnotherDepartureMeansOfTransportViewModel): Form[Boolean] =
     formProvider(viewModel.prefix, viewModel.allowMore)
 
-  def onPageLoad(arrivalId: ArrivalId, houseConsignmentIndex: Index, houseConsignmentMode: Mode): Action[AnyContent] = actions.requireData(arrivalId) {
-    implicit request =>
+  def onPageLoad(arrivalId: ArrivalId, houseConsignmentIndex: Index, houseConsignmentMode: Mode): Action[AnyContent] =
+    actions.requireData(arrivalId) { implicit request =>
       val viewModel = viewModelProvider(request.userAnswers, arrivalId, houseConsignmentIndex, houseConsignmentMode)
       val preparedForm = request.userAnswers.get(AddAnotherDepartureMeansOfTransportPage(houseConsignmentIndex)) match {
         case None        => form(viewModel)
         case Some(value) => form(viewModel).fill(value)
       }
       Ok(view(preparedForm, request.userAnswers.mrn, arrivalId, viewModel))
-  }
+    }
 
-  def onSubmit(arrivalId: ArrivalId, houseConsignmentIndex: Index, houseConsignmentMode: Mode): Action[AnyContent] = actions.requireData(arrivalId).async {
-    implicit request =>
+  def onSubmit(arrivalId: ArrivalId, houseConsignmentIndex: Index, houseConsignmentMode: Mode): Action[AnyContent] =
+    actions.requireData(arrivalId).async { implicit request =>
       val viewModel = viewModelProvider(request.userAnswers, arrivalId, houseConsignmentIndex, houseConsignmentMode)
       val form      = formProvider(viewModel.prefix, viewModel.allowMore, houseConsignmentIndex)
       form
         .bindFromRequest()
         .fold(
-          formWithErrors => Future.successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, viewModel))),
+          formWithErrors =>
+            Future.successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, viewModel))),
           value =>
             for {
-              updatedAnswers <- Future.fromTry(request.userAnswers.set(AddAnotherDepartureMeansOfTransportPage(houseConsignmentIndex), value))
-              _              <- sessionRepository.set(updatedAnswers)
+              updatedAnswers <- Future
+                .fromTry(request.userAnswers.set(AddAnotherDepartureMeansOfTransportPage(houseConsignmentIndex), value))
+              _ <- sessionRepository.set(updatedAnswers)
             } yield
               if (value) {
                 Redirect(
@@ -80,13 +82,14 @@ class AddAnotherDepartureMeansOfTransportController @Inject() (
                 houseConsignmentMode match {
                   case NormalMode =>
                     Redirect(
-                      controllers.houseConsignment.index.routes.AddDocumentsYesNoController.onPageLoad(arrivalId, houseConsignmentMode, houseConsignmentIndex)
+                      controllers.houseConsignment.index.routes.AddDocumentsYesNoController
+                        .onPageLoad(arrivalId, houseConsignmentMode, houseConsignmentIndex)
                     )
                   case CheckMode =>
                     Redirect(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, houseConsignmentIndex))
                 }
               }
         )
-  }
+    }
 
 }

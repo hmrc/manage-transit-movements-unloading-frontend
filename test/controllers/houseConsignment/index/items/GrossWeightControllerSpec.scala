@@ -43,7 +43,14 @@ class GrossWeightControllerSpec extends SpecBase with AppWithDefaultMockFixtures
   private val decimalPlace   = notTooBigPositiveNumbers.sample.value
   private val characterCount = notTooBigPositiveNumbers.sample.value
   private val formProvider   = new WeightFormProvider()
-  private val form           = formProvider("houseConsignment.item.grossWeight", viewModel.requiredError, decimalPlace, characterCount, isZeroAllowed = true)
+
+  private val form = formProvider(
+    "houseConsignment.item.grossWeight",
+    viewModel.requiredError,
+    decimalPlace,
+    characterCount,
+    isZeroAllowed = true
+  )
 
   private val houseConsignmentMode = NormalMode
   private val itemMode             = NormalMode
@@ -59,7 +66,8 @@ class GrossWeightControllerSpec extends SpecBase with AppWithDefaultMockFixtures
     super
       .guiceApplicationBuilder()
       .overrides(
-        bind[HouseConsignmentItemNavigatorProvider].toProvider(classOf[FakeHouseConsignmentItemNavigatorProviderProvider]),
+        bind[HouseConsignmentItemNavigatorProvider]
+          .toProvider(classOf[FakeHouseConsignmentItemNavigatorProviderProvider]),
         bind(classOf[GrossWeightViewModelProvider]).toInstance(mockViewModelProvider)
       )
 
@@ -106,7 +114,7 @@ class GrossWeightControllerSpec extends SpecBase with AppWithDefaultMockFixtures
     }
 
     "must redirect to the next page when valid data is submitted" in {
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       setExistingUserAnswers(emptyUserAnswers)
 
@@ -161,4 +169,5 @@ class GrossWeightControllerSpec extends SpecBase with AppWithDefaultMockFixtures
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

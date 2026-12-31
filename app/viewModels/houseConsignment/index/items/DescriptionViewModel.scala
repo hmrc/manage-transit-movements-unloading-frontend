@@ -25,14 +25,14 @@ import viewModels.ModeViewModelProvider
 import javax.inject.Inject
 
 case class DescriptionViewModel(
-  heading: String,
-  title: String,
-  requiredError: String,
-  arrivalId: ArrivalId,
-  houseConsignmentMode: Mode,
-  itemMode: Mode,
-  houseConsignmentIndex: Index,
-  itemIndex: Index
+    heading: String,
+    title: String,
+    requiredError: String,
+    arrivalId: ArrivalId,
+    houseConsignmentMode: Mode,
+    itemMode: Mode,
+    houseConsignmentIndex: Index,
+    itemIndex: Index
 ) {
 
   def onSubmit(): Call = routes.DescriptionController.onSubmit(
@@ -42,6 +42,7 @@ case class DescriptionViewModel(
     houseConsignmentIndex,
     itemIndex
   )
+
 }
 
 object DescriptionViewModel {
@@ -51,11 +52,11 @@ object DescriptionViewModel {
     override val prefix = "houseConsignment.item.description"
 
     def apply(
-      arrivalId: ArrivalId,
-      houseConsignmentMode: Mode,
-      itemMode: Mode,
-      houseConsignmentIndex: Index,
-      itemIndex: Index
+        arrivalId: ArrivalId,
+        houseConsignmentMode: Mode,
+        itemMode: Mode,
+        houseConsignmentIndex: Index,
+        itemIndex: Index
     )(implicit message: Messages): DescriptionViewModel =
       new DescriptionViewModel(
         heading(itemMode, houseConsignmentIndex, itemIndex),
@@ -67,5 +68,7 @@ object DescriptionViewModel {
         houseConsignmentIndex,
         itemIndex
       )
+
   }
+
 }

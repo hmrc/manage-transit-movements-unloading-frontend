@@ -30,4 +30,5 @@ class PackageTypePageSpec extends PageBehaviours {
     beRemovable[PackageType](PackageTypePage(houseConsignmentIndex, itemIndex, packageIndex))
 
   }
+
 }

@@ -49,34 +49,32 @@ class MeansOfTransportIdentificationTypesServiceSpec extends SpecBase {
   "getMeansOfTransportIdentificationTypes" - {
     "when inland mode defined" - {
       "and inland mode is Fixed or Unknown" - {
-        "must return all identification types except 99" in {
-          forAll(Gen.oneOf(Fixed, Unknown), Gen.alphaNumStr) {
-            (code, description) =>
-              when(mockReferenceDataService.getMeansOfTransportIdentificationTypes()(any()))
-                .thenReturn(Future.successful(meansOfTransportIdentificationTypes))
+        "must return all identification types except 99" in
+          forAll(Gen.oneOf(Fixed, Unknown), Gen.alphaNumStr) { (code, description) =>
+            when(mockReferenceDataService.getMeansOfTransportIdentificationTypes()(any()))
+              .thenReturn(Future.successful(meansOfTransportIdentificationTypes))
 
-              val inlandMode = InlandMode(code, description)
+            val inlandMode = InlandMode(code, description)
 
-              val service = new MeansOfTransportIdentificationTypesService(mockReferenceDataService)
+            val service = new MeansOfTransportIdentificationTypesService(mockReferenceDataService)
 
-              val userAnswers = emptyUserAnswers.setValue(InlandModeOfTransportPage, inlandMode)
+            val userAnswers = emptyUserAnswers.setValue(InlandModeOfTransportPage, inlandMode)
 
-              val result = service.getMeansOfTransportIdentificationTypes(userAnswers).futureValue
+            val result = service.getMeansOfTransportIdentificationTypes(userAnswers).futureValue
 
-              result.map(_.`type`) mustEqual Seq(
-                "10",
-                "11",
-                "20",
-                "21",
-                "30",
-                "31",
-                "40",
-                "41",
-                "80",
-                "81"
-              )
+            result.map(_.`type`) mustEqual Seq(
+              "10",
+              "11",
+              "20",
+              "21",
+              "30",
+              "31",
+              "40",
+              "41",
+              "80",
+              "81"
+            )
           }
-        }
       }
 
       "and inland mode is neither Fixed nor Unknown" - {
@@ -124,4 +122,5 @@ class MeansOfTransportIdentificationTypesServiceSpec extends SpecBase {
       }
     }
   }
+
 }

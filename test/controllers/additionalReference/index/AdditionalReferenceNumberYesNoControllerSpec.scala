@@ -39,13 +39,16 @@ class AdditionalReferenceNumberYesNoControllerSpec extends SpecBase with AppWith
   private val mode         = NormalMode
 
   private lazy val additionalReferenceNumberYesNoRoute =
-    controllers.additionalReference.index.routes.AdditionalReferenceNumberYesNoController.onPageLoad(arrivalId, additionalReferenceIndex, mode).url
+    controllers.additionalReference.index.routes.AdditionalReferenceNumberYesNoController
+      .onPageLoad(arrivalId, additionalReferenceIndex, mode)
+      .url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
       .guiceApplicationBuilder()
       .overrides(
-        bind(classOf[AdditionalReferenceNavigator]).toInstance(FakeConsignmentNavigators.fakeAdditionalReferenceNavigator)
+        bind(classOf[AdditionalReferenceNavigator])
+          .toInstance(FakeConsignmentNavigators.fakeAdditionalReferenceNavigator)
       )
 
   "AdditionalReferenceNumberYesNoController Controller" - {
@@ -89,7 +92,7 @@ class AdditionalReferenceNumberYesNoControllerSpec extends SpecBase with AppWith
 
       setExistingUserAnswers(emptyUserAnswers)
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, additionalReferenceNumberYesNoRoute)
         .withFormUrlEncodedBody(("value", "true"))
@@ -147,4 +150,5 @@ class AdditionalReferenceNumberYesNoControllerSpec extends SpecBase with AppWith
       redirectLocation(result).value mustEqual routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

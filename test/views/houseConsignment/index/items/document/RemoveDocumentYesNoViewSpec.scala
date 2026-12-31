@@ -31,31 +31,38 @@ class RemoveDocumentYesNoViewSpec extends YesNoViewBehaviours with Generators {
   override def applyView(form: Form[Boolean]): HtmlFormat.Appendable =
     injector
       .instanceOf[RemoveDocumentYesNoView]
-      .apply(form, mrn, arrivalId, houseConsignmentIndex, itemIndex, documentIndex, mode, mode, Some(insetText))(fakeRequest, messages)
+      .apply(form, mrn, arrivalId, houseConsignmentIndex, itemIndex, documentIndex, mode, mode, Some(insetText))(
+        fakeRequest,
+        messages
+      )
 
   override val prefix: String = "houseConsignment.index.items.document.removeDocumentYesNo"
 
-  behave like pageWithTitle(houseConsignmentIndex.display, itemIndex.display)
+  behave.like(pageWithTitle(houseConsignmentIndex.display, itemIndex.display))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading(houseConsignmentIndex.display, itemIndex.display)
+  behave.like(pageWithHeading(houseConsignmentIndex.display, itemIndex.display))
 
-  behave like pageWithRadioItems(args = Seq(houseConsignmentIndex.display, itemIndex.display))
+  behave.like(pageWithRadioItems(args = Seq(houseConsignmentIndex.display, itemIndex.display)))
 
-  behave like pageWithInsetText(insetText)
+  behave.like(pageWithInsetText(insetText))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 
   "when inset text undefined" - {
     val view = injector
       .instanceOf[RemoveDocumentYesNoView]
-      .apply(form, mrn, arrivalId, houseConsignmentIndex, itemIndex, documentIndex, mode, mode, None)(fakeRequest, messages)
+      .apply(form, mrn, arrivalId, houseConsignmentIndex, itemIndex, documentIndex, mode, mode, None)(
+        fakeRequest,
+        messages
+      )
 
     val doc = parseView(view)
 
-    behave like pageWithoutInsetText(doc)
+    behave.like(pageWithoutInsetText(doc))
   }
+
 }

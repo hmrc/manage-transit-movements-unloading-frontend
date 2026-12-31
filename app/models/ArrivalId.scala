@@ -30,7 +30,7 @@ object ArrivalId {
 
   implicit val arrivalIdReads: Reads[ArrivalId] = {
     case JsString(value) => JsSuccess(ArrivalId(value))
-    case e               => JsError(s"Error in deserialization of Json value to an ArrivalId, expected JsString got ${e.getClass}")
+    case e => JsError(s"Error in deserialization of Json value to an ArrivalId, expected JsString got ${e.getClass}")
   }
 
   implicit lazy val pathBindable: PathBindable[ArrivalId] = new PathBindable[ArrivalId] {

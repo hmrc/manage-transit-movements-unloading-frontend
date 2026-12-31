@@ -23,7 +23,8 @@ import play.api.libs.json.JsPath
 
 import scala.util.Try
 
-case class AddPackageShippingMarkYesNoPage(houseConsignmentIndex: Index, itemIndex: Index, packageIndex: Index) extends QuestionPage[Boolean] {
+case class AddPackageShippingMarkYesNoPage(houseConsignmentIndex: Index, itemIndex: Index, packageIndex: Index)
+    extends QuestionPage[Boolean] {
 
   override def path: JsPath = PackagingSection(houseConsignmentIndex, itemIndex, packageIndex).path \ toString
 
@@ -34,4 +35,5 @@ case class AddPackageShippingMarkYesNoPage(houseConsignmentIndex: Index, itemInd
       case Some(false) => userAnswers.remove(PackageShippingMarkPage(houseConsignmentIndex, itemIndex, packageIndex))
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

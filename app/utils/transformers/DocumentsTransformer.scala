@@ -26,14 +26,14 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class DocumentsTransformer @Inject() (
-  referenceDataService: ReferenceDataService
+    referenceDataService: ReferenceDataService
 )(implicit ec: ExecutionContext)
     extends PageTransformer {
 
   def transform(
-    supportingDocuments: Seq[SupportingDocumentType02],
-    transportDocuments: Seq[TransportDocumentType01],
-    previousDocuments: Seq[PreviousDocumentType05]
+      supportingDocuments: Seq[SupportingDocumentType02],
+      transportDocuments: Seq[TransportDocumentType01],
+      previousDocuments: Seq[PreviousDocumentType05]
   )(implicit hc: HeaderCarrier): UserAnswers => Future[UserAnswers] = {
     import pages.documents.*
     import pages.sections.documents.DocumentSection
@@ -46,28 +46,28 @@ class DocumentsTransformer @Inject() (
 
     documents.documents.mapWithSets {
       case (SupportingDocument(sequenceNumber, typeValue, referenceNumber, complementOfInformation), documentIndex) =>
-        setSequenceNumber(DocumentSection(documentIndex), sequenceNumber) andThen
-          set(TypePage(documentIndex), typeValue, referenceDataService.getSupportingDocument) andThen
-          set(DocumentReferenceNumberPage(documentIndex), referenceNumber) andThen
-          set(AdditionalInformationPage(documentIndex), complementOfInformation)
+        setSequenceNumber(DocumentSection(documentIndex), sequenceNumber)
+          .andThen(set(TypePage(documentIndex), typeValue, referenceDataService.getSupportingDocument))
+          .andThen(set(DocumentReferenceNumberPage(documentIndex), referenceNumber))
+          .andThen(set(AdditionalInformationPage(documentIndex), complementOfInformation))
       case (TransportDocument(sequenceNumber, typeValue, referenceNumber), documentIndex) =>
-        setSequenceNumber(DocumentSection(documentIndex), sequenceNumber) andThen
-          set(TypePage(documentIndex), typeValue, referenceDataService.getTransportDocument) andThen
-          set(DocumentReferenceNumberPage(documentIndex), referenceNumber)
+        setSequenceNumber(DocumentSection(documentIndex), sequenceNumber)
+          .andThen(set(TypePage(documentIndex), typeValue, referenceDataService.getTransportDocument))
+          .andThen(set(DocumentReferenceNumberPage(documentIndex), referenceNumber))
       case (PreviousDocument(sequenceNumber, typeValue, referenceNumber, complementOfInformation), documentIndex) =>
-        setSequenceNumber(DocumentSection(documentIndex), sequenceNumber) andThen
-          set(TypePage(documentIndex), typeValue, referenceDataService.getPreviousDocument) andThen
-          set(DocumentReferenceNumberPage(documentIndex), referenceNumber) andThen
-          set(AdditionalInformationPage(documentIndex), complementOfInformation)
+        setSequenceNumber(DocumentSection(documentIndex), sequenceNumber)
+          .andThen(set(TypePage(documentIndex), typeValue, referenceDataService.getPreviousDocument))
+          .andThen(set(DocumentReferenceNumberPage(documentIndex), referenceNumber))
+          .andThen(set(AdditionalInformationPage(documentIndex), complementOfInformation))
     }
   }
 
   def transform(
-    supportingDocuments: Seq[SupportingDocumentType02],
-    transportDocuments: Seq[TransportDocumentType01],
-    previousDocuments: Seq[PreviousDocumentType03],
-    hcIndex: Index,
-    itemIndex: Index
+      supportingDocuments: Seq[SupportingDocumentType02],
+      transportDocuments: Seq[TransportDocumentType01],
+      previousDocuments: Seq[PreviousDocumentType03],
+      hcIndex: Index,
+      itemIndex: Index
   )(implicit hc: HeaderCarrier): UserAnswers => Future[UserAnswers] = {
     import pages.houseConsignment.index.items.document.*
     import pages.sections.houseConsignment.index.items.documents.DocumentSection
@@ -80,27 +80,33 @@ class DocumentsTransformer @Inject() (
 
     documents.documents.mapWithSets {
       case (SupportingDocument(sequenceNumber, typeValue, referenceNumber, complementOfInformation), documentIndex) =>
-        setSequenceNumber(DocumentSection(hcIndex, itemIndex, documentIndex), sequenceNumber) andThen
-          set(TypePage(hcIndex, itemIndex, documentIndex), typeValue, referenceDataService.getSupportingDocument) andThen
-          set(DocumentReferenceNumberPage(hcIndex, itemIndex, documentIndex), referenceNumber) andThen
-          set(AdditionalInformationPage(hcIndex, itemIndex, documentIndex), complementOfInformation)
+        setSequenceNumber(DocumentSection(hcIndex, itemIndex, documentIndex), sequenceNumber)
+          .andThen(
+            set(TypePage(hcIndex, itemIndex, documentIndex), typeValue, referenceDataService.getSupportingDocument)
+          )
+          .andThen(set(DocumentReferenceNumberPage(hcIndex, itemIndex, documentIndex), referenceNumber))
+          .andThen(set(AdditionalInformationPage(hcIndex, itemIndex, documentIndex), complementOfInformation))
       case (TransportDocument(sequenceNumber, typeValue, referenceNumber), documentIndex) =>
-        setSequenceNumber(DocumentSection(hcIndex, itemIndex, documentIndex), sequenceNumber) andThen
-          set(TypePage(hcIndex, itemIndex, documentIndex), typeValue, referenceDataService.getTransportDocument) andThen
-          set(DocumentReferenceNumberPage(hcIndex, itemIndex, documentIndex), referenceNumber)
+        setSequenceNumber(DocumentSection(hcIndex, itemIndex, documentIndex), sequenceNumber)
+          .andThen(
+            set(TypePage(hcIndex, itemIndex, documentIndex), typeValue, referenceDataService.getTransportDocument)
+          )
+          .andThen(set(DocumentReferenceNumberPage(hcIndex, itemIndex, documentIndex), referenceNumber))
       case (PreviousDocument(sequenceNumber, typeValue, referenceNumber, complementOfInformation), documentIndex) =>
-        setSequenceNumber(DocumentSection(hcIndex, itemIndex, documentIndex), sequenceNumber) andThen
-          set(TypePage(hcIndex, itemIndex, documentIndex), typeValue, referenceDataService.getPreviousDocument) andThen
-          set(DocumentReferenceNumberPage(hcIndex, itemIndex, documentIndex), referenceNumber) andThen
-          set(AdditionalInformationPage(hcIndex, itemIndex, documentIndex), complementOfInformation)
+        setSequenceNumber(DocumentSection(hcIndex, itemIndex, documentIndex), sequenceNumber)
+          .andThen(
+            set(TypePage(hcIndex, itemIndex, documentIndex), typeValue, referenceDataService.getPreviousDocument)
+          )
+          .andThen(set(DocumentReferenceNumberPage(hcIndex, itemIndex, documentIndex), referenceNumber))
+          .andThen(set(AdditionalInformationPage(hcIndex, itemIndex, documentIndex), complementOfInformation))
     }
   }
 
   def transform(
-    supportingDocuments: Seq[SupportingDocumentType02],
-    transportDocuments: Seq[TransportDocumentType01],
-    previousDocuments: Seq[PreviousDocumentType06],
-    hcIndex: Index
+      supportingDocuments: Seq[SupportingDocumentType02],
+      transportDocuments: Seq[TransportDocumentType01],
+      previousDocuments: Seq[PreviousDocumentType06],
+      hcIndex: Index
   )(implicit hc: HeaderCarrier): UserAnswers => Future[UserAnswers] = {
     import pages.houseConsignment.index.documents.*
     import pages.sections.houseConsignment.index.documents.DocumentSection
@@ -113,19 +119,20 @@ class DocumentsTransformer @Inject() (
 
     documents.documents.mapWithSets {
       case (SupportingDocument(sequenceNumber, typeValue, referenceNumber, complementOfInformation), documentIndex) =>
-        setSequenceNumber(DocumentSection(hcIndex, documentIndex), sequenceNumber) andThen
-          set(TypePage(hcIndex, documentIndex), typeValue, referenceDataService.getSupportingDocument) andThen
-          set(DocumentReferenceNumberPage(hcIndex, documentIndex), referenceNumber) andThen
-          set(AdditionalInformationPage(hcIndex, documentIndex), complementOfInformation)
+        setSequenceNumber(DocumentSection(hcIndex, documentIndex), sequenceNumber)
+          .andThen(set(TypePage(hcIndex, documentIndex), typeValue, referenceDataService.getSupportingDocument))
+          .andThen(set(DocumentReferenceNumberPage(hcIndex, documentIndex), referenceNumber))
+          .andThen(set(AdditionalInformationPage(hcIndex, documentIndex), complementOfInformation))
       case (TransportDocument(sequenceNumber, typeValue, referenceNumber), documentIndex) =>
-        setSequenceNumber(DocumentSection(hcIndex, documentIndex), sequenceNumber) andThen
-          set(TypePage(hcIndex, documentIndex), typeValue, referenceDataService.getTransportDocument) andThen
-          set(DocumentReferenceNumberPage(hcIndex, documentIndex), referenceNumber)
+        setSequenceNumber(DocumentSection(hcIndex, documentIndex), sequenceNumber)
+          .andThen(set(TypePage(hcIndex, documentIndex), typeValue, referenceDataService.getTransportDocument))
+          .andThen(set(DocumentReferenceNumberPage(hcIndex, documentIndex), referenceNumber))
       case (PreviousDocument(sequenceNumber, typeValue, referenceNumber, complementOfInformation), documentIndex) =>
-        setSequenceNumber(DocumentSection(hcIndex, documentIndex), sequenceNumber) andThen
-          set(TypePage(hcIndex, documentIndex), typeValue, referenceDataService.getPreviousDocumentExport) andThen
-          set(DocumentReferenceNumberPage(hcIndex, documentIndex), referenceNumber) andThen
-          set(AdditionalInformationPage(hcIndex, documentIndex), complementOfInformation)
+        setSequenceNumber(DocumentSection(hcIndex, documentIndex), sequenceNumber)
+          .andThen(set(TypePage(hcIndex, documentIndex), typeValue, referenceDataService.getPreviousDocumentExport))
+          .andThen(set(DocumentReferenceNumberPage(hcIndex, documentIndex), referenceNumber))
+          .andThen(set(AdditionalInformationPage(hcIndex, documentIndex), complementOfInformation))
     }
   }
+
 }

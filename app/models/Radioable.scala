@@ -45,6 +45,7 @@ trait Radioable[T] {
         if (messages.isDefinedAt(hintKey)) Some(Hint(content = Text(messages(hintKey)))) else None
       }
     )
+
 }
 
 object Radioable {
@@ -53,9 +54,10 @@ object Radioable {
 
     def toRadioItems(formKey: String, checkedValue: Option[Radioable[T]])(implicit messages: Messages): Seq[RadioItem] =
       radioables.zipWithIndex
-        .map {
-          case (value, index) =>
-            value.toRadioItem(index, formKey, checkedValue.map(_.code).contains(value.code))
+        .map { case (value, index) =>
+          value.toRadioItem(index, formKey, checkedValue.map(_.code).contains(value.code))
         }
+
   }
+
 }

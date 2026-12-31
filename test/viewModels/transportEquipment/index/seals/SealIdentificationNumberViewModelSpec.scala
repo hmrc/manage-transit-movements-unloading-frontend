@@ -22,7 +22,11 @@ import models.{CheckMode, NormalMode}
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import viewModels.transportEquipment.index.seals.SealIdentificationNumberViewModel.SealIdentificationNumberViewModelProvider
 
-class SealIdentificationNumberViewModelSpec extends SpecBase with ScalaCheckPropertyChecks with AppWithDefaultMockFixtures with Generators {
+class SealIdentificationNumberViewModelSpec
+    extends SpecBase
+    with ScalaCheckPropertyChecks
+    with AppWithDefaultMockFixtures
+    with Generators {
 
   "must create view model" - {
     "when Normal mode" in {
@@ -41,4 +45,5 @@ class SealIdentificationNumberViewModelSpec extends SpecBase with ScalaCheckProp
       result.heading mustEqual "What is the new seal identification number?"
     }
   }
+
 }

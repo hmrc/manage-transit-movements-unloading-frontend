@@ -30,11 +30,15 @@ object ItemsDocumentReferenceNumberViewModel {
 
     override val prefix = "houseConsignment.index.items.document.referenceNumber"
 
-    def apply(mode: Mode, houseConsignmentIndex: Index, itemIndex: Index)(implicit messages: Messages): ItemsDocumentReferenceNumberViewModel =
+    def apply(mode: Mode, houseConsignmentIndex: Index, itemIndex: Index)(
+        implicit messages: Messages
+    ): ItemsDocumentReferenceNumberViewModel =
       new ItemsDocumentReferenceNumberViewModel(
         heading(mode, houseConsignmentIndex, itemIndex),
         title(mode, houseConsignmentIndex, itemIndex),
         requiredError(mode, houseConsignmentIndex, itemIndex)
       )
+
   }
+
 }

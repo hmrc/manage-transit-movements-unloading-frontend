@@ -49,5 +49,7 @@ object UnloadingFindingsViewModel {
 
       new UnloadingFindingsViewModel(sections)
     }
+
   }
+
 }

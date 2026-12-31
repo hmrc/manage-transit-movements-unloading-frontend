@@ -31,7 +31,9 @@ class UnloadingTypeViewSpec extends RadioViewBehaviours[UnloadingType] {
   override def form: Form[UnloadingType]         = new EnumerableFormProvider()(mode, prefix)
 
   override def applyView(form: Form[UnloadingType]): HtmlFormat.Appendable =
-    injector.instanceOf[UnloadingTypeView].apply(form, mrn, UnloadingType.values, arrivalId, NormalMode)(fakeRequest, messages)
+    injector
+      .instanceOf[UnloadingTypeView]
+      .apply(form, mrn, UnloadingType.values, arrivalId, NormalMode)(fakeRequest, messages)
 
   override val prefix: String = "unloadingType"
 
@@ -40,15 +42,15 @@ class UnloadingTypeViewSpec extends RadioViewBehaviours[UnloadingType] {
 
   override def values: Seq[UnloadingType] = UnloadingType.values
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

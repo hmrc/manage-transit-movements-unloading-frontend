@@ -52,13 +52,11 @@ class ArrivalMessageTypeSpec extends SpecBase with ScalaCheckPropertyChecks with
           result mustEqual RejectionFromOfficeOfDestination
         }
 
-        "when something else" in {
-          forAll(nonEmptyString) {
-            value =>
-              val result = JsString(value).as[ArrivalMessageType]
-              result mustEqual Other(value)
+        "when something else" in
+          forAll(nonEmptyString) { value =>
+            val result = JsString(value).as[ArrivalMessageType]
+            result mustEqual Other(value)
           }
-        }
       }
     }
 
@@ -69,4 +67,5 @@ class ArrivalMessageTypeSpec extends SpecBase with ScalaCheckPropertyChecks with
       }
     }
   }
+
 }

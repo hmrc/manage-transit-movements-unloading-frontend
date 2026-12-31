@@ -18,7 +18,7 @@ package models.reference
 
 import cats.Order
 import play.api.libs.functional.syntax.*
-import play.api.libs.json.{__, Json, OFormat, Reads}
+import play.api.libs.json.{Json, OFormat, Reads, __}
 
 case class Incident(code: String, description: String) extends Selectable {
 
@@ -30,10 +30,7 @@ case class Incident(code: String, description: String) extends Selectable {
 object Incident {
 
   val reads: Reads[Incident] =
-    (
-      (__ \ "key").read[String] and
-        (__ \ "value").read[String]
-    )(Incident.apply)
+    (__ \ "key").read[String].and((__ \ "value").read[String])(Incident.apply)
 
   implicit val format: OFormat[Incident] = Json.format[Incident]
 

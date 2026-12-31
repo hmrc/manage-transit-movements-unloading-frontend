@@ -29,4 +29,5 @@ class QualifierOfIdentificationPageSpec extends PageBehaviours {
 
     beRemovable[QualifierOfIdentification](QualifierOfIdentificationPage(index))
   }
+
 }

@@ -22,7 +22,8 @@ import pages.DiscrepancyQuestionPage
 import pages.sections.transport.equipment.ItemSection
 import play.api.libs.json.JsPath
 
-case class ItemPage(equipmentIndex: Index, itemIndex: Index) extends DiscrepancyQuestionPage[BigInt, Seq[GoodsReferenceType01], BigInt] {
+case class ItemPage(equipmentIndex: Index, itemIndex: Index)
+    extends DiscrepancyQuestionPage[BigInt, Seq[GoodsReferenceType01], BigInt] {
 
   override def path: JsPath = ItemSection(equipmentIndex, itemIndex).path \ toString
 
@@ -30,8 +31,7 @@ case class ItemPage(equipmentIndex: Index, itemIndex: Index) extends Discrepancy
 
   override def valueInIE043(ie043: Seq[GoodsReferenceType01], sequenceNumber: Option[BigInt]): Option[BigInt] =
     ie043
-      .find {
-        x => sequenceNumber.contains(x.sequenceNumber)
-      }
+      .find(x => sequenceNumber.contains(x.sequenceNumber))
       .map(_.declarationGoodsItemNumber)
+
 }

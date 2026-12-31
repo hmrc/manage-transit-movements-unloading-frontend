@@ -22,7 +22,11 @@ import models.{CheckMode, NormalMode}
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import NumberOfPackagesViewModel.NumberOfPackagesViewModelProvider
 
-class NumberOfPackagesViewModelSpec extends SpecBase with ScalaCheckPropertyChecks with AppWithDefaultMockFixtures with Generators {
+class NumberOfPackagesViewModelSpec
+    extends SpecBase
+    with ScalaCheckPropertyChecks
+    with AppWithDefaultMockFixtures
+    with Generators {
 
   "must create view model" - {
     "when NormalMode" in {
@@ -42,4 +46,5 @@ class NumberOfPackagesViewModelSpec extends SpecBase with ScalaCheckPropertyChec
       result.heading mustEqual "How many of this package are you using for item 1 in house consignment 1?"
     }
   }
+
 }

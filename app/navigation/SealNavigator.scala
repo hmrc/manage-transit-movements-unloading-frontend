@@ -33,6 +33,7 @@ class SealNavigator(equipmentMode: Mode) extends Navigator {
     case SealIdentificationNumberPage(_, _) =>
       ua => Some(controllers.routes.UnloadingFindingsController.onPageLoad(ua.id))
   }
+
 }
 
 object SealNavigator {
@@ -40,4 +41,5 @@ object SealNavigator {
   class SealNavigatorProvider {
     def apply(equipmentMode: Mode): SealNavigator = new SealNavigator(equipmentMode)
   }
+
 }

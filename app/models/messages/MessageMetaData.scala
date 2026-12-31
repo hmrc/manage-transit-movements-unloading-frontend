@@ -17,7 +17,7 @@
 package models
 
 import models.MessageStatus
-import play.api.libs.json.{__, Reads}
+import play.api.libs.json.{Reads, __}
 
 import java.time.LocalDateTime
 
@@ -30,11 +30,11 @@ object MessageMetaData {
 
   implicit lazy val reads: Reads[MessageMetaData] = {
     import play.api.libs.functional.syntax.*
-    (
-      (__ \ "received").read[LocalDateTime] and
-        (__ \ "type").read[ArrivalMessageType] and
-        (__ \ "id").read[String] and
-        (__ \ "status").read[MessageStatus]
-    )(MessageMetaData.apply)
+    (__ \ "received")
+      .read[LocalDateTime]
+      .and((__ \ "type").read[ArrivalMessageType])
+      .and((__ \ "id").read[String])
+      .and((__ \ "status").read[MessageStatus])(MessageMetaData.apply)
   }
+
 }

@@ -27,7 +27,7 @@ class IncidentTransportEquipmentAnswersHelperSpec extends AnswersHelperSpecBase 
 
     "containerIdentificationNumber" - {
 
-      "must return None when containerIdentificationNumber undefined" in {
+      "must return None when containerIdentificationNumber undefined" in
         forAll(arbitrary[TransportEquipmentType06].map(_.copy(containerIdentificationNumber = None))) {
           transportEquipment =>
             val helper = new IncidentTransportEquipmentAnswersHelper(emptyUserAnswers, transportEquipment)
@@ -36,20 +36,22 @@ class IncidentTransportEquipmentAnswersHelperSpec extends AnswersHelperSpecBase 
 
             result must not be defined
         }
-      }
 
       "return a SummaryListRow for containerIdentificationNumber" in {
         val containerIdentificationNumber = "Container123"
 
-        forAll(arbitrary[TransportEquipmentType06].map(_.copy(containerIdentificationNumber = Some(containerIdentificationNumber)))) {
-          transportEquipment =>
-            val helper = new IncidentTransportEquipmentAnswersHelper(emptyUserAnswers, transportEquipment)
+        forAll(
+          arbitrary[TransportEquipmentType06].map(
+            _.copy(containerIdentificationNumber = Some(containerIdentificationNumber))
+          )
+        ) { transportEquipment =>
+          val helper = new IncidentTransportEquipmentAnswersHelper(emptyUserAnswers, transportEquipment)
 
-            val result = helper.containerIdentificationNumber
+          val result = helper.containerIdentificationNumber
 
-            result.isDefined mustEqual true
-            result.get.value.content.value mustEqual containerIdentificationNumber
-            result.get.actions must not be defined
+          result.isDefined mustEqual true
+          result.get.value.content.value mustEqual containerIdentificationNumber
+          result.get.actions must not be defined
         }
       }
     }
@@ -58,23 +60,22 @@ class IncidentTransportEquipmentAnswersHelperSpec extends AnswersHelperSpecBase 
       "must generate row for each seal" in {
         val seals = Seq(SealType01(1, "Seal1"), SealType01(2, "Seal2"))
 
-        forAll(arbitrary[TransportEquipmentType06].map(_.copy(Seal = seals))) {
-          transportEquipment =>
-            val helper = new IncidentTransportEquipmentAnswersHelper(emptyUserAnswers, transportEquipment)
+        forAll(arbitrary[TransportEquipmentType06].map(_.copy(Seal = seals))) { transportEquipment =>
+          val helper = new IncidentTransportEquipmentAnswersHelper(emptyUserAnswers, transportEquipment)
 
-            val result = helper.transportEquipmentSeals
+          val result = helper.transportEquipmentSeals
 
-            result.sectionTitle.value mustEqual "Seals"
+          result.sectionTitle.value mustEqual "Seals"
 
-            result.rows.size mustEqual 2
+          result.rows.size mustEqual 2
 
-            result.rows.head.key.value mustEqual "Seal 1"
-            result.rows.head.value.value mustEqual "Seal1"
-            result.rows.head.actions must not be defined
+          result.rows.head.key.value mustEqual "Seal 1"
+          result.rows.head.value.value mustEqual "Seal1"
+          result.rows.head.actions must not be defined
 
-            result.rows(1).key.value mustEqual "Seal 2"
-            result.rows(1).value.value mustEqual "Seal2"
-            result.rows(1).actions must not be defined
+          result.rows(1).key.value mustEqual "Seal 2"
+          result.rows(1).value.value mustEqual "Seal2"
+          result.rows(1).actions must not be defined
         }
       }
     }
@@ -104,4 +105,5 @@ class IncidentTransportEquipmentAnswersHelperSpec extends AnswersHelperSpecBase 
       }
     }
   }
+
 }

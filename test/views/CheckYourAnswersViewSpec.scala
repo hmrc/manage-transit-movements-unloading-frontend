@@ -33,21 +33,21 @@ class CheckYourAnswersViewSpec extends CheckYourAnswersViewBehaviours with Gener
     injector.instanceOf[CheckYourAnswersView].apply(mrn, arrivalId, viewModel)(fakeRequest, messages)
   }
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithCheckYourAnswers()
+  behave.like(pageWithCheckYourAnswers())
 
-  behave like pageWithoutWarningText()
+  behave.like(pageWithoutWarningText())
 
-  behave like pageWithFormAction(controllers.routes.CheckYourAnswersController.onSubmit(arrivalId).url)
+  behave.like(pageWithFormAction(controllers.routes.CheckYourAnswersController.onSubmit(arrivalId).url))
 
-  behave like pageWithSubmitButton("Confirm and send")
+  behave.like(pageWithSubmitButton("Confirm and send"))
 
   "must render link for discrepancies when showDiscrepanciesLink is true" - {
 
@@ -59,11 +59,13 @@ class CheckYourAnswersViewSpec extends CheckYourAnswersViewBehaviours with Gener
 
     val doc = parseView(view)
 
-    behave like pageWithLink(
-      doc,
-      "unloadingFindings",
-      "Back to discrepancies between the transit and unloading permission",
-      controllers.routes.UnloadingFindingsController.onPageLoad(arrivalId).url
+    behave.like(
+      pageWithLink(
+        doc,
+        "unloadingFindings",
+        "Back to discrepancies between the transit and unloading permission",
+        controllers.routes.UnloadingFindingsController.onPageLoad(arrivalId).url
+      )
     )
   }
 
@@ -78,12 +80,14 @@ class CheckYourAnswersViewSpec extends CheckYourAnswersViewBehaviours with Gener
 
       val doc = parseView(view)
 
-      behave like pageWithoutWarningText(doc)
+      behave.like(pageWithoutWarningText(doc))
 
-      behave like pageWithContent(
-        doc,
-        "p",
-        "By sending this, you are confirming that these details are correct to the best of your knowledge."
+      behave.like(
+        pageWithContent(
+          doc,
+          "p",
+          "By sending this, you are confirming that these details are correct to the best of your knowledge."
+        )
       )
     }
 
@@ -96,15 +100,19 @@ class CheckYourAnswersViewSpec extends CheckYourAnswersViewBehaviours with Gener
 
       val doc = parseView(view)
 
-      behave like pageWithWarningText(
-        doc,
-        "Based on the answers you’ve given us, you cannot use the revised unloading procedure"
+      behave.like(
+        pageWithWarningText(
+          doc,
+          "Based on the answers you’ve given us, you cannot use the revised unloading procedure"
+        )
       )
 
-      behave like pageWithContent(
-        doc,
-        "p",
-        "By sending this, you are confirming that these details are correct to the best of your knowledge."
+      behave.like(
+        pageWithContent(
+          doc,
+          "p",
+          "By sending this, you are confirming that these details are correct to the best of your knowledge."
+        )
       )
     }
 
@@ -117,15 +125,19 @@ class CheckYourAnswersViewSpec extends CheckYourAnswersViewBehaviours with Gener
 
       val doc = parseView(view)
 
-      behave like pageWithWarningText(
-        doc,
-        "Based on the answers you’ve given us, you cannot use the revised unloading procedure"
+      behave.like(
+        pageWithWarningText(
+          doc,
+          "Based on the answers you’ve given us, you cannot use the revised unloading procedure"
+        )
       )
 
-      behave like pageWithContent(
-        doc,
-        "p",
-        "By sending this, you are confirming that these details are correct to the best of your knowledge."
+      behave.like(
+        pageWithContent(
+          doc,
+          "p",
+          "By sending this, you are confirming that these details are correct to the best of your knowledge."
+        )
       )
     }
 
@@ -138,20 +150,24 @@ class CheckYourAnswersViewSpec extends CheckYourAnswersViewBehaviours with Gener
 
       val doc = parseView(view)
 
-      behave like pageWithoutWarningText(doc)
+      behave.like(pageWithoutWarningText(doc))
 
-      behave like pageWithContent(
-        doc,
-        "p",
-        "By sending this, you are confirming:"
+      behave.like(
+        pageWithContent(
+          doc,
+          "p",
+          "By sending this, you are confirming:"
+        )
       )
 
-      behave like pageWithList(
-        doc,
-        "govuk-list--bullet",
-        "these details are correct to the best of your knowledge",
-        "you performed visual checks of the goods",
-        "there were no discrepancies between the transit and unloading permission"
+      behave.like(
+        pageWithList(
+          doc,
+          "govuk-list--bullet",
+          "these details are correct to the best of your knowledge",
+          "you performed visual checks of the goods",
+          "there were no discrepancies between the transit and unloading permission"
+        )
       )
     }
 
@@ -164,22 +180,27 @@ class CheckYourAnswersViewSpec extends CheckYourAnswersViewBehaviours with Gener
 
       val doc = parseView(view)
 
-      behave like pageWithContent(
-        doc,
-        "p",
-        "By sending this, you are confirming:"
+      behave.like(
+        pageWithContent(
+          doc,
+          "p",
+          "By sending this, you are confirming:"
+        )
       )
 
-      behave like pageWithoutWarningText(doc)
+      behave.like(pageWithoutWarningText(doc))
 
-      behave like pageWithList(
-        doc,
-        "govuk-list--bullet",
-        "these details are correct to the best of your knowledge",
-        "you did not unload the goods",
-        "you did not check the goods",
-        "there was no evidence of discrepancies between the transit and unloading permission"
+      behave.like(
+        pageWithList(
+          doc,
+          "govuk-list--bullet",
+          "these details are correct to the best of your knowledge",
+          "you did not unload the goods",
+          "you did not check the goods",
+          "there was no evidence of discrepancies between the transit and unloading permission"
+        )
       )
     }
   }
+
 }

@@ -39,36 +39,33 @@ class TransportEquipmentTransformerSpec extends SpecBase with ScalaCheckProperty
 
   private val transformer = new TransportEquipmentTransformer(mockSealsTransformer, mockGoodsReferencesTransformer)
 
-  "must transform data" in {
-    forAll(arbitrary[Seq[TransportEquipmentType03]]) {
-      transportEquipment =>
-        transportEquipment.zipWithIndex.map {
-          case (_, i) =>
-            val equipmentIndex = Index(i)
+  "must transform data" in
+    forAll(arbitrary[Seq[TransportEquipmentType03]]) { transportEquipment =>
+      transportEquipment.zipWithIndex.map { case (_, i) =>
+        val equipmentIndex = Index(i)
 
-            when(mockSealsTransformer.transform(any(), eqTo(equipmentIndex)))
-              .thenReturn {
-                ua => Future.successful(ua.setValue(SealsSection(equipmentIndex), JsArray(Seq(Json.obj("foo" -> i.toString)))))
-              }
+        when(mockSealsTransformer.transform(any(), eqTo(equipmentIndex)))
+          .thenReturn { ua =>
+            Future.successful(ua.setValue(SealsSection(equipmentIndex), JsArray(Seq(Json.obj("foo" -> i.toString)))))
+          }
 
-            when(mockGoodsReferencesTransformer.transform(any(), eqTo(equipmentIndex)))
-              .thenReturn {
-                ua => Future.successful(ua.setValue(ItemsSection(equipmentIndex), JsArray(Seq(Json.obj("foo" -> i.toString)))))
-              }
-        }
+        when(mockGoodsReferencesTransformer.transform(any(), eqTo(equipmentIndex)))
+          .thenReturn { ua =>
+            Future.successful(ua.setValue(ItemsSection(equipmentIndex), JsArray(Seq(Json.obj("foo" -> i.toString)))))
+          }
+      }
 
-        val result = transformer.transform(transportEquipment).apply(emptyUserAnswers).futureValue
+      val result = transformer.transform(transportEquipment).apply(emptyUserAnswers).futureValue
 
-        transportEquipment.zipWithIndex.map {
-          case (te, i) =>
-            val equipmentIndex = Index(i)
+      transportEquipment.zipWithIndex.map { case (te, i) =>
+        val equipmentIndex = Index(i)
 
-            result.getSequenceNumber(TransportEquipmentSection(equipmentIndex)) mustEqual te.sequenceNumber
-            result.getRemoved(TransportEquipmentSection(equipmentIndex)) mustEqual false
-            result.get(ContainerIdentificationNumberPage(equipmentIndex)) mustEqual te.containerIdentificationNumber
-            result.getValue(SealsSection(equipmentIndex)) mustEqual JsArray(Seq(Json.obj("foo" -> i.toString)))
-            result.getValue(ItemsSection(equipmentIndex)) mustEqual JsArray(Seq(Json.obj("foo" -> i.toString)))
-        }
+        result.getSequenceNumber(TransportEquipmentSection(equipmentIndex)) mustEqual te.sequenceNumber
+        result.getRemoved(TransportEquipmentSection(equipmentIndex)) mustEqual false
+        result.get(ContainerIdentificationNumberPage(equipmentIndex)) mustEqual te.containerIdentificationNumber
+        result.getValue(SealsSection(equipmentIndex)) mustEqual JsArray(Seq(Json.obj("foo" -> i.toString)))
+        result.getValue(ItemsSection(equipmentIndex)) mustEqual JsArray(Seq(Json.obj("foo" -> i.toString)))
+      }
     }
-  }
+
 }

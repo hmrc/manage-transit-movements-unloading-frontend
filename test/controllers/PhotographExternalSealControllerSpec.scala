@@ -28,14 +28,19 @@ import play.api.test.Helpers.*
 import services.DateTimeService
 import views.html.PhotographExternalSealView
 
-class PhotographExternalSealControllerSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class PhotographExternalSealControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
   private val mode = NormalMode
 
   private val mockDateTimeService: DateTimeService = mock[DateTimeService]
 
   private val expiryYear = 2023
 
-  lazy val photographExternalSealRoute: String = controllers.routes.PhotographExternalSealController.onPageLoad(arrivalId).url
+  lazy val photographExternalSealRoute: String =
+    controllers.routes.PhotographExternalSealController.onPageLoad(arrivalId).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -96,4 +101,5 @@ class PhotographExternalSealControllerSpec extends SpecBase with AppWithDefaultM
         .url
     }
   }
+
 }

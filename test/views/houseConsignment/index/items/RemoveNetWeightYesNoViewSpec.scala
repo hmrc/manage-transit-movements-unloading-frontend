@@ -32,21 +32,24 @@ class RemoveNetWeightYesNoViewSpec extends YesNoViewBehaviours with Generators {
   override def applyView(form: Form[Boolean]): HtmlFormat.Appendable =
     injector
       .instanceOf[RemoveNetWeightYesNoView]
-      .apply(form, mrn, arrivalId, mode, houseConsignmentIndex, itemIndex, Some(insetText.toString))(fakeRequest, messages)
+      .apply(form, mrn, arrivalId, mode, houseConsignmentIndex, itemIndex, Some(insetText.toString))(
+        fakeRequest,
+        messages
+      )
 
   override val prefix: String = "houseConsignment.index.item.removeNetWeightYesNo"
 
-  behave like pageWithTitle(houseConsignmentIndex.display, itemIndex.display)
+  behave.like(pageWithTitle(houseConsignmentIndex.display, itemIndex.display))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading(houseConsignmentIndex.display, itemIndex.display)
+  behave.like(pageWithHeading(houseConsignmentIndex.display, itemIndex.display))
 
-  behave like pageWithRadioItems(args = Seq(houseConsignmentIndex.display, itemIndex.display))
+  behave.like(pageWithRadioItems(args = Seq(houseConsignmentIndex.display, itemIndex.display)))
 
-  behave like pageWithInsetText(insetText.toString)
+  behave.like(pageWithInsetText(insetText.toString))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

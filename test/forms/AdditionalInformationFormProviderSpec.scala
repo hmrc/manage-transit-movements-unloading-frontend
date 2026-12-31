@@ -22,7 +22,10 @@ import forms.behaviours.StringFieldBehaviours
 import models.messages.UnloadingRemarksRequest.stringFieldRegexComma
 import play.api.data.FormError
 
-class AdditionalInformationFormProviderSpec extends StringFieldBehaviours with SpecBase with AppWithDefaultMockFixtures {
+class AdditionalInformationFormProviderSpec
+    extends StringFieldBehaviours
+    with SpecBase
+    with AppWithDefaultMockFixtures {
 
   private val prefix      = "document.additionalInformation"
   private val requiredKey = s"$prefix.error.required"
@@ -35,30 +38,39 @@ class AdditionalInformationFormProviderSpec extends StringFieldBehaviours with S
 
     val fieldName = "value"
 
-    behave like fieldThatBindsValidData(
-      form = form,
-      fieldName = fieldName,
-      validDataGenerator = stringsWithMaxLength(maxAdditionalInfoLength)
+    behave.like(
+      fieldThatBindsValidData(
+        form = form,
+        fieldName = fieldName,
+        validDataGenerator = stringsWithMaxLength(maxAdditionalInfoLength)
+      )
     )
 
-    behave like mandatoryField(
-      form = form,
-      fieldName = fieldName,
-      requiredError = FormError(fieldName, requiredKey)
+    behave.like(
+      mandatoryField(
+        form = form,
+        fieldName = fieldName,
+        requiredError = FormError(fieldName, requiredKey)
+      )
     )
 
-    behave like fieldWithMaxLength(
-      form = form,
-      fieldName = fieldName,
-      maxLength = maxAdditionalInfoLength,
-      lengthError = FormError(fieldName, lengthKey, Seq(maxAdditionalInfoLength))
+    behave.like(
+      fieldWithMaxLength(
+        form = form,
+        fieldName = fieldName,
+        maxLength = maxAdditionalInfoLength,
+        lengthError = FormError(fieldName, lengthKey, Seq(maxAdditionalInfoLength))
+      )
     )
 
-    behave like fieldWithInvalidCharacters(
-      form = form,
-      fieldName = fieldName,
-      error = FormError(fieldName, invalidKey, Seq(stringFieldRegexComma.regex)),
-      length = maxAdditionalInfoLength
+    behave.like(
+      fieldWithInvalidCharacters(
+        form = form,
+        fieldName = fieldName,
+        error = FormError(fieldName, invalidKey, Seq(stringFieldRegexComma.regex)),
+        length = maxAdditionalInfoLength
+      )
     )
   }
+
 }

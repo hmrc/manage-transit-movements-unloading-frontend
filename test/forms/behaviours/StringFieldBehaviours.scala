@@ -23,30 +23,24 @@ import wolfendale.scalacheck.regexp.RegexpGen
 trait StringFieldBehaviours extends FieldBehaviours {
 
   def fieldWithMaxLength(form: Form[?], fieldName: String, maxLength: Int, lengthError: FormError): Unit =
-    s"must not bind strings longer than $maxLength characters" in {
-
-      forAll(stringsLongerThan(maxLength) -> "longString") {
-        string =>
-          val result = form.bind(Map(fieldName -> string)).apply(fieldName)
-          result.errors mustEqual Seq(lengthError)
+    s"must not bind strings longer than $maxLength characters" in
+      forAll(stringsLongerThan(maxLength) -> "longString") { string =>
+        val result = form.bind(Map(fieldName -> string)).apply(fieldName)
+        result.errors mustEqual Seq(lengthError)
       }
-    }
 
   def fieldWithMaxLength(
-    form: Form[?],
-    fieldName: String,
-    maxLength: Int,
-    lengthError: FormError,
-    gen: Gen[String]
+      form: Form[?],
+      fieldName: String,
+      maxLength: Int,
+      lengthError: FormError,
+      gen: Gen[String]
   ): Unit =
-    s"must not bind strings longer than $maxLength characters" in {
-
-      forAll(gen -> "longString") {
-        string =>
-          val result = form.bind(Map(fieldName -> string)).apply(fieldName)
-          result.errors mustEqual Seq(lengthError)
+    s"must not bind strings longer than $maxLength characters" in
+      forAll(gen -> "longString") { string =>
+        val result = form.bind(Map(fieldName -> string)).apply(fieldName)
+        result.errors mustEqual Seq(lengthError)
       }
-    }
 
   def fieldWithInvalidInputCL234(form: Form[?], fieldName: String, error: FormError): Unit =
     "must not bind strings with value '0' when in CL234" in {
@@ -60,10 +54,10 @@ trait StringFieldBehaviours extends FieldBehaviours {
 
       val generator: Gen[String] = RegexpGen.from(s"[!£^*(){}_+=:;|`~<>,±üçñèé]{$length}")
 
-      forAll(generator) {
-        invalidString =>
-          val result: Field = form.bind(Map(fieldName -> invalidString)).apply(fieldName)
-          result.errors must contain(error)
+      forAll(generator) { invalidString =>
+        val result: Field = form.bind(Map(fieldName -> invalidString)).apply(fieldName)
+        result.errors must contain(error)
       }
     }
+
 }

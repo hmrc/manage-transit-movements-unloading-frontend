@@ -35,15 +35,15 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class CommodityCodeController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: CommodityCodeFormProvider,
-  navigatorProvider: HouseConsignmentItemNavigatorProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: CommodityCodeView,
-  viewModelProvider: CommodityCodeViewModelProvider,
-  referenceDataService: ReferenceDataService
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: CommodityCodeFormProvider,
+    navigatorProvider: HouseConsignmentItemNavigatorProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: CommodityCodeView,
+    viewModelProvider: CommodityCodeViewModelProvider,
+    referenceDataService: ReferenceDataService
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -51,47 +51,63 @@ class CommodityCodeController @Inject() (
   private def form(viewModel: CommodityCodeViewModel): Form[String] =
     formProvider(viewModel.requiredError)
 
-  def onPageLoad(arrivalId: ArrivalId, houseConsignmentIndex: Index, itemIndex: Index, houseConsignmentMode: Mode, itemMode: Mode): Action[AnyContent] =
-    actions.requireData(arrivalId) {
-      implicit request =>
-        val viewModel = viewModelProvider.apply(arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex)
-        val isXI      = request.userAnswers.ie043Data.hasXIOfficeOfDestination
-        val preparedForm = request.userAnswers.get(CommodityCodePage(houseConsignmentIndex, itemIndex)) match {
-          case None        => form(viewModel)
-          case Some(value) => form(viewModel).fill(value)
-        }
+  def onPageLoad(
+      arrivalId: ArrivalId,
+      houseConsignmentIndex: Index,
+      itemIndex: Index,
+      houseConsignmentMode: Mode,
+      itemMode: Mode
+  ): Action[AnyContent] =
+    actions.requireData(arrivalId) { implicit request =>
+      val viewModel =
+        viewModelProvider.apply(arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex)
+      val isXI = request.userAnswers.ie043Data.hasXIOfficeOfDestination
+      val preparedForm = request.userAnswers.get(CommodityCodePage(houseConsignmentIndex, itemIndex)) match {
+        case None        => form(viewModel)
+        case Some(value) => form(viewModel).fill(value)
+      }
 
-        Ok(view(preparedForm, request.userAnswers.mrn, isXI, viewModel))
+      Ok(view(preparedForm, request.userAnswers.mrn, isXI, viewModel))
     }
 
-  def onSubmit(arrivalId: ArrivalId, houseConsignmentIndex: Index, itemIndex: Index, houseConsignmentMode: Mode, itemMode: Mode): Action[AnyContent] =
-    actions.requireData(arrivalId).async {
-      implicit request =>
-        val viewModel = viewModelProvider.apply(arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex)
-        val isXI      = request.userAnswers.ie043Data.hasXIOfficeOfDestination
+  def onSubmit(
+      arrivalId: ArrivalId,
+      houseConsignmentIndex: Index,
+      itemIndex: Index,
+      houseConsignmentMode: Mode,
+      itemMode: Mode
+  ): Action[AnyContent] =
+    actions.requireData(arrivalId).async { implicit request =>
+      val viewModel =
+        viewModelProvider.apply(arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex)
+      val isXI = request.userAnswers.ie043Data.hasXIOfficeOfDestination
 
-        val boundForm = form(viewModel).bindFromRequest()
-        boundForm
-          .fold(
-            formWithErrors =>
-              Future.successful(
-                BadRequest(view(formWithErrors, request.userAnswers.mrn, isXI, viewModel))
-              ),
-            value =>
-              referenceDataService.doesHSCodeExist(value).flatMap {
-                case true =>
-                  for {
-                    updatedAnswers <- Future.fromTry(request.userAnswers.set(CommodityCodePage(houseConsignmentIndex, itemIndex), value))
-                    _              <- sessionRepository.set(updatedAnswers)
-                  } yield {
-                    val navigator = navigatorProvider.apply(houseConsignmentMode)
-                    Redirect(navigator.nextPage(CommodityCodePage(houseConsignmentIndex, itemIndex), itemMode, request.userAnswers))
-                  }
-                case false =>
-                  val formWithErrors = boundForm.withError(FormError("value", viewModel.invalidError))
-                  Future.successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, isXI, viewModel)))
-              }
-          )
+      val boundForm = form(viewModel).bindFromRequest()
+      boundForm
+        .fold(
+          formWithErrors =>
+            Future.successful(
+              BadRequest(view(formWithErrors, request.userAnswers.mrn, isXI, viewModel))
+            ),
+          value =>
+            referenceDataService.doesHSCodeExist(value).flatMap {
+              case true =>
+                for {
+                  updatedAnswers <- Future
+                    .fromTry(request.userAnswers.set(CommodityCodePage(houseConsignmentIndex, itemIndex), value))
+                  _ <- sessionRepository.set(updatedAnswers)
+                } yield {
+                  val navigator = navigatorProvider.apply(houseConsignmentMode)
+                  Redirect(
+                    navigator
+                      .nextPage(CommodityCodePage(houseConsignmentIndex, itemIndex), itemMode, request.userAnswers)
+                  )
+                }
+              case false =>
+                val formWithErrors = boundForm.withError(FormError("value", viewModel.invalidError))
+                Future.successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, isXI, viewModel)))
+            }
+        )
     }
 
 }

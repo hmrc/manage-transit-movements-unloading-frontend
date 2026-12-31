@@ -91,7 +91,7 @@ class AddAdditionalReferenceYesNoControllerSpec extends SpecBase with AppWithDef
 
       setExistingUserAnswers(emptyUserAnswers)
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, additionalReferenceNumberYesNoRoute)
         .withFormUrlEncodedBody(("value", "true"))
@@ -149,4 +149,5 @@ class AddAdditionalReferenceYesNoControllerSpec extends SpecBase with AppWithDef
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

@@ -40,24 +40,24 @@ class TransportEquipmentAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(Gen.alphaNumStr) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(Gen.alphaNumStr) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new TransportEquipmentAnswersHelper(answers, equipmentIndex)
-              val result = helper.containerIdentificationNumber.value
+            val helper = new TransportEquipmentAnswersHelper(answers, equipmentIndex)
+            val result = helper.containerIdentificationNumber.value
 
-              result.key.value mustEqual "Container identification number"
-              result.value.value mustEqual value
-              val action = result.actions.value.items.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual
-                controllers.transportEquipment.index.routes.ContainerIdentificationNumberController.onPageLoad(arrivalId, equipmentIndex, CheckMode).url
-              action.visuallyHiddenText.value mustEqual "container identification number for transport equipment 1"
-              action.id mustEqual "change-container-identification-number-1"
+            result.key.value mustEqual "Container identification number"
+            result.value.value mustEqual value
+            val action = result.actions.value.items.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual
+              controllers.transportEquipment.index.routes.ContainerIdentificationNumberController
+                .onPageLoad(arrivalId, equipmentIndex, CheckMode)
+                .url
+            action.visuallyHiddenText.value mustEqual "container identification number for transport equipment 1"
+            action.id mustEqual "change-container-identification-number-1"
           }
-        }
       }
     }
 
@@ -85,57 +85,54 @@ class TransportEquipmentAnswersHelperSpec extends AnswersHelperSpecBase {
     }
 
     "transportEquipmentSeals" - {
-      "must generate accordion section" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (value1, value2) =>
-            val answers = emptyUserAnswers
-              .setValue(SealIdentificationNumberPage(equipmentIndex, Index(0)), value1)
-              .setValue(SealIdentificationNumberPage(equipmentIndex, Index(1)), value2)
+      "must generate accordion section" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (value1, value2) =>
+          val answers = emptyUserAnswers
+            .setValue(SealIdentificationNumberPage(equipmentIndex, Index(0)), value1)
+            .setValue(SealIdentificationNumberPage(equipmentIndex, Index(1)), value2)
 
-            val helper = new TransportEquipmentAnswersHelper(answers, equipmentIndex)
-            val result = helper.transportEquipmentSeals
+          val helper = new TransportEquipmentAnswersHelper(answers, equipmentIndex)
+          val result = helper.transportEquipmentSeals
 
-            result mustBe a[AccordionSection]
-            result.sectionTitle.value mustEqual "Seals"
-            result.id.value mustEqual "transport-equipment-1-seals"
+          result mustBe a[AccordionSection]
+          result.sectionTitle.value mustEqual "Seals"
+          result.id.value mustEqual "transport-equipment-1-seals"
 
-            val addOrRemoveLink = result.viewLinks.head
-            addOrRemoveLink.id mustEqual "add-remove-transport-equipment-1-seal"
-            addOrRemoveLink.text mustEqual "Add or remove seal"
-            addOrRemoveLink.visuallyHidden.value mustEqual "from transport equipment 1"
+          val addOrRemoveLink = result.viewLinks.head
+          addOrRemoveLink.id mustEqual "add-remove-transport-equipment-1-seal"
+          addOrRemoveLink.text mustEqual "Add or remove seal"
+          addOrRemoveLink.visuallyHidden.value mustEqual "from transport equipment 1"
 
-            result.rows.size mustEqual 2
-            result.rows.head.value.value mustEqual value1
-            result.rows(1).value.value mustEqual value2
+          result.rows.size mustEqual 2
+          result.rows.head.value.value mustEqual value1
+          result.rows(1).value.value mustEqual value2
         }
-      }
     }
 
     "transportEquipmentItems" - {
-      "must generate accordion section" in {
-        forAll(arbitrary[BigInt], arbitrary[BigInt]) {
-          (item1, item2) =>
-            val answers = emptyUserAnswers
-              .setValue(ItemPage(equipmentIndex, Index(0)), item1)
-              .setValue(ItemPage(equipmentIndex, Index(1)), item2)
+      "must generate accordion section" in
+        forAll(arbitrary[BigInt], arbitrary[BigInt]) { (item1, item2) =>
+          val answers = emptyUserAnswers
+            .setValue(ItemPage(equipmentIndex, Index(0)), item1)
+            .setValue(ItemPage(equipmentIndex, Index(1)), item2)
 
-            val helper = new TransportEquipmentAnswersHelper(answers, equipmentIndex)
-            val result = helper.transportEquipmentItems
+          val helper = new TransportEquipmentAnswersHelper(answers, equipmentIndex)
+          val result = helper.transportEquipmentItems
 
-            result mustBe a[AccordionSection]
-            result.sectionTitle.value mustEqual "Items applied to this transport equipment"
-            result.id.value mustEqual "transport-equipment-1-items"
+          result mustBe a[AccordionSection]
+          result.sectionTitle.value mustEqual "Items applied to this transport equipment"
+          result.id.value mustEqual "transport-equipment-1-items"
 
-            val addOrRemoveLink = result.viewLinks.head
-            addOrRemoveLink.id mustEqual "add-remove-transport-equipment-1-item"
-            addOrRemoveLink.text mustEqual "Add or remove items from transport equipment 1"
-            addOrRemoveLink.visuallyHidden must not be defined
+          val addOrRemoveLink = result.viewLinks.head
+          addOrRemoveLink.id mustEqual "add-remove-transport-equipment-1-item"
+          addOrRemoveLink.text mustEqual "Add or remove items from transport equipment 1"
+          addOrRemoveLink.visuallyHidden must not be defined
 
-            result.rows.size mustEqual 2
-            result.rows.head.value.value mustEqual item1.toString
-            result.rows(1).value.value mustEqual item2.toString
+          result.rows.size mustEqual 2
+          result.rows.head.value.value mustEqual item1.toString
+          result.rows(1).value.value mustEqual item2.toString
         }
-      }
     }
   }
+
 }

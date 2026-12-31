@@ -28,4 +28,5 @@ class AddAnotherEquipmentPageSpec extends PageBehaviours {
 
     beRemovable[Boolean](AddAnotherEquipmentPage)
   }
+
 }

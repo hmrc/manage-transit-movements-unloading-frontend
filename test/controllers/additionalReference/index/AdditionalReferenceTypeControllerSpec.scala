@@ -49,7 +49,7 @@ class AdditionalReferenceTypeControllerSpec extends SpecBase with AppWithDefault
   private val formProvider                                   = new AdditionalReferenceTypeFormProvider()
   private val field                                          = formProvider.field
   private val mode                                           = NormalMode
-  private val form                                           = formProvider(mode, "additionalReference.index.additionalReferenceType", additionalReferenceList)
+  private val form = formProvider(mode, "additionalReference.index.additionalReferenceType", additionalReferenceList)
 
   private lazy val additionalReferenceRoute =
     routes.AdditionalReferenceTypeController.onPageLoad(arrivalId, mode, additionalReferenceIndex).url
@@ -58,7 +58,8 @@ class AdditionalReferenceTypeControllerSpec extends SpecBase with AppWithDefault
     super
       .guiceApplicationBuilder()
       .overrides(
-        bind(classOf[AdditionalReferenceNavigator]).toInstance(FakeConsignmentNavigators.fakeAdditionalReferenceNavigator),
+        bind(classOf[AdditionalReferenceNavigator])
+          .toInstance(FakeConsignmentNavigators.fakeAdditionalReferenceNavigator),
         bind(classOf[ReferenceDataService]).toInstance(mockReferenceDataService),
         bind(classOf[AdditionalReferenceTypeViewModelProvider]).toInstance(mockViewModelProvider)
       )
@@ -75,7 +76,8 @@ class AdditionalReferenceTypeControllerSpec extends SpecBase with AppWithDefault
 
     "must return OK and the correct view for a GET" in {
 
-      when(mockReferenceDataService.getAdditionalReferences()(any())).thenReturn(Future.successful(additionalReferenceList))
+      when(mockReferenceDataService.getAdditionalReferences()(any()))
+        .thenReturn(Future.successful(additionalReferenceList))
       setExistingUserAnswers(emptyUserAnswers)
 
       val request = FakeRequest(GET, additionalReferenceRoute)
@@ -92,8 +94,10 @@ class AdditionalReferenceTypeControllerSpec extends SpecBase with AppWithDefault
 
     "must populate the view correctly on a GET when the question has previously been answered" in {
 
-      when(mockReferenceDataService.getAdditionalReferences()(any())).thenReturn(Future.successful(additionalReferenceList))
-      val userAnswers = emptyUserAnswers.setValue(AdditionalReferenceTypePage(additionalReferenceIndex), additionalReference1)
+      when(mockReferenceDataService.getAdditionalReferences()(any()))
+        .thenReturn(Future.successful(additionalReferenceList))
+      val userAnswers =
+        emptyUserAnswers.setValue(AdditionalReferenceTypePage(additionalReferenceIndex), additionalReference1)
       setExistingUserAnswers(userAnswers)
 
       val request = FakeRequest(GET, additionalReferenceRoute)
@@ -112,8 +116,9 @@ class AdditionalReferenceTypeControllerSpec extends SpecBase with AppWithDefault
 
     "must redirect to the next page when valid data is submitted" in {
 
-      when(mockReferenceDataService.getAdditionalReferences()(any())).thenReturn(Future.successful(additionalReferenceList))
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockReferenceDataService.getAdditionalReferences()(any()))
+        .thenReturn(Future.successful(additionalReferenceList))
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       setExistingUserAnswers(emptyUserAnswers)
 
@@ -129,7 +134,8 @@ class AdditionalReferenceTypeControllerSpec extends SpecBase with AppWithDefault
 
     "must return a Bad Request and errors when invalid data is submitted" in {
 
-      when(mockReferenceDataService.getAdditionalReferences()(any())).thenReturn(Future.successful(additionalReferenceList))
+      when(mockReferenceDataService.getAdditionalReferences()(any()))
+        .thenReturn(Future.successful(additionalReferenceList))
       setExistingUserAnswers(emptyUserAnswers)
 
       val request   = FakeRequest(POST, additionalReferenceRoute).withFormUrlEncodedBody((field, "invalid value"))
@@ -171,4 +177,5 @@ class AdditionalReferenceTypeControllerSpec extends SpecBase with AppWithDefault
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

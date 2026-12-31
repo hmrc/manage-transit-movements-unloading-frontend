@@ -62,8 +62,8 @@ class AddAnotherItemControllerSpec extends SpecBase with AppWithDefaultMockFixtu
     reset(mockViewModelProvider)
   }
 
-  private val listItem          = arbitrary[ListItem].sample.value
-  private val listItems         = Seq.fill(Gen.choose(1, frontendAppConfig.maxHouseConsignmentItem - 1).sample.value)(listItem)
+  private val listItem  = arbitrary[ListItem].sample.value
+  private val listItems = Seq.fill(Gen.choose(1, frontendAppConfig.maxHouseConsignmentItem - 1).sample.value)(listItem)
   private val maxedOutListItems = Seq.fill(frontendAppConfig.maxHouseConsignmentItem)(listItem)
 
   private val viewModel = arbitrary[AddAnotherItemViewModel].sample.value
@@ -88,7 +88,11 @@ class AddAnotherItemControllerSpec extends SpecBase with AppWithDefaultMockFixtu
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(notMaxedOutViewModel), mrn, arrivalId, notMaxedOutViewModel)(request, messages, frontendAppConfig).toString
+          view(form(notMaxedOutViewModel), mrn, arrivalId, notMaxedOutViewModel)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
 
       "when max limit reached" in {
@@ -106,7 +110,11 @@ class AddAnotherItemControllerSpec extends SpecBase with AppWithDefaultMockFixtu
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(maxedOutViewModel), mrn, arrivalId, maxedOutViewModel)(request, messages, frontendAppConfig).toString
+          view(form(maxedOutViewModel), mrn, arrivalId, maxedOutViewModel)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
     }
 
@@ -174,7 +182,12 @@ class AddAnotherItemControllerSpec extends SpecBase with AppWithDefaultMockFixtu
             .onPageLoad(arrivalId, houseConsignmentMode, NormalMode, houseConsignmentIndex, nextIndex)
             .url
 
-          verify(mockViewModelProvider).apply(eqTo(userAnswers), eqTo(arrivalId), eqTo(houseConsignmentIndex), eqTo(houseConsignmentMode))(any())
+          verify(mockViewModelProvider).apply(
+            eqTo(userAnswers),
+            eqTo(arrivalId),
+            eqTo(houseConsignmentIndex),
+            eqTo(houseConsignmentMode)
+          )(any())
 
           val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
           verify(mockSessionRepository).set(userAnswersCaptor.capture())
@@ -194,7 +207,10 @@ class AddAnotherItemControllerSpec extends SpecBase with AppWithDefaultMockFixtu
 
             setExistingUserAnswers(userAnswers)
 
-            val request = FakeRequest(POST, routes.AddAnotherItemController.onPageLoad(arrivalId, houseConsignmentIndex, houseConsignmentMode).url)
+            val request = FakeRequest(
+              POST,
+              routes.AddAnotherItemController.onPageLoad(arrivalId, houseConsignmentIndex, houseConsignmentMode).url
+            )
               .withFormUrlEncodedBody(("value", "false"))
 
             val result = route(app, request).value
@@ -202,9 +218,16 @@ class AddAnotherItemControllerSpec extends SpecBase with AppWithDefaultMockFixtu
             status(result) mustEqual SEE_OTHER
 
             redirectLocation(result).value mustEqual
-              controllers.houseConsignment.routes.AddAnotherHouseConsignmentController.onPageLoad(arrivalId, houseConsignmentMode).url
+              controllers.houseConsignment.routes.AddAnotherHouseConsignmentController
+                .onPageLoad(arrivalId, houseConsignmentMode)
+                .url
 
-            verify(mockViewModelProvider).apply(eqTo(userAnswers), eqTo(arrivalId), eqTo(houseConsignmentIndex), eqTo(houseConsignmentMode))(any())
+            verify(mockViewModelProvider).apply(
+              eqTo(userAnswers),
+              eqTo(arrivalId),
+              eqTo(houseConsignmentIndex),
+              eqTo(houseConsignmentMode)
+            )(any())
 
             val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
             verify(mockSessionRepository).set(userAnswersCaptor.capture())
@@ -221,7 +244,10 @@ class AddAnotherItemControllerSpec extends SpecBase with AppWithDefaultMockFixtu
 
             setExistingUserAnswers(userAnswers)
 
-            val request = FakeRequest(POST, routes.AddAnotherItemController.onPageLoad(arrivalId, houseConsignmentIndex, houseConsignmentMode).url)
+            val request = FakeRequest(
+              POST,
+              routes.AddAnotherItemController.onPageLoad(arrivalId, houseConsignmentIndex, houseConsignmentMode).url
+            )
               .withFormUrlEncodedBody(("value", "false"))
 
             val result = route(app, request).value
@@ -231,7 +257,12 @@ class AddAnotherItemControllerSpec extends SpecBase with AppWithDefaultMockFixtu
             redirectLocation(result).value mustEqual
               controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, houseConsignmentIndex).url
 
-            verify(mockViewModelProvider).apply(eqTo(userAnswers), eqTo(arrivalId), eqTo(houseConsignmentIndex), eqTo(houseConsignmentMode))(any())
+            verify(mockViewModelProvider).apply(
+              eqTo(userAnswers),
+              eqTo(arrivalId),
+              eqTo(houseConsignmentIndex),
+              eqTo(houseConsignmentMode)
+            )(any())
 
             val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
             verify(mockSessionRepository).set(userAnswersCaptor.capture())
@@ -256,7 +287,9 @@ class AddAnotherItemControllerSpec extends SpecBase with AppWithDefaultMockFixtu
         status(result) mustEqual SEE_OTHER
 
         redirectLocation(result).value mustEqual
-          controllers.houseConsignment.routes.AddAnotherHouseConsignmentController.onPageLoad(arrivalId, houseConsignmentMode).url
+          controllers.houseConsignment.routes.AddAnotherHouseConsignmentController
+            .onPageLoad(arrivalId, houseConsignmentMode)
+            .url
 
         val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
         verify(mockSessionRepository).set(userAnswersCaptor.capture())
@@ -312,4 +345,5 @@ class AddAnotherItemControllerSpec extends SpecBase with AppWithDefaultMockFixtu
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

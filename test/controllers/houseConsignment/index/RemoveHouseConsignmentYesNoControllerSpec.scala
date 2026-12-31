@@ -40,6 +40,7 @@ class RemoveHouseConsignmentYesNoControllerSpec extends SpecBase with AppWithDef
 
   private def form(houseConsignmentIndex: Index) =
     formProvider("houseConsignment.index.removeHouseConsignmentYesNo", houseConsignmentIndex.display)
+
   private val mode = NormalMode
 
   private lazy val removeHouseConsignmentRoute =
@@ -53,38 +54,35 @@ class RemoveHouseConsignmentYesNoControllerSpec extends SpecBase with AppWithDef
 
   "RemoveHouseConsignmentYesNoController Controller" - {
 
-    "must return OK and the correct view for a GET" in {
+    "must return OK and the correct view for a GET" in
+      forAll(arbitrary[BigDecimal], arbitrary[Country]) { (grossWeight, country) =>
+        val userAnswers = emptyUserAnswers
+          .setValue(GrossWeightPage(houseConsignmentIndex), grossWeight)
+          .setValue(CountryOfDestinationPage(houseConsignmentIndex), country)
 
-      forAll(arbitrary[BigDecimal], arbitrary[Country]) {
-        (grossWeight, country) =>
-          val userAnswers = emptyUserAnswers
-            .setValue(GrossWeightPage(houseConsignmentIndex), grossWeight)
-            .setValue(CountryOfDestinationPage(houseConsignmentIndex), country)
+        setExistingUserAnswers(userAnswers)
 
-          setExistingUserAnswers(userAnswers)
+        val request = FakeRequest(GET, removeHouseConsignmentRoute)
 
-          val request = FakeRequest(GET, removeHouseConsignmentRoute)
+        val result = route(app, request).value
 
-          val result = route(app, request).value
+        val view = injector.instanceOf[RemoveHouseConsignmentYesNoView]
 
-          val view = injector.instanceOf[RemoveHouseConsignmentYesNoView]
+        status(result) mustEqual OK
 
-          status(result) mustEqual OK
-
-          contentAsString(result) mustEqual
-            view(
-              form(houseConsignmentIndex),
-              mrn,
-              arrivalId,
-              houseConsignmentIndex,
-              mode
-            )(request, messages).toString
+        contentAsString(result) mustEqual
+          view(
+            form(houseConsignmentIndex),
+            mrn,
+            arrivalId,
+            houseConsignmentIndex,
+            mode
+          )(request, messages).toString
       }
-    }
 
     "when yes submitted" - {
       "must redirect to add another house consignment and remove house consignment at specified index" in {
-        when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+        when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
         val userAnswers = emptyUserAnswers
           .setValue(GrossWeightPage(houseConsignmentIndex), BigDecimal(123.4))
@@ -112,7 +110,7 @@ class RemoveHouseConsignmentYesNoControllerSpec extends SpecBase with AppWithDef
 
     "when no submitted" - {
       "must redirect to add another consignment and not remove house consignment at specified index" in {
-        when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+        when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
         val userAnswers = emptyUserAnswers
           .setValue(GrossWeightPage(houseConsignmentIndex), BigDecimal(123.4))
           .setValue(CountryOfDestinationPage(houseConsignmentIndex), Country("GB", "United Kingdom"))
@@ -141,7 +139,7 @@ class RemoveHouseConsignmentYesNoControllerSpec extends SpecBase with AppWithDef
 
       setExistingUserAnswers(emptyUserAnswers)
 
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, removeHouseConsignmentRoute)
         .withFormUrlEncodedBody(("value", "true"))
@@ -156,31 +154,28 @@ class RemoveHouseConsignmentYesNoControllerSpec extends SpecBase with AppWithDef
           .url
     }
 
-    "must return a Bad Request and errors when invalid data is submitted" in {
+    "must return a Bad Request and errors when invalid data is submitted" in
+      forAll(arbitrary[BigDecimal], arbitrary[Country]) { (grossWeight, country) =>
+        val userAnswers = emptyUserAnswers
+          .setValue(GrossWeightPage(houseConsignmentIndex), grossWeight)
+          .setValue(CountryOfDestinationPage(houseConsignmentIndex), country)
 
-      forAll(arbitrary[BigDecimal], arbitrary[Country]) {
-        (grossWeight, country) =>
-          val userAnswers = emptyUserAnswers
-            .setValue(GrossWeightPage(houseConsignmentIndex), grossWeight)
-            .setValue(CountryOfDestinationPage(houseConsignmentIndex), country)
+        setExistingUserAnswers(userAnswers)
 
-          setExistingUserAnswers(userAnswers)
+        val invalidAnswer = ""
 
-          val invalidAnswer = ""
+        val request    = FakeRequest(POST, removeHouseConsignmentRoute).withFormUrlEncodedBody(("value", ""))
+        val filledForm = form(houseConsignmentIndex).bind(Map("value" -> invalidAnswer))
 
-          val request    = FakeRequest(POST, removeHouseConsignmentRoute).withFormUrlEncodedBody(("value", ""))
-          val filledForm = form(houseConsignmentIndex).bind(Map("value" -> invalidAnswer))
+        val result = route(app, request).value
 
-          val result = route(app, request).value
+        status(result) mustEqual BAD_REQUEST
 
-          status(result) mustEqual BAD_REQUEST
+        val view = injector.instanceOf[RemoveHouseConsignmentYesNoView]
 
-          val view = injector.instanceOf[RemoveHouseConsignmentYesNoView]
-
-          contentAsString(result) mustEqual
-            view(filledForm, mrn, arrivalId, houseConsignmentIndex, mode)(request, messages).toString
+        contentAsString(result) mustEqual
+          view(filledForm, mrn, arrivalId, houseConsignmentIndex, mode)(request, messages).toString
       }
-    }
 
     "must redirect to Session Expired for a GET if no existing data is found" in {
 
@@ -209,4 +204,5 @@ class RemoveHouseConsignmentYesNoControllerSpec extends SpecBase with AppWithDef
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

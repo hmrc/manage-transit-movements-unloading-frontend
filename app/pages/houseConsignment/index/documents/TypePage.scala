@@ -40,22 +40,22 @@ trait BaseTypePage[T] extends DiscrepancyQuestionPage[DocumentType, Seq[T], Stri
   override def toString: String = TypePage(houseConsignmentIndex, documentIndex).toString
 }
 
-case class SupportingTypePage(houseConsignmentIndex: Index, documentIndex: Index) extends BaseTypePage[SupportingDocumentType02] {
+case class SupportingTypePage(houseConsignmentIndex: Index, documentIndex: Index)
+    extends BaseTypePage[SupportingDocumentType02] {
 
   override def valueInIE043(ie043: Seq[SupportingDocumentType02], sequenceNumber: Option[BigInt]): Option[String] =
     ie043
-      .find {
-        x => sequenceNumber.contains(x.sequenceNumber)
-      }
+      .find(x => sequenceNumber.contains(x.sequenceNumber))
       .map(_.typeValue)
+
 }
 
-case class TransportTypePage(houseConsignmentIndex: Index, documentIndex: Index) extends BaseTypePage[TransportDocumentType01] {
+case class TransportTypePage(houseConsignmentIndex: Index, documentIndex: Index)
+    extends BaseTypePage[TransportDocumentType01] {
 
   override def valueInIE043(ie043: Seq[TransportDocumentType01], sequenceNumber: Option[BigInt]): Option[String] =
     ie043
-      .find {
-        x => sequenceNumber.contains(x.sequenceNumber)
-      }
+      .find(x => sequenceNumber.contains(x.sequenceNumber))
       .map(_.typeValue)
+
 }

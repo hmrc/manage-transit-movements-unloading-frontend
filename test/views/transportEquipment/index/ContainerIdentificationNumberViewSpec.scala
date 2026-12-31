@@ -34,7 +34,9 @@ class ContainerIdentificationNumberViewSpec extends InputTextViewBehaviours[Stri
   override def form: Form[String] = new ContainerIdentificationNumberFormProvider()(prefix, Seq.empty)
 
   override def applyView(form: Form[String]): HtmlFormat.Appendable =
-    injector.instanceOf[ContainerIdentificationNumberView].apply(form, arrivalId, mrn, equipmentIndex, NormalMode, viewModel)(fakeRequest, messages)
+    injector
+      .instanceOf[ContainerIdentificationNumberView]
+      .apply(form, arrivalId, mrn, equipmentIndex, NormalMode, viewModel)(fakeRequest, messages)
 
   override val prefix: String = Gen
     .oneOf(
@@ -44,23 +46,25 @@ class ContainerIdentificationNumberViewSpec extends InputTextViewBehaviours[Stri
     .sample
     .value
 
-  implicit override val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
+  override implicit val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
 
-  behave like pageWithTitle(text = viewModel.title)
+  behave.like(pageWithTitle(text = viewModel.title))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithHeading(text = viewModel.heading)
+  behave.like(pageWithHeading(text = viewModel.heading))
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
   if (viewModel.paragraph.isDefined) {
-    behave like pageWithContent("p", viewModel.paragraph.get)
+    behave.like(pageWithContent("p", viewModel.paragraph.get))
   }
 
-  behave like pageWithHint("This can be up to 17 characters long and include both letters and numbers, for example AABB3322110.")
+  behave.like(
+    pageWithHint("This can be up to 17 characters long and include both letters and numbers, for example AABB3322110.")
+  )
 
-  behave like pageWithInputText()
+  behave.like(pageWithInputText())
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

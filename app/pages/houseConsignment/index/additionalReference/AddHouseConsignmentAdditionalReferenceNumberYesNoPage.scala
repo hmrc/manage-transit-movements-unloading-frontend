@@ -23,15 +23,23 @@ import play.api.libs.json.JsPath
 
 import scala.util.Try
 
-case class AddHouseConsignmentAdditionalReferenceNumberYesNoPage(houseConsignmentIndex: Index, additionalReferenceIndex: Index) extends QuestionPage[Boolean] {
+case class AddHouseConsignmentAdditionalReferenceNumberYesNoPage(
+    houseConsignmentIndex: Index,
+    additionalReferenceIndex: Index
+) extends QuestionPage[Boolean] {
 
-  override def path: JsPath = AdditionalReferenceSection(houseConsignmentIndex, additionalReferenceIndex).path \ toString
+  override def path: JsPath =
+    AdditionalReferenceSection(houseConsignmentIndex, additionalReferenceIndex).path \ toString
 
   override def toString: String = "addAdditionalReferenceNumberYesNo"
 
   override def cleanup(value: Option[Boolean], userAnswers: UserAnswers): Try[UserAnswers] =
     value match {
-      case Some(false) => userAnswers.remove(HouseConsignmentAdditionalReferenceNumberPage(houseConsignmentIndex, additionalReferenceIndex))
-      case _           => super.cleanup(value, userAnswers)
+      case Some(false) =>
+        userAnswers.remove(
+          HouseConsignmentAdditionalReferenceNumberPage(houseConsignmentIndex, additionalReferenceIndex)
+        )
+      case _ => super.cleanup(value, userAnswers)
     }
+
 }

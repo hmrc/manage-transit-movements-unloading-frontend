@@ -37,25 +37,23 @@ class DepartureTransportMeansAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(arbitrary[TransportMeansIdentification]) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(arbitrary[TransportMeansIdentification]) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new DepartureTransportMeansAnswersHelper(answers, dtmIndex)
-              val result = helper.transportMeansID.value
+            val helper = new DepartureTransportMeansAnswersHelper(answers, dtmIndex)
+            val result = helper.transportMeansID.value
 
-              result.key.value mustEqual "Identification type"
-              result.value.value mustEqual value.description
-              val action = result.actions.value.items.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual controllers.departureMeansOfTransport.routes.IdentificationController
-                .onPageLoad(arrivalId, transportMeansIndex, CheckMode)
-                .url
-              action.visuallyHiddenText.value mustEqual "identification type for departure means of transport 1"
-              action.id mustEqual "change-transport-means-identification-1"
+            result.key.value mustEqual "Identification type"
+            result.value.value mustEqual value.description
+            val action = result.actions.value.items.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual controllers.departureMeansOfTransport.routes.IdentificationController
+              .onPageLoad(arrivalId, transportMeansIndex, CheckMode)
+              .url
+            action.visuallyHiddenText.value mustEqual "identification type for departure means of transport 1"
+            action.id mustEqual "change-transport-means-identification-1"
           }
-        }
       }
     }
 
@@ -69,25 +67,23 @@ class DepartureTransportMeansAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(Gen.alphaNumStr) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(Gen.alphaNumStr) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new DepartureTransportMeansAnswersHelper(answers, dtmIndex)
-              val result = helper.transportMeansNumber.value
+            val helper = new DepartureTransportMeansAnswersHelper(answers, dtmIndex)
+            val result = helper.transportMeansNumber.value
 
-              result.key.value mustEqual "Identification"
-              result.value.value mustEqual value
-              val action = result.actions.value.items.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual controllers.departureMeansOfTransport.routes.IdentificationNumberController
-                .onPageLoad(arrivalId, transportMeansIndex, CheckMode)
-                .url
-              action.visuallyHiddenText.value mustEqual "identification for departure means of transport 1"
-              action.id mustEqual "change-transport-means-identification-number-1"
+            result.key.value mustEqual "Identification"
+            result.value.value mustEqual value
+            val action = result.actions.value.items.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual controllers.departureMeansOfTransport.routes.IdentificationNumberController
+              .onPageLoad(arrivalId, transportMeansIndex, CheckMode)
+              .url
+            action.visuallyHiddenText.value mustEqual "identification for departure means of transport 1"
+            action.id mustEqual "change-transport-means-identification-number-1"
           }
-        }
       }
     }
 
@@ -101,24 +97,25 @@ class DepartureTransportMeansAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(arbitrary[Country]) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(arbitrary[Country]) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new DepartureTransportMeansAnswersHelper(answers, dtmIndex)
-              val result = helper.transportRegisteredCountry.value
+            val helper = new DepartureTransportMeansAnswersHelper(answers, dtmIndex)
+            val result = helper.transportRegisteredCountry.value
 
-              result.key.value mustEqual "Registered country"
-              result.value.value mustEqual value.description
-              val action = result.actions.value.items.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual controllers.departureMeansOfTransport.routes.CountryController.onPageLoad(arrivalId, transportMeansIndex, CheckMode).url
-              action.visuallyHiddenText.value mustEqual "registered country for departure means of transport 1"
-              action.id mustEqual "change-registered-country"
+            result.key.value mustEqual "Registered country"
+            result.value.value mustEqual value.description
+            val action = result.actions.value.items.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual controllers.departureMeansOfTransport.routes.CountryController
+              .onPageLoad(arrivalId, transportMeansIndex, CheckMode)
+              .url
+            action.visuallyHiddenText.value mustEqual "registered country for departure means of transport 1"
+            action.id mustEqual "change-registered-country"
           }
-        }
       }
     }
   }
+
 }

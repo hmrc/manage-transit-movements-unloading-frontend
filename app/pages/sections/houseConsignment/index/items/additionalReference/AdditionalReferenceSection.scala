@@ -20,8 +20,10 @@ import models.Index
 import pages.sections.Section
 import play.api.libs.json.{JsObject, JsPath}
 
-case class AdditionalReferenceSection(houseConsignmentIndex: Index, itemIndex: Index, additionalReferenceIndex: Index) extends Section[JsObject] {
+case class AdditionalReferenceSection(houseConsignmentIndex: Index, itemIndex: Index, additionalReferenceIndex: Index)
+    extends Section[JsObject] {
 
-  override def path: JsPath = AdditionalReferencesSection(houseConsignmentIndex, itemIndex).path \ additionalReferenceIndex.position
+  override def path: JsPath =
+    AdditionalReferencesSection(houseConsignmentIndex, itemIndex).path \ additionalReferenceIndex.position
 
 }

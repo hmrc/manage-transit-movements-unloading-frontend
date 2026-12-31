@@ -31,31 +31,28 @@ class AddIdentificationYesNoPageSpec extends PageBehaviours {
     beRemovable[Boolean](AddIdentificationYesNoPage(index))
 
     "cleanup" - {
-      "must remove identification page when no selected" in {
-        forAll(Arbitrary.arbitrary[TransportMeansIdentification]) {
-          transportMeansIdentification =>
-            val userAnswers = emptyUserAnswers
-              .setValue(AddIdentificationYesNoPage(index), true)
-              .setValue(TransportMeansIdentificationPage(index), transportMeansIdentification)
+      "must remove identification page when no selected" in
+        forAll(Arbitrary.arbitrary[TransportMeansIdentification]) { transportMeansIdentification =>
+          val userAnswers = emptyUserAnswers
+            .setValue(AddIdentificationYesNoPage(index), true)
+            .setValue(TransportMeansIdentificationPage(index), transportMeansIdentification)
 
-            val result = userAnswers.setValue(AddIdentificationYesNoPage(index), false)
+          val result = userAnswers.setValue(AddIdentificationYesNoPage(index), false)
 
-            result.get(TransportMeansIdentificationPage(index)) must not be defined
+          result.get(TransportMeansIdentificationPage(index)) must not be defined
         }
-      }
 
-      "must keep identification when yes selected" in {
-        forAll(Arbitrary.arbitrary[TransportMeansIdentification]) {
-          transportMeansIdentification =>
-            val userAnswers = emptyUserAnswers
-              .setValue(AddIdentificationYesNoPage(index), true)
-              .setValue(TransportMeansIdentificationPage(index), transportMeansIdentification)
+      "must keep identification when yes selected" in
+        forAll(Arbitrary.arbitrary[TransportMeansIdentification]) { transportMeansIdentification =>
+          val userAnswers = emptyUserAnswers
+            .setValue(AddIdentificationYesNoPage(index), true)
+            .setValue(TransportMeansIdentificationPage(index), transportMeansIdentification)
 
-            val result = userAnswers.setValue(AddIdentificationYesNoPage(index), true)
+          val result = userAnswers.setValue(AddIdentificationYesNoPage(index), true)
 
-            result.get(TransportMeansIdentificationPage(index)) mustBe defined
+          result.get(TransportMeansIdentificationPage(index)) mustBe defined
         }
-      }
     }
   }
+
 }

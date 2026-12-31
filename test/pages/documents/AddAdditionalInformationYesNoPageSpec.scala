@@ -31,30 +31,27 @@ class AddAdditionalInformationYesNoPageSpec extends PageBehaviours {
   }
 
   "cleanup" - {
-    "must remove additional information when no selected" in {
-      forAll(Gen.alphaNumStr) {
-        value =>
-          val userAnswers = emptyUserAnswers
-            .setValue(AddAdditionalInformationYesNoPage(index), true)
-            .setValue(AdditionalInformationPage(index), value)
+    "must remove additional information when no selected" in
+      forAll(Gen.alphaNumStr) { value =>
+        val userAnswers = emptyUserAnswers
+          .setValue(AddAdditionalInformationYesNoPage(index), true)
+          .setValue(AdditionalInformationPage(index), value)
 
-          val result = userAnswers.setValue(AddAdditionalInformationYesNoPage(index), false)
+        val result = userAnswers.setValue(AddAdditionalInformationYesNoPage(index), false)
 
-          result.get(AdditionalInformationPage(index)) must not be defined
+        result.get(AdditionalInformationPage(index)) must not be defined
       }
-    }
 
-    "must keep additional information when yes selected" in {
-      forAll(Gen.alphaNumStr) {
-        value =>
-          val userAnswers = emptyUserAnswers
-            .setValue(AddAdditionalInformationYesNoPage(index), true)
-            .setValue(AdditionalInformationPage(index), value)
+    "must keep additional information when yes selected" in
+      forAll(Gen.alphaNumStr) { value =>
+        val userAnswers = emptyUserAnswers
+          .setValue(AddAdditionalInformationYesNoPage(index), true)
+          .setValue(AdditionalInformationPage(index), value)
 
-          val result = userAnswers.setValue(AddAdditionalInformationYesNoPage(index), true)
+        val result = userAnswers.setValue(AddAdditionalInformationYesNoPage(index), true)
 
-          result.get(AdditionalInformationPage(index)) mustBe defined
+        result.get(AdditionalInformationPage(index)) mustBe defined
       }
-    }
   }
+
 }

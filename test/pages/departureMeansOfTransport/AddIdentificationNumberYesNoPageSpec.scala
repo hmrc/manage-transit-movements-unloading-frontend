@@ -30,31 +30,28 @@ class AddIdentificationNumberYesNoPageSpec extends PageBehaviours {
     beRemovable[Boolean](AddIdentificationNumberYesNoPage(index))
 
     "cleanup" - {
-      "must remove identification number when no selected" in {
-        forAll(Gen.alphaNumStr) {
-          value =>
-            val userAnswers = emptyUserAnswers
-              .setValue(AddIdentificationNumberYesNoPage(index), true)
-              .setValue(VehicleIdentificationNumberPage(index), value)
+      "must remove identification number when no selected" in
+        forAll(Gen.alphaNumStr) { value =>
+          val userAnswers = emptyUserAnswers
+            .setValue(AddIdentificationNumberYesNoPage(index), true)
+            .setValue(VehicleIdentificationNumberPage(index), value)
 
-            val result = userAnswers.setValue(AddIdentificationNumberYesNoPage(index), false)
+          val result = userAnswers.setValue(AddIdentificationNumberYesNoPage(index), false)
 
-            result.get(VehicleIdentificationNumberPage(index)) must not be defined
+          result.get(VehicleIdentificationNumberPage(index)) must not be defined
         }
-      }
 
-      "must keep identification number when yes selected" in {
-        forAll(Gen.alphaNumStr) {
-          value =>
-            val userAnswers = emptyUserAnswers
-              .setValue(AddIdentificationNumberYesNoPage(index), true)
-              .setValue(VehicleIdentificationNumberPage(index), value)
+      "must keep identification number when yes selected" in
+        forAll(Gen.alphaNumStr) { value =>
+          val userAnswers = emptyUserAnswers
+            .setValue(AddIdentificationNumberYesNoPage(index), true)
+            .setValue(VehicleIdentificationNumberPage(index), value)
 
-            val result = userAnswers.setValue(AddIdentificationNumberYesNoPage(index), true)
+          val result = userAnswers.setValue(AddIdentificationNumberYesNoPage(index), true)
 
-            result.get(VehicleIdentificationNumberPage(index)) mustBe defined
+          result.get(VehicleIdentificationNumberPage(index)) mustBe defined
         }
-      }
     }
   }
+
 }

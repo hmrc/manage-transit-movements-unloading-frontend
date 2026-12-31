@@ -33,15 +33,15 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class CountryController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: CountryFormProvider,
-  referenceDataService: ReferenceDataService,
-  val controllerComponents: MessagesControllerComponents,
-  view: CountryView,
-  navigatorProvider: DepartureTransportMeansNavigatorProvider,
-  countryViewModelProvider: HouseConsignmentCountryViewModelProvider
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: CountryFormProvider,
+    referenceDataService: ReferenceDataService,
+    val controllerComponents: MessagesControllerComponents,
+    view: CountryView,
+    navigatorProvider: DepartureTransportMeansNavigatorProvider,
+    countryViewModelProvider: HouseConsignmentCountryViewModelProvider
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -49,89 +49,90 @@ class CountryController @Inject() (
   private val prefix = "houseConsignment.index.departureMeansOfTransport.country"
 
   def onPageLoad(
-    arrivalId: ArrivalId,
-    houseConsignmentIndex: Index,
-    transportMeansIndex: Index,
-    houseConsignmentMode: Mode,
-    transportMeansMode: Mode
+      arrivalId: ArrivalId,
+      houseConsignmentIndex: Index,
+      transportMeansIndex: Index,
+      houseConsignmentMode: Mode,
+      transportMeansMode: Mode
   ): Action[AnyContent] =
-    actions.requireData(arrivalId).async {
-      implicit request =>
-        referenceDataService
-          .getCountries()
-          .map(
-            country => SelectableList(country.toSeq)
-          ) map {
-          countries =>
-            val viewModel = countryViewModelProvider.apply(transportMeansMode, houseConsignmentIndex)
-            val form      = formProvider(transportMeansMode, prefix, countries, houseConsignmentIndex, transportMeansIndex)
+    actions.requireData(arrivalId).async { implicit request =>
+      referenceDataService
+        .getCountries()
+        .map(country => SelectableList(country.toSeq))
+        .map { countries =>
+          val viewModel = countryViewModelProvider.apply(transportMeansMode, houseConsignmentIndex)
+          val form = formProvider(transportMeansMode, prefix, countries, houseConsignmentIndex, transportMeansIndex)
 
-            val preparedForm = request.userAnswers.get(CountryPage(houseConsignmentIndex, transportMeansIndex)) match {
-              case None        => form
-              case Some(value) => form.fill(value)
-            }
-            Ok(
-              view(
-                preparedForm,
-                countries.values,
-                request.userAnswers.mrn,
-                arrivalId,
-                houseConsignmentIndex,
-                transportMeansIndex,
-                houseConsignmentMode,
-                transportMeansMode,
-                viewModel
-              )
+          val preparedForm = request.userAnswers.get(CountryPage(houseConsignmentIndex, transportMeansIndex)) match {
+            case None        => form
+            case Some(value) => form.fill(value)
+          }
+          Ok(
+            view(
+              preparedForm,
+              countries.values,
+              request.userAnswers.mrn,
+              arrivalId,
+              houseConsignmentIndex,
+              transportMeansIndex,
+              houseConsignmentMode,
+              transportMeansMode,
+              viewModel
             )
+          )
         }
     }
 
   def onSubmit(
-    arrivalId: ArrivalId,
-    houseConsignmentIndex: Index,
-    transportMeansIndex: Index,
-    houseConsignmentMode: Mode,
-    transportMeansMode: Mode
+      arrivalId: ArrivalId,
+      houseConsignmentIndex: Index,
+      transportMeansIndex: Index,
+      houseConsignmentMode: Mode,
+      transportMeansMode: Mode
   ): Action[AnyContent] =
-    actions.requireData(arrivalId).async {
-      implicit request =>
-        referenceDataService
-          .getCountries()
-          .map(
-            country => SelectableList(country.toSeq)
-          ) flatMap {
-          countries =>
-            val viewModel = countryViewModelProvider.apply(transportMeansMode, houseConsignmentIndex)
-            val form      = formProvider(transportMeansMode, prefix, countries, houseConsignmentIndex, transportMeansIndex)
-            form
-              .bindFromRequest()
-              .fold(
-                formWithErrors =>
-                  Future.successful(
-                    BadRequest(
-                      view(
-                        formWithErrors,
-                        countries.values,
-                        request.userAnswers.mrn,
-                        arrivalId,
-                        houseConsignmentIndex,
-                        transportMeansIndex,
-                        houseConsignmentMode,
-                        transportMeansMode,
-                        viewModel
-                      )
+    actions.requireData(arrivalId).async { implicit request =>
+      referenceDataService
+        .getCountries()
+        .map(country => SelectableList(country.toSeq))
+        .flatMap { countries =>
+          val viewModel = countryViewModelProvider.apply(transportMeansMode, houseConsignmentIndex)
+          val form = formProvider(transportMeansMode, prefix, countries, houseConsignmentIndex, transportMeansIndex)
+          form
+            .bindFromRequest()
+            .fold(
+              formWithErrors =>
+                Future.successful(
+                  BadRequest(
+                    view(
+                      formWithErrors,
+                      countries.values,
+                      request.userAnswers.mrn,
+                      arrivalId,
+                      houseConsignmentIndex,
+                      transportMeansIndex,
+                      houseConsignmentMode,
+                      transportMeansMode,
+                      viewModel
                     )
-                  ),
-                value =>
-                  for {
-                    updatedAnswers <- Future
-                      .fromTry(request.userAnswers.set(CountryPage(houseConsignmentIndex, transportMeansIndex), value))
-                    _ <- sessionRepository.set(updatedAnswers)
-                  } yield {
-                    val navigator = navigatorProvider.apply(houseConsignmentMode)
-                    Redirect(navigator.nextPage(CountryPage(houseConsignmentIndex, transportMeansIndex), transportMeansMode, request.userAnswers))
-                  }
-              )
+                  )
+                ),
+              value =>
+                for {
+                  updatedAnswers <- Future
+                    .fromTry(request.userAnswers.set(CountryPage(houseConsignmentIndex, transportMeansIndex), value))
+                  _ <- sessionRepository.set(updatedAnswers)
+                } yield {
+                  val navigator = navigatorProvider.apply(houseConsignmentMode)
+                  Redirect(
+                    navigator.nextPage(
+                      CountryPage(houseConsignmentIndex, transportMeansIndex),
+                      transportMeansMode,
+                      request.userAnswers
+                    )
+                  )
+                }
+            )
         }
     }
+
 }

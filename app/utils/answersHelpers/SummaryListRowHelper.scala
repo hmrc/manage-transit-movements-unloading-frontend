@@ -54,7 +54,7 @@ class SummaryListRowHelper(implicit messages: Messages) {
          |<a class="govuk-link" href="$href">
          |  $answer
          |</a>
-        |""".stripMargin
+         |""".stripMargin
     HtmlContent(ans)
 
   }
@@ -77,38 +77,35 @@ class SummaryListRowHelper(implicit messages: Messages) {
     answer.toGregorianCalendar.toZonedDateTime.format(cyaDateFormatter).toText
 
   def buildRow(
-    prefix: String,
-    answer: Content,
-    id: Option[String],
-    call: Option[Call],
-    args: Any*
+      prefix: String,
+      answer: Content,
+      id: Option[String],
+      call: Option[Call],
+      args: Any*
   ): SummaryListRow =
     SummaryListRow(
       key = messages(s"$prefix", args*).toKey,
       value = Value(answer),
-      actions = call.map {
-        x =>
-          Actions(items =
-            List(
-              ActionItem(
-                content = messages("site.edit").toText,
-                href = x.url,
-                visuallyHiddenText = Some(messages(s"$prefix.change.hidden", args*)),
-                attributes = id.fold[Map[String, String]](Map.empty)(
-                  id => Map("id" -> id)
-                )
-              )
+      actions = call.map { x =>
+        Actions(items =
+          List(
+            ActionItem(
+              content = messages("site.edit").toText,
+              href = x.url,
+              visuallyHiddenText = Some(messages(s"$prefix.change.hidden", args*)),
+              attributes = id.fold[Map[String, String]](Map.empty)(id => Map("id" -> id))
             )
           )
+        )
       }
     )
 
   protected def buildRow(
-    prefix: String,
-    answer: Content,
-    id: Option[String],
-    call: Call,
-    args: Any*
+      prefix: String,
+      answer: Content,
+      id: Option[String],
+      call: Call,
+      args: Any*
   ): SummaryListRow =
     buildSimpleRow(
       prefix = prefix,
@@ -120,9 +117,9 @@ class SummaryListRowHelper(implicit messages: Messages) {
     )
 
   protected def buildRowWithNoChangeLink(
-    prefix: String,
-    answer: Content,
-    args: Any*
+      prefix: String,
+      answer: Content,
+      args: Any*
   ): SummaryListRow =
     buildSimpleRow(
       prefix = prefix,
@@ -133,40 +130,37 @@ class SummaryListRowHelper(implicit messages: Messages) {
     )
 
   protected def buildSimpleRow(
-    prefix: String,
-    label: String,
-    answer: Content,
-    id: Option[String],
-    call: Option[Call],
-    args: Any*
+      prefix: String,
+      label: String,
+      answer: Content,
+      id: Option[String],
+      call: Option[Call],
+      args: Any*
   ): SummaryListRow =
     SummaryListRow(
       key = label.toKey,
       value = Value(answer),
-      actions = call.map {
-        route =>
-          Actions(
-            items = List(
-              ActionItem(
-                content = messages("site.edit").toText,
-                href = route.url,
-                visuallyHiddenText = Some(messages(s"$prefix.change.hidden", args*)),
-                attributes = id.fold[Map[String, String]](Map.empty)(
-                  id => Map("id" -> id)
-                )
-              )
+      actions = call.map { route =>
+        Actions(
+          items = List(
+            ActionItem(
+              content = messages("site.edit").toText,
+              href = route.url,
+              visuallyHiddenText = Some(messages(s"$prefix.change.hidden", args*)),
+              attributes = id.fold[Map[String, String]](Map.empty)(id => Map("id" -> id))
             )
           )
+        )
       }
     )
 
   def buildRemovableRow(
-    prefix: String,
-    answer: Content,
-    id: String,
-    changeCall: Call,
-    removeCall: Call,
-    args: Any*
+      prefix: String,
+      answer: Content,
+      id: String,
+      changeCall: Call,
+      removeCall: Call,
+      args: Any*
   ): SummaryListRow =
     SummaryListRow(
       key = messages(s"$prefix", args*).toKey,
@@ -190,4 +184,5 @@ class SummaryListRowHelper(implicit messages: Messages) {
         )
       )
     )
+
 }

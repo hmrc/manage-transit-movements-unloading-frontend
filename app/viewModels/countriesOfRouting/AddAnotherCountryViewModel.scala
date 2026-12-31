@@ -26,9 +26,9 @@ import play.api.mvc.Call
 import viewModels.{AddAnotherViewModel, ListItem}
 
 case class AddAnotherCountryViewModel(
-  listItems: Seq[ListItem],
-  onSubmitCall: Call,
-  nextIndex: Index
+    listItems: Seq[ListItem],
+    onSubmitCall: Call,
+    nextIndex: Index
 ) extends AddAnotherViewModel {
   override val prefix: String = "countriesOfRouting.addAnotherCountry"
 
@@ -39,21 +39,21 @@ object AddAnotherCountryViewModel {
 
   class AddAnotherCountryViewModelProvider {
 
-    def apply(userAnswers: UserAnswers, arrivalId: ArrivalId, mode: Mode)(implicit messages: Messages): AddAnotherCountryViewModel = {
+    def apply(userAnswers: UserAnswers, arrivalId: ArrivalId, mode: Mode)(
+        implicit messages: Messages
+    ): AddAnotherCountryViewModel = {
 
       val array = userAnswers.get(CountriesOfRoutingSection)
 
       val listItems = array
-        .flatMapWithIndex {
-          case (_, index) =>
-            userAnswers.get(CountryOfRoutingPage(index)).map {
-              country =>
-                ListItem(
-                  name = country.toString,
-                  changeUrl = None,
-                  removeUrl = Some(routes.RemoveCountryYesNoController.onPageLoad(arrivalId, mode, index).url)
-                )
-            }
+        .flatMapWithIndex { case (_, index) =>
+          userAnswers.get(CountryOfRoutingPage(index)).map { country =>
+            ListItem(
+              name = country.toString,
+              changeUrl = None,
+              removeUrl = Some(routes.RemoveCountryYesNoController.onPageLoad(arrivalId, mode, index).url)
+            )
+          }
         }
 
       new AddAnotherCountryViewModel(
@@ -62,5 +62,7 @@ object AddAnotherCountryViewModel {
         nextIndex = array.nextIndex
       )
     }
+
   }
+
 }

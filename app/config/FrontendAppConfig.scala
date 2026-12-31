@@ -38,15 +38,19 @@ class FrontendAppConfig @Inject() (configuration: Configuration) {
 
   lazy val maxDepartureMeansOfTransport: Int = configuration.get[Int]("limits.maxDepartureMeansOfTransport")
 
-  lazy val maxDepartureMeansOfTransportHouseConsignment: Int = configuration.get[Int]("limits.houseConsignment.maxDepartureMeansOfTransport")
+  lazy val maxDepartureMeansOfTransportHouseConsignment: Int =
+    configuration.get[Int]("limits.houseConsignment.maxDepartureMeansOfTransport")
 
   lazy val maxTransportEquipment: Int = configuration.get[Int]("limits.maxTransportEquipment")
 
   lazy val maxSupportingDocumentsConsignment: Int = configuration.get[Int]("limits.documents.consignment.maxSupporting")
   lazy val maxTransportDocumentsConsignment: Int  = configuration.get[Int]("limits.documents.consignment.maxTransport")
 
-  lazy val maxSupportingDocumentsHouseConsignment: Int = configuration.get[Int]("limits.documents.houseConsignment.maxSupporting")
-  lazy val maxTransportDocumentsHouseConsignment: Int  = configuration.get[Int]("limits.documents.houseConsignment.maxTransport")
+  lazy val maxSupportingDocumentsHouseConsignment: Int =
+    configuration.get[Int]("limits.documents.houseConsignment.maxSupporting")
+
+  lazy val maxTransportDocumentsHouseConsignment: Int =
+    configuration.get[Int]("limits.documents.houseConsignment.maxTransport")
 
   lazy val maxHouseConsignmentItem: Int = configuration.get[Int]("limits.maxHouseConsignmentItem")
 
@@ -71,7 +75,8 @@ class FrontendAppConfig @Inject() (configuration: Configuration) {
 
   lazy val eccEnrolmentSplashPage: String = configuration.get[String]("urls.eccEnrolmentSplashPage")
 
-  lazy val enrolmentProxyUrl: String = configuration.get[Service]("microservice.services.enrolment-store-proxy").fullServiceUrl
+  lazy val enrolmentProxyUrl: String =
+    configuration.get[Service]("microservice.services.enrolment-store-proxy").fullServiceUrl
 
   lazy val loginHmrcServiceUrl: String = configuration.get[String]("urls.loginHmrcService")
 
@@ -87,11 +92,14 @@ class FrontendAppConfig @Inject() (configuration: Configuration) {
   def unloadingPermissionDocumentUrl(arrivalId: ArrivalId, messageId: String): String =
     s"$manageTransitMovementsUrl/${arrivalId.value}/unloading-permission-document/$messageId"
 
-  lazy val referenceDataUrl: String = configuration.get[Service]("microservice.services.customs-reference-data").fullServiceUrl
+  lazy val referenceDataUrl: String =
+    configuration.get[Service]("microservice.services.customs-reference-data").fullServiceUrl
 
-  lazy val commonTransitConventionTradersUrl: String = configuration.get[Service]("microservice.services.common-transit-convention-traders").fullServiceUrl
+  lazy val commonTransitConventionTradersUrl: String =
+    configuration.get[Service]("microservice.services.common-transit-convention-traders").fullServiceUrl
 
-  lazy val languageTranslationEnabled: Boolean = configuration.get[Boolean]("microservice.services.features.welsh-translation")
+  lazy val languageTranslationEnabled: Boolean =
+    configuration.get[Boolean]("microservice.services.features.welsh-translation")
 
   lazy val cacheTtl: Int               = configuration.get[Int]("mongodb.timeToLiveInSeconds")
   lazy val arrivalsFrontendUrl: String = configuration.get[String]("urls.manageTransitMovementsArrivalFrontend")
@@ -124,4 +132,5 @@ class FrontendAppConfig @Inject() (configuration: Configuration) {
 
     s"mailto:$feedbackEmail?subject=$subject&body=$body"
   }
+
 }

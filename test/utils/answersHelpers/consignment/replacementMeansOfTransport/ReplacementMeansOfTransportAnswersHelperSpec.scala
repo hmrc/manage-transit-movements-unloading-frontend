@@ -35,7 +35,7 @@ class ReplacementMeansOfTransportAnswersHelperSpec extends AnswersHelperSpecBase
       }
 
       "must return Some(Row)" - {
-        s"when replacementMeansOfTransport defined" in {
+        s"when replacementMeansOfTransport defined" in
           forAll(arbitrary[TranshipmentType], arbitrary[IncidentType03], arbitrary[TransportMeansIdentification]) {
             (transhipment, incident, identification) =>
               val consignment = ConsignmentType05(
@@ -54,7 +54,6 @@ class ReplacementMeansOfTransportAnswersHelperSpec extends AnswersHelperSpecBase
               result.value.value mustEqual identification.toString
 
           }
-        }
       }
     }
 
@@ -67,25 +66,23 @@ class ReplacementMeansOfTransportAnswersHelperSpec extends AnswersHelperSpecBase
       }
 
       "must return Some(Row)" - {
-        s"when replacementMeansOfTransport defined" in {
-          forAll(arbitrary[TranshipmentType], arbitrary[IncidentType03]) {
-            (transhipment, incident) =>
-              val consignment = ConsignmentType05(
-                containerIndicator = Number0,
-                Incident = Seq(incident.copy(Transhipment = Some(transhipment)))
-              )
+        s"when replacementMeansOfTransport defined" in
+          forAll(arbitrary[TranshipmentType], arbitrary[IncidentType03]) { (transhipment, incident) =>
+            val consignment = ConsignmentType05(
+              containerIndicator = Number0,
+              Incident = Seq(incident.copy(Transhipment = Some(transhipment)))
+            )
 
-              val answers = emptyUserAnswers
-                .copy(ie043Data = emptyUserAnswers.ie043Data.copy(Consignment = Some(consignment)))
+            val answers = emptyUserAnswers
+              .copy(ie043Data = emptyUserAnswers.ie043Data.copy(Consignment = Some(consignment)))
 
-              val helper = new ReplacementMeansOfTransportAnswersHelper(answers, Some(transhipment), index)
-              val result = helper.identificationNumber.value
+            val helper = new ReplacementMeansOfTransportAnswersHelper(answers, Some(transhipment), index)
+            val result = helper.identificationNumber.value
 
-              result.key.value mustEqual "Identification number"
-              result.value.value mustEqual transhipment.TransportMeans.identificationNumber
+            result.key.value mustEqual "Identification number"
+            result.value.value mustEqual transhipment.TransportMeans.identificationNumber
 
           }
-        }
       }
     }
 
@@ -98,7 +95,7 @@ class ReplacementMeansOfTransportAnswersHelperSpec extends AnswersHelperSpecBase
       }
 
       "must return Some(Row)" - {
-        s"when replacementMeansOfTransport defined" in {
+        s"when replacementMeansOfTransport defined" in
           forAll(arbitrary[TranshipmentType], arbitrary[IncidentType03], arbitrary[Country]) {
             (transhipment, incident, country) =>
               val consignment = ConsignmentType05(
@@ -117,9 +114,9 @@ class ReplacementMeansOfTransportAnswersHelperSpec extends AnswersHelperSpecBase
               result.value.value mustEqual country.description
 
           }
-        }
       }
     }
 
   }
+
 }

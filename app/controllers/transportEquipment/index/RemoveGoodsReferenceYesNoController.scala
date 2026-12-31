@@ -33,14 +33,14 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class RemoveGoodsReferenceYesNoController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  getMandatoryPage: SpecificDataRequiredActionProvider,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: RemoveItemYesNoView,
-  goodsReferenceService: GoodsReferenceService
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    getMandatoryPage: SpecificDataRequiredActionProvider,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: RemoveItemYesNoView,
+    goodsReferenceService: GoodsReferenceService
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -49,30 +49,43 @@ class RemoveGoodsReferenceYesNoController @Inject() (
     formProvider("transportEquipment.index.item.removeItemYesNo", equipmentIndex.display)
 
   private def addAnother(arrivalId: ArrivalId, equipmentIndex: Index, equipmentMode: Mode): Call =
-    controllers.transportEquipment.index.routes.ApplyAnotherItemController.onPageLoad(arrivalId, equipmentMode, equipmentIndex)
+    controllers.transportEquipment.index.routes.ApplyAnotherItemController
+      .onPageLoad(arrivalId, equipmentMode, equipmentIndex)
 
-  def onPageLoad(arrivalId: ArrivalId, equipmentIndex: Index, itemIndex: Index, equipmentMode: Mode): Action[AnyContent] = actions
-    .requireIndex(arrivalId, ItemSection(equipmentIndex, itemIndex), addAnother(arrivalId, equipmentIndex, equipmentMode))
-    .andThen(getMandatoryPage.getFirst(ItemPage(equipmentIndex, itemIndex))) {
-      implicit request =>
-        Ok(
-          view(
-            form(equipmentIndex),
-            request.userAnswers.mrn,
-            arrivalId,
-            equipmentIndex,
-            itemIndex,
-            equipmentMode,
-            insetText(request.userAnswers, equipmentIndex, itemIndex)
-          )
+  def onPageLoad(
+      arrivalId: ArrivalId,
+      equipmentIndex: Index,
+      itemIndex: Index,
+      equipmentMode: Mode
+  ): Action[AnyContent] = actions
+    .requireIndex(
+      arrivalId,
+      ItemSection(equipmentIndex, itemIndex),
+      addAnother(arrivalId, equipmentIndex, equipmentMode)
+    )
+    .andThen(getMandatoryPage.getFirst(ItemPage(equipmentIndex, itemIndex))) { implicit request =>
+      Ok(
+        view(
+          form(equipmentIndex),
+          request.userAnswers.mrn,
+          arrivalId,
+          equipmentIndex,
+          itemIndex,
+          equipmentMode,
+          insetText(request.userAnswers, equipmentIndex, itemIndex)
         )
+      )
     }
 
-  def onSubmit(arrivalId: ArrivalId, equipmentIndex: Index, itemIndex: Index, equipmentMode: Mode): Action[AnyContent] = actions
-    .requireIndex(arrivalId, ItemSection(equipmentIndex, itemIndex), addAnother(arrivalId, equipmentIndex, equipmentMode))
-    .andThen(getMandatoryPage.getFirst(ItemPage(equipmentIndex, itemIndex)))
-    .async {
-      implicit request =>
+  def onSubmit(arrivalId: ArrivalId, equipmentIndex: Index, itemIndex: Index, equipmentMode: Mode): Action[AnyContent] =
+    actions
+      .requireIndex(
+        arrivalId,
+        ItemSection(equipmentIndex, itemIndex),
+        addAnother(arrivalId, equipmentIndex, equipmentMode)
+      )
+      .andThen(getMandatoryPage.getFirst(ItemPage(equipmentIndex, itemIndex)))
+      .async { implicit request =>
         form(equipmentIndex)
           .bindFromRequest()
           .fold(
@@ -101,8 +114,11 @@ class RemoveGoodsReferenceYesNoController @Inject() (
                 _ <- sessionRepository.set(updatedAnswers)
               } yield Redirect(addAnother(arrivalId, equipmentIndex, equipmentMode))
           )
-    }
+      }
 
-  private def insetText(userAnswers: UserAnswers, equipmentIndex: Index, itemIndex: Index)(implicit messages: Messages): Option[String] =
+  private def insetText(userAnswers: UserAnswers, equipmentIndex: Index, itemIndex: Index)(
+      implicit messages: Messages
+  ): Option[String] =
     goodsReferenceService.getGoodsReference(userAnswers, equipmentIndex, itemIndex).map(_.asString)
+
 }

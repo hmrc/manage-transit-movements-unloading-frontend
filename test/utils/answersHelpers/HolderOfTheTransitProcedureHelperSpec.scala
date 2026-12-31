@@ -91,4 +91,5 @@ class HolderOfTheTransitProcedureHelperSpec extends AnswersHelperSpecBase {
       result.actions must not be defined
     }
   }
+
 }

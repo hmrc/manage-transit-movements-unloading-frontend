@@ -37,25 +37,23 @@ class PackagingAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(arbitrary[PackageType]) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(arbitrary[PackageType]) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new PackagingAnswersHelper(answers, hcIndex, itemIndex, packageIndex)
-              val result = helper.packageTypeRow.value
+            val helper = new PackagingAnswersHelper(answers, hcIndex, itemIndex, packageIndex)
+            val result = helper.packageTypeRow.value
 
-              result.key.value mustEqual "Type"
-              result.value.value mustEqual s"${value.description}"
-              val action = result.actions.value.items.head
-              action.content.value mustEqual "Change"
-              action.visuallyHiddenText.value mustEqual "type of package 1 for item 1"
-              action.href mustEqual controllers.houseConsignment.index.items.packages.routes.PackageTypeController
-                .onPageLoad(arrivalId, hcIndex, packageIndex, itemIndex, CheckMode, CheckMode, CheckMode)
-                .url
-              action.id mustEqual "change-package-type-1-1"
+            result.key.value mustEqual "Type"
+            result.value.value mustEqual s"${value.description}"
+            val action = result.actions.value.items.head
+            action.content.value mustEqual "Change"
+            action.visuallyHiddenText.value mustEqual "type of package 1 for item 1"
+            action.href mustEqual controllers.houseConsignment.index.items.packages.routes.PackageTypeController
+              .onPageLoad(arrivalId, hcIndex, packageIndex, itemIndex, CheckMode, CheckMode, CheckMode)
+              .url
+            action.id mustEqual "change-package-type-1-1"
           }
-        }
       }
     }
 
@@ -69,25 +67,23 @@ class PackagingAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(arbitrary[BigInt]) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(arbitrary[BigInt]) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new PackagingAnswersHelper(answers, hcIndex, itemIndex, packageIndex)
-              val result = helper.packageCountRow.value
+            val helper = new PackagingAnswersHelper(answers, hcIndex, itemIndex, packageIndex)
+            val result = helper.packageCountRow.value
 
-              result.key.value mustEqual "Quantity"
-              result.value.value mustEqual s"$value"
-              val action = result.actions.value.items.head
-              action.content.value mustEqual "Change"
-              action.visuallyHiddenText.value mustEqual "quantity of package 1 for item 1"
-              action.href mustEqual controllers.houseConsignment.index.items.packages.routes.NumberOfPackagesController
-                .onPageLoad(arrivalId, hcIndex, itemIndex, packageIndex, CheckMode, CheckMode, CheckMode)
-                .url
-              action.id mustEqual "change-package-count-1-1"
+            result.key.value mustEqual "Quantity"
+            result.value.value mustEqual s"$value"
+            val action = result.actions.value.items.head
+            action.content.value mustEqual "Change"
+            action.visuallyHiddenText.value mustEqual "quantity of package 1 for item 1"
+            action.href mustEqual controllers.houseConsignment.index.items.packages.routes.NumberOfPackagesController
+              .onPageLoad(arrivalId, hcIndex, itemIndex, packageIndex, CheckMode, CheckMode, CheckMode)
+              .url
+            action.id mustEqual "change-package-count-1-1"
           }
-        }
       }
     }
 
@@ -101,27 +97,26 @@ class PackagingAnswersHelperSpec extends AnswersHelperSpecBase {
       }
 
       "must return Some(Row)" - {
-        s"when $page defined" in {
-          forAll(Gen.alphaNumStr) {
-            value =>
-              val answers = emptyUserAnswers.setValue(page, value)
+        s"when $page defined" in
+          forAll(Gen.alphaNumStr) { value =>
+            val answers = emptyUserAnswers.setValue(page, value)
 
-              val helper = new PackagingAnswersHelper(answers, hcIndex, itemIndex, packageIndex)
-              val result = helper.packageMarksRow.value
+            val helper = new PackagingAnswersHelper(answers, hcIndex, itemIndex, packageIndex)
+            val result = helper.packageMarksRow.value
 
-              result.key.value mustEqual "Shipping mark"
-              result.value.value mustEqual s"$value"
-              val action = result.actions.value.items.head
-              action.content.value mustEqual "Change"
-              action.visuallyHiddenText.value mustEqual "shipping mark of package 1 for item 1"
-              action.href mustEqual controllers.houseConsignment.index.items.packages.routes.PackageShippingMarkController
-                .onPageLoad(arrivalId, hcIndex, itemIndex, packageIndex, CheckMode, CheckMode, CheckMode)
-                .url
-              action.id mustEqual "change-package-mark-1-1"
+            result.key.value mustEqual "Shipping mark"
+            result.value.value mustEqual s"$value"
+            val action = result.actions.value.items.head
+            action.content.value mustEqual "Change"
+            action.visuallyHiddenText.value mustEqual "shipping mark of package 1 for item 1"
+            action.href mustEqual controllers.houseConsignment.index.items.packages.routes.PackageShippingMarkController
+              .onPageLoad(arrivalId, hcIndex, itemIndex, packageIndex, CheckMode, CheckMode, CheckMode)
+              .url
+            action.id mustEqual "change-package-mark-1-1"
           }
-        }
       }
     }
 
   }
+
 }

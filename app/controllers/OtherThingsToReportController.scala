@@ -35,14 +35,14 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class OtherThingsToReportController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigator: Navigation,
-  actions: Actions,
-  formProvider: OtherThingsToReportFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  viewModelProvider: OtherThingsToReportViewModelProvider,
-  view: OtherThingsToReportView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigator: Navigation,
+    actions: Actions,
+    formProvider: OtherThingsToReportFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    viewModelProvider: OtherThingsToReportViewModelProvider,
+    view: OtherThingsToReportView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -51,31 +51,34 @@ class OtherThingsToReportController @Inject() (
     formProvider(viewModel.requiredError, viewModel.maxLengthError, viewModel.invalidError)
 
   def onPageLoad(arrivalId: ArrivalId, mode: Mode): Action[AnyContent] =
-    actions.requireData(arrivalId) {
-      implicit request =>
-        val viewModel = viewModelProvider(request.userAnswers, arrivalId, mode)
-        val preparedForm = request.userAnswers.get(OtherThingsToReportPage) match {
-          case None        => form(viewModel)
-          case Some(value) => form(viewModel).fill(value)
-        }
+    actions.requireData(arrivalId) { implicit request =>
+      val viewModel = viewModelProvider(request.userAnswers, arrivalId, mode)
+      val preparedForm = request.userAnswers.get(OtherThingsToReportPage) match {
+        case None        => form(viewModel)
+        case Some(value) => form(viewModel).fill(value)
+      }
 
-        Ok(view(preparedForm, request.userAnswers.mrn, arrivalId, otherThingsToReportLength, mode, viewModel))
+      Ok(view(preparedForm, request.userAnswers.mrn, arrivalId, otherThingsToReportLength, mode, viewModel))
     }
 
   def onSubmit(arrivalId: ArrivalId, mode: Mode): Action[AnyContent] =
-    actions.requireData(arrivalId).async {
-      implicit request =>
-        val viewModel = viewModelProvider(request.userAnswers, arrivalId, mode)
-        form(viewModel)
-          .bindFromRequest()
-          .fold(
-            formWithErrors =>
-              Future.successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, otherThingsToReportLength, mode, viewModel))),
-            value =>
-              for {
-                updatedAnswers <- Future.fromTry(request.userAnswers.set(OtherThingsToReportPage, value))
-                _              <- sessionRepository.set(updatedAnswers)
-              } yield Redirect(navigator.nextPage(OtherThingsToReportPage, mode, updatedAnswers))
-          )
+    actions.requireData(arrivalId).async { implicit request =>
+      val viewModel = viewModelProvider(request.userAnswers, arrivalId, mode)
+      form(viewModel)
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future.successful(
+              BadRequest(
+                view(formWithErrors, request.userAnswers.mrn, arrivalId, otherThingsToReportLength, mode, viewModel)
+              )
+            ),
+          value =>
+            for {
+              updatedAnswers <- Future.fromTry(request.userAnswers.set(OtherThingsToReportPage, value))
+              _              <- sessionRepository.set(updatedAnswers)
+            } yield Redirect(navigator.nextPage(OtherThingsToReportPage, mode, updatedAnswers))
+        )
     }
+
 }

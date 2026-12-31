@@ -28,4 +28,5 @@ class CommodityCodePageSpec extends PageBehaviours {
 
     beRemovable[String](CommodityCodePage(index, index))
   }
+
 }

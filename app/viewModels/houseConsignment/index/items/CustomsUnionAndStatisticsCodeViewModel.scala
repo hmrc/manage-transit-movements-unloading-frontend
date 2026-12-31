@@ -25,14 +25,14 @@ import viewModels.ModeViewModelProvider
 import javax.inject.Inject
 
 case class CustomsUnionAndStatisticsCodeViewModel(
-  heading: String,
-  title: String,
-  requiredError: String,
-  arrivalId: ArrivalId,
-  houseConsignmentMode: Mode,
-  itemMode: Mode,
-  houseConsignmentIndex: Index,
-  itemIndex: Index
+    heading: String,
+    title: String,
+    requiredError: String,
+    arrivalId: ArrivalId,
+    houseConsignmentMode: Mode,
+    itemMode: Mode,
+    houseConsignmentIndex: Index,
+    itemIndex: Index
 ) {
 
   def onSubmit(): Call = routes.CustomsUnionAndStatisticsCodeController.onSubmit(
@@ -42,6 +42,7 @@ case class CustomsUnionAndStatisticsCodeViewModel(
     houseConsignmentIndex,
     itemIndex
   )
+
 }
 
 object CustomsUnionAndStatisticsCodeViewModel {
@@ -51,11 +52,11 @@ object CustomsUnionAndStatisticsCodeViewModel {
     override val prefix = "houseConsignment.item.customsUnionAndStatisticsCode"
 
     def apply(
-      arrivalId: ArrivalId,
-      houseConsignmentMode: Mode,
-      itemMode: Mode,
-      houseConsignmentIndex: Index,
-      itemIndex: Index
+        arrivalId: ArrivalId,
+        houseConsignmentMode: Mode,
+        itemMode: Mode,
+        houseConsignmentIndex: Index,
+        itemIndex: Index
     )(implicit message: Messages): CustomsUnionAndStatisticsCodeViewModel =
       new CustomsUnionAndStatisticsCodeViewModel(
         heading(itemMode, houseConsignmentIndex, itemIndex),
@@ -67,5 +68,7 @@ object CustomsUnionAndStatisticsCodeViewModel {
         houseConsignmentIndex,
         itemIndex
       )
+
   }
+
 }

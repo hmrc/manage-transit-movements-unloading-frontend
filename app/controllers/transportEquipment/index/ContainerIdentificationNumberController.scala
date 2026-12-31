@@ -35,70 +35,73 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class ContainerIdentificationNumberController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigator: TransportEquipmentNavigator,
-  actions: Actions,
-  formProvider: ContainerIdentificationNumberFormProvider,
-  viewModelProvider: ContainerIdentificationNumberViewModelProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: ContainerIdentificationNumberView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigator: TransportEquipmentNavigator,
+    actions: Actions,
+    formProvider: ContainerIdentificationNumberFormProvider,
+    viewModelProvider: ContainerIdentificationNumberViewModelProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: ContainerIdentificationNumberView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
   def onPageLoad(arrivalId: ArrivalId, transportEquipmentIndex: Index, mode: Mode): Action[AnyContent] =
-    actions.requireData(arrivalId) {
-      implicit request =>
-        val viewModel = viewModelProvider.apply(mode)
-        val preparedForm = request.userAnswers.get(ContainerIdentificationNumberPage(transportEquipmentIndex)) match {
-          case None        => form(viewModel.requiredError, transportEquipmentIndex)
-          case Some(value) => form(viewModel.requiredError, transportEquipmentIndex).fill(value)
-        }
-        Ok(
-          view(
-            preparedForm,
-            arrivalId,
-            request.userAnswers.mrn,
-            transportEquipmentIndex,
-            mode,
-            viewModel
-          )
+    actions.requireData(arrivalId) { implicit request =>
+      val viewModel = viewModelProvider.apply(mode)
+      val preparedForm = request.userAnswers.get(ContainerIdentificationNumberPage(transportEquipmentIndex)) match {
+        case None        => form(viewModel.requiredError, transportEquipmentIndex)
+        case Some(value) => form(viewModel.requiredError, transportEquipmentIndex).fill(value)
+      }
+      Ok(
+        view(
+          preparedForm,
+          arrivalId,
+          request.userAnswers.mrn,
+          transportEquipmentIndex,
+          mode,
+          viewModel
         )
+      )
     }
 
   def onSubmit(arrivalId: ArrivalId, transportEquipmentIndex: Index, mode: Mode): Action[AnyContent] =
-    actions.requireData(arrivalId).async {
-      implicit request =>
-        val viewModel = viewModelProvider.apply(mode)
-        form(viewModel.requiredError, transportEquipmentIndex)
-          .bindFromRequest()
-          .fold(
-            formWithErrors =>
-              Future.successful(
-                BadRequest(
-                  view(
-                    formWithErrors,
-                    arrivalId,
-                    request.userAnswers.mrn,
-                    transportEquipmentIndex,
-                    mode,
-                    viewModel
-                  )
+    actions.requireData(arrivalId).async { implicit request =>
+      val viewModel = viewModelProvider.apply(mode)
+      form(viewModel.requiredError, transportEquipmentIndex)
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future.successful(
+              BadRequest(
+                view(
+                  formWithErrors,
+                  arrivalId,
+                  request.userAnswers.mrn,
+                  transportEquipmentIndex,
+                  mode,
+                  viewModel
                 )
-              ),
-            value =>
-              for {
-                updatedAnswers <- Future.fromTry(request.userAnswers.set(ContainerIdentificationNumberPage(transportEquipmentIndex), value))
-                _              <- sessionRepository.set(updatedAnswers)
-              } yield Redirect(navigator.nextPage(ContainerIdentificationNumberPage(transportEquipmentIndex), mode, updatedAnswers))
-          )
+              )
+            ),
+          value =>
+            for {
+              updatedAnswers <- Future
+                .fromTry(request.userAnswers.set(ContainerIdentificationNumberPage(transportEquipmentIndex), value))
+              _ <- sessionRepository.set(updatedAnswers)
+            } yield Redirect(
+              navigator.nextPage(ContainerIdentificationNumberPage(transportEquipmentIndex), mode, updatedAnswers)
+            )
+        )
     }
 
   private def form(requiredError: String, equipmentIndex: Index)(implicit request: DataRequest[?]): Form[String] =
     formProvider(requiredError, otherContainerIdentificationNumbers(equipmentIndex))
 
-  private def otherContainerIdentificationNumbers(equipmentIndex: Index)(implicit request: DataRequest[?]): Seq[String] = {
+  private def otherContainerIdentificationNumbers(
+      equipmentIndex: Index
+  )(implicit request: DataRequest[?]): Seq[String] = {
     val numberOfEquipments = request.userAnswers.get(TransportEquipmentListSection).length
     (0 until numberOfEquipments)
       .map(Index(_))

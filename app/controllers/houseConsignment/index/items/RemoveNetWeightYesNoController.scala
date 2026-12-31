@@ -31,12 +31,12 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class RemoveNetWeightYesNoController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: RemoveNetWeightYesNoView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: RemoveNetWeightYesNoView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -45,29 +45,52 @@ class RemoveNetWeightYesNoController @Inject() (
     formProvider("houseConsignment.index.item.removeNetWeightYesNo", houseConsignmentIndex.display, itemIndex.display)
 
   def onPageLoad(arrivalId: ArrivalId, mode: Mode, houseConsignmentIndex: Index, itemIndex: Index): Action[AnyContent] =
-    actions.requireData(arrivalId) {
-      implicit request =>
-        val insetText: Option[String] = request.userAnswers.get(NetWeightPage(houseConsignmentIndex, itemIndex)).map(_.toString())
-        Ok(view(form(houseConsignmentIndex, itemIndex), request.userAnswers.mrn, arrivalId, mode, houseConsignmentIndex, itemIndex, insetText))
+    actions.requireData(arrivalId) { implicit request =>
+      val insetText: Option[String] =
+        request.userAnswers.get(NetWeightPage(houseConsignmentIndex, itemIndex)).map(_.toString())
+      Ok(
+        view(
+          form(houseConsignmentIndex, itemIndex),
+          request.userAnswers.mrn,
+          arrivalId,
+          mode,
+          houseConsignmentIndex,
+          itemIndex,
+          insetText
+        )
+      )
     }
 
   def onSubmit(arrivalId: ArrivalId, mode: Mode, houseConsignmentIndex: Index, itemIndex: Index): Action[AnyContent] =
-    actions.requireData(arrivalId).async {
-      implicit request =>
-        val insetText: Option[String] = request.userAnswers.get(NetWeightPage(houseConsignmentIndex, itemIndex)).map(_.toString())
-        form(houseConsignmentIndex, itemIndex)
-          .bindFromRequest()
-          .fold(
-            formWithErrors =>
-              Future.successful(BadRequest(view(formWithErrors, request.userAnswers.mrn, arrivalId, mode, houseConsignmentIndex, itemIndex, insetText))),
-            value =>
-              for {
-                updatedAnswers <-
-                  if (value) {
-                    Future.fromTry(request.userAnswers.remove(NetWeightPage(houseConsignmentIndex, itemIndex)))
-                  } else { Future.successful(request.userAnswers) }
-                _ <- sessionRepository.set(updatedAnswers)
-              } yield Redirect(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, houseConsignmentIndex))
-          )
+    actions.requireData(arrivalId).async { implicit request =>
+      val insetText: Option[String] =
+        request.userAnswers.get(NetWeightPage(houseConsignmentIndex, itemIndex)).map(_.toString())
+      form(houseConsignmentIndex, itemIndex)
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future.successful(
+              BadRequest(
+                view(
+                  formWithErrors,
+                  request.userAnswers.mrn,
+                  arrivalId,
+                  mode,
+                  houseConsignmentIndex,
+                  itemIndex,
+                  insetText
+                )
+              )
+            ),
+          value =>
+            for {
+              updatedAnswers <-
+                if (value) {
+                  Future.fromTry(request.userAnswers.remove(NetWeightPage(houseConsignmentIndex, itemIndex)))
+                } else { Future.successful(request.userAnswers) }
+              _ <- sessionRepository.set(updatedAnswers)
+            } yield Redirect(controllers.routes.HouseConsignmentController.onPageLoad(arrivalId, houseConsignmentIndex))
+        )
     }
+
 }

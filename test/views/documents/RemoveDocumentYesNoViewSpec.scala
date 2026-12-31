@@ -35,19 +35,19 @@ class RemoveDocumentYesNoViewSpec extends YesNoViewBehaviours with Generators {
 
   override val prefix: String = "document.removeDocumentYesNo"
 
-  behave like pageWithTitle(itemIndex.display, houseConsignmentIndex.display)
+  behave.like(pageWithTitle(itemIndex.display, houseConsignmentIndex.display))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithCaption(s"This notification is MRN: ${mrn.toString}")
+  behave.like(pageWithCaption(s"This notification is MRN: ${mrn.toString}"))
 
-  behave like pageWithHeading(itemIndex.display, houseConsignmentIndex.display)
+  behave.like(pageWithHeading(itemIndex.display, houseConsignmentIndex.display))
 
-  behave like pageWithRadioItems(args = Seq(houseConsignmentIndex.display, itemIndex.display))
+  behave.like(pageWithRadioItems(args = Seq(houseConsignmentIndex.display, itemIndex.display)))
 
-  behave like pageWithInsetText(insetText)
+  behave.like(pageWithInsetText(insetText))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 
   "when inset text undefined" - {
     val view = injector
@@ -56,6 +56,7 @@ class RemoveDocumentYesNoViewSpec extends YesNoViewBehaviours with Generators {
 
     val doc = parseView(view)
 
-    behave like pageWithoutInsetText(doc)
+    behave.like(pageWithoutInsetText(doc))
   }
+
 }

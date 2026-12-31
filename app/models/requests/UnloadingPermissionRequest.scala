@@ -21,7 +21,7 @@ import models.EoriNumber
 import play.api.mvc.{Request, WrappedRequest}
 
 case class UnloadingPermissionRequest[A](
-  request: Request[A],
-  eoriNumber: EoriNumber,
-  unloadingPermission: CC043CType
+    request: Request[A],
+    eoriNumber: EoriNumber,
+    unloadingPermission: CC043CType
 ) extends WrappedRequest[A](request)

@@ -24,7 +24,10 @@ import models.{NormalMode, UserAnswers}
 import org.mockito.ArgumentCaptor
 import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.{verify, when}
-import pages.houseConsignment.index.items.additionalReference.{AdditionalReferenceNumberPage, AdditionalReferenceTypePage}
+import pages.houseConsignment.index.items.additionalReference.{
+  AdditionalReferenceNumberPage,
+  AdditionalReferenceTypePage
+}
 import pages.sections.houseConsignment.index.items.additionalReference.AdditionalReferenceSection
 import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.libs.json.Json
@@ -38,7 +41,11 @@ import scala.concurrent.Future
 class RemoveAdditionalReferenceYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with Generators {
 
   private val formProvider = new YesNoFormProvider()
-  private val form         = formProvider("houseConsignment.index.items.additionalReference.removeAdditionalReferenceYesNo", additionalReferenceIndex.display)
+
+  private val form = formProvider(
+    "houseConsignment.index.items.additionalReference.removeAdditionalReferenceYesNo",
+    additionalReferenceIndex.display
+  )
 
   private val houseConsignmentMode = NormalMode
   private val itemMode             = NormalMode
@@ -63,7 +70,10 @@ class RemoveAdditionalReferenceYesNoControllerSpec extends SpecBase with AppWith
           AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, additionalReferenceIndex),
           additionalReferenceType
         )
-        .setValue(AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex), additionalReferenceNumber)
+        .setValue(
+          AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex),
+          additionalReferenceNumber
+        )
 
       setExistingUserAnswers(userAnswers)
       val insetText = "Y015 - The rough diamonds are contained in ... - addref-1"
@@ -77,14 +87,25 @@ class RemoveAdditionalReferenceYesNoControllerSpec extends SpecBase with AppWith
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, mrn, arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex, additionalReferenceIndex, Some(insetText))(request,
-                                                                                                                                                messages
-        ).toString
+        view(
+          form,
+          mrn,
+          arrivalId,
+          houseConsignmentMode,
+          itemMode,
+          houseConsignmentIndex,
+          itemIndex,
+          additionalReferenceIndex,
+          Some(insetText)
+        )(request, messages).toString
 
     }
     "must return OK and the correct view for a GET when no number exists" in {
       val userAnswers = emptyUserAnswers
-        .setValue(AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, additionalReferenceIndex), additionalReferenceType)
+        .setValue(
+          AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, additionalReferenceIndex),
+          additionalReferenceType
+        )
 
       setExistingUserAnswers(userAnswers)
       val insetText = "Y015 - The rough diamonds are contained in ..."
@@ -98,18 +119,32 @@ class RemoveAdditionalReferenceYesNoControllerSpec extends SpecBase with AppWith
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, mrn, arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex, additionalReferenceIndex, Some(insetText))(request,
-                                                                                                                                                messages
-        ).toString
+        view(
+          form,
+          mrn,
+          arrivalId,
+          houseConsignmentMode,
+          itemMode,
+          houseConsignmentIndex,
+          itemIndex,
+          additionalReferenceIndex,
+          Some(insetText)
+        )(request, messages).toString
 
     }
     "when yes submitted" - {
       "must redirect to add another Additional Reference and remove AdditionalReference at specified index" in {
-        when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+        when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
         val userAnswers = emptyUserAnswers
           .setSequenceNumber(AdditionalReferenceSection(houseConsignmentIndex, itemIndex, additionalReferenceIndex), 1)
-          .setValue(AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, additionalReferenceIndex), additionalReferenceType)
-          .setValue(AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex), additionalReferenceNumber)
+          .setValue(
+            AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, additionalReferenceIndex),
+            additionalReferenceType
+          )
+          .setValue(
+            AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex),
+            additionalReferenceNumber
+          )
 
         setExistingUserAnswers(userAnswers)
 
@@ -121,28 +156,38 @@ class RemoveAdditionalReferenceYesNoControllerSpec extends SpecBase with AppWith
         status(result) mustEqual SEE_OTHER
 
         redirectLocation(result).value mustEqual
-          routes.AddAnotherAdditionalReferenceController.onPageLoad(arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex).url
+          routes.AddAnotherAdditionalReferenceController
+            .onPageLoad(arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex)
+            .url
 
         val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
         verify(mockSessionRepository).set(userAnswersCaptor.capture())
-        userAnswersCaptor.getValue.get(AdditionalReferenceSection(houseConsignmentIndex, itemIndex, additionalReferenceIndex)).value mustEqual
+        userAnswersCaptor.getValue
+          .get(AdditionalReferenceSection(houseConsignmentIndex, itemIndex, additionalReferenceIndex))
+          .value mustEqual
           Json.parse("""
-              |{
-              |  "sequenceNumber" : 1,
-              |  "removed" : true
-              |}
-              |""".stripMargin)
+                       |{
+                       |  "sequenceNumber" : 1,
+                       |  "removed" : true
+                       |}
+                       |""".stripMargin)
       }
     }
 
     "when no submitted" - {
       "must redirect to add another Additional Reference and not remove AdditionalReference at specified index" in {
-        when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+        when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
         val userAnswers = emptyUserAnswers
           .setSequenceNumber(AdditionalReferenceSection(houseConsignmentIndex, itemIndex, additionalReferenceIndex), 1)
-          .setValue(AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, additionalReferenceIndex), additionalReferenceType)
-          .setValue(AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex), additionalReferenceNumber)
+          .setValue(
+            AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, additionalReferenceIndex),
+            additionalReferenceType
+          )
+          .setValue(
+            AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex),
+            additionalReferenceNumber
+          )
 
         setExistingUserAnswers(userAnswers)
 
@@ -154,32 +199,42 @@ class RemoveAdditionalReferenceYesNoControllerSpec extends SpecBase with AppWith
         status(result) mustEqual SEE_OTHER
 
         redirectLocation(result).value mustEqual
-          routes.AddAnotherAdditionalReferenceController.onPageLoad(arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex).url
+          routes.AddAnotherAdditionalReferenceController
+            .onPageLoad(arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex)
+            .url
 
         val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
         verify(mockSessionRepository).set(userAnswersCaptor.capture())
-        userAnswersCaptor.getValue.get(AdditionalReferenceSection(houseConsignmentIndex, itemIndex, additionalReferenceIndex)).value mustEqual
+        userAnswersCaptor.getValue
+          .get(AdditionalReferenceSection(houseConsignmentIndex, itemIndex, additionalReferenceIndex))
+          .value mustEqual
           Json.parse("""
-              |{
-              |  "sequenceNumber" : 1,
-              |  "type" : {
-              |    "documentType" : "Y015",
-              |    "description" : "The rough diamonds are contained in ..."
-              |  },
-              |  "referenceNumber" : "addref-1"
-              |}
-              |""".stripMargin)
+                       |{
+                       |  "sequenceNumber" : 1,
+                       |  "type" : {
+                       |    "documentType" : "Y015",
+                       |    "description" : "The rough diamonds are contained in ..."
+                       |  },
+                       |  "referenceNumber" : "addref-1"
+                       |}
+                       |""".stripMargin)
       }
     }
 
     "must redirect to the next page when valid data is submitted" in {
 
       val userAnswers = emptyUserAnswers
-        .setValue(AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, additionalReferenceIndex), additionalReferenceType)
-        .setValue(AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex), additionalReferenceNumber)
+        .setValue(
+          AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, additionalReferenceIndex),
+          additionalReferenceType
+        )
+        .setValue(
+          AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex),
+          additionalReferenceNumber
+        )
 
       setExistingUserAnswers(userAnswers)
-      when(mockSessionRepository.set(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, removeAdditionalReferenceRoute)
         .withFormUrlEncodedBody(("value", "true"))
@@ -188,7 +243,9 @@ class RemoveAdditionalReferenceYesNoControllerSpec extends SpecBase with AppWith
 
       status(result) mustEqual SEE_OTHER
 
-      redirectLocation(result).value mustEqual controllers.houseConsignment.index.items.additionalReference.routes.AddAnotherAdditionalReferenceController
+      redirectLocation(
+        result
+      ).value mustEqual controllers.houseConsignment.index.items.additionalReference.routes.AddAnotherAdditionalReferenceController
         .onPageLoad(arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex)
         .url
 
@@ -196,8 +253,14 @@ class RemoveAdditionalReferenceYesNoControllerSpec extends SpecBase with AppWith
 
     "must return a Bad Request and errors when invalid data is submitted" in {
       val userAnswers = emptyUserAnswers
-        .setValue(AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, additionalReferenceIndex), additionalReferenceType)
-        .setValue(AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex), additionalReferenceNumber)
+        .setValue(
+          AdditionalReferenceTypePage(houseConsignmentIndex, itemIndex, additionalReferenceIndex),
+          additionalReferenceType
+        )
+        .setValue(
+          AdditionalReferenceNumberPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex),
+          additionalReferenceNumber
+        )
 
       setExistingUserAnswers(userAnswers)
 
@@ -212,9 +275,17 @@ class RemoveAdditionalReferenceYesNoControllerSpec extends SpecBase with AppWith
       val view = injector.instanceOf[RemoveAdditionalReferenceYesNoView]
 
       contentAsString(result) mustEqual
-        view(filledForm, mrn, arrivalId, houseConsignmentMode, itemMode, houseConsignmentIndex, itemIndex, additionalReferenceIndex, Some(insetText))(request,
-                                                                                                                                                      messages
-        ).toString
+        view(
+          filledForm,
+          mrn,
+          arrivalId,
+          houseConsignmentMode,
+          itemMode,
+          houseConsignmentIndex,
+          itemIndex,
+          additionalReferenceIndex,
+          Some(insetText)
+        )(request, messages).toString
     }
     "must redirect to Session Expired for a GET if no existing data is found" in {
 
@@ -243,4 +314,5 @@ class RemoveAdditionalReferenceYesNoControllerSpec extends SpecBase with AppWith
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

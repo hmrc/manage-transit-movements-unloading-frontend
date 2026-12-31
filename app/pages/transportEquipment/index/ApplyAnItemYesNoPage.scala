@@ -35,4 +35,5 @@ case class ApplyAnItemYesNoPage(equipmentIndex: Index) extends QuestionPage[Bool
       case Some(false) => userAnswers.remove(ItemsSection(equipmentIndex))
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

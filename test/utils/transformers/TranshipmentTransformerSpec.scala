@@ -32,7 +32,11 @@ import services.ReferenceDataService
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
 
-class TranshipmentTransformerSpec extends SpecBase with BeforeAndAfterEach with ScalaCheckPropertyChecks with Generators {
+class TranshipmentTransformerSpec
+    extends SpecBase
+    with BeforeAndAfterEach
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private lazy val mockReferenceDataService: ReferenceDataService = mock[ReferenceDataService]
 
@@ -44,30 +48,30 @@ class TranshipmentTransformerSpec extends SpecBase with BeforeAndAfterEach with 
   }
 
   "must transform data" - {
-    "when replacementMeansOfTransport defined" in {
-      forAll(arbitrary[TranshipmentType], Gen.alphaNumStr) {
-        (transhipment, description) =>
-          beforeEach()
+    "when replacementMeansOfTransport defined" in
+      forAll(arbitrary[TranshipmentType], Gen.alphaNumStr) { (transhipment, description) =>
+        beforeEach()
 
-          val country = Country(transhipment.TransportMeans.nationality, description)
+        val country = Country(transhipment.TransportMeans.nationality, description)
 
-          val identification = TransportMeansIdentification(transhipment.TransportMeans.typeOfIdentification, description)
+        val identification = TransportMeansIdentification(transhipment.TransportMeans.typeOfIdentification, description)
 
-          when(mockReferenceDataService.getCountry(any())(any()))
-            .thenReturn(Future.successful(country))
+        when(mockReferenceDataService.getCountry(any())(any()))
+          .thenReturn(Future.successful(country))
 
-          when(mockReferenceDataService.getMeansOfTransportIdentificationType(any())(any()))
-            .thenReturn(Future.successful(identification))
+        when(mockReferenceDataService.getMeansOfTransportIdentificationType(any())(any()))
+          .thenReturn(Future.successful(identification))
 
-          val result = transformer.transform(Some(transhipment), index).apply(emptyUserAnswers).futureValue
+        val result = transformer.transform(Some(transhipment), index).apply(emptyUserAnswers).futureValue
 
-          result.getValue(NationalityPage(index)) mustEqual country
-          result.getValue(IdentificationPage(index)) mustEqual identification
+        result.getValue(NationalityPage(index)) mustEqual country
+        result.getValue(IdentificationPage(index)) mustEqual identification
 
-          verify(mockReferenceDataService).getCountry(eqTo(transhipment.TransportMeans.nationality))(any())
-          verify(mockReferenceDataService).getMeansOfTransportIdentificationType(eqTo(transhipment.TransportMeans.typeOfIdentification))(any())
+        verify(mockReferenceDataService).getCountry(eqTo(transhipment.TransportMeans.nationality))(any())
+        verify(mockReferenceDataService).getMeansOfTransportIdentificationType(
+          eqTo(transhipment.TransportMeans.typeOfIdentification)
+        )(any())
       }
-    }
 
     "when endorsement undefined" in {
       val result = transformer.transform(None, index).apply(emptyUserAnswers).futureValue
@@ -78,4 +82,5 @@ class TranshipmentTransformerSpec extends SpecBase with BeforeAndAfterEach with 
       verifyNoInteractions(mockReferenceDataService)
     }
   }
+
 }

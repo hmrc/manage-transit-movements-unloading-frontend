@@ -27,7 +27,12 @@ import org.scalacheck.Arbitrary.arbitrary
 import org.scalatest.BeforeAndAfterEach
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import pages.incident.{IncidentCodePage, IncidentTextPage}
-import pages.sections.incidents.{IncidentEndorsementSection, IncidentLocationSection, IncidentSection, TranshipmentSection}
+import pages.sections.incidents.{
+  IncidentEndorsementSection,
+  IncidentLocationSection,
+  IncidentSection,
+  TranshipmentSection
+}
 import play.api.libs.json.Json
 import services.ReferenceDataService
 
@@ -36,9 +41,11 @@ import scala.concurrent.Future
 
 class IncidentsTransformerSpec extends SpecBase with BeforeAndAfterEach with ScalaCheckPropertyChecks with Generators {
 
-  private lazy val mockIncidentEndorsementTransformer: IncidentEndorsementTransformer = mock[IncidentEndorsementTransformer]
-  private lazy val mockIncidentLocationTransformer: IncidentLocationTransformer       = mock[IncidentLocationTransformer]
-  private lazy val mockTranshipmentTransformer: TranshipmentTransformer               = mock[TranshipmentTransformer]
+  private lazy val mockIncidentEndorsementTransformer: IncidentEndorsementTransformer =
+    mock[IncidentEndorsementTransformer]
+
+  private lazy val mockIncidentLocationTransformer: IncidentLocationTransformer = mock[IncidentLocationTransformer]
+  private lazy val mockTranshipmentTransformer: TranshipmentTransformer         = mock[TranshipmentTransformer]
 
   private lazy val mockReferenceDataService: ReferenceDataService = mock[ReferenceDataService]
 
@@ -66,47 +73,44 @@ class IncidentsTransformerSpec extends SpecBase with BeforeAndAfterEach with Sca
     }
 
   "must transform data" - {
-    "when incidents defined" in {
-      forAll(incidentsGen) {
-        incidents =>
-          beforeEach()
+    "when incidents defined" in
+      forAll(incidentsGen) { incidents =>
+        beforeEach()
 
-          incidents.zipWithIndex.map {
-            case (type0, i) =>
-              when(mockReferenceDataService.getIncidentType(eqTo(type0.code))(any()))
-                .thenReturn(
-                  Future.successful(Incident(type0.code, i.toString))
-                )
+        incidents.zipWithIndex.map { case (type0, i) =>
+          when(mockReferenceDataService.getIncidentType(eqTo(type0.code))(any()))
+            .thenReturn(
+              Future.successful(Incident(type0.code, i.toString))
+            )
 
-              when(mockIncidentEndorsementTransformer.transform(any(), eqTo(Index(i)))(any()))
-                .thenReturn {
-                  ua => Future.successful(ua.setValue(IncidentEndorsementSection(Index(i)), Json.obj("foo" -> i.toString)))
-                }
+          when(mockIncidentEndorsementTransformer.transform(any(), eqTo(Index(i)))(any()))
+            .thenReturn { ua =>
+              Future.successful(ua.setValue(IncidentEndorsementSection(Index(i)), Json.obj("foo" -> i.toString)))
+            }
 
-              when(mockIncidentLocationTransformer.transform(any(), eqTo(Index(i)))(any()))
-                .thenReturn {
-                  ua => Future.successful(ua.setValue(IncidentLocationSection(Index(i)), Json.obj("foo" -> i.toString)))
-                }
+          when(mockIncidentLocationTransformer.transform(any(), eqTo(Index(i)))(any()))
+            .thenReturn { ua =>
+              Future.successful(ua.setValue(IncidentLocationSection(Index(i)), Json.obj("foo" -> i.toString)))
+            }
 
-              when(mockTranshipmentTransformer.transform(any(), eqTo(Index(i)))(any()))
-                .thenReturn {
-                  ua => Future.successful(ua.setValue(TranshipmentSection(Index(i)), Json.obj("foo" -> i.toString)))
-                }
-          }
+          when(mockTranshipmentTransformer.transform(any(), eqTo(Index(i)))(any()))
+            .thenReturn { ua =>
+              Future.successful(ua.setValue(TranshipmentSection(Index(i)), Json.obj("foo" -> i.toString)))
+            }
+        }
 
-          val result = transformer.transform(incidents).apply(emptyUserAnswers).futureValue
+        val result = transformer.transform(incidents).apply(emptyUserAnswers).futureValue
 
-          incidents.zipWithIndex.map {
-            case (incident, i) =>
-              result.getSequenceNumber(IncidentSection(Index(i))) mustEqual incident.sequenceNumber
-              result.getValue(IncidentCodePage(Index(i))).code mustEqual incident.code
-              result.getValue(IncidentCodePage(Index(i))).description mustEqual i.toString
-              result.getValue(IncidentTextPage(Index(i))) mustEqual incident.text
-              result.getValue(IncidentEndorsementSection(Index(i))) mustEqual Json.obj("foo" -> i.toString)
-              result.getValue(IncidentLocationSection(Index(i))) mustEqual Json.obj("foo" -> i.toString)
-              result.getValue(TranshipmentSection(Index(i))) mustEqual Json.obj("foo" -> i.toString)
-          }
+        incidents.zipWithIndex.map { case (incident, i) =>
+          result.getSequenceNumber(IncidentSection(Index(i))) mustEqual incident.sequenceNumber
+          result.getValue(IncidentCodePage(Index(i))).code mustEqual incident.code
+          result.getValue(IncidentCodePage(Index(i))).description mustEqual i.toString
+          result.getValue(IncidentTextPage(Index(i))) mustEqual incident.text
+          result.getValue(IncidentEndorsementSection(Index(i))) mustEqual Json.obj("foo" -> i.toString)
+          result.getValue(IncidentLocationSection(Index(i))) mustEqual Json.obj("foo" -> i.toString)
+          result.getValue(TranshipmentSection(Index(i))) mustEqual Json.obj("foo" -> i.toString)
+        }
       }
-    }
   }
+
 }

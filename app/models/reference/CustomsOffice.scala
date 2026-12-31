@@ -21,10 +21,10 @@ import play.api.libs.json.*
 import play.api.libs.functional.syntax.*
 
 case class CustomsOffice(
-  id: String,
-  name: String,
-  countryId: String,
-  phoneNumber: Option[String]
+    id: String,
+    name: String,
+    countryId: String,
+    phoneNumber: Option[String]
 )
 
 object CustomsOffice {
@@ -32,12 +32,11 @@ object CustomsOffice {
   implicit val format: OFormat[CustomsOffice] = Json.format[CustomsOffice]
 
   val reads: Reads[CustomsOffice] =
-    (
-      (__ \ "referenceNumber").read[String] and
-        (__ \ "customsOfficeLsd" \ "customsOfficeUsualName").read[String] and
-        (__ \ "countryCode").read[String] and
-        (__ \ "phoneNumber").readNullable[String]
-    )(CustomsOffice.apply)
+    (__ \ "referenceNumber")
+      .read[String]
+      .and((__ \ "customsOfficeLsd" \ "customsOfficeUsualName").read[String])
+      .and((__ \ "countryCode").read[String])
+      .and((__ \ "phoneNumber").readNullable[String])(CustomsOffice.apply)
 
   implicit val order: Order[CustomsOffice] = (x: CustomsOffice, y: CustomsOffice) => x.name.compareToIgnoreCase(y.name)
 

@@ -25,19 +25,28 @@ import play.api.i18n.Messages
 import play.api.mvc.Call
 import viewModels.{AddAnotherViewModel, ListItem}
 
-case class AddAnotherSealViewModel(listItems: Seq[ListItem], onSubmitCall: Call, equipmentIndex: Index, nextIndex: Index) extends AddAnotherViewModel {
+case class AddAnotherSealViewModel(
+    listItems: Seq[ListItem],
+    onSubmitCall: Call,
+    equipmentIndex: Index,
+    nextIndex: Index
+) extends AddAnotherViewModel {
   override val prefix: String = "transportEquipment.index.addAnotherSeal"
 
   override def maxCount(implicit config: FrontendAppConfig): Int = config.maxSeals
 
-  override def title(implicit messages: Messages): String = messages(s"$prefix.$emptyOrSingularOrPlural.title", count, equipmentIndex.display)
+  override def title(implicit messages: Messages): String =
+    messages(s"$prefix.$emptyOrSingularOrPlural.title", count, equipmentIndex.display)
 
-  override def heading(implicit messages: Messages): String = messages(s"$prefix.$emptyOrSingularOrPlural.heading", count, equipmentIndex.display)
+  override def heading(implicit messages: Messages): String =
+    messages(s"$prefix.$emptyOrSingularOrPlural.heading", count, equipmentIndex.display)
 
   override def legend(implicit messages: Messages): String =
-    if (count > 0) messages(s"$prefix.label", count, equipmentIndex.display) else messages(s"$prefix.empty.label", count, equipmentIndex.display)
+    if (count > 0) messages(s"$prefix.label", count, equipmentIndex.display)
+    else messages(s"$prefix.empty.label", count, equipmentIndex.display)
 
-  override def maxLimitLabel(implicit messages: Messages): String = messages(s"$prefix.maxLimit.label", equipmentIndex.display)
+  override def maxLimitLabel(implicit messages: Messages): String =
+    messages(s"$prefix.maxLimit.label", equipmentIndex.display)
 
 }
 
@@ -45,29 +54,37 @@ object AddAnotherSealViewModel {
 
   class AddAnotherSealViewModelProvider() {
 
-    def apply(userAnswers: UserAnswers, arrivalId: ArrivalId, equipmentMode: Mode, equipmentIndex: Index): AddAnotherSealViewModel = {
+    def apply(
+        userAnswers: UserAnswers,
+        arrivalId: ArrivalId,
+        equipmentMode: Mode,
+        equipmentIndex: Index
+    ): AddAnotherSealViewModel = {
 
       val array = userAnswers.get(SealsSection(equipmentIndex))
 
       val listItems = array
-        .flatMapWithIndex {
-          case (_, sealIndex) =>
-            userAnswers.get(SealIdentificationNumberPage(equipmentIndex, sealIndex)).map {
-              number =>
-                ListItem(
-                  name = number,
-                  changeUrl = None,
-                  removeUrl = Some(routes.RemoveSealYesNoController.onPageLoad(arrivalId, equipmentMode, equipmentIndex, sealIndex).url)
-                )
-            }
+        .flatMapWithIndex { case (_, sealIndex) =>
+          userAnswers.get(SealIdentificationNumberPage(equipmentIndex, sealIndex)).map { number =>
+            ListItem(
+              name = number,
+              changeUrl = None,
+              removeUrl = Some(
+                routes.RemoveSealYesNoController.onPageLoad(arrivalId, equipmentMode, equipmentIndex, sealIndex).url
+              )
+            )
+          }
         }
 
       new AddAnotherSealViewModel(
         listItems,
-        onSubmitCall = controllers.transportEquipment.index.routes.AddAnotherSealController.onSubmit(arrivalId, equipmentMode, equipmentIndex),
+        onSubmitCall = controllers.transportEquipment.index.routes.AddAnotherSealController
+          .onSubmit(arrivalId, equipmentMode, equipmentIndex),
         equipmentIndex = equipmentIndex,
         nextIndex = array.nextIndex
       )
     }
+
   }
+
 }

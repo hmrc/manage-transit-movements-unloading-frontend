@@ -87,7 +87,9 @@ class CheckYourAnswersHelper(userAnswers: UserAnswers)(implicit messages: Messag
     formatAnswer = formatAsYesOrNo,
     prefix = "checkYourAnswers.rowHeadings.addTransitUnloadingPermissionDiscrepanciesYesNo",
     id = Some("change-add-discrepancies"),
-    call = Some(controllers.routes.AddTransitUnloadingPermissionDiscrepanciesYesNoController.onPageLoad(arrivalId, CheckMode))
+    call = Some(
+      controllers.routes.AddTransitUnloadingPermissionDiscrepanciesYesNoController.onPageLoad(arrivalId, CheckMode)
+    )
   )
 
   def additionalComment: Option[SummaryListRow] = getAnswerAndBuildRow[String](
@@ -121,4 +123,5 @@ class CheckYourAnswersHelper(userAnswers: UserAnswers)(implicit messages: Messag
     id = Some("change-revised-unloading-procedure-conditions-yes-no"),
     call = Some(controllers.routes.RevisedUnloadingProcedureConditionsYesNoController.onPageLoad(arrivalId, CheckMode))
   )
+
 }

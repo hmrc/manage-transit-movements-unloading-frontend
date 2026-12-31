@@ -28,4 +28,5 @@ class AddAnotherSealPageSpec extends PageBehaviours {
 
     beRemovable[Boolean](AddAnotherSealPage(equipmentIndex))
   }
+
 }

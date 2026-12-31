@@ -25,16 +25,16 @@ import java.time.{LocalDate, Month, Year}
 import scala.util.{Success, Try}
 
 private[mappings] class LocalDateFormatter(
-  invalidKey: String,
-  requiredKey: String
+    invalidKey: String,
+    requiredKey: String
 ) extends Formatter[LocalDate]
     with Formatters {
 
   private def bind[T](
-    key: String,
-    data: Map[String, String],
-    field: Field,
-    args: Any*
+      key: String,
+      data: Map[String, String],
+      field: Field,
+      args: Any*
   )(f: Int => T)(predicate: T => Boolean): Either[FieldError, T] =
     stringFormatter(requiredKey, Seq(field.key))(_.removeSpaces()).bind(field.id(key), data) match {
       case Left(errors) =>
@@ -55,14 +55,10 @@ private[mappings] class LocalDateFormatter(
     bind(key, data, DayField, days)(identity)(1 to days contains _)
 
   private def bindMonth(key: String, data: Map[String, String]): Either[FieldError, Month] =
-    bind(key, data, MonthField)(Month.of) {
-      _ => true
-    }
+    bind(key, data, MonthField)(Month.of)(_ => true)
 
   private def bindYear(key: String, data: Map[String, String]): Either[FieldError, Year] =
-    bind(key, data, YearField)(Year.of) {
-      _ => true
-    }
+    bind(key, data, YearField)(Year.of)(_ => true)
 
   override def bind(key: String, data: Map[String, String]): Either[Seq[FormError], LocalDate] =
     (bindMonth(key, data), bindYear(key, data)) match {
@@ -92,28 +88,24 @@ private[mappings] class LocalDateFormatter(
 
     def toFormErrors(key: String): Seq[FormError] =
       value
-        .collect {
-          case Left(fieldErrors) => fieldErrors
-        }
+        .collect { case Left(fieldErrors) => fieldErrors }
         .groupByPreserveOrder(_.errorKey)
         .flatMap {
           case (errorKey, errors) if errors.size == 3 =>
             val fields = errors.toSeq.map(_.field)
-            fields.map {
-              field => FormError(field.id(key), s"$errorKey.all", fields.map(_.key))
-            }
+            fields.map(field => FormError(field.id(key), s"$errorKey.all", fields.map(_.key)))
           case (errorKey, errors) if errors.size == 2 =>
             val fields = errors.toSeq.map(_.field)
-            fields.map {
-              field => FormError(field.id(key), s"$errorKey.multiple", fields.map(_.key))
-            }
+            fields.map(field => FormError(field.id(key), s"$errorKey.multiple", fields.map(_.key)))
           case (_, error :: Nil) =>
             val field = error.field
             Seq(FormError(field.id(key), error.messageKey, error.args :+ field.key))
           case _ =>
             Nil
         }
+
   }
+
 }
 
 object LocalDateFormatter {
@@ -142,4 +134,5 @@ object LocalDateFormatter {
 
     val messageKey: String = s"$errorKey.${field.key}"
   }
+
 }

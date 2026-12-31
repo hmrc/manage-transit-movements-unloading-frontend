@@ -29,32 +29,33 @@ class AddPackageShippingMarkYesNoPageSpec extends PageBehaviours {
     beRemovable[Boolean](AddPackageShippingMarkYesNoPage(index, index, index))
 
     "cleanup" - {
-      "must remove package shipping mark when no selected" in {
-        forAll(nonEmptyString) {
-          value =>
-            val userAnswers = emptyUserAnswers
-              .setValue(AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), true)
-              .setValue(PackageShippingMarkPage(houseConsignmentIndex, itemIndex, packageIndex), value)
+      "must remove package shipping mark when no selected" in
+        forAll(nonEmptyString) { value =>
+          val userAnswers = emptyUserAnswers
+            .setValue(AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), true)
+            .setValue(PackageShippingMarkPage(houseConsignmentIndex, itemIndex, packageIndex), value)
 
-            val result = userAnswers.setValue(AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), false)
+          val result =
+            userAnswers.setValue(AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, packageIndex), false)
 
-            result.get(PackageShippingMarkPage(houseConsignmentIndex, itemIndex, packageIndex)) must not be defined
+          result.get(PackageShippingMarkPage(houseConsignmentIndex, itemIndex, packageIndex)) must not be defined
 
         }
-      }
 
-      "must keep package shipping markwhen yes selected" in {
-        forAll(nonEmptyString) {
-          value =>
-            val userAnswers = emptyUserAnswers
-              .setValue(AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex), true)
-              .setValue(PackageShippingMarkPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex), value)
+      "must keep package shipping markwhen yes selected" in
+        forAll(nonEmptyString) { value =>
+          val userAnswers = emptyUserAnswers
+            .setValue(AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex), true)
+            .setValue(PackageShippingMarkPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex), value)
 
-            val result = userAnswers.setValue(AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex), true)
+          val result = userAnswers.setValue(
+            AddPackageShippingMarkYesNoPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex),
+            true
+          )
 
-            result.get(PackageShippingMarkPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex)) mustBe defined
+          result.get(PackageShippingMarkPage(houseConsignmentIndex, itemIndex, additionalReferenceIndex)) mustBe defined
         }
-      }
     }
   }
+
 }
